@@ -222,10 +222,10 @@ SetupDuel:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	call LoadDuelSymbolsFont
-	call SetDefaultConsolePalettes
 	lb de, $39, $9f
 	call SetupText
+	call LoadDuelSymbolsFont
+	call SetDefaultConsolePalettes
 	call EnableLCD
 	ret
 
@@ -8137,9 +8137,9 @@ Func_7364:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	call LoadDuelSymbolsFont
 	lb de, $39, $9f
 	call SetupText
+	call LoadDuelSymbolsFont
 	call DrawWideTextBox
 	call EnableLCD
 
@@ -8511,8 +8511,13 @@ ApplyHardCocoon::
 ; the Poisoned symbol doesn't fit in the symbols font since the Metal symbol
 ; was added, so it's loaded to the tile right after it.
 ; text in duels has to start from tile $39 because of this.
+; screens outside of duels (booster packs, the card album...) also use
+; this function, but keep using tile $38 for text, so it's left alone there.
 LoadDuelSymbolsFont:
 	call LoadSymbolsFont
+	ld a, [wFirstTextTile]
+	cp SYM_POISONED + 1
+	ret c
 	ld hl, PoisonedSymbolGraphics
 	ld de, v0Tiles2 + SYM_POISONED tiles
 	ld b, 1

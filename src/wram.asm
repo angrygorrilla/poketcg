@@ -1205,8 +1205,8 @@ wAIRetreatFlags:: ; cdda
 wAITriedAttack:: ; cddb
 	ds $1
 
-; set to 0, never used
-wUnused_cddc:: ; cddc
+; first tile that SetupText reserved for text
+wFirstTextTile:: ; cddc
 	ds $1
 
 ; used to temporarily backup wPlayAreaAIScore values.
