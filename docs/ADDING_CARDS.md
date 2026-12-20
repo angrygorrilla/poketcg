@@ -24,3 +24,15 @@ Boosters pick cards by set and rarity, so a new card appears in packs automatica
 | Decks | `$0c` | `$09` |
 | The last texts of `text1.asm` | `$0d` | `$1a` (`text14.asm`) |
 | New card art | – | `$3c` |
+
+## Third and fourth attacks
+
+Pokémon have room for two attacks or Pokémon Powers in `data/cards.asm`. For a third or fourth:
+
+1. Add an entry to `data/extra_attacks.asm`: a new `EXTRA_ATTACKS_*` constant, a pointer in
+   `ExtraAttackPointers`, and the attacks in the same format as in `data/cards.asm`
+   (`no_attack` for an unused slot).
+2. In the card, replace the `db 0` after the Pokédex number with that constant.
+
+Fill the slots in order: the game stops listing a card's attacks at the first empty slot
+on the overview page.

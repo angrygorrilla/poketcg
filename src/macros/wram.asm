@@ -12,6 +12,8 @@ MACRO card_data_struct
 \1PreEvoName::    ds 2
 \1Atk1::         atk_data_struct \1Atk1
 \1Atk2::         atk_data_struct \1Atk2
+\1Atk3::         atk_data_struct \1Atk3
+\1Atk4::         atk_data_struct \1Atk4
 \1RetreatCost::   ds 1
 \1Weakness::      ds 1
 \1Resistance::    ds 1

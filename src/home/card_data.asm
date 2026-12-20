@@ -32,13 +32,7 @@ LoadCardDataToBuffer1_FromName::
 	ld a, BANK(CardPointers)
 	call BankpushROM2
 	ld de, wLoadedCard1
-	ld b, PKMN_CARD_DATA_LENGTH
-.copy_card_loop
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .copy_card_loop
+	call CopyCardDataToBuffer
 	pop hl
 .done
 	call BankpopROM
@@ -65,13 +59,7 @@ LoadCardDataToHL_FromCardID::
 	jr c, .done
 	ld a, BANK(CardPointers)
 	call BankpushROM2
-	ld b, PKMN_CARD_DATA_LENGTH
-.copy_card_data_loop
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .copy_card_data_loop
+	call CopyCardDataToBuffer
 	call BankpopROM
 	or a
 .done
@@ -211,4 +199,83 @@ CopyFontsOrDuelGraphicsTiles2::
 	ld c, TILE_SIZE
 	call CopyGfxData
 	call BankpopROM
+	ret
+
+; copy the card data at hl (in the current ROM bank) to the card_data_struct at de.
+; attack slots 3 and 4 of Pokemon cards are copied from ExtraAttackPointers,
+; or cleared if the card has none.
+CopyCardDataToBuffer::
+	ld b, CARD_DATA_RETREAT_COST
+	call .copy
+	push hl
+	; clear the extra slots
+	push de
+	ld b, NUM_EXTRA_ATTACK_SLOTS * ATTACK_DATA_LENGTH
+	xor a
+.clear_loop
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .clear_loop
+	pop de
+	ld bc, -CARD_DATA_RETREAT_COST
+	add hl, bc
+	ld a, [hl] ; type
+	cp TYPE_ENERGY
+	jr nc, .no_extra_attacks
+	ld bc, CARD_DATA_EXTRA_ATTACKS
+	add hl, bc
+	ld a, [hl]
+	or a
+	jr z, .no_extra_attacks
+	; hl = [ExtraAttackPointers + 2 * a]
+	ld l, a
+	ld h, $0
+	add hl, hl
+	ld bc, ExtraAttackPointers
+	add hl, bc
+	ldh a, [hBankROM]
+	push af
+	ld a, BANK(ExtraAttackPointers)
+	call BankswitchROM
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld b, NUM_EXTRA_ATTACK_SLOTS * ATTACK_DATA_LENGTH
+	call .copy
+	pop af
+	call BankswitchROM
+	jr .copy_rest
+.no_extra_attacks
+	ld hl, NUM_EXTRA_ATTACK_SLOTS * ATTACK_DATA_LENGTH
+	add hl, de
+	ld e, l
+	ld d, h
+.copy_rest
+	pop hl
+	ld b, PKMN_CARD_DATA_LENGTH - CARD_DATA_RETREAT_COST
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .copy
+	ret
+
+; return in hl the address of attack slot a of wLoadedCard1
+GetLoadedCard1AttackSlot::
+	ld hl, wLoadedCard1Atk1
+;	fallthrough
+; return in hl the address of attack slot a, counting from hl
+GetAttackSlotFromHL::
+	push bc
+	ld bc, ATTACK_DATA_LENGTH
+	inc a
+.loop
+	dec a
+	jr z, .done
+	add hl, bc
+	jr .loop
+.done
+	pop bc
 	ret

@@ -1442,13 +1442,10 @@ CopyAttackDataAndDamage_FromDeckIndex::
 CopyAttackDataAndDamage::
 	ld a, [wLoadedCard1ID]
 	ld [wTempCardID_ccc2], a
-	ld hl, wLoadedCard1Atk1
-	dec e
-	jr nz, .got_atk
-	ld hl, wLoadedCard1Atk2
-.got_atk
+	ld a, e
+	call GetLoadedCard1AttackSlot
 	ld de, wLoadedAttack
-	ld c, CARD_DATA_ATTACK2 - CARD_DATA_ATTACK1
+	ld c, ATTACK_DATA_LENGTH
 .copy_loop
 	ld a, [hli]
 	ld [de], a

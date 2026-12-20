@@ -9,9 +9,16 @@ INCLUDE "engine/duel/ai/decks/unreferenced.asm"
 ;	[wSelectedAttack] = attack index that KOs
 CheckIfAnyAttackKnocksOutDefendingCard:
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop
+	push af
 	call .CheckAttack
+	pop bc
 	ret c
-	ld a, SECOND_ATTACK
+	ld a, b
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ret ; nc
 .CheckAttack:
 	call EstimateDamage_VersusDefendingCard
 	ld a, DUELVARS_ARENA_CARD_HP
@@ -29,9 +36,16 @@ CheckIfAnyAttackKnocksOutDefendingCard:
 ; outputs that attack index in wSelectedAttack.
 CheckIfAnyDefendingPokemonAttackDealsSameDamageAsHP:
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop
+	push af
 	call .check_damage
+	pop bc
 	ret c
-	ld a, SECOND_ATTACK
+	ld a, b
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ret ; nc
 
 .check_damage
 	call EstimateDamage_FromDefendingPokemon
@@ -1389,19 +1403,18 @@ CanArenaCardUseNonResidualAttack:
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	ld [wSelectedAttack], a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop
 	call CheckIfSelectedAttackIsUnusable
-	jr c, .check_second_attack
+	jr c, .next_attack
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
 	jr z, .set_carry ; not Residual
-.check_second_attack
-	ld a, SECOND_ATTACK
+.next_attack
+	ld a, [wSelectedAttack]
+	inc a
 	ld [wSelectedAttack], a
-	call CheckIfSelectedAttackIsUnusable
-	jr c, .no_carry
-	ld a, [wLoadedAttackCategory]
-	and RESIDUAL
-	jr z, .set_carry ; not Residual
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
 .no_carry
 	; either both are Residual or
 	; all non-Residual attacks are unusable
@@ -1657,15 +1670,21 @@ CheckEnergyFlagsNeededInList:
 ;	a = bits of each energy requirement
 GetAttacksEnergyCostBits:
 	call LoadCardDataToBuffer2_FromDeckIndex
-	ld hl, wLoadedCard2Atk1EnergyCost
-	call .GetEnergyCostBits
-	ld b, a
-
+	lb bc, 0, 0 ; b = bits, c = slot
+.loop
 	push bc
-	ld hl, wLoadedCard2Atk2EnergyCost
+	ld a, c
+	ld hl, wLoadedCard2Atk1EnergyCost
+	call GetAttackSlotFromHL
 	call .GetEnergyCostBits
 	pop bc
 	or b
+	ld b, a
+	inc c
+	ld a, c
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ld a, b
 	ret
 
 ; returns in a the energy cost of an attack in [hl]
@@ -2329,27 +2348,20 @@ INCLUDE "engine/duel/ai/boss_deck_set_up.asm"
 CheckIfCanDamageDefendingPokemon:
 	ldh [hTempPlayAreaLocation_ff9d], a
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop
 	ld [wSelectedAttack], a
 	call CheckIfSelectedAttackIsUnusable
-	jr c, .second_attack
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+	jr c, .next
+	ld a, [wSelectedAttack]
 	call EstimateDamage_VersusDefendingCard
 	ld a, [wDamage]
 	or a
 	jr nz, .set_carry
-
-.second_attack
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	call CheckIfSelectedAttackIsUnusable
-	jr c, .no_carry
-	ld a, SECOND_ATTACK
-	call EstimateDamage_VersusDefendingCard
-	ld a, [wDamage]
-	or a
-	jr nz, .set_carry
-
-.no_carry
+.next
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
 	or a
 	ret
 .set_carry
@@ -2369,34 +2381,25 @@ CheckIfCanDamageDefendingPokemon:
 CheckIfDefendingPokemonCanKnockOut:
 	xor a
 	ld [wAIFirstAttackDamage], a
-	ld [wAISecondAttackDamage], a
-
-	; first attack
+	ld [wAISecondAttackDamage], a ; largest knock out damage so far
+.loop
+	push af
 	call .CheckAttack
-	jr nc, .second_attack
+	jr nc, .next
+	ld a, [wAISecondAttackDamage]
+	ld b, a
 	ld a, [wDamage]
-	ld [wAIFirstAttackDamage], a
-.second_attack
-	ld a, SECOND_ATTACK
-	call .CheckAttack
-	jr nc, .return_if_neither_kos
-	ld a, [wDamage]
+	cp b
+	jr c, .next
 	ld [wAISecondAttackDamage], a
-	jr .compare
-
-.return_if_neither_kos
-	ld a, [wAIFirstAttackDamage]
+.next
+	pop af
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ld a, [wAISecondAttackDamage]
 	or a
 	ret z
-
-.compare
-	ld a, [wAIFirstAttackDamage]
-	ld b, a
-	ld a, [wAISecondAttackDamage]
-	cp b
-	jr nc, .set_carry ; wAIFirstAttackDamage < wAISecondAttackDamage
-	ld a, b
-.set_carry
 	scf
 	ret
 

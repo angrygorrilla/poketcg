@@ -69,7 +69,7 @@ DEF CARD_DATA_WEAKNESS              EQU $33
 DEF CARD_DATA_RESISTANCE            EQU $34
 DEF CARD_DATA_CATEGORY              EQU $35
 DEF CARD_DATA_POKEDEX_NUMBER        EQU $37
-DEF CARD_DATA_UNUSED                EQU $38
+DEF CARD_DATA_EXTRA_ATTACKS         EQU $38 ; index in ExtraAttackPointers, or 0
 DEF CARD_DATA_LEVEL                 EQU $39
 DEF CARD_DATA_LENGTH                EQU $3a
 DEF CARD_DATA_WEIGHT                EQU $3c
@@ -77,6 +77,12 @@ DEF CARD_DATA_PKMN_DESCRIPTION      EQU $3e
 DEF CARD_DATA_AI_INFO               EQU $40
 
 DEF PKMN_CARD_DATA_LENGTH EQU $41
+
+DEF ATTACK_DATA_LENGTH EQU CARD_DATA_ATTACK2 - CARD_DATA_ATTACK1
+; a Pokemon card has up to 4 slots for attacks and Pokemon Powers.
+; slots 1 and 2 are stored with the card, slots 3 and 4 in ExtraAttackPointers.
+DEF NUM_ATTACK_SLOTS EQU 4
+DEF NUM_EXTRA_ATTACK_SLOTS EQU NUM_ATTACK_SLOTS - 2
 
 ; generic type (color) constants
 	const_def
@@ -248,6 +254,8 @@ DEF UNABLE_RETREAT EQU $64
 ; attack index constants
 DEF FIRST_ATTACK_OR_PKMN_POWER EQU $0
 DEF SECOND_ATTACK              EQU $1
+DEF THIRD_ATTACK               EQU $2
+DEF FOURTH_ATTACK              EQU $3
 
 ; special EFFECT_PARAM values to be used with the HEAL_USER flag
 DEF HEALING_EQUALS_10_HP             EQU $1

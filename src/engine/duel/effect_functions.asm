@@ -883,12 +883,10 @@ HandleDefendingPokemonAttackSelection:
 GetAttackName:
 	ld a, d
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld hl, wLoadedCard1Atk1Name
-	inc e
-	dec e
-	jr z, .load_name
-	ld hl, wLoadedCard1Atk2Name
-.load_name
+	ld a, e
+	call GetLoadedCard1AttackSlot
+	ld bc, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a

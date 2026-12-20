@@ -37,7 +37,24 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 
 The Trainers have new art. The Pokémon reuse art already in the game.
 
-## Hoenn cards (this branch)
+## Bigger cards (this branch, work in progress)
+
+The first step toward Pokémon-ex, Special Energy, more types and a roguelike mode:
+
+- **The ROM is 2 MB** (was 1 MB), and bank `$40` onward is free for new data and code.
+- **Pokémon can have up to 4 attack or Pokémon Power slots** (was 2). Slots 3 and 4 live in
+  `data/extra_attacks.asm`; a card points to its entry with the byte after its Pokédex number
+  (`EXTRA_ATTACKS_*`, or `0` for none). Cards without extra slots are unchanged.
+- The Attack menu grows taller to fit 3 or 4 attacks. A card's overview page lists them one per row
+  without the damage, which shows on each attack's own page.
+- The computer scores every slot when choosing an attack and attaching Energy.
+- First example: **Aggron has its third attack back** (Retaliate, Mega Punch, Double Lariat).
+
+Still to do for the slots: choosing between two active Pokémon Powers on one card, the Amnesia effect
+(it can only pick one of the first two attacks), and a few computer decisions that still look at
+the first two attacks only (retreating, evolving, Trainer cards).
+
+## Hoenn cards
 
 The start of a third-generation version. So far, 61 cards are replaced with cards from EX Ruby & Sapphire and EX Sandstorm,
 and there is a new Metal type with its own Energy card:

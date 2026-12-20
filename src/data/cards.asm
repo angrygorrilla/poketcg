@@ -6496,25 +6496,25 @@ AggronCard:
 	db ATK_ANIM_HIT ; animation
 
 	; attack 2
-	energy METAL, 2, COLORLESS, 3 ; energies
-	tx DoubleLariatName ; name
-	tx DoubleLariatDescription ; description
+	energy COLORLESS, 3 ; energies
+	tx MegaPunchName ; name
+	dw NONE ; description
 	dw NONE ; description (cont)
-	db 70 ; damage
-	db DAMAGE_X ; category
-	dw AggronDoubleLariatEffectCommands ; effect commands
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_BIG_HIT ; animation
+	db ATK_ANIM_PUNCH ; animation
 
 	db 4 ; retreat cost
 	db WR_FIRE ; weakness
 	db WR_GRASS ; resistance
 	tx IronArmorName ; category
 	db 72 ; Pokedex number (Hoenn)
-	db 0
+	db EXTRA_ATTACKS_AGGRON ; extra attacks
 	db 36 ; level
 	db 6, 11 ; length
 	dw 794 * 10 ; weight

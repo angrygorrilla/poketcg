@@ -187,3 +187,7 @@ INCLUDE "engine/gfx/sprites.asm"
 INCLUDE "data/sprite_animation_pointers.asm"
 INCLUDE "data/palette_pointers.asm"
 INCLUDE "data/maps/tilemaps.asm"
+
+SECTION "Extra Attacks", ROMX
+
+INCLUDE "data/extra_attacks.asm"

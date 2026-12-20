@@ -67,24 +67,37 @@ AIProcessAttacks:
 	cp AI_MEWTWO_MILL + 0
 	jp z, .dont_attack
 
-; determine AI score of both attacks.
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+; determine the AI score of every attack slot and keep the best one.
+; slots are scored from last to first, and a later attack wins ties.
+	ld a, NUM_ATTACK_SLOTS - 1
+	ld [wAIBestAttack], a
 	call GetAIScoreOfAttack
 	ld a, [wAIScore]
-	ld [wFirstAttackAIScore], a
-	ld a, SECOND_ATTACK
+	ld [wAIBestAttackScore], a
+	ld a, NUM_ATTACK_SLOTS - 2
+.score_loop
+	push af
 	call GetAIScoreOfAttack
-
-; compare both attack scores
-	ld c, SECOND_ATTACK
-	ld a, [wFirstAttackAIScore]
-	ld b, a
+	pop bc
 	ld a, [wAIScore]
-	cp b
-	jr nc, .check_score
-	; first attack has higher score
-	dec c
+	ld [wFirstAttackAIScore], a ; ends up with the first attack's score
+	ld a, [wAIBestAttackScore]
+	ld c, a
+	ld a, [wAIScore]
+	cp c
+	jr c, .next_attack
+	jr z, .next_attack
+	ld [wAIBestAttackScore], a
 	ld a, b
+	ld [wAIBestAttack], a
+.next_attack
+	ld a, b
+	dec a
+	cp $ff
+	jr nz, .score_loop
+	ld a, [wAIBestAttack]
+	ld c, a
+	ld a, [wAIBestAttackScore]
 
 ; c holds the attack index chosen by AI,
 ; and a holds its AI score.

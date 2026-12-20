@@ -348,9 +348,13 @@ AIProcessEnergyCards:
 ; add AI score for both attacks,
 ; according to their energy requirements.
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.score_attacks_loop
+	push af
 	call DetermineAIScoreOfAttackEnergyRequirement
-	ld a, SECOND_ATTACK
-	call DetermineAIScoreOfAttackEnergyRequirement
+	pop af
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .score_attacks_loop
 
 ; store bench score for this card.
 .store_score
@@ -732,7 +736,9 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	jr z, .zapdos
 	cp EXEGGUTOR
 	jr z, .exeggutor
-	ld hl, wLoadedCard2Atk2EnergyCost
+	ld a, [wSelectedAttack]
+	ld hl, wLoadedCard2Atk1EnergyCost
+	call GetAttackSlotFromHL
 	jr .fire
 .first_attack
 	ld hl, wLoadedCard2Atk1EnergyCost
@@ -808,26 +814,21 @@ AITryToPlayEnergyCard:
 	xor a
 	ld [wTempAI], a
 	ld [wSelectedAttack], a ; FIRST_ATTACK_OR_PKMN_POWER
+.attack_loop
 	call CheckEnergyNeededForAttack
-	jr nc, .second_attack
+	jr nc, .next_attack
 	ld a, b
 	or a
-	jr nz, .check_deck
+	jp nz, .check_deck
 	ld a, c
 	or a
-	jr nz, .check_deck
-
-.second_attack
-	ld a, SECOND_ATTACK
+	jp nz, .check_deck
+.next_attack
+	ld a, [wSelectedAttack]
+	inc a
 	ld [wSelectedAttack], a
-	call CheckEnergyNeededForAttack
-	jr nc, .check_discard_or_energy_boost
-	ld a, b
-	or a
-	jr nz, .check_deck
-	ld a, c
-	or a
-	jr nz, .check_deck
+	cp NUM_ATTACK_SLOTS
+	jr c, .attack_loop
 
 ; neither attack needs energy cards to be used.
 ; check whether these attacks can be given
@@ -840,6 +841,7 @@ AITryToPlayEnergyCard:
 ; discarding energy cards or attached energy boost.
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
 	ld [wSelectedAttack], a
+.flags_loop
 	call CheckEnergyNeededForAttack
 	ld a, ATTACK_FLAG2_ADDRESS | ATTACHED_ENERGY_BOOST_F
 	call CheckLoadedAttackFlag
@@ -847,16 +849,11 @@ AITryToPlayEnergyCard:
 	ld a, ATTACK_FLAG2_ADDRESS | DISCARD_ENERGY_F
 	call CheckLoadedAttackFlag
 	jr c, .energy_boost_or_discard_energy
-
-	ld a, SECOND_ATTACK
+	ld a, [wSelectedAttack]
+	inc a
 	ld [wSelectedAttack], a
-	call CheckEnergyNeededForAttack
-	ld a, ATTACK_FLAG2_ADDRESS | ATTACHED_ENERGY_BOOST_F
-	call CheckLoadedAttackFlag
-	jr c, .energy_boost_or_discard_energy
-	ld a, ATTACK_FLAG2_ADDRESS | DISCARD_ENERGY_F
-	call CheckLoadedAttackFlag
-	jr c, .energy_boost_or_discard_energy
+	cp NUM_ATTACK_SLOTS
+	jr c, .flags_loop
 
 ; if none of the attacks have those flags, do an additional
 ; check to ascertain whether evolution card needs energy
@@ -950,16 +947,17 @@ AITryToPlayEnergyCard:
 
 ; wTempAI is 1 if the attack had a Discard/Energy Boost effect,
 ; and 0 otherwise. If 1, then return. If not one, check if
-; there is still a second attack to check.
+; there is still a later attack to check.
 .check_if_done
 	ld a, [wTempAI]
 	or a
 	jr z, .check_first_attack
 	ret
 .check_first_attack
+	; try the next attack, if there's one
 	ld a, [wSelectedAttack]
-	or a
-	jp z, .second_attack
+	cp NUM_ATTACK_SLOTS - 1
+	jp c, .next_attack
 	ret
 
 ; check if playing certain decks so that AI can decide whether to play

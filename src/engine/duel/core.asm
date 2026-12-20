@@ -983,6 +983,8 @@ DuelMenu_Attack:
 	call InitializeMenuParameters
 	pop af
 	ld [wNumMenuItems], a
+	call GetAttackMenuTopRow
+	ld [wMenuCursorYOffset], a
 	ldh a, [hWhoseTurn]
 	ld h, a
 	ld l, DUELVARS_ARENA_CARD
@@ -996,8 +998,20 @@ DuelMenu_Attack:
 	jr nz, .display_selected_attack_info
 	call HandleMenuInput
 	jr nc, .wait_for_input
+	push af
+	; a tall Attack menu covers part of the duel scene: redraw it later
+	ld a, [wNumMenuItems]
+	cp 3
+	jr c, .scene_ok
+	xor a
+	ld [wDuelDisplayedScreen], a
+.scene_ok
+	pop af
 	cp MENU_CANCEL ; was B pressed?
-	jp z, PrintDuelMenuAndHandleInput
+	jr nz, .attack_selected
+	call DrawDuelMainScene
+	jp PrintDuelMenuAndHandleInput
+.attack_selected
 	ld [wSelectedDuelSubMenuItem], a
 	call CheckIfEnoughEnergiesToAttack
 	jr nc, .enough_energy
@@ -1028,7 +1042,7 @@ DuelMenu_Attack:
 
 .cannot_use_due_to_amnesia
 	call DrawWideTextBox_WaitForInput
-	jr .try_open_attack_menu
+	jp .try_open_attack_menu
 
 .display_selected_attack_info
 	call OpenAttackPage
@@ -1060,16 +1074,8 @@ OpenAttackPage:
 	ld d, $00
 	ld hl, wDuelTempList + 1
 	add hl, de
-	ld a, [hl]
-	or a
-	jr nz, .attack_2
-	xor a ; ATTACKPAGE_ATTACK1_1
-	jr .attack_1
-
-.attack_2
-	ld a, ATTACKPAGE_ATTACK2_1
-
-.attack_1
+	ld a, [hl] ; attack slot
+	add a ; first page of that slot
 	ld [wAttackPageNumber], a
 
 .open_page
@@ -1097,45 +1103,11 @@ AttackMenuParameters:
 	dw NULL ; function pointer if non-0
 
 ; display the card page with id at wAttackPageNumber of wLoadedCard1
+; (two pages for each attack slot)
 DisplayAttackPage:
 	ld a, [wAttackPageNumber]
-	ld hl, AttackPageDisplayPointerTable
-	jp JumpToFunctionInTable
-
-AttackPageDisplayPointerTable:
-	dw DisplayAttackPage_Attack1Page1 ; ATTACKPAGE_ATTACK1_1
-	dw DisplayAttackPage_Attack1Page2 ; ATTACKPAGE_ATTACK1_2
-	dw DisplayAttackPage_Attack2Page1 ; ATTACKPAGE_ATTACK2_1
-	dw DisplayAttackPage_Attack2Page2 ; ATTACKPAGE_ATTACK2_2
-
-; display ATTACKPAGE_ATTACK1_1
-DisplayAttackPage_Attack1Page1:
-	call DisplayCardPage_PokemonAttack1Page1
-	jr SwitchAttackPage
-
-; display ATTACKPAGE_ATTACK1_2 if it exists. otherwise return in order
-; to switch back to ATTACKPAGE_ATTACK1_1 and display it instead.
-DisplayAttackPage_Attack1Page2:
-	ld hl, wLoadedCard1Atk1Description + 2
-	ld a, [hli]
-	or [hl]
-	ret z
-	call DisplayCardPage_PokemonAttack1Page2
-	jr SwitchAttackPage
-
-; display ATTACKPAGE_ATTACK2_1
-DisplayAttackPage_Attack2Page1:
-	call DisplayCardPage_PokemonAttack2Page1
-	jr SwitchAttackPage
-
-; display ATTACKPAGE_ATTACK2_2 if it exists. otherwise return in order
-; to switch back to ATTACKPAGE_ATTACK2_1 and display it instead.
-DisplayAttackPage_Attack2Page2:
-	ld hl, wLoadedCard1Atk2Description + 2
-	ld a, [hli]
-	or [hl]
-	ret z
-	call DisplayCardPage_PokemonAttack2Page2
+	call DisplayPokemonAttackCardPageFromIndex
+	ret z ; no second page: switch back to the first one
 ;	fallthrough
 
 ; switch to ATTACKPAGE_ATTACK*_2 if in ATTACKPAGE_ATTACK*_1 and vice versa.
@@ -1154,53 +1126,84 @@ SwitchAttackPage:
 ;   if pokemon's second attack slot isn't empty or a Pokemon Power: <card_index>, 1
 ; return the amount of non-empty, non-Pokemon Power attacks in a.
 PrintAndLoadAttacksToDuelTempList:
-	call DrawWideTextBox
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff98], a
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld c, 0
-	ld b, 13
-	ld hl, wDuelTempList
 	xor a
 	ld [wCardPageNumber], a
-	ld de, wLoadedCard1Atk1Name
+	; count the attacks to know how far apart to print them
+	lb bc, 0, 0 ; b = slot, c = number of attacks
+.count_loop
+	call .GetSlotName
 	call .CheckAttackSlotEmptyOrPokemonPower
-	jr c, .check_second_atk_slot
-	ldh a, [hTempCardIndex_ff98]
-	ld [hli], a
-	xor a
-	ld [hli], a
+	jr c, .count_next
 	inc c
-	push hl
-	push bc
-	ld e, b
-	ld hl, wLoadedCard1Atk1Name
-	call PrintAttackOrPkmnPowerInformation
-	pop bc
-	pop hl
+.count_next
 	inc b
-	inc b ; 15
-
-.check_second_atk_slot
-	ld de, wLoadedCard1Atk2Name
+	ld a, b
+	cp NUM_ATTACK_SLOTS
+	jr c, .count_loop
+	ld a, 2
+	ld [wAttackMenuSpacing], a
+	; draw a box tall enough for all the attacks (two rows each)
+	ld a, c
+	call GetAttackMenuTopRow
+	ld [wAttackMenuY], a
+	dec a
+	ld e, a
+	ld d, 0
+	ld a, SCREEN_HEIGHT
+	sub e
+	ld c, a
+	ld b, SCREEN_WIDTH
+	call AdjustCoordinatesForBGScroll
+	call DrawRegularTextBox
+	ld hl, wDuelTempList
+	lb bc, 0, 0 ; b = slot, c = number of attacks
+.loop
+	call .GetSlotName
 	call .CheckAttackSlotEmptyOrPokemonPower
-	jr c, .done
+	jr c, .next
 	ldh a, [hTempCardIndex_ff98]
 	ld [hli], a
-	ld a, $01
+	ld a, b
 	ld [hli], a
 	inc c
 	push hl
 	push bc
-	ld e, b
-	ld hl, wLoadedCard1Atk2Name
+	ld a, [wAttackMenuY]
+	ld e, a
+	ld l, e
+	ld a, [wAttackMenuSpacing]
+	add l
+	ld [wAttackMenuY], a
+	ld a, b
+	call GetLoadedCard1AttackSlot
+	ld bc, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, bc
 	call PrintAttackOrPkmnPowerInformation
 	pop bc
 	pop hl
-
-.done
+.next
+	inc b
+	ld a, b
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ld [hl], $ff
 	ld a, c
+	ret
+
+; de = name of attack slot b of wLoadedCard1
+.GetSlotName:
+	push hl
+	ld a, b
+	call GetLoadedCard1AttackSlot
+	ld de, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, de
+	ld e, l
+	ld d, h
+	pop hl
 	ret
 
 ; given de = wLoadedCard*Atk*Name, return carry if the attack is a
@@ -1230,6 +1233,19 @@ PrintAndLoadAttacksToDuelTempList:
 .return_no_atk_found
 	scf
 	jr .return
+
+; input: a = number of attacks in the Attack menu
+; output: a = row of the first one (the box is one row above)
+GetAttackMenuTopRow:
+	cp 3
+	jr nc, .tall
+	ld a, 13
+	ret
+.tall
+	add a
+	cpl
+	add SCREEN_HEIGHT ; 17 - 2 * number of attacks + 1 - 1
+	ret
 
 ; check if the arena pokemon card has enough energy attached to it
 ; in order to use the selected attack.
@@ -1265,13 +1281,10 @@ CheckIfEnoughEnergiesForGivenAttack:
 	call LoadCardDataToBuffer1_FromDeckIndex
 	pop bc
 	push bc
-	ld de, wLoadedCard1Atk1EnergyCost
 	ld a, c
-	or a
-	jr z, .got_atk
-	ld de, wLoadedCard1Atk2EnergyCost
-
-.got_atk
+	call GetLoadedCard1AttackSlot ; energy cost is the first field
+	ld e, l
+	ld d, h
 	ld hl, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1_ENERGY_COST
 	add hl, de
 	ld a, [hli]
@@ -3665,10 +3678,9 @@ LoadSelectedCardGfx:
 CardPageDisplayPointerTable:
 	dw DrawDuelMainScene
 	dw DisplayCardPage_PokemonOverview    ; CARDPAGE_POKEMON_OVERVIEW
-	dw DisplayCardPage_PokemonAttack1Page1  ; CARDPAGE_POKEMON_ATTACK1_1
-	dw DisplayCardPage_PokemonAttack1Page2  ; CARDPAGE_POKEMON_ATTACK1_2
-	dw DisplayCardPage_PokemonAttack2Page1  ; CARDPAGE_POKEMON_ATTACK2_1
-	dw DisplayCardPage_PokemonAttack2Page2  ; CARDPAGE_POKEMON_ATTACK2_2
+REPT 2 * NUM_ATTACK_SLOTS
+	dw DisplayCardPage_PokemonAttack      ; CARDPAGE_POKEMON_ATTACK*
+ENDR
 	dw DisplayCardPage_PokemonDescription ; CARDPAGE_POKEMON_DESCRIPTION
 	dw DrawDuelMainScene
 	dw DrawDuelMainScene
@@ -3753,10 +3765,9 @@ SwitchCardPage:
 CardPageSwitchPointerTable:
 	dw CardPageSwitch_00
 	dw CardPageSwitch_PokemonOverviewOrDescription ; CARDPAGE_POKEMON_OVERVIEW
-	dw CardPageSwitch_PokemonAttack1Page1 ; CARDPAGE_POKEMON_ATTACK1_1
-	dw CardPageSwitch_PokemonAttack1Page2 ; CARDPAGE_POKEMON_ATTACK1_2
-	dw CardPageSwitch_PokemonAttack2Page1 ; CARDPAGE_POKEMON_ATTACK2_1
-	dw CardPageSwitch_PokemonAttack2Page2 ; CARDPAGE_POKEMON_ATTACK2_2
+REPT 2 * NUM_ATTACK_SLOTS
+	dw CardPageSwitch_PokemonAttack ; CARDPAGE_POKEMON_ATTACK*
+ENDR
 	dw CardPageSwitch_PokemonOverviewOrDescription ; CARDPAGE_POKEMON_DESCRIPTION
 	dw CardPageSwitch_PokemonEnd
 	dw CardPageSwitch_08
@@ -3780,28 +3791,18 @@ CardPageSwitch_PokemonOverviewOrDescription:
 	or a
 	ret ; nz
 
-; return with current page if [wLoadedCard1Atk1Name] non-0
-; (if card has at least one attack)
-CardPageSwitch_PokemonAttack1Page1:
-	ld hl, wLoadedCard1Atk1Name
-	jr CheckCardPageExists
-
-; return with current page if [wLoadedCard1Atk1Description + 2] non-0
-; (if card's first attack has a two-page description)
-CardPageSwitch_PokemonAttack1Page2:
-	ld hl, wLoadedCard1Atk1Description + 2
-	jr CheckCardPageExists
-
-; return with current page if [wLoadedCard1Atk2Name] non-0
-; (if card has two attacks)
-CardPageSwitch_PokemonAttack2Page1:
-	ld hl, wLoadedCard1Atk2Name
-	jr CheckCardPageExists
-
-; return with current page if [wLoadedCard1Atk1Description + 2] non-0
-; (if card's second attack has a two-page description)
-CardPageSwitch_PokemonAttack2Page2:
-	ld hl, wLoadedCard1Atk2Description + 2
+; return with current page if the attack slot of this page exists
+; (first page) or has a two-page description (second page)
+CardPageSwitch_PokemonAttack:
+	ld a, [wCardPageNumber]
+	sub CARDPAGE_POKEMON_ATTACK1_1
+	push af
+	call GetAttackPageTextPointers
+	pop af
+	and 1
+	jr z, CheckCardPageExists ; first page: check the name
+	ld l, e
+	ld h, d
 ;	fallthrough
 
 CheckCardPageExists:
@@ -4255,20 +4256,43 @@ DisplayCardPage_PokemonOverview:
 	call WriteOneByteNumberInTxSymbol_PadSpace
 	; print the name, damage, and energy cost of each attack and/or Pokemon power that exists
 	; first attack at 5,10 and second at 5,12
+	; (rows 10 and 12, or rows 10 to 13 if there are more than two)
 	lb bc, 5, 10
 
 .attacks
+	ld a, [wLoadedCard1Atk3Name]
+	ld l, a
+	ld a, [wLoadedCard1Atk3Name + 1]
+	or l
+	ld a, 2
+	jr z, .got_spacing
+	dec a
+.got_spacing
+	ld [wAttackMenuSpacing], a
+	xor a
+.attack_loop
+	push af
+	call GetLoadedCard1AttackSlot
+	ld de, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, de
+	ld a, [hli]
+	or [hl]
+	dec hl
+	jr z, .empty_slot
 	ld e, c
-	ld hl, wLoadedCard1Atk1Name
 	call PrintAttackOrPkmnPowerInformation
-	inc c
-	inc c ; 12
-	ld e, c
-	ld hl, wLoadedCard1Atk2Name
-	call PrintAttackOrPkmnPowerInformation
+	ld a, [wAttackMenuSpacing]
+	add c
+	ld c, a
+.empty_slot
+	pop af
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .attack_loop
+	ld a, 2
+	ld [wAttackMenuSpacing], a
 	; print the retreat cost (some amount of colorless energies) at 8,14
-	inc c
-	inc c ; 14
+	ld c, 14
 	ld b, 8
 	ld a, [wLoadedCard1RetreatCost]
 	ld e, a
@@ -4342,6 +4366,17 @@ PrintAttackOrPkmnPowerInformation:
 	inc hl
 	inc hl
 	inc hl
+	ld a, [wAttackMenuSpacing]
+	dec a
+	jr nz, .full
+	; compact: one row per attack, without the damage
+	inc hl ; category
+	ld a, [hl]
+	and $ff ^ RESIDUAL
+	cp POKEMON_POWER
+	jr z, .print_pokemon_power
+	jr .print_energy_cost
+.full
 	push hl
 	ld a, [hl]
 	or a
@@ -4485,25 +4520,51 @@ CardPageNoTextTileData:
 	db 15, 16, SYM_No, 0
 	db $ff
 
-DisplayCardPage_PokemonAttack1Page1:
-	ld hl, wLoadedCard1Atk1Name
-	ld de, wLoadedCard1Atk1Description
-	jr DisplayPokemonAttackCardPage
+DisplayCardPage_PokemonAttack:
+	ld a, [wCardPageNumber]
+	sub CARDPAGE_POKEMON_ATTACK1_1
+	call DisplayPokemonAttackCardPageFromIndex
+	ret
 
-DisplayCardPage_PokemonAttack1Page2:
-	ld hl, wLoadedCard1Atk1Name
-	ld de, wLoadedCard1Atk1Description + 2
-	jr DisplayPokemonAttackCardPage
+; display attack page a (two for each attack slot) of wLoadedCard1.
+; return z (and display nothing) if the page doesn't exist.
+DisplayPokemonAttackCardPageFromIndex:
+	push af
+	call GetAttackPageTextPointers
+	pop af
+	push hl
+	and 1
+	jr z, .check ; first page: check the name
+	ld l, e
+	ld h, d
+.check
+	ld a, [hli]
+	or [hl]
+	pop hl
+	ret z
+	call DisplayPokemonAttackCardPage
+	or 1 ; nz
+	ret
 
-DisplayCardPage_PokemonAttack2Page1:
-	ld hl, wLoadedCard1Atk2Name
-	ld de, wLoadedCard1Atk2Description
-	jr DisplayPokemonAttackCardPage
-
-DisplayCardPage_PokemonAttack2Page2:
-	ld hl, wLoadedCard1Atk2Name
-	ld de, wLoadedCard1Atk2Description + 2
-;	fallthrough
+; input: a = attack page (two for each attack slot)
+; output: hl = name of the attack, de = text id of the description on that page
+GetAttackPageTextPointers:
+	push af
+	srl a
+	call GetLoadedCard1AttackSlot
+	ld de, CARD_DATA_ATTACK1_DESCRIPTION - CARD_DATA_ATTACK1
+	add hl, de
+	ld e, l
+	ld d, h
+	pop af
+	and 1
+	jr z, .got_page
+	inc de
+	inc de
+.got_page
+	ld bc, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1_DESCRIPTION
+	add hl, bc
+	ret
 
 ; input:
    ; hl = address of the attack's name (text id)
@@ -5926,12 +5987,12 @@ DisplayOpponentUsedAttackScreen:
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, CARDPAGE_POKEMON_OVERVIEW
 	ld [wCardPageNumber], a
-	ld hl, wLoadedCard1Atk1Name
 	ld a, [wSelectedAttack]
-	or a
-	jr z, .first_atk
-	ld hl, wLoadedCard1Atk2Name
-.first_atk
+	call GetLoadedCard1AttackSlot
+	inc hl
+	inc hl
+	inc hl
+	inc hl ; name
 	ld e, 1
 	call PrintAttackOrPkmnPowerInformation
 	lb de, 1, 4
@@ -7133,7 +7194,7 @@ ConvertSpecialTrainerCardToPokemon::
 	ld bc, CARD_DATA_HP
 	add hl, bc
 	ld de, .trainer_to_pkmn_data
-	ld c, CARD_DATA_AI_INFO - CARD_DATA_HP
+	ld c, CARD_DATA_AI_INFO - CARD_DATA_HP + NUM_EXTRA_ATTACK_SLOTS * ATTACK_DATA_LENGTH
 .loop
 	ld a, [de]
 	inc de
@@ -7152,6 +7213,7 @@ ConvertSpecialTrainerCardToPokemon::
 	db POKEMON_POWER      ; CARD_DATA_ATTACK1_CATEGORY
 	dw TrainerCardAsPokemonEffectCommands ; CARD_DATA_ATTACK1_EFFECT_COMMANDS
 	ds $18                ; CARD_DATA_RETREAT_COST - (CARD_DATA_ATTACK1_EFFECT_COMMANDS + 2)
+	ds NUM_EXTRA_ATTACK_SLOTS * ATTACK_DATA_LENGTH ; attack slots 3 and 4 (in WRAM only)
 	db UNABLE_RETREAT     ; CARD_DATA_RETREAT_COST
 	ds $0d                ; PKMN_CARD_DATA_LENGTH - (CARD_DATA_RETREAT_COST + 1)
 
@@ -7633,9 +7695,7 @@ InitVariablesToBeginDuel:
 	xor a
 	ld [wDuelFinished], a
 	ld [wDuelTurns], a
-	ld [wUnused_cce7], a
 	ld a, $ff
-	ld [wUnused_cc0f], a
 	ld [wPlayerAttackingCardIndex], a
 	ld [wPlayerAttackingAttackIndex], a
 	call EnableSRAM

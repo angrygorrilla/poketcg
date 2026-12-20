@@ -678,7 +678,8 @@ wDuelistType:: ; cc0d
 wOpponentDeckID:: ; cc0e
 	ds $1
 
-wUnused_cc0f:: ; cc0f
+; row of the next attack in the Attack menu
+wAttackMenuY:: ; cc0f
 	ds $1
 
 ; index (0-1) of the attack or Pokemon Power being used by the player's arena card
@@ -823,7 +824,16 @@ wIsDamageToSelf:: ; cce6
 	ds $1
 
 ; set to 0, never used
-wUnused_cce7:: ; cce7
+; rows between attacks in the Attack menu and the card overview
+wAttackMenuSpacing:: ; cce7
+	ds $1
+
+; attack index with the best AI score so far
+wAIBestAttack::
+	ds $1
+
+; AI score of the attack in wAIBestAttack
+wAIBestAttackScore::
 	ds $1
 
 wDuelFinishParam:: ; cce8

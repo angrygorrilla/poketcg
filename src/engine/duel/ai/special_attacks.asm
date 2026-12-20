@@ -438,7 +438,8 @@ CheckWhetherToSwitchToFirstAttack:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ld d, a
-	ld e, SECOND_ATTACK
+	ld a, [wAIBestAttack]
+	ld e, a
 	call CopyAttackDataAndDamage_FromDeckIndex
 	ld a, ATTACK_FLAG2_ADDRESS | HEAL_USER_F
 	call CheckLoadedAttackFlag
@@ -451,7 +452,7 @@ CheckWhetherToSwitchToFirstAttack:
 	ld [wSelectedAttack], a
 	ret
 .keep_second_attack
-	ld a, SECOND_ATTACK
+	ld a, [wAIBestAttack]
 	ld [wSelectedAttack], a
 	ret
 
