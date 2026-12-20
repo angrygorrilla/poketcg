@@ -70,6 +70,11 @@ Differences from the printed cards:
 
 ## Play
 
+**Easiest way:** download [`docs/TCG_Hoenn_Patcher.html`](docs/TCG_Hoenn_Patcher.html), open it in your browser and choose
+your own original US ROM. The patching happens on your device, with nothing to install or upload.
+
+Or use a separate patching tool:
+
 1. Get the `.bps` patch for this hack.
 2. Apply it to your own copy of the US ROM with a BPS patcher such as Flips or Rom Patcher JS.
    The original's SHA-1 must be `0f8670a583255cff3e5b7ca71b5d7454d928fc48`.
