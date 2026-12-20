@@ -329,16 +329,16 @@ FireChargeText:
 	text "Fire Charge"
 	done
 
-CharmanderAndFriendsText:
-	text "Charmander & Friends"
+TorchicAndFriendsText:
+	text "Torchic & Friends"
 	done
 
-SquirtleAndFriendsText:
-	text "Squirtle & Friends"
+MudkipAndFriendsText:
+	text "Mudkip & Friends"
 	done
 
-BulbasaurAndFriendsText:
-	text "Bulbasaur & Friends"
+TreeckoAndFriendsText:
+	text "Treecko & Friends"
 	done
 
 PsychicMachampText:
@@ -440,7 +440,7 @@ EnergyRemovalDescriptionText:
 	done
 
 RainDancerDescriptionText:
-	text "Use Rain Dance to attach Water"
+	text "Use Water Call to attach extra"
 	line "Energy for powerful Attacks!"
 	done
 
@@ -515,8 +515,8 @@ StrangePowerDescriptionText:
 	done
 
 StrangePsyshockDescriptionText:
-	text "Use Alakazam's Damage Swap"
-	line "to move damage counters!"
+	text "Use Gardevoir's Psy Shadow"
+	line "to power up with extra Energy!"
 	done
 
 LovelyNidoranDescriptionText:
@@ -550,8 +550,8 @@ ReplaceEmAllDescriptionText:
 	done
 
 ChariSaurDescriptionText:
-	text "Attack with Charizard - with "
-	line "just a few Fire Energy cards!"
+	text "Use Blaziken's Firestarter to"
+	line "reuse discarded Fire Energy!"
 	done
 
 TrafficLightDescriptionText:
@@ -560,7 +560,7 @@ TrafficLightDescriptionText:
 	done
 
 FirePokemonDescriptionText:
-	text "With Fire Pokémon like Charizard, "
+	text "With Fire Pokémon like Blaziken, "
 	line "Rapidash and Magmar, it's hot!"
 	done
 
@@ -569,24 +569,24 @@ FireChargeDescriptionText:
 	line "opponent and you!"
 	done
 
-CharmanderAndFriendsDescriptionText:
+TorchicAndFriendsDescriptionText:
 	text "A Fire, Grass and Water Deck:"
-	line "Charmander, Pinsir and Seel"
+	line "Torchic, Pinsir and Seel"
 	done
 
-SquirtleAndFriendsDescriptionText:
+MudkipAndFriendsDescriptionText:
 	text "A Water, Fire, and Lightning Deck:"
-	line "Squirtle, Charmander and Pikachu"
+	line "Mudkip, Torchic and Pikachu"
 	done
 
-BulbasaurAndFriendsDescriptionText:
+TreeckoAndFriendsDescriptionText:
 	text "A Grass, Lightning and Psychic Deck:"
-	line "Bulbasaur, Pikachu and Abra"
+	line "Treecko, Pikachu and Ralts"
 	done
 
 PsychicMachampDescriptionText:
 	text "Machamp, Hitmonlee, Hitmonchan"
-	line "Gengar and Alakazam are furious!"
+	line "Gengar and Gardevoir are furious!"
 	done
 
 WaterBeetleDescriptionText:
@@ -833,8 +833,8 @@ BasicPokemonDescriptionText:
 	line "can be played directly from your "
 	line "hand into the play area. Basic "
 	line "Pokémon act as the base for "
-	line "Evolution Cards. Charmander, "
-	line "Squirtle and Bulbasaur are"
+	line "Evolution Cards. Torchic, "
+	line "Mudkip and Treecko are"
 	line "examples of Basic Pokémon."
 	done
 
@@ -1940,16 +1940,16 @@ SelectDeckToDuelText:
 	line "you wish to Duel against."
 	done
 
-CharmanderAndFriendsDeckChoiceText:
-	text "CHARMANDER & Friends Deck"
+TorchicAndFriendsDeckChoiceText:
+	text "TORCHIC & Friends Deck"
 	done
 
-SquirtleAndFriendsDeckChoiceText:
-	text "SQUIRTLE & Friends Deck"
+MudkipAndFriendsDeckChoiceText:
+	text "MUDKIP & Friends Deck"
 	done
 
-BulbasaurAndFriendsDeckChoiceText:
-	text "BULBASAUR & Friends Deck"
+TreeckoAndFriendsDeckChoiceText:
+	text "TREECKO & Friends Deck"
 	done
 
 SelectDeckToTakeText:

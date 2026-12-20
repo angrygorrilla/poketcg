@@ -2,9 +2,9 @@
 ; and also adds to the collection its corresponding extra cards
 ; input:
 ; - a = starter deck chosen
-;   $0 = Charmander
-;   $1 = Squirtle
-;   $2 = Bulbasaur
+;   $0 = Torchic
+;   $1 = Mudkip
+;   $2 = Treecko
 _AddStarterDeck:
 	add a
 	ld e, a
@@ -55,9 +55,9 @@ _AddStarterDeck:
 
 .StarterCardIDs
 	; main deck, extra cards
-	db CHARMANDER_AND_FRIENDS_DECK_ID, CHARMANDER_EXTRA_DECK_ID
-	db SQUIRTLE_AND_FRIENDS_DECK_ID,   SQUIRTLE_EXTRA_DECK_ID
-	db BULBASAUR_AND_FRIENDS_DECK_ID,  BULBASAUR_EXTRA_DECK_ID
+	db TORCHIC_AND_FRIENDS_DECK_ID, TORCHIC_EXTRA_DECK_ID
+	db MUDKIP_AND_FRIENDS_DECK_ID,   MUDKIP_EXTRA_DECK_ID
+	db TREECKO_AND_FRIENDS_DECK_ID,  TREECKO_EXTRA_DECK_ID
 
 ; clears saved data (card Collection/saved decks/Card Pop! data/etc)
 ; then adds the starter decks as saved decks
@@ -78,13 +78,13 @@ InitSaveData:
 	jr nz, .loop_clear
 
 ; add the starter decks
-	ld a, CHARMANDER_AND_FRIENDS_DECK
+	ld a, TORCHIC_AND_FRIENDS_DECK
 	ld hl, sSavedDeck1
 	call CopyDeckNameAndCards
-	ld a, SQUIRTLE_AND_FRIENDS_DECK
+	ld a, MUDKIP_AND_FRIENDS_DECK
 	ld hl, sSavedDeck2
 	call CopyDeckNameAndCards
-	ld a, BULBASAUR_AND_FRIENDS_DECK
+	ld a, TREECKO_AND_FRIENDS_DECK
 	ld hl, sSavedDeck3
 	call CopyDeckNameAndCards
 

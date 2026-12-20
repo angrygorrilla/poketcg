@@ -1607,9 +1607,9 @@ ScriptCommand_ChooseStarterDeckMultichoice:
 	dw .text_entries ; location of table containing text entries
 
 .text_entries
-	tx CharmanderAndFriendsDeckChoiceText
-	tx SquirtleAndFriendsDeckChoiceText
-	tx BulbasaurAndFriendsDeckChoiceText
+	tx TorchicAndFriendsDeckChoiceText
+	tx MudkipAndFriendsDeckChoiceText
+	tx TreeckoAndFriendsDeckChoiceText
 
 ; displays a textbox with multiple choices and a cursor.
 ; takes as an argument in h1 a pointer to a table

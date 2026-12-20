@@ -1,17 +1,7 @@
-DamageSwapDescription:
-	text "As often as you like during your"
-	line "turn (before your attack), you may"
-	line "move 1 damage counter from 1 of your"
-	line "Pokémon to another as long as you"
-	line "don't Knock Out that Pokémon."
-	line "This power can't be used if Alakazam"
-	line "is Asleep, Confused, or Paralyzed."
-	done
-
-AlakazamDescription:
-	text "Its brain can outperform a"
-	line "supercomputer. Its intelligence"
-	line "quotient is said to be 5000."
+GardevoirDescription:
+	text "It can glimpse the near future. To"
+	line "guard its Trainer, it will use every"
+	line "bit of its psychic power."
 	done
 
 SlowpokeName:
@@ -568,49 +558,28 @@ RaticateDescription:
 	line "they are cut off."
 	done
 
-SpearowName:
-	text "Spearow"
+PoochyenaName:
+	text "Poochyena"
 	done
 
 PeckName:
 	text "Peck"
 	done
 
-SpearowsMirrorMoveDescription:
-	text "If Spearow was attacked last turn,"
-	line "do the final result of that attack"
-	line "on Spearow to the Defending Pokémon."
+PoochyenaDescription:
+	text "It bites at anything that moves. It"
+	line "backs away in fear when a foe fights"
+	line "back."
 	done
 
-SpearowDescription:
-	text "Eats bugs in grassy areas. It has to"
-	line "flap its short wings at high speed"
-	line "to stay airborne."
+MightyenaName:
+	text "Mightyena"
 	done
 
-FearowName:
-	text "Fearow"
-	done
-
-FearowsAgilityDescription:
-	text "Flip a coin. If heads, during your"
-	line "opponent's next turn, prevent all"
-	line "effects of attacks, including"
-	line "damage, done to Fearow."
-	done
-
-DrillPeckName:
-	text "Drill Peck"
-	done
-
-BeakName:
-	text "Beak"
-	done
-
-FearowDescription:
-	text "With its huge and magnificent wings,"
-	line "it can keep aloft without ever"
-	line "having to land for rest."
+MightyenaDescription:
+	text "It hunts in packs and never disobeys"
+	line "its leader. A low growl means it is"
+	line "about to attack."
 	done
 
 ClefairyName:

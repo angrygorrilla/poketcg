@@ -23,7 +23,7 @@ _ShowPromotionalCardScreen:
 	ldtx hl, ReceivedCardText
 	cp VILEPLUME
 	jr z, .print_text
-	cp BLASTOISE
+	cp SWAMPERT
 	jr z, .print_text
 	ldtx hl, ReceivedPromotionalFlyingPikachuText
 	cp FLYING_PIKACHU

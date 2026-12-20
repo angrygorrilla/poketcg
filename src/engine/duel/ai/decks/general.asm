@@ -37,8 +37,6 @@ AIMainTurnLogic:
 	farcall HandleAIAntiMewtwoDeckStrategy
 	jp nc, .try_attack
 ; handle Pkmn Powers
-	farcall HandleAIGoGoRainDanceEnergy
-	farcall HandleAIDamageSwap
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
 	farcall HandleAICowardice
@@ -79,10 +77,8 @@ AIMainTurnLogic:
 ; play Pokemon from hand again
 	call AIDecidePlayPokemonCard
 ; handle Pkmn Powers again
-	farcall HandleAIDamageSwap
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
-	farcall HandleAIGoGoRainDanceEnergy
 	ld a, AI_ENERGY_TRANS_ATTACK
 	farcall HandleAIEnergyTrans
 ; process Trainer cards phases 13 and 15
@@ -126,10 +122,8 @@ AIMainTurnLogic:
 	call AIProcessAndTryToPlayEnergy
 .skip_energy_attach_2
 	call AIDecidePlayPokemonCard
-	farcall HandleAIDamageSwap
 	farcall HandleAIPkmnPowers
 	ret c ; return if turn ended
-	farcall HandleAIGoGoRainDanceEnergy
 	ld a, AI_ENERGY_TRANS_ATTACK
 	farcall HandleAIEnergyTrans
 	ld a, AI_TRAINER_CARD_PHASE_13

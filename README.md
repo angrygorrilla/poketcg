@@ -35,6 +35,33 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 
 The Trainers have new art. The Pokémon reuse art already in the game.
 
+## Hoenn batch (this branch)
+
+The start of a third-generation version. 15 cards are replaced with cards from EX Ruby & Sapphire:
+
+| Replaced | With |
+|---|---|
+| Bulbasaur, Ivysaur, both Venusaur | Treecko, Grovyle, both Sceptile |
+| Charmander, Charmeleon, Charizard | Torchic, Combusken, Blaziken |
+| Squirtle, Wartortle, Blastoise | Mudkip, Marshtomp, Swampert |
+| Abra, Kadabra, Alakazam | Ralts, Kirlia, Gardevoir |
+| Spearow, Fearow | Poochyena, Mightyena |
+
+Starter decks, opponents' decks, mail and books are updated to match, and computer opponents
+can use Water Call, Firestarter and Psy Shadow.
+
+**The art is a placeholder** (a type symbol, with one dot per evolution stage). To replace it, save a
+64x48, 4-color indexed PNG over the file of the same name in `src/gfx/cards/`.
+
+Differences from the printed cards:
+
+- Darkness Pokémon are Colorless, because the game has no Darkness type.
+- There is no Burned condition, so Sceptile's Lizard Poison tops out at Asleep and Poisoned.
+- Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
+- Energy Burst counts Energy cards, so Double Colorless Energy counts once.
+- Swift ignores Weakness and Resistance, but not other effects.
+- The printed cards have no levels, so the levels are made up (the game needs them).
+
 ### Known limits
 
 - Computer opponents don't have the new cards in their decks, and the AI has no logic for

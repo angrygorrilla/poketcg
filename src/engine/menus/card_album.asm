@@ -29,8 +29,8 @@ CreateCardSetList:
 
 ; it's same set as input
 	ld a, e
-	cp VENUSAUR_LV64
-	jp z, .SetVenusaurLv64OwnedFlag
+	cp SCEPTILE_LV64
+	jp z, .SetSceptileLv64OwnedFlag
 	cp MEW_LV15
 	jp z, .SetMewLv15OwnedFlag
 
@@ -95,7 +95,7 @@ CreateCardSetList:
 .loop_find_double_colorless
 	inc e
 	ld a, e
-	cp BULBASAUR
+	cp TREECKO
 	jr z, .skip_energy_cards
 	cp DOUBLE_COLORLESS_ENERGY
 	jr nz, .loop_find_double_colorless
@@ -120,9 +120,9 @@ CreateCardSetList:
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
-	bit VENUSAUR_OWNED_PHANTOM_F, a
+	bit SCEPTILE_OWNED_PHANTOM_F, a
 	jr z, .check_mew
-	call .PlaceVenusaurLv64InList
+	call .PlaceSceptileLv64InList
 .check_mew
 	bit MEW_OWNED_PHANTOM_F, a
 	jr z, .find_first_owned
@@ -176,14 +176,14 @@ CreateCardSetList:
 	pop hl
 	jp .loop_all_cards
 
-.SetVenusaurLv64OwnedFlag
-	ld a, (1 << VENUSAUR_OWNED_PHANTOM_F)
+.SetSceptileLv64OwnedFlag
+	ld a, (1 << SCEPTILE_OWNED_PHANTOM_F)
 	jr .SetPhantomOwnedFlag
 
-.PlaceVenusaurLv64InList
+.PlaceSceptileLv64InList
 	push af
 	push hl
-	ld e, VENUSAUR_LV64
+	ld e, SCEPTILE_LV64
 ;	fallthrough
 
 ; places card in register e directly in the list
@@ -389,7 +389,7 @@ PrintCardSetListEntries:
 	ld a, [hl]
 	cp DOUBLE_COLORLESS_ENERGY + 1
 	jr c, .energy_card
-	cp VENUSAUR_LV64
+	cp SCEPTILE_LV64
 	jr z, .phantom_card
 	cp MEW_LV15
 	jr z, .phantom_card
@@ -807,7 +807,7 @@ CardAlbum:
 	ldtx hl, Item5PromotionalCardText
 	ld e, NUM_CARDS_PROMOTIONAL - 2 ; minus the phantom cards
 	ld a, [wOwnedPhantomCardFlags]
-	bit VENUSAUR_OWNED_PHANTOM_F, a
+	bit SCEPTILE_OWNED_PHANTOM_F, a
 	jr z, .check_owns_mew
 	inc e
 .check_owns_mew

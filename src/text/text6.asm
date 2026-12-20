@@ -1159,19 +1159,19 @@ Text05d8:
 Text05d9:
 	text "There are 3 types of Pokémon cards:"
 	line "Basic Pokémon, Stage 1 Pokémon and "
-	line "Stage 2 Pokémon. Squirtle is a "
-	line "Basic, Wartortle a Stage 1 and "
-	line "Blastoise a Stage 2 Pokémon."
+	line "Stage 2 Pokémon. Mudkip is a "
+	line "Basic, Marshtomp a Stage 1 and "
+	line "Swampert a Stage 2 Pokémon."
 	line "Basic Pokémon are the only cards"
 	line "that can be put directly into play."
 	line "A Basic Pokémon in play can be"
 	line "evolved to a Stage 1 Pokémon. A"
 	line "Stage 1 Pokémon in the Play Area "
 	line "can then be evolved to a Stage 2 "
-	line "Pokémon. Therefore, Squirtle is "
-	line "needed in order to play Wartortle,"
-	line "and Wartortle is needed in"
-	line "order to play Blastoise."
+	line "Pokémon. Therefore, Mudkip is "
+	line "needed in order to play Marshtomp,"
+	line "and Marshtomp is needed in"
+	line "order to play Swampert."
 	done
 
 Text05da:

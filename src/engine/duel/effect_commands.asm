@@ -244,16 +244,7 @@ WeedlePoisonStingEffectCommands:
 	dbw EFFECTCMDTYPE_AI, WeedlePoisonSting_AIEffect
 	db  $00
 
-IvysaurPoisonPowderEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
-	dbw EFFECTCMDTYPE_AI, IvysaurPoisonPowder_AIEffect
-	db  $00
-
-BulbasaurLeechSeedEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, BulbasaurLeechSeedEffect
-	db  $00
-
-VenusaurEnergyTransEffectCommands:
+SceptileEnergyTransEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyTrans_CheckPlayArea
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyTrans_TransferEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, EnergyTrans_AIEffect
@@ -332,15 +323,6 @@ TangelaPoisonWhipEffectCommands:
 	dbw EFFECTCMDTYPE_AI, PoisonWhip_AIEffect
 	db  $00
 
-VenusaurSolarPowerEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SolarPower_CheckUse
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SolarPower_RemoveStatusEffect
-	db  $00
-
-VenusaurMegaDrainEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, VenusaurMegaDrainEffect
-	db  $00
-
 OmastarWaterGunEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OmastarWaterGunEffect
 	dbw EFFECTCMDTYPE_AI, OmastarWaterGunEffect
@@ -358,19 +340,6 @@ OmanyteClairvoyanceEffectCommands:
 OmanyteWaterGunEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OmanyteWaterGunEffect
 	dbw EFFECTCMDTYPE_AI, OmanyteWaterGunEffect
-	db  $00
-
-WartortleWithdrawEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, WartortleWithdrawEffect
-	db  $00
-
-BlastoiseRainDanceEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, RainDanceEffect
-	db  $00
-
-BlastoiseHydroPumpEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HydroPumpEffect
-	dbw EFFECTCMDTYPE_AI, HydroPumpEffect
 	db  $00
 
 GyaradosBubblebeamEffectCommands:
@@ -454,14 +423,6 @@ StarmieRecoverEffectCommands:
 
 StarmieStarFreezeEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
-SquirtleBubbleEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
-SquirtleWithdrawEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SquirtleWithdrawEffect
 	db  $00
 
 HorseaSmokescreenEffectCommands:
@@ -600,13 +561,6 @@ NinetalesFireBlastEffectCommands:
 	dbw EFFECTCMDTYPE_AI_SELECTION, FireBlast_AISelectEffect
 	db  $00
 
-CharmanderEmberEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Ember_CheckEnergy
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Ember_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_DISCARD_ENERGY, Ember_DiscardEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, Ember_AISelectEffect
-	db  $00
-
 MoltresWildfireEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Wildfire_CheckEnergy
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Wildfire_PlayerSelectEffect
@@ -648,24 +602,6 @@ MagmarSmogEffectCommands:
 	dbw EFFECTCMDTYPE_AI, MagmarSmog_AIEffect
 	db  $00
 
-CharmeleonFlamethrowerEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CharmeleonFlamethrower_CheckEnergy
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, CharmeleonFlamethrower_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_DISCARD_ENERGY, CharmeleonFlamethrower_DiscardEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, CharmeleonFlamethrower_AISelectEffect
-	db  $00
-
-CharizardEnergyBurnEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyBurnEffect
-	db  $00
-
-CharizardFireSpinEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, FireSpin_CheckEnergy
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, FireSpin_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_DISCARD_ENERGY, FireSpin_DiscardEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, FireSpin_AISelectEffect
-	db  $00
-
 VulpixConfuseRayEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Confusion50PercentEffect
 	db  $00
@@ -692,10 +628,6 @@ MoltresFiregiverEffectCommands:
 MoltresLv37DiveBombEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MoltresLv37DiveBomb_Success50PercentEffect
 	dbw EFFECTCMDTYPE_AI, MoltresLv37DiveBomb_AIEffect
-	db  $00
-
-AbraPsyshockEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
 	db  $00
 
 GengarCurseEffectCommands:
@@ -775,16 +707,6 @@ MrMimeMeditateEffectCommands:
 	dbw EFFECTCMDTYPE_AI, MrMimeMeditate_AIEffect
 	db  $00
 
-AlakazamDamageSwapEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DamageSwap_CheckDamage
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DamageSwap_SelectAndSwapEffect
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, DamageSwap_SwapEffect
-	db  $00
-
-AlakazamConfuseRayEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Confusion50PercentEffect
-	db  $00
-
 MewPsywaveEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PsywaveEffect
 	db  $00
@@ -862,14 +784,6 @@ SlowpokeAmnesiaEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SlowpokeAmnesia_PlayerSelectEffect
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SlowpokeAmnesia_DisableEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, SlowpokeAmnesia_AISelectEffect
-	db  $00
-
-KadabraRecoverEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, KadabraRecover_CheckEnergyHP
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, KadabraRecover_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, KadabraRecover_HealEffect
-	dbw EFFECTCMDTYPE_DISCARD_ENERGY, KadabraRecover_DiscardEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, KadabraRecover_AISelectEffect
 	db  $00
 
 JynxDoubleslapEffectCommands:
@@ -1169,20 +1083,6 @@ EeveeTailWagEffectCommands:
 EeveeQuickAttackEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EeveeQuickAttack_DamageBoostEffect
 	dbw EFFECTCMDTYPE_AI, EeveeQuickAttack_AIEffect
-	db  $00
-
-SpearowMirrorMoveEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SpearowMirrorMove_InitialEffect1
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SpearowMirrorMove_InitialEffect2
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SpearowMirrorMove_BeforeDamage
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, SpearowMirrorMove_AfterDamage
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, SpearowMirrorMove_PlayerSelection
-	dbw EFFECTCMDTYPE_AI_SELECTION, SpearowMirrorMove_AISelection
-	dbw EFFECTCMDTYPE_AI, SpearowMirrorMove_AIEffect
-	db  $00
-
-FearowAgilityEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FearowAgilityEffect
 	db  $00
 
 DragoniteStepInEffectCommands:
@@ -1646,7 +1546,7 @@ DrowzeeDrowsyHazeEffectCommands:
 	db  $00
 
 DrowzeeDreamNibbleEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, BulbasaurLeechSeedEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, TreeckoLeechSeedEffect
 	db  $00
 
 EeveeCuriousSniffEffectCommands:
@@ -1674,4 +1574,100 @@ LuckyCoinsEffectCommands:
 
 FreshStartEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FreshStartEffect
+	db  $00
+
+; ---- Hoenn cards ----
+
+GrovylePoisonBreathEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
+	db  $00
+
+GrovyleSwiftEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ElectrodeSonicboom_UnaffectedByColorEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ElectrodeSonicboom_NullEffect
+	dbw EFFECTCMDTYPE_AI, ElectrodeSonicboom_UnaffectedByColorEffect
+	db  $00
+
+SceptileLizardPoisonEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LizardPoisonEffect
+	db  $00
+
+SceptileTailRapEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TailRap_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, TailRap_AIEffect
+	db  $00
+
+TorchicFireworksEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Fireworks_CoinEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Fireworks_DiscardEffect
+	db  $00
+
+CombuskenDoubleKickEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DragoniteLv45Slam_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, DragoniteLv45Slam_AIEffect
+	db  $00
+
+BlazikenFirestarterEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Firestarter_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Firestarter_AttachEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Firestarter_PlayerSelectEffect
+	db  $00
+
+BlazikenFireStreamEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CombuskenFlamethrower_CheckEnergy
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, CombuskenFlamethrower_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FireStream_BenchDamageEffect
+	dbw EFFECTCMDTYPE_DISCARD_ENERGY, CombuskenFlamethrower_DiscardEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, CombuskenFlamethrower_AISelectEffect
+	db  $00
+
+MudkipFurySwipesEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, NidoranFFurySwipes_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, NidoranFFurySwipes_AIEffect
+	db  $00
+
+MarshtompBubbleEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
+	db  $00
+
+SwampertWaterCallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, WaterCall_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, WaterCall_AttachEffect
+	db  $00
+
+SwampertHypnoSplashEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SleepEffect
+	db  $00
+
+RaltsHypnoblastEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SleepEffect
+	db  $00
+
+KirliaDazzleDanceEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Confusion50PercentEffect
+	db  $00
+
+KirliaLifeDrainEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LifeDrainEffect
+	dbw EFFECTCMDTYPE_AI, LifeDrain_AIEffect
+	db  $00
+
+GardevoirPsyShadowEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, PsyShadow_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PsyShadow_AttachEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, PsyShadow_PlayerSelectEffect
+	db  $00
+
+GardevoirEnergyBurstEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyBurst_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, EnergyBurst_AIEffect
+	db  $00
+
+PoochyenaShadowBindEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ShadowBindEffect
+	db  $00
+
+MightyenaAmbushEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Ambush_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, Ambush_AIEffect
 	db  $00

@@ -185,3 +185,223 @@ MasonQuickStartText:
 	line "Now, <RAMNAME>, what kind"
 	line "of Deck do you want?"
 	done
+
+TailSlapName:
+	text "Tail Slap"
+	done
+
+WoodGeckoName:
+	text "Wood Gecko"
+	done
+
+PoisonBreathName:
+	text "Poison Breath"
+	done
+
+SwiftName:
+	text "Swift"
+	done
+
+LizardPoisonName:
+	text "Lizard Poison"
+	done
+
+LizardPoisonDescription:
+	text "With 1 Energy attached to Sceptile,"
+	line "the Defending Pokémon is now Asleep."
+	line "With 2, it is now Poisoned instead."
+	line "With 3 or more, it is now both"
+	line "Asleep and Poisoned."
+	done
+
+TailRapName:
+	text "Tail Rap"
+	done
+
+TailRapDescription:
+	text "Flip 2 coins. This attack does 50"
+	line "damage times the number of heads."
+	done
+
+FireworksName:
+	text "Fireworks"
+	done
+
+FireworksDescription:
+	text "Flip a coin. If tails, discard 1"
+	line "<FIRE> Energy card attached to Torchic."
+	done
+
+ChickName:
+	text "Chick"
+	done
+
+CombuskensDoubleKickDescription:
+	text "Flip 2 coins. This attack does 40"
+	line "damage times the number of heads."
+	done
+
+YoungFowlName:
+	text "Young Fowl"
+	done
+
+FirestarterName:
+	text "Firestarter"
+	done
+
+FirestarterDescription:
+	text "Once during your turn (before your"
+	line "attack), you may attach 1 <FIRE> Energy"
+	line "card from your discard pile to 1 of"
+	line "your Benched Pokémon. This power"
+	line "can't be used if Blaziken is Asleep,"
+	line "Confused, or Paralyzed."
+	done
+
+FireStreamName:
+	text "Fire Stream"
+	done
+
+FireStreamDescription:
+	text "Discard 1 <FIRE> Energy card attached to"
+	line "Blaziken in order to use this"
+	line "attack. Does 10 damage to each of"
+	line "your opponent's Benched Pokémon."
+	line "(Don't apply Weakness and Resistance"
+	line "for Benched Pokémon.)"
+	done
+
+BlazeName:
+	text "Blaze"
+	done
+
+MudkipsFurySwipesDescription:
+	text "Flip 3 coins. This attack does 10"
+	line "damage times the number of heads."
+	done
+
+MudFishName:
+	text "Mud Fish"
+	done
+
+WaterCallName:
+	text "Water Call"
+	done
+
+WaterCallDescription:
+	text "Once during your turn (before your"
+	line "attack), you may attach 1 <WATER> Energy"
+	line "card from your hand to your Active"
+	line "Pokémon. This power can't be used"
+	line "if Swampert is Asleep, Confused, or"
+	line "Paralyzed."
+	done
+
+HypnoSplashName:
+	text "Hypno Splash"
+	done
+
+HypnoblastName:
+	text "Hypnoblast"
+	done
+
+FeelingName:
+	text "Feeling"
+	done
+
+DazzleDanceName:
+	text "Dazzle Dance"
+	done
+
+LifeDrainName:
+	text "Life Drain"
+	done
+
+LifeDrainDescription:
+	text "Flip a coin. If heads, the Defending"
+	line "Pokémon's remaining HP becomes 10."
+	line "If tails, this attack does nothing."
+	line "(Don't apply Weakness and Resistance"
+	line "for this attack.)"
+	done
+
+EmotionName:
+	text "Emotion"
+	done
+
+PsyShadowName:
+	text "Psy Shadow"
+	done
+
+PsyShadowDescription:
+	text "Once during your turn (before your"
+	line "attack), you may attach 1 <PSYCHIC> Energy"
+	line "card from your deck to 1 of your"
+	line "Pokémon with more than 20 HP left."
+	line "Put 2 damage counters on it. Then"
+	line "shuffle your deck."
+	done
+
+PsyShadowDescriptionCont:
+	text "This power can't be used if"
+	line "Gardevoir is Asleep, Confused, or"
+	line "Paralyzed."
+	done
+
+EnergyBurstName:
+	text "Energy Burst"
+	done
+
+EnergyBurstDescription:
+	text "Does 10 damage times the number of"
+	line "Energy cards attached to Gardevoir"
+	line "and the Defending Pokémon."
+	done
+
+EmbraceName:
+	text "Embrace"
+	done
+
+ShadowBindName:
+	text "Shadow Bind"
+	done
+
+ShadowBindDescription:
+	text "The Defending Pokémon can't retreat"
+	line "during your opponent's next turn."
+	done
+
+AmbushName:
+	text "Ambush"
+	done
+
+AmbushDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 30 damage plus 30 more damage;"
+	line "if tails, this attack does 30 damage."
+	done
+
+FireworksCheckText:
+	text "Fireworks check! If Tails,"
+	line "discard 1 <FIRE> Energy card."
+	done
+
+LifeDrainCheckText:
+	text "Life Drain check! If Heads,"
+	line "only 10 HP will remain!"
+	done
+
+NoWaterEnergyInHandText:
+	text "There are no <WATER> Energy cards"
+	line "in your hand."
+	done
+
+NoFireEnergyInDiscardPileText:
+	text "There are no <FIRE> Energy cards"
+	line "in your discard pile."
+	done
+
+NoPsychicEnergyInDeckText:
+	text "There are no <PSYCHIC> Energy cards"
+	line "in your deck."
+	done

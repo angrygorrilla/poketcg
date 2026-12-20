@@ -34,15 +34,15 @@ AIActionTable_ImRonald:
 .list_arena
 	db LAPRAS
 	db SEEL
-	db CHARMANDER
+	db TORCHIC
 	db CUBONE
-	db SQUIRTLE
+	db MUDKIP
 	db GROWLITHE
 	db $00
 
 .list_bench
-	db CHARMANDER
-	db SQUIRTLE
+	db TORCHIC
+	db MUDKIP
 	db SEEL
 	db CUBONE
 	db GROWLITHE
@@ -53,12 +53,12 @@ AIActionTable_ImRonald:
 	db $00
 
 .list_energy
-	ai_energy CHARMANDER,     3, +0
-	ai_energy CHARMELEON,     5, +0
+	ai_energy TORCHIC,     3, +0
+	ai_energy COMBUSKEN,     5, +0
 	ai_energy GROWLITHE,      2, +0
 	ai_energy ARCANINE_LV45,  4, +0
-	ai_energy SQUIRTLE,       2, +0
-	ai_energy WARTORTLE,      3, +0
+	ai_energy MUDKIP,       2, +0
+	ai_energy MARSHTOMP,      3, +0
 	ai_energy SEEL,           3, +0
 	ai_energy DEWGONG,        4, +0
 	ai_energy LAPRAS,         3, +0

@@ -278,8 +278,8 @@ ParalyzeCardList:
 	card_item DOUBLE_COLORLESS_ENERGY,  4
 	card_item CATERPIE,                 3
 	card_item METAPOD,                  2
-	card_item SQUIRTLE,                 3
-	card_item WARTORTLE,                2
+	card_item MUDKIP,                 3
+	card_item MARSHTOMP,                2
 	card_item SHELLDER,                 3
 	card_item CLOYSTER,                 2
 	card_item STARYU,                   4
@@ -316,9 +316,9 @@ EnergyRemovalCardList:
 RainDancerCardList:
 	deck_list_start
 	card_item WATER_ENERGY,           24
-	card_item SQUIRTLE,                4
-	card_item WARTORTLE,               3
-	card_item BLASTOISE,               2
+	card_item MUDKIP,                4
+	card_item MARSHTOMP,               3
+	card_item SWAMPERT,               2
 	card_item GOLDEEN,                 4
 	card_item SEAKING,                 3
 	card_item HORSEA,                  3
@@ -519,9 +519,9 @@ FlowerGardenCardList:
 	deck_list_start
 	card_item GRASS_ENERGY,            24
 	card_item DOUBLE_COLORLESS_ENERGY,  2
-	card_item BULBASAUR,                3
-	card_item IVYSAUR,                  2
-	card_item VENUSAUR_LV67,            2
+	card_item TREECKO,                3
+	card_item GROVYLE,                  2
+	card_item SCEPTILE_LV67,            2
 	card_item ODDISH,                   3
 	card_item GLOOM,                    2
 	card_item VILEPLUME,                2
@@ -568,9 +568,9 @@ FlowerPowerCardList:
 	deck_list_start
 	card_item GRASS_ENERGY,     18
 	card_item PSYCHIC_ENERGY,    4
-	card_item BULBASAUR,         4
-	card_item IVYSAUR,           3
-	card_item VENUSAUR_LV67,     2
+	card_item TREECKO,         4
+	card_item GROVYLE,           3
+	card_item SCEPTILE_LV67,     2
 	card_item ODDISH,            4
 	card_item GLOOM,             3
 	card_item VILEPLUME,         2
@@ -587,9 +587,9 @@ FlowerPowerCardList:
 PsychicPowerCardList:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,   25
-	card_item ABRA,              3
-	card_item KADABRA,           2
-	card_item ALAKAZAM,          1
+	card_item RALTS,              3
+	card_item KIRLIA,           2
+	card_item GARDEVOIR,          1
 	card_item SLOWPOKE_LV18,     2
 	card_item SLOWBRO,           1
 	card_item GASTLY_LV8,        1
@@ -684,9 +684,9 @@ StrangePowerCardList:
 StrangePsyshockCardList:
 	deck_list_start
 	card_item PSYCHIC_ENERGY, 22
-	card_item ABRA,            4
-	card_item KADABRA,         3
-	card_item ALAKAZAM,        2
+	card_item RALTS,            4
+	card_item KIRLIA,         3
+	card_item GARDEVOIR,        2
 	card_item MR_MIME,         2
 	card_item CHANSEY,         3
 	card_item KANGASKHAN,      3
@@ -761,8 +761,8 @@ FlyinPokemonCardList:
 	card_item PIDGEOTTO,                3
 	card_item PIDGEOT_LV38,             1
 	card_item PIDGEOT_LV40,             1
-	card_item SPEAROW,                  4
-	card_item FEAROW,                   3
+	card_item POOCHYENA,                  4
+	card_item MIGHTYENA,                   3
 	card_item IMPOSTER_PROFESSOR_OAK,   2
 	card_item LASS,                     2
 	card_item BILL,                     2
@@ -838,12 +838,12 @@ ChariSaurCardList:
 	deck_list_start
 	card_item GRASS_ENERGY,     12
 	card_item FIRE_ENERGY,      10
-	card_item BULBASAUR,         4
-	card_item IVYSAUR,           3
-	card_item VENUSAUR_LV67,     2
-	card_item CHARMANDER,        4
-	card_item CHARMELEON,        3
-	card_item CHARIZARD,         2
+	card_item TREECKO,         4
+	card_item GROVYLE,           3
+	card_item SCEPTILE_LV67,     2
+	card_item TORCHIC,        4
+	card_item COMBUSKEN,        3
+	card_item BLAZIKEN,         2
 	card_item FLAREON_LV22,      3
 	card_item EEVEE,             4
 	card_item BILL,              2
@@ -859,8 +859,8 @@ TrafficLightCardList:
 	card_item FIRE_ENERGY,      10
 	card_item WATER_ENERGY,      8
 	card_item LIGHTNING_ENERGY,  8
-	card_item CHARMANDER,        3
-	card_item CHARMELEON,        2
+	card_item TORCHIC,        3
+	card_item COMBUSKEN,        2
 	card_item PONYTA,            3
 	card_item RAPIDASH,          2
 	card_item FLAREON_LV22,      2
@@ -879,9 +879,9 @@ FirePokemonCardList:
 	deck_list_start
 	card_item FIRE_ENERGY,             24
 	card_item DOUBLE_COLORLESS_ENERGY,  2
-	card_item CHARMANDER,               3
-	card_item CHARMELEON,               2
-	card_item CHARIZARD,                1
+	card_item TORCHIC,               3
+	card_item COMBUSKEN,               2
+	card_item BLAZIKEN,                1
 	card_item VULPIX,                   3
 	card_item NINETALES_LV32,           1
 	card_item NINETALES_LV35,           1
@@ -929,7 +929,7 @@ FireChargeCardList:
 	card_item GAMBLER,                  1
 	deck_list_end
 
-CharmanderAndFriendsCardList:
+TorchicAndFriendsCardList:
 	; deck_list_start
 	card_item GRASS_ENERGY,     8
 	card_item FIRE_ENERGY,     10
@@ -939,9 +939,9 @@ CharmanderAndFriendsCardList:
 	card_item NIDORANF,         2
 	card_item NIDORANM,         1
 	card_item PINSIR,           1
-	card_item CHARMANDER,       2
-	card_item CHARMELEON,       1
-	card_item CHARIZARD,        1
+	card_item TORCHIC,       2
+	card_item COMBUSKEN,       1
+	card_item BLAZIKEN,        1
 	card_item GROWLITHE,        2
 	card_item ARCANINE_LV45,    1
 	card_item PONYTA,           2
@@ -964,19 +964,19 @@ CharmanderAndFriendsCardList:
 	;deck_list_end
 	db 0 ; end of list
 
-SquirtleAndFriendsCardList:
+MudkipAndFriendsCardList:
 	deck_list_start
 	card_item FIRE_ENERGY,       8
 	card_item WATER_ENERGY,     11
 	card_item LIGHTNING_ENERGY,  6
-	card_item CHARMANDER,        2
-	card_item CHARMELEON,        1
+	card_item TORCHIC,        2
+	card_item COMBUSKEN,        1
 	card_item GROWLITHE,         1
 	card_item ARCANINE_LV45,     1
 	card_item MAGMAR_LV24,       1
-	card_item SQUIRTLE,          2
-	card_item WARTORTLE,         1
-	card_item BLASTOISE,         1
+	card_item MUDKIP,          2
+	card_item MARSHTOMP,         1
+	card_item SWAMPERT,         1
 	card_item SEEL,              2
 	card_item DEWGONG,           1
 	card_item GOLDEEN,           1
@@ -1001,14 +1001,14 @@ SquirtleAndFriendsCardList:
 	card_item FULL_HEAL,         1
 	deck_list_end
 
-BulbasaurAndFriendsCardList:
+TreeckoAndFriendsCardList:
 	deck_list_start
 	card_item GRASS_ENERGY,     9
 	card_item LIGHTNING_ENERGY, 8
 	card_item PSYCHIC_ENERGY,   6
-	card_item BULBASAUR,        2
-	card_item IVYSAUR,          1
-	card_item VENUSAUR_LV67,    1
+	card_item TREECKO,        2
+	card_item GROVYLE,          1
+	card_item SCEPTILE_LV67,    1
 	card_item NIDORANF,         2
 	card_item NIDORANM,         2
 	card_item NIDORINO,         1
@@ -1017,8 +1017,8 @@ BulbasaurAndFriendsCardList:
 	card_item RAICHU_LV40,      1
 	card_item MAGNEMITE_LV13,   1
 	card_item ELECTABUZZ_LV35,  1
-	card_item ABRA,             2
-	card_item KADABRA,          1
+	card_item RALTS,             2
+	card_item KIRLIA,          1
 	card_item GASTLY_LV8,       2
 	card_item HAUNTER_LV22,     1
 	card_item JYNX,             1
@@ -1048,9 +1048,9 @@ PsychicMachampCardList:
 	card_item ONIX,             1
 	card_item HITMONLEE,        1
 	card_item HITMONCHAN,       1
-	card_item ABRA,             2
-	card_item KADABRA,          1
-	card_item ALAKAZAM,         1
+	card_item RALTS,             2
+	card_item KIRLIA,          1
+	card_item GARDEVOIR,         1
 	card_item GASTLY_LV8,       2
 	card_item HAUNTER_LV22,     1
 	card_item GENGAR,           1
@@ -1168,9 +1168,9 @@ LegendaryDragoniteCardList:
 	deck_list_start
 	card_item WATER_ENERGY,            20
 	card_item DOUBLE_COLORLESS_ENERGY,  4
-	card_item CHARMANDER,               3
-	card_item CHARMELEON,               2
-	card_item CHARIZARD,                2
+	card_item TORCHIC,               3
+	card_item COMBUSKEN,               2
+	card_item BLAZIKEN,                2
 	card_item MAGIKARP,                 3
 	card_item GYARADOS,                 2
 	card_item LAPRAS,                   2
@@ -1191,13 +1191,13 @@ MysteriousPokemonCardList:
 	deck_list_start
 	card_item GRASS_ENERGY,    12
 	card_item PSYCHIC_ENERGY,  14
-	card_item BULBASAUR,        4
-	card_item IVYSAUR,          3
-	card_item VENUSAUR_LV64,    2
+	card_item TREECKO,        4
+	card_item GROVYLE,          3
+	card_item SCEPTILE_LV64,    2
 	card_item SCYTHER,          2
-	card_item ABRA,             4
-	card_item KADABRA,          3
-	card_item ALAKAZAM,         2
+	card_item RALTS,             4
+	card_item KIRLIA,          3
+	card_item GARDEVOIR,         2
 	card_item MR_MIME,          2
 	card_item MEW_LV8,          1
 	card_item MEW_LV15,         2

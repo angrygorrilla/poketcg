@@ -1239,33 +1239,22 @@ DoubleColorlessEnergyDescription:
 	line "Colorless Energy costs.)"
 	done
 
-BulbasaurName:
-	text "Bulbasaur"
+TreeckoName:
+	text "Treecko"
 	done
 
 LeechSeedName:
 	text "Leech Seed"
 	done
 
-BulbasaursLeechSeedDescription:
-	text "Unless all damage from this attack"
-	line "is prevented, you may remove 1"
-	line "damage counter from Bulbasaur."
+TreeckoDescription:
+	text "Tiny hooks on its feet let it climb"
+	line "straight up a wall. It stays calm"
+	line "even when facing a bigger foe."
 	done
 
-SeedName:
-	text "Seed"
-	done
-
-BulbasaurDescription:
-	text "A strange seed was planted on its"
-	line "back at birth. Thus, a plant"
-	line "sprouted and now grows with this"
-	line "Pokémon."
-	done
-
-IvysaurName:
-	text "Ivysaur"
+GrovyleName:
+	text "Grovyle"
 	done
 
 VineWhipName:
@@ -1281,58 +1270,24 @@ InflictPoisonDescription:
 	line "Poisoned."
 	done
 
-IvysaurDescription:
-	text "When the bulb on its back grows"
-	line "large, the Pokémon seems to lose the"
-	line "ability to stand on its hind legs."
+GrovyleDescription:
+	text "It darts between branches with ease."
+	line "The leaves on its body help it hide"
+	line "among the trees of a forest."
 	done
 
-VenusaurName:
-	text "Venusaur"
-	done
-
-SolarPowerName:
-	text "Solar Power"
-	done
-
-SolarPowerDescription:
-	text "Once during your turn (before your"
-	line "attack), you may use this power."
-	line "Your Active Pokémon and the"
-	line "Defending Pokémon are no longer"
-	line "Asleep, Confused, Paralyzed, or"
-	line "Poisoned."
-	done
-
-SolarPowerDescriptionCont:
-	text "This power can't be used if"
-	line "Venusaur is Asleep, Confused,"
-	line "or Paralyzed."
+SceptileName:
+	text "Sceptile"
 	done
 
 MegaDrainName:
 	text "Mega Drain"
 	done
 
-VenusaursMegaDrainDescription:
-	text "Remove a number of damage counters"
-	line "from Venusaur equal to half the"
-	line "damage done to the Defending Pokémon"
-	line "(after applying Weakness and"
-	line "Resistance) (rounded up to the"
-	line "nearest 10)."
-	done
-
-VenusaursMegaDrainDescriptionCont:
-	text "If Venusaur has fewer damage"
-	line "counters than that, remove all of"
-	line "them."
-	done
-
-VenusaurLv64Description:
-	text "The flower on its back catches"
-	line "the sun's rays. The sunlight is then"
-	line "absorbed and used for energy."
+SceptileLv64Description:
+	text "The seeds on its back are packed with"
+	line "nutrients. It tends the trees of its"
+	line "forest with great care."
 	done
 
 EnergyTransName:
@@ -1345,7 +1300,7 @@ EnergyTransDescription:
 	line "take 1 <GRASS> Energy card attached to 1"
 	line "of your Pokémon and attach it to a"
 	line "different one. This power can't be"
-	line "used if Venusaur is Asleep,"
+	line "used if Sceptile is Asleep,"
 	line "Confused, or Paralyzed."
 	done
 
@@ -1353,10 +1308,10 @@ SolarBeamName:
 	text "Solarbeam"
 	done
 
-VenusaurLv67Description:
-	text "This plant blooms when it is"
-	line "absorbing solar energy. It stays on"
-	line "the move to seek sunlight."
+SceptileLv67Description:
+	text "The leaves on its arms are as sharp"
+	line "as swords. Few can keep up with it"
+	line "in the jungle."
 	done
 
 CaterpieName:

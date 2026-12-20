@@ -1280,11 +1280,11 @@ wAIAttackIsNonDamaging:: ; ce02
 wAIRetreatedThisTurn:: ; ce03
 	ds $1
 
-; used by AI to store information of VenusaurLv67
+; used by AI to store information of SceptileLv67
 ; while handling Energy Trans logic.
-wAIVenusaurLv67DeckIndex:: ; ce04
+wAISceptileLv67DeckIndex:: ; ce04
 	ds $1
-wAIVenusaurLv67PlayAreaLocation:: ; ce05
+wAISceptileLv67PlayAreaLocation:: ; ce05
 	ds $1
 
 wce06:: ; ce06
@@ -2481,7 +2481,7 @@ wTotalNumCardsCollected:: ; d3cd
 	ds $1
 
 ; total number of cards to be collected
-; doesn't count the Phantom cards (VenusaurLv64 and MewLv15)
+; doesn't count the Phantom cards (SceptileLv64 and MewLv15)
 ; unless they have already been collected
 wTotalNumCardsToCollect:: ; d3ce
 	ds $1

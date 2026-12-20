@@ -164,13 +164,13 @@ AIProcessEnergyCards:
 	call AIEncourage
 
 ; if there's no Muk in any Play Area
-; and there's VenusaurLv67 in own Play Area,
+; and there's SceptileLv67 in own Play Area,
 ; add to AI score
 .check_venusaur
 	ld a, MUK
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
 	jr c, .check_if_active
-	ld a, VENUSAUR_LV67
+	ld a, SCEPTILE_LV67
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	jr nc, .check_if_active
 	ld a, 1
@@ -706,7 +706,7 @@ CheckIfEvolutionNeedsEnergyForAttack:
 ; returns in e the card ID of the energy required for
 ; the Discard/Energy Boost attack loaded in wSelectedAttack.
 ; if it's ZapdosLv64's Thunderbolt attack, return no carry.
-; if it's Charizard's Fire Spin or Exeggutor's Big Eggsplosion
+; if it's Blaziken's Fire Spin or Exeggutor's Big Eggsplosion
 ; attack, don't return energy card ID, but set carry.
 ; output:
 ;	b = TRUE if needs color energy;
@@ -724,16 +724,14 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	jr z, .first_attack
 
 ; check if second attack is ZapdosLv64's Thunderbolt,
-; Charizard's Fire Spin or Exeggutor's Big Eggsplosion,
+; or Exeggutor's Big Eggsplosion,
 ; for these to be treated differently.
 ; for both attacks, load its energy cost.
 	ld a, b
 	cp ZAPDOS_LV64
 	jr z, .zapdos
-	cp CHARIZARD
-	jr z, .charizard_or_exeggutor
 	cp EXEGGUTOR
-	jr z, .charizard_or_exeggutor
+	jr z, .exeggutor
 	ld hl, wLoadedCard2Atk2EnergyCost
 	jr .fire
 .first_attack
@@ -788,9 +786,9 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	or a
 	ret
 
-; Charizard's Fire Spin and Exeggutor's Big Eggsplosion,
+; Blaziken's Fire Spin and Exeggutor's Big Eggsplosion,
 ; return carry.
-.charizard_or_exeggutor
+.exeggutor
 	lb bc, FALSE, TRUE
 	scf
 	ret
@@ -991,10 +989,10 @@ CheckSpecificDecksToAttachDoubleColorless:
 	ret
 
 ; if playing Legendary Dragonite deck,
-; check for Charmander and Dratini.
+; check for Torchic and Dratini.
 .legendary_dragonite_deck
 	call .get_id
-	cp CHARMANDER
+	cp TORCHIC
 	jr z, .check_colorless_attached
 	cp DRATINI
 	jr z, .check_colorless_attached

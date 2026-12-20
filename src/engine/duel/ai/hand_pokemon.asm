@@ -387,7 +387,7 @@ AIDecideEvolution:
 	ret
 
 ; determine AI score for evolving
-; Charmeleon, Magikarp, Dragonair and Grimer
+; Combusken, Magikarp, Dragonair and Grimer
 ; in certain decks
 AIDecideSpecialEvolutions:
 ; check if deck applies
@@ -402,7 +402,7 @@ AIDecideSpecialEvolutions:
 
 .legendary_dragonite
 	ld a, [wLoadedCard2ID]
-	cp CHARMELEON
+	cp COMBUSKEN
 	jr z, .charmeleon
 	cp MAGIKARP
 	jr z, .magikarp
@@ -410,7 +410,7 @@ AIDecideSpecialEvolutions:
 	jr z, .dragonair
 	ret
 
-; check if number of energy cards attached to Charmeleon are at least 3
+; check if number of energy cards attached to Combusken are at least 3
 ; and if adding the energy cards in hand makes at least 6 energy cards
 .charmeleon
 	ldh a, [hTempPlayAreaLocation_ff9d]

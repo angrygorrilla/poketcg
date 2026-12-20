@@ -752,48 +752,48 @@ Text06fa:
 	done
 
 Text06fb:
-	text "Charizard! Charizard!"
-	line "Charizard, light my fire!"
-	line "Blastoise is cool,"
-	line "But I prefer Charizard!"
-	line "I'll give you this Blastoise"
-	line "if you give me a Charizard!"
+	text "Blaziken! Blaziken!"
+	line "Blaziken, light my fire!"
+	line "Swampert is cool,"
+	line "But I prefer Blaziken!"
+	line "I'll give you this Swampert"
+	line "if you give me a Blaziken!"
 	done
 
 Text06fc:
 	text "Hi!"
-	line "Did you bring me a Charizard?"
-	line "Would you trade your Charizard"
-	line "for my Blastoise?"
+	line "Did you bring me a Blaziken?"
+	line "Would you trade your Blaziken"
+	line "for my Swampert?"
 	done
 
 Text06fd:
-	text "I want a Charizard!"
-	line "Charizard! Charizard!"
+	text "I want a Blaziken!"
+	line "Blaziken! Blaziken!"
 	done
 
 Text06fe:
 	text "Excuse me..."
-	line "Do you have a Charizard..."
+	line "Do you have a Blaziken..."
 	done
 
 Text06ff:
 	text "Then let's trade!"
-	line "Blastoise for a Charizard."
+	line "Swampert for a Blaziken."
 	line "Oops!"
-	line "Your Charizard is in your Deck!"
+	line "Your Blaziken is in your Deck!"
 	line "I can't take that."
 	line "Please trade me some other time!"
 	done
 
 Text0700:
 	text "OK then, let's trade!"
-	line "Blastoise for a Charizard!"
+	line "Swampert for a Blaziken!"
 	done
 
 Text0701:
-	text "<RAMNAME> traded a Charizard"
-	line "for a Blastoise!"
+	text "<RAMNAME> traded a Blaziken"
+	line "for a Swampert!"
 	done
 
 Text0702:

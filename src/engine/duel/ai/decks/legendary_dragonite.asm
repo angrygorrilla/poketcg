@@ -34,13 +34,13 @@ AIActionTable_LegendaryDragonite:
 .list_arena
 	db KANGASKHAN
 	db LAPRAS
-	db CHARMANDER
+	db TORCHIC
 	db DRATINI
 	db MAGIKARP
 	db $00
 
 .list_bench
-	db CHARMANDER
+	db TORCHIC
 	db MAGIKARP
 	db DRATINI
 	db LAPRAS
@@ -48,14 +48,14 @@ AIActionTable_LegendaryDragonite:
 	db $00
 
 .list_retreat
-	ai_retreat CHARMANDER, -1
+	ai_retreat TORCHIC, -1
 	ai_retreat MAGIKARP,   -5
 	db $00
 
 .list_energy
-	ai_energy CHARMANDER,     3, +1
-	ai_energy CHARMELEON,     4, +1
-	ai_energy CHARIZARD,      5, +0
+	ai_energy TORCHIC,     3, +1
+	ai_energy COMBUSKEN,     4, +1
+	ai_energy BLAZIKEN,      5, +0
 	ai_energy MAGIKARP,       3, +1
 	ai_energy GYARADOS,       4, -1
 	ai_energy DRATINI,        2, +0

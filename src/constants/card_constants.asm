@@ -6,10 +6,10 @@
 	const FIGHTING_ENERGY             ; $05
 	const PSYCHIC_ENERGY              ; $06
 	const DOUBLE_COLORLESS_ENERGY     ; $07
-	const BULBASAUR                   ; $08
-	const IVYSAUR                     ; $09
-	const VENUSAUR_LV64               ; $0a
-	const VENUSAUR_LV67               ; $0b
+	const TREECKO                   ; $08
+	const GROVYLE                     ; $09
+	const SCEPTILE_LV64               ; $0a
+	const SCEPTILE_LV67               ; $0b
 	const CATERPIE                    ; $0c
 	const METAPOD                     ; $0d
 	const BUTTERFREE                  ; $0e
@@ -46,9 +46,9 @@
 	const TANGELA_LV12                ; $2d
 	const SCYTHER                     ; $2e
 	const PINSIR                      ; $2f
-	const CHARMANDER                  ; $30
-	const CHARMELEON                  ; $31
-	const CHARIZARD                   ; $32
+	const TORCHIC                  ; $30
+	const COMBUSKEN                  ; $31
+	const BLAZIKEN                   ; $32
 	const VULPIX                      ; $33
 	const NINETALES_LV32              ; $34
 	const NINETALES_LV35              ; $35
@@ -63,9 +63,9 @@
 	const FLAREON_LV28                ; $3e
 	const MOLTRES_LV35                ; $3f
 	const MOLTRES_LV37                ; $40
-	const SQUIRTLE                    ; $41
-	const WARTORTLE                   ; $42
-	const BLASTOISE                   ; $43
+	const MUDKIP                    ; $41
+	const MARSHTOMP                   ; $42
+	const SWAMPERT                   ; $43
 	const PSYDUCK                     ; $44
 	const GOLDUCK                     ; $45
 	const POLIWAG                     ; $46
@@ -140,9 +140,9 @@
 	const KABUTO                      ; $8b
 	const KABUTOPS                    ; $8c
 	const AERODACTYL                  ; $8d
-	const ABRA                        ; $8e
-	const KADABRA                     ; $8f
-	const ALAKAZAM                    ; $90
+	const RALTS                        ; $8e
+	const KIRLIA                     ; $8f
+	const GARDEVOIR                    ; $90
 	const SLOWPOKE_LV9                ; $91
 	const SLOWPOKE_LV18               ; $92
 	const SLOWBRO                     ; $93
@@ -167,8 +167,8 @@
 	const PIDGEOT_LV40                ; $a6
 	const RATTATA                     ; $a7
 	const RATICATE                    ; $a8
-	const SPEAROW                     ; $a9
-	const FEAROW                      ; $aa
+	const POOCHYENA                     ; $a9
+	const MIGHTYENA                      ; $aa
 	const CLEFAIRY                    ; $ab
 	const CLEFABLE                    ; $ac
 	const JIGGLYPUFF_LV12             ; $ad

@@ -1963,15 +1963,15 @@ AIDecide_PokemonBreeder:
 ; stage 2 Pokemon cards
 	ld d, a
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp VENUSAUR_LV64
+	cp SCEPTILE_LV64
 	jr z, .found
-	cp VENUSAUR_LV67
+	cp SCEPTILE_LV67
 	jr z, .found
-	cp BLASTOISE
+	cp SWAMPERT
 	jr z, .found
 	cp VILEPLUME
 	jr z, .found
-	cp ALAKAZAM
+	cp GARDEVOIR
 	jr z, .found
 	cp GENGAR
 	jr nz, .loop_hand_1
@@ -2353,8 +2353,8 @@ AIDecide_ProfessorOak:
 	ld a, MUK
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
 	jr c, .check_hand
-	; if not, does AI have Blastoise lv52 in play?
-	ld a, BLASTOISE
+	; if not, does AI have Swampert lv52 in play?
+	ld a, SWAMPERT
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	jr nc, .check_hand
 	; if yes, does AI have any Water Energy cards in hand?
@@ -2627,7 +2627,7 @@ AIDecide_EnergyRetrieval:
 
 ; handle Go Go Rain Dance deck
 ; return no carry if there's no Muk card in play and
-; if there's no Blastoise card in Play Area
+; if there's no Swampert card in Play Area
 ; if there's a Muk in play, continue as normal
 	ld a, [wOpponentDeckID]
 	cp GO_GO_RAIN_DANCE_DECK_ID
@@ -2635,7 +2635,7 @@ AIDecide_EnergyRetrieval:
 	ld a, MUK
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
 	jr c, .start
-	ld a, BLASTOISE
+	ld a, SWAMPERT
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	jp nc, .no_carry
 
@@ -2889,7 +2889,7 @@ AIDecide_SuperEnergyRetrieval:
 
 ; handle Go Go Rain Dance deck
 ; return no carry if there's no Muk card in play and
-; if there's no Blastoise card in Play Area
+; if there's no Swampert card in Play Area
 ; if there's a Muk in play, continue as normal
 	ld a, [wOpponentDeckID]
 	cp GO_GO_RAIN_DANCE_DECK_ID
@@ -2897,7 +2897,7 @@ AIDecide_SuperEnergyRetrieval:
 	ld a, MUK
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
 	jr c, .start
-	ld a, BLASTOISE
+	ld a, SWAMPERT
 	call CountTurnDuelistPokemonWithActivePkmnPower
 	jp nc, .no_carry
 
@@ -4914,13 +4914,13 @@ AIDecide_Pokeball:
 	ld a, FIRE_ENERGY
 	call LookForCardIDInHandList_Bank8
 	jr nc, .lightning
-	ld a, CHARMANDER
+	ld a, TORCHIC
 	call LookForCardIDInHandList_Bank8
 	jr c, .lightning
 	ld a, MAGMAR_LV31
 	call LookForCardIDInHandList_Bank8
 	jr c, .lightning
-	ld e, CHARMANDER
+	ld e, TORCHIC
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	ret c
@@ -5596,20 +5596,20 @@ AIDecide_PokemonTrader_LegendaryDragonite:
 	ld b, DRAGONITE_LV41
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .choose_hand
-	ld b, CHARMANDER
-	ld a, CHARMELEON
+	ld b, TORCHIC
+	ld a, COMBUSKEN
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .choose_hand
-	ld b, CHARMELEON
-	ld a, CHARIZARD
+	ld b, COMBUSKEN
+	ld a, BLAZIKEN
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .choose_hand
-	ld a, CHARMANDER
-	ld b, CHARMELEON
+	ld a, TORCHIC
+	ld b, COMBUSKEN
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .choose_hand
-	ld a, CHARMELEON
-	ld b, CHARIZARD
+	ld a, COMBUSKEN
+	ld b, BLAZIKEN
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .choose_hand
 	jr .no_carry
@@ -5627,7 +5627,7 @@ AIDecide_PokemonTrader_LegendaryDragonite:
 	ld a, DRAGONAIR
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
-	ld a, CHARMELEON
+	ld a, COMBUSKEN
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
 	ld a, GYARADOS
@@ -5636,7 +5636,7 @@ AIDecide_PokemonTrader_LegendaryDragonite:
 	ld a, MAGIKARP
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
-	ld a, CHARMANDER
+	ld a, TORCHIC
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
 	ld a, DRATINI
@@ -5932,20 +5932,20 @@ AIDecide_PokemonTrader_FlowerGarden:
 ; Play Area or in the hand. If there is, choose it as target.
 ; otherwise, check if the evolution card is in
 ; hand and if so, choose it as target instead.
-	ld b, BULBASAUR
-	ld a, IVYSAUR
+	ld b, TREECKO
+	ld a, GROVYLE
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld b, IVYSAUR
-	ld a, VENUSAUR_LV67
+	ld b, GROVYLE
+	ld a, SCEPTILE_LV67
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld a, BULBASAUR
-	ld b, IVYSAUR
+	ld a, TREECKO
+	ld b, GROVYLE
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
-	ld a, IVYSAUR
-	ld b, VENUSAUR_LV67
+	ld a, GROVYLE
+	ld b, SCEPTILE_LV67
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
 	ld b, BELLSPROUT
@@ -6018,20 +6018,20 @@ AIDecide_PokemonTrader_Flamethrower:
 ; Play Area or in the hand. If there is, choose it as target.
 ; otherwise, check if the evolution card is in
 ; hand and if so, choose it as target instead.
-	ld b, CHARMANDER
-	ld a, CHARMELEON
+	ld b, TORCHIC
+	ld a, COMBUSKEN
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld b, CHARMELEON
-	ld a, CHARIZARD
+	ld b, COMBUSKEN
+	ld a, BLAZIKEN
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld a, CHARMANDER
-	ld b, CHARMELEON
+	ld a, TORCHIC
+	ld b, COMBUSKEN
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
-	ld a, CHARMELEON
-	ld b, CHARIZARD
+	ld a, COMBUSKEN
+	ld b, BLAZIKEN
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
 	ld b, VULPIX

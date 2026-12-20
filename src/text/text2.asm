@@ -43,7 +43,7 @@ AttackUnsuccessfulText:
 
 UnableToRetreatDueToAcidText:
 	text "Unable to Retreat due to"
-	line "the effects of Acid."
+	line "the opponent's last attack."
 	done
 
 UnableToUseTrainerDueToHeadacheText:
@@ -351,25 +351,6 @@ ProcedureForProphecyText:
 ChooseTheOrderOfTheCardsText:
 	text "Choose the order"
 	line "of the cards."
-	done
-
-ProcedureForDamageSwapText:
-	text "Procedure for Damage Swap:"
-	line ""
-	line "1. Choose a Pokémon to move a"
-	line "   Damage counter from and press"
-	line "   the A Button."
-	line ""
-	line "2. Choose a Pokémon to move the"
-	line "   Damage counter to and press"
-	line "   the A Button."
-	line ""
-	line "3. Repeat steps 1 and 2."
-	line ""
-	line "4. Press the B Button to end."
-	line ""
-	line "5. You cannot move the counter if"
-	line "   it will Knock Out the Pokémon."
 	done
 
 ProcedureForDevolutionBeamText:
@@ -1279,28 +1260,28 @@ SamsPracticeDeckName:
 	text "Sam's Practice"
 	done
 
-CharmanderAndFriendsDeckName:
-	text "Charmander & Friends"
+TorchicAndFriendsDeckName:
+	text "Torchic & Friends"
 	done
 
-CharmanderExtraDeckName:
-	text "Charmander extra"
+TorchicExtraDeckName:
+	text "Torchic extra"
 	done
 
-SquirtleAndFriendsDeckName:
-	text "Squirtle & Friends"
+MudkipAndFriendsDeckName:
+	text "Mudkip & Friends"
 	done
 
-SquirtleExtraDeckName:
-	text "Squirtle extra"
+MudkipExtraDeckName:
+	text "Mudkip extra"
 	done
 
-BulbasaurAndFriendsDeckName:
-	text "Bulbasaur & Friends"
+TreeckoAndFriendsDeckName:
+	text "Treecko & Friends"
 	done
 
-BulbasaurExtraDeckName:
-	text "Bulbasaur extra"
+TreeckoExtraDeckName:
+	text "Treecko extra"
 	done
 
 FirstStrikeDeckName:

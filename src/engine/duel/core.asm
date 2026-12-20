@@ -585,23 +585,14 @@ OpenPlayerHandScreen:
 ; play the energy card with deck index at hTempCardIndex_ff98
 ; c contains the type of energy card being played
 PlayEnergyCard:
-	ld a, c
-	cp TYPE_ENERGY_WATER
-	jr nz, .not_water_energy
-	call IsRainDanceActive
-	jr c, .rain_dance_active
-
-.not_water_energy
 	ld a, [wAlreadyPlayedEnergy]
 	or a
 	jr nz, .already_played_energy
 	call HasAlivePokemonInPlayArea
 	call OpenPlayAreaScreenForSelection ; choose card to play energy card on
 	jp c, DuelMainInterface ; exit if no card was chosen
-.play_energy_set_played
 	ld a, TRUE
 	ld [wAlreadyPlayedEnergy], a
-.play_energy
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ldh [hTempPlayAreaLocation_ffa1], a
 	ld e, a
@@ -613,19 +604,6 @@ PlayEnergyCard:
 	call SetOppAction_SerialSendDuelData
 	call PrintAttachedEnergyToPokemon
 	jp DuelMainInterface
-
-.rain_dance_active
-	call HasAlivePokemonInPlayArea
-	call OpenPlayAreaScreenForSelection ; choose card to play energy card on
-	jp c, DuelMainInterface ; exit if no card was chosen
-	call CheckRainDanceScenario
-	jr c, .play_energy
-	ld a, [wAlreadyPlayedEnergy]
-	or a
-	jr z, .play_energy_set_played
-	ldtx hl, MayOnlyAttachOneEnergyCardText
-	call DrawWideTextBox_WaitForInput
-	jp OpenPlayerHandScreen
 
 .already_played_energy
 	ldtx hl, MayOnlyAttachOneEnergyCardText
@@ -1261,7 +1239,6 @@ CheckIfEnoughEnergiesToAttack:
 	push bc
 	ld e, PLAY_AREA_ARENA
 	call GetPlayAreaCardAttachedEnergies
-	call HandleEnergyBurn
 	ldh a, [hCurMenuItem]
 	add a
 	ld e, a

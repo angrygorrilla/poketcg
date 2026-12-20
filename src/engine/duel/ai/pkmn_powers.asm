@@ -18,9 +18,9 @@ HandleAIEnergyTrans:
 	dec a
 	ret z ; return if no Bench cards
 
-	ld a, VENUSAUR_LV67
+	ld a, SCEPTILE_LV67
 	call CountTurnDuelistPokemonWithActivePkmnPower
-	ret nc ; return if no VenusaurLv67 found in own Play Area
+	ret nc ; return if no SceptileLv67 found in own Play Area
 
 	ld a, MUK
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
@@ -47,7 +47,7 @@ HandleAIEnergyTrans:
 .TransferEnergyToArena
 	ld [wAINumberOfEnergyTransCards], a
 
-; look for VenusaurLv67 in Play Area
+; look for SceptileLv67 in Play Area
 ; so that its PKMN Power can be used.
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
@@ -60,7 +60,7 @@ HandleAIEnergyTrans:
 	ldh [hTempCardIndex_ff9f], a
 	call GetCardIDFromDeckIndex
 	ld a, e
-	cp VENUSAUR_LV67
+	cp SCEPTILE_LV67
 	jr z, .use_pkmn_power
 
 	ld a, b
@@ -289,7 +289,7 @@ AIEnergyTransTransferEnergyToBench:
 	ret nc
 
 ; AI decided that an energy card is needed
-; so look for VenusaurLv67 in Play Area
+; so look for SceptileLv67 in Play Area
 ; so that its PKMN Power can be used.
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
@@ -300,10 +300,10 @@ AIEnergyTransTransferEnergyToBench:
 	add b
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff9f], a
-	ld [wAIVenusaurLv67DeckIndex], a
+	ld [wAISceptileLv67DeckIndex], a
 	call GetCardIDFromDeckIndex
 	ld a, e
-	cp VENUSAUR_LV67
+	cp SCEPTILE_LV67
 	jr z, .use_pkmn_power
 
 	ld a, b
@@ -317,7 +317,7 @@ AIEnergyTransTransferEnergyToBench:
 .use_pkmn_power
 	ld a, b
 	ldh [hTemp_ffa0], a
-	ld [wAIVenusaurLv67PlayAreaLocation], a
+	ld [wAISceptileLv67PlayAreaLocation], a
 	ld a, OPPACTION_USE_PKMN_POWER
 	bank1call AIMakeDecision
 	ld a, OPPACTION_EXECUTE_PKMN_POWER_EFFECT
@@ -327,7 +327,7 @@ AIEnergyTransTransferEnergyToBench:
 .loop_energy
 	xor a
 	ldh [hTempPlayAreaLocation_ffa1], a
-	ld a, [wAIVenusaurLv67PlayAreaLocation]
+	ld a, [wAISceptileLv67PlayAreaLocation]
 	ldh [hTemp_ffa0], a
 
 	; returns when Arena card has no Grass energy cards attached.
@@ -380,7 +380,7 @@ AIEnergyTransTransferEnergyToBench:
 	dec d
 	jr nz, .small_delay_loop
 
-	ld a, [wAIVenusaurLv67DeckIndex]
+	ld a, [wAISceptileLv67DeckIndex]
 	ldh [hTempCardIndex_ff9f], a
 	ld d, a
 	ld e, FIRST_ATTACK_OR_PKMN_POWER
@@ -486,9 +486,13 @@ HandleAIPkmnPowers:
 
 .curse
 	cp GENGAR
-	jr nz, .next_1
+	jr nz, .energy_powers
 	call z, HandleAICurse
 	jr c, .done
+	jr .next_1
+
+.energy_powers
+	call HandleAIEnergyPowers
 
 .next_1
 	pop bc
@@ -1032,193 +1036,67 @@ HandleAICowardice:
 	scf
 	ret
 
-; AI logic for Damage Swap to transfer damage from Arena card
-; to a card in Bench with more than 10 HP remaining
-; and with no energy cards attached.
-HandleAIDamageSwap:
+; AI logic for the powers that attach an extra Energy card:
+; Swampert's Water Call, Blaziken's Firestarter and Gardevoir's Psy Shadow.
+; input:
+;	a = card ID
+;	c = Play Area location (PLAY_AREA_*) of the Pokemon using the power
+HandleAIEnergyPowers:
+	ld e, PLAY_AREA_ARENA
+	cp SWAMPERT
+	jr z, .use_power ; always goes to the Arena card
+	lb de, PSYCHIC, 60 ; keep a safe amount of HP, since it takes 20 damage
+	ld b, PLAY_AREA_ARENA
+	cp GARDEVOIR
+	jr z, .loop_targets
+	cp BLAZIKEN
+	ret nz
+	lb de, FIRE, 10
+	ld b, PLAY_AREA_BENCH_1
+
+; look for a Pokemon of the same color with less than 3 Energy cards
+.loop_targets
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
 	dec a
-	ret z ; return if no Bench Pokemon
-
-	farcall AIChooseRandomlyNotToDoAction
-	ret c
-
-	ld a, ALAKAZAM
-	call CountTurnDuelistPokemonWithActivePkmnPower
-	ret nc ; return if no Alakazam
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
-	ret c ; return if there's Muk in play
-
-; only take damage off certain cards in Arena
-	ld a, DUELVARS_ARENA_CARD
+	cp b
+	ret c ; no target
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
 	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp ALAKAZAM
-	jr z, .ok
-	cp KADABRA
-	jr z, .ok
-	cp ABRA
-	jr z, .ok
-	cp MR_MIME
-	ret nz
+	cp e
+	jr c, .next_target
+	ld a, b
+	call GetPlayAreaCardColor
+	cp d
+	jr nz, .next_target
+	push bc
+	push de
+	ld e, b
+	farcall CountNumberOfEnergyCardsAttached
+	pop de
+	pop bc
+	cp 3
+	jr c, .found_target
+.next_target
+	inc b
+	jr .loop_targets
 
-.ok
-	ld e, PLAY_AREA_ARENA
-	call GetCardDamageAndMaxHP
-	or a
-	ret z ; return if no damage
-
-	call ConvertHPToDamageCounters_Bank8
-	ld [wce06], a
-	ld a, ALAKAZAM
-	ld b, PLAY_AREA_BENCH_1
-	farcall LookForCardIDInPlayArea_Bank5
-	jr c, .is_in_bench
-
-; Alakazam is Arena card
-	xor a ; PLAY_AREA_ARENA
-.is_in_bench
-	ld [wce08], a
-	call .CheckForDamageSwapTargetInBench
-	ret c ; return if not found
-
-; use Damage Swap
-	ld a, [wce08]
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	ldh [hTempCardIndex_ff9f], a
-	ld a, [wce08]
+.found_target
+	ld e, b
+.use_power
+	push de
+	ld a, c
 	ldh [hTemp_ffa0], a
+	ld a, [wce08]
+	ldh [hTempCardIndex_ff9f], a
 	ld a, OPPACTION_USE_PKMN_POWER
 	bank1call AIMakeDecision
+	pop de
+	ld a, e
+	ldh [hPlayAreaEffectTarget], a
 	ld a, OPPACTION_EXECUTE_PKMN_POWER_EFFECT
 	bank1call AIMakeDecision
-
-	ld a, [wce06]
-	ld e, a
-.loop_damage
-	ld d, 30
-.small_delay_loop
-	call DoFrame
-	dec d
-	jr nz, .small_delay_loop
-
-	push de
-	call .CheckForDamageSwapTargetInBench
-	jr c, .no_more_target
-
-	ldh [hTempRetreatCostCards], a
-	xor a ; PLAY_AREA_ARENA
-	ldh [hAIPkmnPowerEffectParam], a
-	ld a, OPPACTION_6B15
-	bank1call AIMakeDecision
-	pop de
-	dec e
-	jr nz, .loop_damage
-
-.done
-; return to main scene
-	ld d, 60
-.big_delay_loop
-	call DoFrame
-	dec d
-	jr nz, .big_delay_loop
 	ld a, OPPACTION_DUEL_MAIN_SCENE
 	bank1call AIMakeDecision
-	ret
-
-.no_more_target
-	pop de
-	jr .done
-
-; looks for a target in the bench to receive damage counters.
-; returns carry if one is found, and outputs remaining HP in a.
-.CheckForDamageSwapTargetInBench
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld b, a
-	ld c, PLAY_AREA_BENCH_1
-	lb de, $ff, $ff
-
-; look for candidates in bench to get the damage counters
-; only target specific card IDs.
-.loop_bench
-	ld a, c
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	push de
-	call GetCardIDFromDeckIndex
-	ld a, e
-	pop de
-	cp CHANSEY
-	jr z, .found_candidate
-	cp KANGASKHAN
-	jr z, .found_candidate
-	cp SNORLAX
-	jr z, .found_candidate
-	cp MR_MIME
-	jr z, .found_candidate
-
-.next_play_area
-	inc c
-	ld a, c
-	cp b
-	jr nz, .loop_bench
-
-; done
-	ld a, e
-	cp $ff
-	jr nz, .no_carry
-	ld a, d
-	cp $ff
-	jr z, .set_carry
-.no_carry
-	or a
-	ret
-
-.found_candidate
-; found a potential candidate to receive damage counters
-	ld a, DUELVARS_ARENA_CARD_HP
-	add c
-	call GetTurnDuelistVariable
-	cp 20
-	jr c, .next_play_area ; ignore cards with only 10 HP left
-
-	ld d, c ; store damage
-	push de
-	push bc
-	ld e, c
-	farcall CountNumberOfEnergyCardsAttached
-	pop bc
-	pop de
-	or a
-	jr nz, .next_play_area ; ignore cards with attached energy
-	ld e, c ; store deck index
-	jr .next_play_area
-
-.set_carry
-	scf
-	ret
-
-; handles AI logic for attaching energy cards
-; in Go Go Rain Dance deck.
-HandleAIGoGoRainDanceEnergy:
-	ld a, [wOpponentDeckID]
-	cp GO_GO_RAIN_DANCE_DECK_ID
-	ret nz ; return if not Go Go Rain Dance deck
-
-	ld a, BLASTOISE
-	call CountTurnDuelistPokemonWithActivePkmnPower
-	ret nc ; return if no Blastoise
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
-	ret c ; return if there's Muk in play
-
-; play all the energy cards that is needed.
-.loop
-	farcall AIProcessAndTryToPlayEnergy
-	jr c, .loop
 	ret

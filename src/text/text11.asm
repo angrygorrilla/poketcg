@@ -1386,47 +1386,28 @@ AerodactylDescription:
 	line "serrated saw-like fangs."
 	done
 
-AbraName:
-	text "Abra"
+RaltsName:
+	text "Ralts"
 	done
 
-PsiName:
-	text "Psi"
+RaltsDescription:
+	text "The horns on its head sense feelings."
+	line "It draws near to cheerful people and"
+	line "hides from angry ones."
 	done
 
-AbraDescription:
-	text "Using its ability to read minds, it"
-	line "will identify impending danger and"
-	line "teleport to safety."
+KirliaName:
+	text "Kirlia"
 	done
 
-KadabraName:
-	text "Kadabra"
+KirliaDescription:
+	text "It dances on sunny mornings. The"
+	line "happier its Trainer feels, the more"
+	line "its psychic power grows."
 	done
 
-KadabrasRecoverDescription:
-	text "Discard 1 <PSYCHIC> Energy card attached to"
-	line "Kadabra in order to use this attack."
-	line "Remove all damage counters from"
-	line "Kadabra."
-	done
-
-SuperPsiName:
-	text "Super Psy"
-	done
-
-KadabraDescription:
-	text "It emits special alpha waves from"
-	line "its body that induce headaches even"
-	line "to those just nearby."
-	done
-
-AlakazamName:
-	text "Alakazam"
-	done
-
-DamageSwapName:
-	text "Damage Swap"
+GardevoirName:
+	text "Gardevoir"
 	done
 
 	ds $31

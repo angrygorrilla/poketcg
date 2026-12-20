@@ -46,7 +46,7 @@ SnakeName:
 EkansDescription:
 	text "Moves silently and stealthily. Eats"
 	line "the eggs of birds, such as Pidgey"
-	line "and Spearow, whole."
+	line "and small birds, whole."
 	done
 
 ArbokName:
@@ -768,87 +768,42 @@ PinsirDescription:
 	line "victim around and toss it hard."
 	done
 
-CharmanderName:
-	text "Charmander"
+TorchicName:
+	text "Torchic"
 	done
 
-EmberName:
-	text "Ember"
+TorchicDescription:
+	text "A small fire burns inside its belly,"
+	line "so it feels very warm to hug. It can"
+	line "spit hot embers at its foes."
 	done
 
-EmberDescription:
-	text "Discard 1 <FIRE> Energy card attached to"
-	line "Charmander in order to use this"
-	line "attack."
-	done
-
-LizardName:
-	text "Lizard"
-	done
-
-CharmanderDescription:
-	text "Obviously prefers hot places. If it"
-	line "gets caught in the rain, steam is"
-	line "said to spout from the tip of its"
-	line "tail."
-	done
-
-CharmeleonName:
-	text "Charmeleon"
+CombuskenName:
+	text "Combusken"
 	done
 
 FlamethrowerName:
 	text "Flamethrower"
 	done
 
-CharmeleonsFlamethrowerDescription:
-	text "Discard 1 <FIRE> Energy card attached to"
-	line "Charmeleon in order to use this"
-	line "attack."
-	done
-
 FlameName:
 	text "Flame"
 	done
 
-CharmeleonDescription:
-	text "When it swings its burning tail, it"
-	line "raises the temperature to unbearably"
-	line "high levels."
+CombuskenDescription:
+	text "It toughens its legs by running"
+	line "through fields and hills. Its kicks"
+	line "are quick and very strong."
 	done
 
-CharizardName:
-	text "Charizard"
+BlazikenName:
+	text "Blaziken"
 	done
 
-EnergyBurnName:
-	text "Energy Burn"
-	done
-
-EnergyBurnDescription:
-	text "As often as you like during your"
-	line "turn (before your attack), you may"
-	line "turn all Energy attached to"
-	line "Charizard into <FIRE> Energy for the"
-	line "rest of the turn. This power can't"
-	line "be used if Charizard is Asleep,"
-	line "Confused, or Paralyzed."
-	done
-
-FireSpinName:
-	text "Fire Spin"
-	done
-
-FireSpinDescription:
-	text "Discard 2 Energy cards attached to"
-	line "Charizard in order to use this"
-	line "attack."
-	done
-
-CharizardDescription:
-	text "Spits fire that is hot enough to"
-	line "melt boulders. Known to"
-	line "unintentionally cause forest fires."
+BlazikenDescription:
+	text "Flames burst from its wrists when it"
+	line "faces a strong foe. It can leap over"
+	line "tall buildings."
 	done
 
 VulpixName:
@@ -1183,99 +1138,42 @@ MoltresLv37Description:
 	line "night sky will turn red."
 	done
 
-SquirtleName:
-	text "Squirtle"
+MudkipName:
+	text "Mudkip"
 	done
 
 BubbleName:
 	text "Bubble"
 	done
 
-WithdrawName:
-	text "Withdraw"
+MudkipDescription:
+	text "The fin on its head senses movement"
+	line "in water and air. It sleeps buried"
+	line "in mud at the edge of the water."
 	done
 
-SquirtlesWithdrawDescription:
-	text "Flip a coin. If heads, prevent all"
-	line "damage done to Squirtle during your"
-	line "opponent's next turn. (Any other"
-	line "effects of attacks still happen.)"
+MarshtompName:
+	text "Marshtomp"
 	done
 
-TinyTurtleName:
-	text "Tiny Turtle"
+MarshtompDescription:
+	text "Sturdy legs keep it steady on muddy"
+	line "ground. It moves faster through mud"
+	line "than it can swim."
 	done
 
-SquirtleDescription:
-	text "After birth, its back swells and"
-	line "hardens into a shell. It powerfully"
-	line "sprays foam from its mouth."
-	done
-
-WartortleName:
-	text "Wartortle"
-	done
-
-WartortlesWithdrawDescription:
-	text "Flip a coin. If heads, prevent all"
-	line "damage done to Wartortle during your"
-	line "opponent's next turn. (Any other"
-	line "effects of attacks still happen.)"
-	done
-
-TurtleName:
-	text "Turtle"
-	done
-
-WartortleDescription:
-	text "Often hides in water to stalk unwary"
-	line "prey. When swimming quickly, it"
-	line "moves its ears to maintain balance."
-	done
-
-BlastoiseName:
-	text "Blastoise"
-	done
-
-RainDanceName:
-	text "Rain Dance"
-	done
-
-RainDanceDescription:
-	text "As often as you like during your"
-	line "turn (before your attack), you may"
-	line "attach 1 <WATER> Energy card to 1 of"
-	line "your <WATER> Pokémon. (This doesn't use"
-	line "up your 1 Energy card attachment"
-	line "for the turn.)"
-	done
-
-RainDanceDescriptionCont:
-	text "This power can't be used if"
-	line "Blastoise is Asleep, Confused, or"
-	line "Paralyzed."
-	done
-
-HydroPumpName:
-	text "Hydro Pump"
-	done
-
-HydroPumpDescription:
-	text "Does 40 damage plus 10 more damage"
-	line "for each <WATER> Energy attached to"
-	line "Blastoise but not used to pay for"
-	line "this attack's Energy cost. You can't"
-	line "add more than 20 damage in this way."
+SwampertName:
+	text "Swampert"
 	done
 
 ShellfishName:
 	text "Shellfish"
 	done
 
-BlastoiseDescription:
-	text "A brutal Pokémon with pressurized"
-	line "water jets on its shell. They are"
-	line "used for high-speed tackles."
+SwampertDescription:
+	text "Strong enough to drag a huge boulder."
+	line "It piles up rocks to shield its nest"
+	line "when it senses a storm."
 	done
 
 PsyduckName:

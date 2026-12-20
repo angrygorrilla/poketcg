@@ -212,7 +212,7 @@ EnergyTransBookName:
 EnergyTransBookText:
 	text "What if you place Exeggutor in the"
 	line "arena, but you don't have any Energy"
-	line "cards? In this case, use Venusaur's"
+	line "cards? In this case, use Sceptile's"
 	line "Energy Trans to transfer Grass"
 	line "Energy and use Big Eggsplosion! If"
 	line "you attach 8 Energy cards, you can"
@@ -231,16 +231,16 @@ ToxicGasBookText:
 	done
 
 RainDanceBookName:
-	text "Rain Dance"
+	text "Water Call"
 	done
 
 RainDanceBookText:
-	text "Blastoise's Pokémon Power, Rain "
-	line "Dance, is a great boon for your"
-	line "Water Pokémon! You can attach "
-	line "as many Water Energy cards as "
-	line "you have to your Water Pokémon."
-	line "Power up your Pokémon and attack!"
+	text "Swampert's Pokémon Power, Water Call,"
+	line "is a great boon for your deck! Once"
+	line "during your turn, each Swampert can"
+	line "attach 1 Water Energy card from your"
+	line "hand to your Active Pokémon. Power"
+	line "it up quickly and attack!"
 	done
 
 SelfdestructBookName:
@@ -257,20 +257,17 @@ SelfdestructBookText:
 	done
 
 DamageSwapBookName:
-	text "Damage Swap"
+	text "Psy Shadow"
 	done
 
 DamageSwapBookText:
-	text "You can use Alakazam's Damage Swap"
-	line "to move damage counters off of a"
-	line "Pokémon that is almost knocked out,"
-	line "or you can create a combo by"
-	line "combining it with Chansey and"
-	line "Scoop Up. Keep moving damage "
-	line "counters to Chansey and use Scoop "
-	line "Up to return Chansey to your hand."
-	line "Then put Chansey back in play. You"
-	line "will have lost all damage counters!"
+	text "Gardevoir's Psy Shadow takes a"
+	line "Psychic Energy card from your deck"
+	line "and attaches it to your Pokémon,"
+	line "but puts 2 damage counters on it."
+	line "Use it on a Pokémon with lots of HP,"
+	line "then heal it with Potion or a trip"
+	line "to the Pokémon Center."
 	done
 
 HyperBeamBookName:
