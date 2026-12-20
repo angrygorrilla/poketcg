@@ -5114,7 +5114,7 @@ AIDecide_ComputerSearch_RockCrusher:
 	jr z, .no_carry
 	cp DIGLETT
 	jr z, .no_carry
-	cp GEODUDE
+	cp ARON
 	jr z, .no_carry
 	cp ONIX
 	jr z, .no_carry
@@ -5147,41 +5147,41 @@ AIDecide_ComputerSearch_RockCrusher:
 ; more than 3 cards in hand, so look for
 ; specific evolution cards.
 
-; checks if there is a Graveler card in the deck to target.
-; if so, check if there's Geodude in hand or Play Area,
-; and if there's no Graveler card in hand, proceed.
-; also removes Geodude from hand list so that it is not discarded.
+; checks if there is a Lairon card in the deck to target.
+; if so, check if there's Aron in hand or Play Area,
+; and if there's no Lairon card in hand, proceed.
+; also removes Aron from hand list so that it is not discarded.
 .graveler
-	ld e, GRAVELER
+	ld e, LAIRON
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	jr nc, .golem
 	ld [wce06], a
-	ld a, GEODUDE
+	ld a, ARON
 	call LookForCardIDInHandAndPlayArea
 	jr nc, .golem
-	ld a, GRAVELER
+	ld a, LAIRON
 	call LookForCardIDInHandList_Bank8
 	jr c, .golem
 	call CreateHandCardList
 	ld hl, wDuelTempList
-	ld e, GEODUDE
+	ld e, ARON
 	farcall RemoveCardIDInList
 	jr .find_discard_cards_2
 
-; checks if there is a Golem card in the deck to target.
-; if so, check if there's Graveler in Play Area,
-; and if there's no Golem card in hand, proceed.
+; checks if there is a Aggron card in the deck to target.
+; if so, check if there's Lairon in Play Area,
+; and if there's no Aggron card in hand, proceed.
 .golem
-	ld e, GOLEM
+	ld e, AGGRON
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	jr nc, .dugtrio
 	ld [wce06], a
-	ld a, GRAVELER
+	ld a, LAIRON
 	call LookForCardIDInPlayArea_Bank8
 	jr nc, .dugtrio
-	ld a, GOLEM
+	ld a, AGGRON
 	call LookForCardIDInHandList_Bank8
 	jr c, .dugtrio
 	call CreateHandCardList

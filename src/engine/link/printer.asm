@@ -870,10 +870,10 @@ _PrintCardList:
 	ld c, a
 	cp TYPE_ENERGY
 	jr c, .got_type ; jump if Pokemon card
-	ld c, $08
+	ld c, NUM_TYPES + 1
 	cp TYPE_TRAINER
 	jr nc, .got_type ; jump if Trainer card
-	ld c, $07
+	ld c, NUM_TYPES
 .got_type
 	ld hl, wCurPrinterCardType
 	ld a, [hl]
@@ -942,11 +942,15 @@ _PrintCardList:
 	db $f4 ; icon tile
 	tx PsychicPokemonText
 
-	; Colorless
+	; Metal
 	db $f8 ; icon tile
+	tx MetalPokemonText
+
+	; Colorless
+	db $fc ; icon tile
 	tx ColorlessPokemonText
 
-	; Energy
+	; Energy (shares the Colorless icon)
 	db $fc ; icon tile
 	tx EnergyCardText
 

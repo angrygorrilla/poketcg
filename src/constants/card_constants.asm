@@ -126,9 +126,9 @@
 	const MACHOP                      ; $7d
 	const MACHOKE                     ; $7e
 	const MACHAMP                     ; $7f
-	const GEODUDE                     ; $80
-	const GRAVELER                    ; $81
-	const GOLEM                       ; $82
+	const ARON                     ; $80
+	const LAIRON                    ; $81
+	const AGGRON                       ; $82
 	const ONIX                        ; $83
 	const CUBONE                      ; $84
 	const MAROWAK_LV26                ; $85
@@ -240,4 +240,5 @@
 	const CARE_PACKAGE                ; $ee
 	const LUCKY_COINS                 ; $ef
 	const FRESH_START                 ; $f0
+	const METAL_ENERGY                ; $f1
 DEF NUM_CARDS EQU const_value - 1

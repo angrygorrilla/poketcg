@@ -750,11 +750,6 @@ MewMysteryAttackEffectCommands:
 	dbw EFFECTCMDTYPE_AI, MysteryAttack_AIEffect
 	db  $00
 
-GeodudeStoneBarrageEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, StoneBarrage_MultiplierEffect
-	dbw EFFECTCMDTYPE_AI, StoneBarrage_AIEffect
-	db  $00
-
 OnixHardenEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OnixHardenEffect
 	db  $00
@@ -799,14 +794,6 @@ MachokeKarateChopEffectCommands:
 
 MachokeSubmissionEffectCommands:
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, SubmissionEffect
-	db  $00
-
-GolemSelfdestructEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GolemSelfdestructEffect
-	db  $00
-
-GravelerHardenEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, GravelerHardenEffect
 	db  $00
 
 RhydonRamEffectCommands:
@@ -1711,4 +1698,31 @@ CameruptFireSpinEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DiscardBasicEnergy_PlayerSelect2
 	dbw EFFECTCMDTYPE_DISCARD_ENERGY, DiscardBasicEnergy_Discard2
 	dbw EFFECTCMDTYPE_AI_SELECTION, DiscardBasicEnergy_AISelect
+	db  $00
+
+AronDoubleStabEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleStab_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, DoubleStab_AIEffect
+	db  $00
+
+LaironMagnitudeEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, LaironMagnitudeEffect
+	db  $00
+
+LaironOneTwoStrikeEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OneTwoStrike_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, OneTwoStrike_AIEffect
+	db  $00
+
+AggronRetaliateEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Retaliate_DamageEffect
+	dbw EFFECTCMDTYPE_AI, Retaliate_AIEffect
+	db  $00
+
+AggronDoubleLariatEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleLariat_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, DoubleLariat_AIEffect
+	db  $00
+
+MetalEnergyEffectCommands:
 	db  $00

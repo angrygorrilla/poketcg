@@ -34,13 +34,13 @@ AIActionTable_RockCrusher:
 .list_arena
 	db RHYHORN
 	db ONIX
-	db GEODUDE
+	db ARON
 	db DIGLETT
 	db $00
 
 .list_bench
 	db DIGLETT
-	db GEODUDE
+	db ARON
 	db RHYHORN
 	db ONIX
 	db $00
@@ -52,9 +52,9 @@ AIActionTable_RockCrusher:
 .list_energy
 	ai_energy DIGLETT,  3, +1
 	ai_energy DUGTRIO,  4, +0
-	ai_energy GEODUDE,  2, +1
-	ai_energy GRAVELER, 3, +0
-	ai_energy GOLEM,    4, +0
+	ai_energy ARON,  2, +1
+	ai_energy LAIRON, 4, +0
+	ai_energy AGGRON,    5, +0
 	ai_energy ONIX,     2, -1
 	ai_energy RHYHORN,  3, +0
 	db $00

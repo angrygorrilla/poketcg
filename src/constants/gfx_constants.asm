@@ -24,8 +24,9 @@ DEF ICON_TILE_LIGHTNING       EQU $e8
 DEF ICON_TILE_WATER           EQU $ec
 DEF ICON_TILE_FIGHTING        EQU $f0
 DEF ICON_TILE_PSYCHIC         EQU $f4
-DEF ICON_TILE_COLORLESS       EQU $f8
-DEF ICON_TILE_ENERGY          EQU $fc
+DEF ICON_TILE_METAL           EQU $f8
+DEF ICON_TILE_COLORLESS       EQU $fc
+DEF ICON_TILE_ENERGY          EQU $14 ; only loaded by DrawCardTypeIcons
 
 ; graphics table constants
 ; (see src/engine/gfx/gfx_table_pointers.asm)

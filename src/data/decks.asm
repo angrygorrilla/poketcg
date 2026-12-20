@@ -675,7 +675,8 @@ TorchicExtraDeck:
 MudkipAndFriendsDeck:
 	deck_list_start
 	card_item WATER_ENERGY,    11
-	card_item FIGHTING_ENERGY,  6
+	card_item FIGHTING_ENERGY, 4
+	card_item METAL_ENERGY, 2
 	card_item PSYCHIC_ENERGY,   8
 	card_item MUDKIP,         2
 	card_item MARSHTOMP,        1
@@ -693,7 +694,7 @@ MudkipAndFriendsDeck:
 	card_item HAUNTER_LV22,     1
 	card_item MACHOP,           1
 	card_item MACHOKE,          1
-	card_item GEODUDE,          2
+	card_item ARON,          2
 	card_item HITMONCHAN,       1
 	card_item RATTATA,          2
 	card_item RATICATE,         1
@@ -996,13 +997,14 @@ FirstStrikeDeck:
 
 RockCrusherDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY,         24
+	card_item FIGHTING_ENERGY, 13
+	card_item METAL_ENERGY, 11
 	card_item DOUBLE_COLORLESS_ENERGY,  2
 	card_item DIGLETT,                  4
 	card_item DUGTRIO,                  2
-	card_item GEODUDE,                  4
-	card_item GRAVELER,                 3
-	card_item GOLEM,                    2
+	card_item ARON,                  4
+	card_item LAIRON,                 3
+	card_item AGGRON,                    2
 	card_item ONIX,                     3
 	card_item RHYHORN,                  3
 	card_item PROFESSOR_OAK,            2
@@ -1208,14 +1210,14 @@ InvincibleRonaldDeck:
 	deck_list_start
 	card_item GRASS_ENERGY,            7
 	card_item FIRE_ENERGY,             6
-	card_item FIGHTING_ENERGY,         7
+	card_item METAL_ENERGY, 7
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item GRIMER,                  3
 	card_item MUK,                     2
 	card_item SCYTHER,                 4
 	card_item MAGMAR_LV31,             3
-	card_item GEODUDE,                 3
-	card_item GRAVELER,                2
+	card_item ARON,                 3
+	card_item LAIRON,                2
 	card_item CHANSEY,                 2
 	card_item KANGASKHAN,              2
 	card_item PROFESSOR_OAK,           2
@@ -1372,10 +1374,11 @@ BlisteringPokemonDeck:
 
 HardPokemonDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 25
-	card_item GEODUDE,          4
-	card_item GRAVELER,         3
-	card_item GOLEM,            2
+	card_item FIGHTING_ENERGY, 15
+	card_item METAL_ENERGY, 10
+	card_item ARON,          4
+	card_item LAIRON,         3
+	card_item AGGRON,            2
 	card_item ONIX,             3
 	card_item CUBONE,           3
 	card_item MAROWAK_LV26,     2
@@ -1492,15 +1495,15 @@ BoomBoomSelfdestructDeck:
 	deck_list_start
 	card_item GRASS_ENERGY,      8
 	card_item LIGHTNING_ENERGY, 14
-	card_item FIGHTING_ENERGY,   8
+	card_item METAL_ENERGY, 8
 	card_item KOFFING,           4
 	card_item WEEZING,           3
 	card_item MAGNEMITE_LV15,    4
 	card_item MAGNETON_LV28,     2
 	card_item MAGNETON_LV35,     2
-	card_item GEODUDE,           4
-	card_item GRAVELER,          3
-	card_item GOLEM,             2
+	card_item ARON,           4
+	card_item LAIRON,          3
+	card_item AGGRON,             2
 	card_item PROFESSOR_OAK,     2
 	card_item ENERGY_SEARCH,     2
 	card_item DEFENDER,          2

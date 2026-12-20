@@ -775,6 +775,10 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	jr .set_carry
 .psychic
 	ld e, PSYCHIC_ENERGY
+	ld a, [hl]
+	and $f0
+	jr z, .set_carry
+	ld e, METAL_ENERGY
 
 .set_carry
 	lb bc, TRUE, FALSE

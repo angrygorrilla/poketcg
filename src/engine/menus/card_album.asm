@@ -69,8 +69,12 @@ CreateCardSetList:
 .loop_basic_energy_cards
 	inc e
 	ld a, e
-	cp DOUBLE_COLORLESS_ENERGY
+	cp METAL_ENERGY + 1
 	jr z, .skip_energy_cards
+	cp DOUBLE_COLORLESS_ENERGY
+	jr nz, .add_basic_energy
+	ld e, METAL_ENERGY ; last one
+.add_basic_energy
 	push bc
 	push hl
 	ld bc, wFilteredCardList
@@ -389,6 +393,8 @@ PrintCardSetListEntries:
 	ld a, [hl]
 	cp DOUBLE_COLORLESS_ENERGY + 1
 	jr c, .energy_card
+	cp METAL_ENERGY
+	jr z, .metal_energy_card
 	cp SCEPTILE_LV64
 	jr z, .phantom_card
 	cp MEW_LV15
@@ -426,6 +432,8 @@ PrintCardSetListEntries:
 	pop bc
 	ret
 
+.metal_energy_card
+	ld a, DOUBLE_COLORLESS_ENERGY + 1 ; show it as E08
 .energy_card
 	call CalculateOnesAndTensDigits
 	ld hl, wDecimalDigitsSymbols

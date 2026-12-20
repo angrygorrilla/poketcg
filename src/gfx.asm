@@ -41,6 +41,15 @@ INCBIN "gfx/duel/other.2bpp"
 DuelBoxMessages::
 INCBIN "gfx/duel/box_messages.2bpp"
 
+PoisonedSymbolGraphics::
+INCBIN "gfx/duel/poisoned_symbol.2bpp"
+
+DmgSgbEnergyIconGraphics::
+INCBIN "gfx/duel/dmg_sgb_energy_icon.2bpp"
+
+CgbEnergyIconGraphics::
+INCBIN "gfx/duel/cgb_energy_icon.2bpp"
+
 SECTION "Gfx 3", ROMX
 
 WaterClubTilemap::
@@ -1935,17 +1944,17 @@ MachampCardGfx::
 	INCBIN "gfx/cards/machamp.2bpp"
 	INCBIN "gfx/cards/machamp.pal"
 
-GeodudeCardGfx::
-	INCBIN "gfx/cards/geodude.2bpp"
-	INCBIN "gfx/cards/geodude.pal"
+AronCardGfx::
+	INCBIN "gfx/cards/aron.2bpp"
+	INCBIN "gfx/cards/aron.pal"
 
-GravelerCardGfx::
-	INCBIN "gfx/cards/graveler.2bpp"
-	INCBIN "gfx/cards/graveler.pal"
+LaironCardGfx::
+	INCBIN "gfx/cards/lairon.2bpp"
+	INCBIN "gfx/cards/lairon.pal"
 
-GolemCardGfx::
-	INCBIN "gfx/cards/golem.2bpp"
-	INCBIN "gfx/cards/golem.pal"
+AggronCardGfx::
+	INCBIN "gfx/cards/aggron.2bpp"
+	INCBIN "gfx/cards/aggron.pal"
 
 OnixCardGfx::
 	INCBIN "gfx/cards/onix.2bpp"
@@ -2380,3 +2389,7 @@ LuckyCoinsCardGfx::
 FreshStartCardGfx::
 	INCBIN "gfx/cards/freshstart.2bpp"
 	INCBIN "gfx/cards/freshstart.pal"
+
+MetalEnergyCardGfx::
+	INCBIN "gfx/cards/metalenergy.2bpp"
+	INCBIN "gfx/cards/metalenergy.pal"

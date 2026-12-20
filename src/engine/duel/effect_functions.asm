@@ -1309,7 +1309,7 @@ HandleColorChangeScreen:
 ; draw and apply palette to color icons
 	ld hl, ColorTileAndBGP
 	lb de, 2, 0
-	ld c, NUM_COLORED_TYPES
+	ld c, NUM_COLORED_TYPES - 1 ; no room for Metal
 .loop_colors
 	ld a, [hli]
 	push de
@@ -1402,6 +1402,7 @@ ColorToTextSymbol:
 	tx WaterSymbolText
 	tx FightingSymbolText
 	tx PsychicSymbolText
+	tx MetalSymbolText
 
 DrawSymbolOnPlayAreaCursor:
 	ld c, a
@@ -5410,37 +5411,6 @@ MysteryAttack_RecoverEffect:
 	call ApplyAndAnimateHPRecovery
 	ret
 
-StoneBarrage_AIEffect:
-	ld a, 10
-	lb de, 0, 100
-	jp SetExpectedAIDamage
-
-StoneBarrage_MultiplierEffect:
-	xor a
-	ldh [hTemp_ffa0], a
-.loop_coin_toss
-	ldtx de, FlipUntilFailAppears10DamageForEachHeadsText
-	xor a
-	call TossCoinATimes_BankB
-	jr nc, .tails
-	ld hl, hTemp_ffa0
-	inc [hl] ; increase heads count
-	jr .loop_coin_toss
-
-.tails
-; store resulting damage
-	ldh a, [hTemp_ffa0]
-	ld l, a
-	ld h, 10
-	call HtimesL
-	ld de, wDamage
-	ld a, l
-	ld [de], a
-	inc de
-	ld a, h
-	ld [de], a
-	ret
-
 OnixHardenEffect:
 	ld a, SUBSTATUS1_PREVENT_LESS_THAN_40
 	call ApplySubstatus1ToAttackingCard
@@ -5643,26 +5613,6 @@ KarateChop_DamageSubtractionEffect:
 SubmissionEffect:
 	ld a, 20
 	call DealRecoilDamageToSelf
-	ret
-
-GolemSelfdestructEffect:
-	ld a, 100
-	call DealRecoilDamageToSelf
-	ld a, TRUE
-	ld [wIsDamageToSelf], a
-	ld a, 20
-	call DealDamageToAllBenchedPokemon
-	call SwapTurn
-	xor a ; FALSE
-	ld [wIsDamageToSelf], a
-	ld a, 20
-	call DealDamageToAllBenchedPokemon
-	call SwapTurn
-	ret
-
-GravelerHardenEffect:
-	ld a, SUBSTATUS1_PREVENT_LESS_THAN_40
-	call ApplySubstatus1ToAttackingCard
 	ret
 
 Ram_SelectSwitchEffect:
@@ -7650,7 +7600,7 @@ AISelectConversionColor:
 	jr nz, .loop_energy
 
 ; otherwise, just select a random energy.
-	ld a, NUM_COLORED_TYPES
+	ld a, NUM_COLORED_TYPES - 1 ; excludes Metal, like the Player's menu
 	call Random
 	ldh [hTemp_ffa0], a
 	ret
@@ -11231,3 +11181,86 @@ EnergyDraw_DiscardDrawEffect:
 	set USED_PKMN_POWER_THIS_TURN_F, [hl]
 	ld a, 3
 	jp DrawNCardsEffect
+
+; ---- Metal Pokemon ----
+
+DoubleStab_AIEffect:
+	ld a, 20
+	lb de, 0, 40
+	jp SetExpectedAIDamage
+
+DoubleStab_MultiplierEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 2
+	call TossCoinATimes_BankB
+	add a
+	call ATimes10
+	jp SetDefiniteDamage
+
+LaironMagnitudeEffect:
+	ld a, TRUE
+	ld [wIsDamageToSelf], a
+	ld a, 10
+	call DealDamageToAllBenchedPokemon
+	call SwapTurn
+	xor a ; FALSE
+	ld [wIsDamageToSelf], a
+	ld a, 10
+	call DealDamageToAllBenchedPokemon
+	jp SwapTurn
+
+OneTwoStrike_AIEffect:
+	ld a, 50
+	lb de, 30, 70
+	jp SetExpectedAIDamage
+
+OneTwoStrike_DamageBoostEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsPlusDamageText
+	ld a, 2
+	call TossCoinATimes_BankB
+	add a
+	call ATimes10
+	jp AddToDamage
+
+Retaliate_AIEffect:
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	ld e, a
+	ld d, 0
+	srl a
+	jp SetExpectedAIDamage
+
+Retaliate_DamageEffect:
+	ldtx de, SuccessCheckIfHeadsAttackIsSuccessfulText
+	call TossCoin_BankB
+	jr c, .heads
+	xor a
+	call SetDefiniteDamage
+	jp SetWasUnsuccessful
+.heads
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	jp SetDefiniteDamage
+
+DoubleLariat_AIEffect:
+	ld a, 70
+	lb de, 0, 140
+	jp SetExpectedAIDamage
+
+DoubleLariat_MultiplierEffect:
+	ld hl, 70
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 2
+	call TossCoinATimes_BankB
+	ld c, a
+	add a
+	add a
+	add a
+	sub c ; a = heads * 7
+	call ATimes10
+	jp SetDefiniteDamage

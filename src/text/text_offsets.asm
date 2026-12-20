@@ -2611,21 +2611,21 @@ TextOffsets::
 	textpointer StrikesBackDescriptionCont                         ; 0x0a2f
 	textpointer SeismicTossName                                    ; 0x0a30
 	textpointer MachampDescription                                 ; 0x0a31
-	textpointer GeodudeName                                        ; 0x0a32
-	textpointer StoneBarrageName                                   ; 0x0a33
-	textpointer StoneBarrageDescription                            ; 0x0a34
-	textpointer RockName                                           ; 0x0a35
-	textpointer GeodudeDescription                                 ; 0x0a36
-	textpointer GravelerName                                       ; 0x0a37
+	textpointer AronName                                        ; 0x0a32
+	textpointer RolloutName                                        ; 0x0a33
+	textpointer DoubleStabName                                     ; 0x0a34
+	textpointer DoubleStabDescription                              ; 0x0a35
+	textpointer AronDescription                                 ; 0x0a36
+	textpointer LaironName                                       ; 0x0a37
 	textpointer HardenName                                         ; 0x0a38
-	textpointer GravelersHardenDescription                         ; 0x0a39
+	textpointer IronArmorName                                    ; 0x0a39
 	textpointer RockThrowName                                      ; 0x0a3a
-	textpointer GravelerDescription                                ; 0x0a3b
-	textpointer GolemName                                          ; 0x0a3c
-	textpointer AvalancheName                                      ; 0x0a3d
-	textpointer GolemsSelfdestructDescription                      ; 0x0a3e
-	textpointer MegatonName                                        ; 0x0a3f
-	textpointer GolemDescription                                   ; 0x0a40
+	textpointer LaironDescription                                ; 0x0a3b
+	textpointer AggronName                                          ; 0x0a3c
+	textpointer MagnitudeName                                      ; 0x0a3d
+	textpointer LaironsMagnitudeDescription                         ; 0x0a3e
+	textpointer OneTwoStrikeName                                   ; 0x0a3f
+	textpointer AggronDescription                                   ; 0x0a40
 	textpointer OnixName                                           ; 0x0a41
 	textpointer OnixsHardenDescription                             ; 0x0a42
 	textpointer RockSnakeName                                      ; 0x0a43
@@ -3064,3 +3064,12 @@ TextOffsets::
 	textpointer HardCocoonCheckText                                ; 0x0bf2
 	textpointer FlipUntilTailsText                                 ; 0x0bf3
 	textpointer NoEnergyCardsInHandText                            ; 0x0bf4
+	textpointer OneTwoStrikeDescription                            ; 0x0bf5
+	textpointer RetaliateName                                      ; 0x0bf6
+	textpointer RetaliateDescription                               ; 0x0bf7
+	textpointer DoubleLariatName                                   ; 0x0bf8
+	textpointer DoubleLariatDescription                            ; 0x0bf9
+	textpointer MetalEnergyName                                    ; 0x0bfa
+	textpointer MetalEnergyDescription                             ; 0x0bfb
+	textpointer MetalPokemonText                                   ; 0x0bfc
+	textpointer MetalSymbolText                                    ; 0x0bfd

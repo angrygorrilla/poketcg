@@ -3,7 +3,8 @@
 
 AllFightingPokemonCardList:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 26
+	card_item FIGHTING_ENERGY, 21
+	card_item METAL_ENERGY, 5
 	card_item PHANPY,        2
 	card_item DONPHAN,        1
 	card_item DIGLETT,          2
@@ -13,9 +14,9 @@ AllFightingPokemonCardList:
 	card_item MACHOP,           3
 	card_item MACHOKE,          2
 	card_item MACHAMP,          1
-	card_item GEODUDE,          2
-	card_item GRAVELER,         1
-	card_item GOLEM,            1
+	card_item ARON,          2
+	card_item LAIRON,         1
+	card_item AGGRON,            1
 	card_item ONIX,             1
 	card_item CUBONE,           2
 	card_item MAROWAK_LV26,     1
@@ -155,12 +156,13 @@ GreatQuakeCardList:
 
 BoneAttackCardList:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 24
+	card_item FIGHTING_ENERGY, 19
+	card_item METAL_ENERGY, 5
 	card_item PHANPY,        3
 	card_item DONPHAN,        2
-	card_item GEODUDE,          3
-	card_item GRAVELER,         2
-	card_item GOLEM,            1
+	card_item ARON,          3
+	card_item LAIRON,         2
+	card_item AGGRON,            1
 	card_item ONIX,             4
 	card_item CUBONE,           4
 	card_item MAROWAK_LV26,     1
@@ -199,13 +201,14 @@ ExcavationCardList:
 
 RockCrusherCardList:
 	deck_list_start
-	card_item FIGHTING_ENERGY,         24
+	card_item FIGHTING_ENERGY, 13
+	card_item METAL_ENERGY, 11
 	card_item DOUBLE_COLORLESS_ENERGY,  2
 	card_item DIGLETT,                  4
 	card_item DUGTRIO,                  2
-	card_item GEODUDE,                  4
-	card_item GRAVELER,                 3
-	card_item GOLEM,                    2
+	card_item ARON,                  4
+	card_item LAIRON,                 3
+	card_item AGGRON,                    2
 	card_item ONIX,                     3
 	card_item RHYHORN,                  3
 	card_item PROFESSOR_OAK,            2

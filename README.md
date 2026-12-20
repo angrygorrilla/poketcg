@@ -37,7 +37,8 @@ The Trainers have new art. The Pokémon reuse art already in the game.
 
 ## Hoenn cards (this branch)
 
-The start of a third-generation version. So far, 37 cards are replaced with cards from EX Ruby & Sapphire:
+The start of a third-generation version. So far, 40 cards are replaced with cards from EX Ruby & Sapphire,
+and there is a new Metal type with its own Energy card:
 
 | Replaced | With |
 |---|---|
@@ -56,6 +57,13 @@ The start of a third-generation version. So far, 37 cards are replaced with card
 | Sandshrew, Sandslash | Phanpy, Donphan |
 | Ponyta, Rapidash | Numel, Camerupt |
 | Horsea, Seadra | Wailmer, Wailord |
+| Geodude, Graveler, Golem | Aron, Lairon, Aggron (Metal) |
+| (new card) | Metal Energy |
+
+**Metal type:** it has its own icon, deck builder tab and printer label. Metal Energy comes from booster
+packs: always in Evolution packs of the Fighting kind, and sometimes wherever packs give random Energy.
+The Mudkip & Friends starter deck includes 2. Opponents whose decks have the Aron line now run Metal
+Energy in place of some or all of their Fighting Energy, and attach and use it.
 
 Starter decks, opponents' decks, mail and books are updated to match, and computer opponents
 can use Water Call, Firestarter, Psy Shadow and Energy Draw.
@@ -65,6 +73,10 @@ can use Water Call, Firestarter, Psy Shadow and Energy Draw.
 
 Differences from the printed cards:
 
+- Metal Energy is a basic Energy with no extra effect. In the printed set it was a Special Energy that
+  also reduced damage to Metal Pokémon.
+- Aggron has no Mega Punch, because a card can only have two attacks or powers.
+- Effects that let a player pick a type (Conversion and Shift) only offer the original six.
 - Darkness Pokémon are Colorless, because the game has no Darkness type.
 - There is no Burned condition, so Sceptile's Lizard Poison tops out at Asleep and Poisoned.
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.

@@ -1,6 +1,6 @@
 # Adding a card
 
-Card IDs are one byte, and this hack uses `$01`–`$f0`. That leaves 14 free (`$f1`–`$fe`).
+Card IDs are one byte, and this hack uses `$01`–`$f1`. That leaves 13 free (`$f2`–`$fe`).
 
 1. **ID:** add a `const` before `NUM_CARDS` in `src/constants/card_constants.asm`.
 2. **Data:** in `src/data/cards.asm`, add a `dw` before the final `NULL` in `CardPointers`

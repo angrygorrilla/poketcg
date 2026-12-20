@@ -797,3 +797,77 @@ NoEnergyCardsInHandText:
 	text "There are no Energy cards"
 	line "in your hand."
 	done
+
+RolloutName:
+	text "Rollout"
+	done
+
+DoubleStabName:
+	text "Double Stab"
+	done
+
+DoubleStabDescription:
+	text "Flip 2 coins. This attack does 20"
+	line "damage times the number of heads."
+	done
+
+IronArmorName:
+	text "Iron Armor"
+	done
+
+MagnitudeName:
+	text "Magnitude"
+	done
+
+LaironsMagnitudeDescription:
+	text "Does 10 damage to each Pokémon on"
+	line "each player's Bench. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+OneTwoStrikeName:
+	text "One-Two Strike"
+	done
+
+OneTwoStrikeDescription:
+	text "Flip 2 coins. This attack does 30"
+	line "damage plus 20 more damage for each"
+	line "heads."
+	done
+
+RetaliateName:
+	text "Retaliate"
+	done
+
+RetaliateDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 10 damage times the number of"
+	line "damage counters on Aggron. If tails,"
+	line "this attack does nothing."
+	done
+
+DoubleLariatName:
+	text "Double Lariat"
+	done
+
+DoubleLariatDescription:
+	text "Flip 2 coins. This attack does 70"
+	line "damage times the number of heads."
+	done
+
+MetalEnergyName:
+	text "Metal Energy"
+	done
+
+MetalEnergyDescription:
+	text "Provides 1 <METAL> Energy."
+	done
+
+MetalPokemonText:
+	text "Metal Pokémon"
+	done
+
+MetalSymbolText:
+	textfw "<METAL>"
+	done

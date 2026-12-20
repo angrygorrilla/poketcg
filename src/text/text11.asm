@@ -943,81 +943,42 @@ MachampDescription:
 	line "victim clear over the horizon."
 	done
 
-GeodudeName:
-	text "Geodude"
+AronName:
+	text "Aron"
 	done
 
-StoneBarrageName:
-	text "Stone Barrage"
+AronDescription:
+	text "It eats iron ore to build its steel"
+	line "body. It will even chew on bridges"
+	line "and rails when hungry."
 	done
 
-StoneBarrageDescription:
-	text "Flip a coin until you get tails."
-	line "This attack does 10 damage times"
-	line "the number of heads."
-	done
-
-RockName:
-	text "Rock"
-	done
-
-GeodudeDescription:
-	text "Found in fields and mountains."
-	line "Mistaking them for boulders, people"
-	line "often step or trip on them."
-	done
-
-GravelerName:
-	text "Graveler"
+LaironName:
+	text "Lairon"
 	done
 
 HardenName:
 	text "Harden"
 	done
 
-GravelersHardenDescription:
-	text "During your opponent's next turn,"
-	line "whenever 30 or less damage is done"
-	line "to Graveler (after applying"
-	line "Weakness and Resistance), prevent"
-	line "that damage. (Any other effects of"
-	line "attacks still happen.)"
-	done
-
 RockThrowName:
 	text "Rock Throw"
 	done
 
-GravelerDescription:
-	text "Rolls down slopes to move. It rolls"
-	line "over any obstacle without slowing"
-	line "or changing its direction."
+LaironDescription:
+	text "It crashes into others of its kind"
+	line "to test its steel body. It drinks"
+	line "spring water rich in iron."
 	done
 
-GolemName:
-	text "Golem"
+AggronName:
+	text "Aggron"
 	done
 
-AvalancheName:
-	text "Avalanche"
-	done
-
-GolemsSelfdestructDescription:
-	text "Does 20 damage to each Pokémon on"
-	line "each player's Bench. (Don't apply"
-	line "Weakness and Resistance for Benched"
-	line "Pokémon.) Golem does 100 damage to"
-	line "itself."
-	done
-
-MegatonName:
-	text "Megaton"
-	done
-
-GolemDescription:
-	text "Its boulder-like body is extremely"
-	line "hard. It can easily withstand"
-	line "dynamite blasts without damage."
+AggronDescription:
+	text "It claims a whole mountain as its"
+	line "own. After a landslide it hauls in"
+	line "soil and plants trees to repair it."
 	done
 
 OnixName:

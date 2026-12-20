@@ -222,9 +222,9 @@ SetupDuel:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	call LoadSymbolsFont
+	call LoadDuelSymbolsFont
 	call SetDefaultConsolePalettes
-	lb de, $38, $9f
+	lb de, $39, $9f
 	call SetupText
 	call EnableLCD
 	ret
@@ -1298,8 +1298,11 @@ CheckIfEnoughEnergiesForGivenAttack:
 	inc de
 	dec c
 	jr nz, .next_energy_type_pair
-	ld a, [de] ; colorless energy
+	ld a, [de] ; metal energy
 	swap a
+	call CheckIfEnoughEnergiesOfType
+	jr c, .not_usable_or_not_enough_energies
+	ld a, [de] ; colorless energy
 	and $f
 	ld b, a
 	ld a, [wAttachedEnergiesAccum]
@@ -1557,7 +1560,7 @@ DeckAndHandIconsCGBPalData:
 ; draw the portraits of the two duelists and print their names.
 ; also draw an horizontal line separating the two sides.
 DrawDuelistPortraitsAndNames:
-	call LoadSymbolsFont
+	call LoadDuelSymbolsFont
 	; player's name
 	ld de, wDefaultText
 	push de
@@ -2326,7 +2329,7 @@ DrawDuelMainScene::
 	ret z
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	call LoadSymbolsFont
+	call LoadDuelSymbolsFont
 	ld a, DUEL_MAIN_SCENE
 	ld [wDuelDisplayedScreen], a
 	ld a, DUELVARS_ARENA_CARD
@@ -3149,7 +3152,7 @@ InitAndDrawCardListScreenLayout:
 DrawCardListScreenLayout:
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	call LoadSymbolsFont
+	call LoadDuelSymbolsFont
 	call LoadDuelCardSymbolTiles
 	; draw the surrounding box
 	lb de, 0, 0
@@ -4698,7 +4701,7 @@ _DisplayCardDetailScreen:
 DrawLargePictureOfCard:
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	call LoadSymbolsFont
+	call LoadDuelSymbolsFont
 	call SetDefaultConsolePalettes
 	ld a, LARGE_CARD_PICTURE
 	ld [wDuelDisplayedScreen], a
@@ -5553,7 +5556,7 @@ PrintPlayAreaCardAttachedEnergies:
 	jr nz, .empty_loop
 	pop hl
 	ld de, wAttachedEnergies
-	lb bc, SYM_FIRE, NUM_TYPES - 1
+	lb bc, SYM_FIRE, NUM_TYPES
 .next_color
 	ld a, [de] ; energy count of current color
 	inc de
@@ -6435,7 +6438,7 @@ DoLinkOpponentTurn:
 	ld a, [wDuelDisplayedScreen]
 	cp CHECK_PLAY_AREA
 	jr nz, .asm_6932
-	lb de, $38, $9f
+	lb de, $39, $9f
 	call SetupText
 .asm_6932
 	call ResetDoFrameFunction_Bank1
@@ -8133,8 +8136,8 @@ Func_7364:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	call LoadSymbolsFont
-	lb de, $38, $9f
+	call LoadDuelSymbolsFont
+	lb de, $39, $9f
 	call SetupText
 	call DrawWideTextBox
 	call EnableLCD
@@ -8503,3 +8506,13 @@ ApplyHardCocoon::
 	ret z
 	ld de, 0
 	ret
+
+; the Poisoned symbol doesn't fit in the symbols font since the Metal symbol
+; was added, so it's loaded to the tile right after it.
+; text in duels has to start from tile $39 because of this.
+LoadDuelSymbolsFont:
+	call LoadSymbolsFont
+	ld hl, PoisonedSymbolGraphics
+	ld de, v0Tiles2 + SYM_POISONED tiles
+	ld b, 1
+	jp CopyFontsOrDuelGraphicsTiles

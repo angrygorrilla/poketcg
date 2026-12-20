@@ -131,9 +131,9 @@ CardPointers::
 	dw MachopCard
 	dw MachokeCard
 	dw MachampCard
-	dw GeodudeCard
-	dw GravelerCard
-	dw GolemCard
+	dw AronCard
+	dw LaironCard
+	dw AggronCard
 	dw OnixCard
 	dw CuboneCard
 	dw MarowakLv26Card
@@ -244,6 +244,7 @@ CardPointers::
 	dw CarePackageCard
 	dw LuckyCoinsCard
 	dw FreshStartCard
+	dw MetalEnergyCard
 	dw NULL
 	assert_table_length NUM_CARDS + 2
 
@@ -6367,157 +6368,157 @@ MachampCard:
 	tx MachampDescription ; description
 	db 0 ; AI info
 
-GeodudeCard:
-	db TYPE_PKMN_FIGHTING ; type
-	gfx GeodudeCardGfx ; gfx
-	tx GeodudeName ; name
+AronCard:
+	db TYPE_PKMN_METAL ; type
+	gfx AronCardGfx ; gfx
+	tx AronName ; name
 	db CIRCLE ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db GEODUDE
+	db ARON
 	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy FIGHTING, 1, COLORLESS, 1 ; energies
-	tx StoneBarrageName ; name
-	tx StoneBarrageDescription ; description
-	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_X ; category
-	dw GeodudeStoneBarrageEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_STONE_BARRAGE ; animation
-
-	; attack 2
-	energy 0 ; energies
-	dw NONE ; name
+	energy METAL, 1 ; energies
+	tx RolloutName ; name
 	dw NONE ; description
 	dw NONE ; description (cont)
-	db 0 ; damage
+	db 10 ; damage
 	db DAMAGE_NORMAL ; category
 	dw NONE ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_NONE ; animation
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx DoubleStabName ; name
+	tx DoubleStabDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_X ; category
+	dw AronDoubleStabEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
 
 	db 1 ; retreat cost
-	db WR_GRASS ; weakness
-	db NONE ; resistance
-	tx RockName ; category
-	db 74 ; Pokedex number
+	db WR_FIRE ; weakness
+	db WR_GRASS ; resistance
+	tx IronArmorName ; category
+	db 70 ; Pokedex number (Hoenn)
 	db 0
 	db 16 ; level
 	db 1, 4 ; length
-	dw 44 * 10 ; weight
-	tx GeodudeDescription ; description
+	dw 132 * 10 ; weight
+	tx AronDescription ; description
 	db AI_INFO_UNK_03 | HAS_EVOLUTION ; AI info
 
-GravelerCard:
-	db TYPE_PKMN_FIGHTING ; type
-	gfx GravelerCardGfx ; gfx
-	tx GravelerName ; name
+LaironCard:
+	db TYPE_PKMN_METAL ; type
+	gfx LaironCardGfx ; gfx
+	tx LaironName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db GRAVELER
-	db 60 ; hp
+	db LAIRON
+	db 80 ; hp
 	db STAGE1 ; stage
-	tx GeodudeName ; pre-evo name
+	tx AronName ; pre-evo name
 
 	; attack 1
-	energy FIGHTING, 2 ; energies
-	tx HardenName ; name
-	tx GravelersHardenDescription ; description
+	energy METAL, 1 ; energies
+	tx MagnitudeName ; name
+	tx LaironsMagnitudeDescription ; description
 	dw NONE ; description (cont)
-	db 0 ; damage
-	db RESIDUAL ; category
-	dw GravelerHardenEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaironMagnitudeEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_PROTECT ; animation
+	db 1
+	db ATK_ANIM_SELFDESTRUCT ; animation
 
 	; attack 2
-	energy FIGHTING, 2, COLORLESS, 1 ; energies
-	tx RockThrowName ; name
-	dw NONE ; description
+	energy COLORLESS, 4 ; energies
+	tx OneTwoStrikeName ; name
+	tx OneTwoStrikeDescription ; description
 	dw NONE ; description (cont)
-	db 40 ; damage
-	db DAMAGE_NORMAL ; category
-	dw NONE ; effect commands
+	db 30 ; damage
+	db DAMAGE_PLUS ; category
+	dw LaironOneTwoStrikeEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_ROCK_THROW ; animation
+	db ATK_ANIM_BIG_HIT ; animation
 
 	db 2 ; retreat cost
-	db WR_GRASS ; weakness
-	db NONE ; resistance
-	tx RockName ; category
-	db 75 ; Pokedex number
+	db WR_FIRE ; weakness
+	db WR_GRASS ; resistance
+	tx IronArmorName ; category
+	db 71 ; Pokedex number (Hoenn)
 	db 0
 	db 29 ; level
-	db 3, 3 ; length
-	dw 232 * 10 ; weight
-	tx GravelerDescription ; description
+	db 2, 11 ; length
+	dw 265 * 10 ; weight
+	tx LaironDescription ; description
 	db HAS_EVOLUTION ; AI info
 
-GolemCard:
-	db TYPE_PKMN_FIGHTING ; type
-	gfx GolemCardGfx ; gfx
-	tx GolemName ; name
+AggronCard:
+	db TYPE_PKMN_METAL ; type
+	gfx AggronCardGfx ; gfx
+	tx AggronName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | FOSSIL ; sets
-	db GOLEM
-	db 80 ; hp
+	db AGGRON
+	db 110 ; hp
 	db STAGE2 ; stage
-	tx GravelerName ; pre-evo name
+	tx LaironName ; pre-evo name
 
 	; attack 1
-	energy FIGHTING, 3, COLORLESS, 1 ; energies
-	tx AvalancheName ; name
-	dw NONE ; description
+	energy COLORLESS, 1 ; energies
+	tx RetaliateName ; name
+	tx RetaliateDescription ; description
 	dw NONE ; description (cont)
-	db 60 ; damage
-	db DAMAGE_NORMAL ; category
-	dw NONE ; effect commands
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw AggronRetaliateEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_ROCK_THROW ; animation
+	db ATK_ANIM_HIT ; animation
 
 	; attack 2
-	energy FIGHTING, 4 ; energies
-	tx SelfdestructName ; name
-	tx GolemsSelfdestructDescription ; description
+	energy METAL, 2, COLORLESS, 3 ; energies
+	tx DoubleLariatName ; name
+	tx DoubleLariatDescription ; description
 	dw NONE ; description (cont)
-	db 100 ; damage
-	db DAMAGE_NORMAL ; category
-	dw GolemSelfdestructEffectCommands ; effect commands
-	db HIGH_RECOIL ; flags 1
+	db 70 ; damage
+	db DAMAGE_X ; category
+	dw AggronDoubleLariatEffectCommands ; effect commands
+	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 100 ; amount of recoil damage (used to determine the HIGH_RECOIL attack score penalty)
-	db ATK_ANIM_BIG_SELFDESTRUCTION ; animation
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
 
 	db 4 ; retreat cost
-	db WR_GRASS ; weakness
-	db NONE ; resistance
-	tx MegatonName ; category
-	db 76 ; Pokedex number
+	db WR_FIRE ; weakness
+	db WR_GRASS ; resistance
+	tx IronArmorName ; category
+	db 72 ; Pokedex number (Hoenn)
 	db 0
 	db 36 ; level
-	db 4, 7 ; length
-	dw 662 * 10 ; weight
-	tx GolemDescription ; description
+	db 6, 11 ; length
+	dw 794 * 10 ; weight
+	tx AggronDescription ; description
 	db 0 ; AI info
 
 OnixCard:
@@ -10695,4 +10696,15 @@ FreshStartCard:
 	db FRESH_START
 	dw FreshStartEffectCommands ; effect commands
 	tx FreshStartDescription ; description
+	dw NONE ; description (cont)
+
+MetalEnergyCard:
+	db TYPE_ENERGY_METAL ; type
+	gfx MetalEnergyCardGfx ; gfx
+	tx MetalEnergyName ; name
+	db CIRCLE ; rarity
+	db ENERGY | NONE ; sets
+	db METAL_ENERGY
+	dw MetalEnergyEffectCommands ; effect commands
+	tx MetalEnergyDescription ; description
 	dw NONE ; description (cont)

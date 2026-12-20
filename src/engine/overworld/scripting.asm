@@ -1189,7 +1189,7 @@ ScriptCommand_PickNextMan1RequestedCard:
 	jp IncreaseScriptPointerBy1
 
 Man1RequestedCardsList:
-	db GRAVELER
+	db LAIRON
 	db OMASTAR
 	db BRELOOM
 	db CAMERUPT

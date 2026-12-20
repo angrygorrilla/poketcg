@@ -436,10 +436,13 @@ CheckEnergyNeededForAttack:
 ; if attacks are added to the game with energy requirements of
 ; two different basic energy types, then this routine only accounts
 ; for the type with the highest index
+	; metal shares its byte with colorless
+	ld a, [de]
+	swap a
+	call CheckIfEnoughParticularAttachedEnergy
 
 	; colorless
 	ld a, [de]
-	swap a
 	and %00001111
 	ld b, a ; colorless energy still needed
 	ld a, [wTempLoadedAttackEnergyCost]
@@ -528,6 +531,7 @@ ConvertColorToEnergyCardID:
 	db WATER_ENERGY
 	db FIGHTING_ENERGY
 	db PSYCHIC_ENERGY
+	db METAL_ENERGY
 	db DOUBLE_COLORLESS_ENERGY
 
 ; returns carry if loaded attack effect has
@@ -897,8 +901,11 @@ CheckEnergyNeededForAttackAfterDiscard:
 	dec c
 	jr nz, .loop
 
+	; metal shares its byte with colorless
 	ld a, [de]
 	swap a
+	call CheckIfEnoughParticularAttachedEnergy
+	ld a, [de]
 	and $0f
 	ld b, a ; colorless energy still needed
 	ld a, [wTempLoadedAttackEnergyCost]
@@ -1615,8 +1622,13 @@ CheckEnergyFlagsNeededInList:
 	jr .check_energy
 .psychic
 	cp PSYCHIC_ENERGY
-	jr nz, .colorless
+	jr nz, .metal
 	ld a, PSYCHIC_F
+	jr .check_energy
+.metal
+	cp METAL_ENERGY
+	jr nz, .colorless
+	ld a, METAL_F
 	jr .check_energy
 .colorless
 	cp DOUBLE_COLORLESS_ENERGY
@@ -1706,14 +1718,21 @@ GetAttacksEnergyCostBits:
 .psychic
 	ld a, b
 	and $0f
-	jr z, .colorless
+	jr z, .metal
 	ld a, PSYCHIC_F
 	or c
 	ld c, a
-.colorless
+.metal
 	ld a, [hli]
 	ld b, a
 	and $f0
+	jr z, .colorless
+	ld a, METAL_F
+	or c
+	ld c, a
+.colorless
+	ld a, b
+	and $0f
 	jr z, .done
 	ld a, %11111111
 	or c ; unnecessary
@@ -2195,9 +2214,12 @@ CheckIfNoSurplusEnergyForAttack:
 	dec c
 	jr nz, .loop
 
-	; colorless
+	; metal shares its byte with colorless
 	ld a, [de]
 	swap a
+	call CalculateParticularAttachedEnergyNeeded
+	; colorless
+	ld a, [de]
 	and %00001111
 	ld b, a
 	ld hl, wTempLoadedAttackEnergyCost
