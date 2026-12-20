@@ -4302,14 +4302,14 @@ AIDecide_Recycle:
 .chansey
 	; 2: Chansey
 	cp CHANSEY
-	jr nz, .tauros
+	jr nz, .zangoose
 	ld a, b
 	ld [wce08 + 1], a
 	jr .loop_1
 
-.tauros
+.zangoose
 	; 3: Taurus
-	cp TAUROS
+	cp ZANGOOSE
 	jr nz, .jigglypuff
 	ld a, b
 	ld [wce08 + 2], a
@@ -4655,7 +4655,7 @@ AIDecide_Revive:
 	jr z, .set_carry
 	cp HITMONLEE
 	jr z, .set_carry
-	cp TAUROS
+	cp ZANGOOSE
 	jr nz, .loop_discard_pile ; bug, these two lines should be swapped
 	cp KANGASKHAN
 	jr z, .set_carry ; bug, these two lines should be swapped
@@ -4852,7 +4852,7 @@ AIDecide_Pokeball:
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	ret c
-	ld e, TAUROS
+	ld e, ZANGOOSE
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	ret c
@@ -4936,14 +4936,14 @@ AIDecide_Pokeball:
 	ld a, PIKACHU_LV12
 	call LookForCardIDInHandList_Bank8
 	jr c, .fighting
-	ld a, MAGNEMITE_LV13
+	ld a, ELECTRIKE_LV13
 	call LookForCardIDInHandList_Bank8
 	jr c, .fighting
 	ld e, PIKACHU_LV12
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	ret c
-	ld e, MAGNEMITE_LV13
+	ld e, ELECTRIKE_LV13
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	ret c
@@ -5326,9 +5326,9 @@ AIDecide_ComputerSearch_FireCharge:
 	ld a, CHANSEY
 	call LookForCardIDInHandList_Bank8
 	jr nc, .chansey
-	ld a, TAUROS
+	ld a, ZANGOOSE
 	call LookForCardIDInHandList_Bank8
-	jr nc, .tauros
+	jr nc, .zangoose
 	ld a, JIGGLYPUFF_LV12
 	call LookForCardIDInHandList_Bank8
 	jr nc, .jigglypuff
@@ -5348,8 +5348,8 @@ AIDecide_ComputerSearch_FireCharge:
 	jp nc, .no_carry
 	ld [wce06], a
 	jr .find_discard_cards
-.tauros
-	ld e, TAUROS
+.zangoose
+	ld e, ZANGOOSE
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	jp nc, .no_carry
@@ -5407,12 +5407,12 @@ AIDecide_ComputerSearch_Anger:
 	ld b, ARCANINE_LV34
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_discard_cards
-	ld b, DODUO
-	ld a, DODRIO
+	ld b, TAILLOW
+	ld a, SWELLOW
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_discard_cards
-	ld a, DODUO
-	ld b, DODRIO
+	ld a, TAILLOW
+	ld b, SWELLOW
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_discard_cards
 	; fallthrough
@@ -5508,31 +5508,31 @@ AIDecide_PokemonTrader_LegendaryArticuno:
 	call LookForCardIDInHandAndPlayArea
 	jr c, .no_carry
 
-; if doesn't have Seel in Hand or Play Area,
+; if doesn't have Wingull in Hand or Play Area,
 ; look for it in the deck.
-; otherwise, look for Dewgong instead.
-	ld a, SEEL
+; otherwise, look for Pelipper instead.
+	ld a, WINGULL
 	call LookForCardIDInHandAndPlayArea
-	jr c, .dewgong
+	jr c, .pelipper
 
-	ld e, SEEL
+	ld e, WINGULL
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
-	jr nc, .dewgong
+	jr nc, .pelipper
 	ld [wce1a], a
 	jr .check_hand
 
-.dewgong
-	ld a, DEWGONG
+.pelipper
+	ld a, PELIPPER
 	call LookForCardIDInHandAndPlayArea
 	jr c, .no_carry
-	ld e, DEWGONG
+	ld e, PELIPPER
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation_Bank8
 	jr nc, .no_carry
 	ld [wce1a], a
 
-; a Seel or Dewgong was found in deck,
+; a Wingull or Pelipper was found in deck,
 ; check hand for card to trade for
 .check_hand
 	ld a, CHANSEY
@@ -5772,12 +5772,12 @@ AIDecide_PokemonTrader_SoundOfTheWaves:
 ; Play Area or in the hand. If there is, choose it as target.
 ; otherwise, check if the evolution card is in
 ; hand and if so, choose it as target instead.
-	ld b, SEEL
-	ld a, DEWGONG
+	ld b, WINGULL
+	ld a, PELIPPER
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .choose_hand
-	ld a, SEEL
-	ld b, DEWGONG
+	ld a, WINGULL
+	ld b, PELIPPER
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .choose_hand
 	ld b, KRABBY
@@ -5818,7 +5818,7 @@ AIDecide_PokemonTrader_SoundOfTheWaves:
 ; look for card in hand to trade with
 .choose_hand
 	ld [wce1a], a
-	ld a, SEEL
+	ld a, WINGULL
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
 	ld a, KRABBY
@@ -5880,36 +5880,36 @@ AIDecide_PokemonTrader_PowerGenerator:
 	ld b, ELECTRODE_LV35
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
-	ld b, MAGNEMITE_LV13
-	ld a, MAGNETON_LV35
+	ld b, ELECTRIKE_LV13
+	ld a, MANECTRIC_LV35
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld b, MAGNEMITE_LV15
-	ld a, MAGNETON_LV35
+	ld b, ELECTRIKE_LV15
+	ld a, MANECTRIC_LV35
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld b, MAGNEMITE_LV13
-	ld a, MAGNETON_LV28
+	ld b, ELECTRIKE_LV13
+	ld a, MANECTRIC_LV28
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld b, MAGNEMITE_LV15
-	ld a, MAGNETON_LV28
+	ld b, ELECTRIKE_LV15
+	ld a, MANECTRIC_LV28
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld a, MAGNEMITE_LV15
-	ld b, MAGNETON_LV35
+	ld a, ELECTRIKE_LV15
+	ld b, MANECTRIC_LV35
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
-	ld a, MAGNEMITE_LV13
-	ld b, MAGNETON_LV35
+	ld a, ELECTRIKE_LV13
+	ld b, MANECTRIC_LV35
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
-	ld a, MAGNEMITE_LV15
-	ld b, MAGNETON_LV28
+	ld a, ELECTRIKE_LV15
+	ld b, MANECTRIC_LV28
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
-	ld a, MAGNEMITE_LV13
-	ld b, MAGNETON_LV28
+	ld a, ELECTRIKE_LV13
+	ld b, MANECTRIC_LV28
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
 	; bug, missing jr .no_carry

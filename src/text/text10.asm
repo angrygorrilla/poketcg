@@ -1,15 +1,11 @@
-KakunaDescription:
-	text "Almost incapable of moving, this"
-	line "Pokémon can only harden its shell to"
-	line "protect itself from predators."
+NuzleafDescription:
+	text "It plucks the leaf from its head and"
+	line "blows it like a flute. The sound"
+	line "makes travelers uneasy."
 	done
 
-BeedrillName:
-	text "Beedrill"
-	done
-
-TwineedleName:
-	text "Twineedle"
+ShiftryName:
+	text "Shiftry"
 	done
 
 DoubleAttackX30Description:
@@ -17,14 +13,10 @@ DoubleAttackX30Description:
 	line "damage times the number of heads."
 	done
 
-PoisonBeeName:
-	text "Poison Bee"
-	done
-
-BeedrillDescription:
-	text "Flies at high speed and attacks"
-	line "using the large, venomous stingers"
-	line "on its forelegs and tail."
+ShiftryDescription:
+	text "It lives atop ancient trees. With"
+	line "its leafy fans it can whip up a wind"
+	line "that flattens huts."
 	done
 
 EkansName:
@@ -690,32 +682,19 @@ WeezingDescription:
 	line "Weezing over many years."
 	done
 
-TangelaName:
-	text "Tangela"
+VolbeatName:
+	text "Volbeat"
 	done
 
-BindName:
-	text "Bind"
+VolbeatDescription:
+	text "At night its glowing tail draws"
+	line "shapes in the sky with the rest of"
+	line "its swarm."
 	done
 
-VineName:
-	text "Vine"
-	done
-
-TangelaLv8Description:
-	text "Its whole body is swathed with wide"
-	line "vines that are similar to seaweed."
-	line "These vines shake as it walks."
-	done
-
-PoisonWhipName:
-	text "Poison Whip"
-	done
-
-TangelaLv12Description:
-	text "Its identity is obscured by masses"
-	line "of thick, blue vines. The vines are"
-	line "said to never stop growing."
+IllumiseDescription:
+	text "A sweet scent lets it lead a swarm"
+	line "of lights through the night sky."
 	done
 
 ScytherName:
@@ -742,26 +721,18 @@ ScytherDescription:
 	line "there is more than one of it."
 	done
 
-PinsirName:
-	text "Pinsir"
+SeviperName:
+	text "Seviper"
 	done
 
 IronGripName:
 	text "Irongrip"
 	done
 
-GuillotineName:
-	text "Guillotine"
-	done
-
-StagbeetleName:
-	text "Stagbeetle"
-	done
-
-PinsirDescription:
-	text "If it fails to crush the victim in"
-	line "its pincers, it will swing its"
-	line "victim around and toss it hard."
+SeviperDescription:
+	text "It hones its bladed tail on rocks"
+	line "and never forgets its feud with"
+	line "Zangoose."
 	done
 
 TorchicName:
@@ -968,17 +939,6 @@ NumelDescription:
 
 CameruptName:
 	text "Camerupt"
-	done
-
-StompName:
-	text "Stomp"
-	done
-
-StompDescription:
-	text "Flip a coin. If heads, this attack"
-	line "does 20 damage plus 10 more damage;"
-	line "if tails, this attack does 20"
-	line "damage."
 	done
 
 AgilityName:
@@ -1200,78 +1160,36 @@ GolduckDescription:
 	line "for the Japanese monster, Kappa."
 	done
 
-PoliwagName:
-	text "Poliwag"
+LotadName:
+	text "Lotad"
 	done
 
 WaterGunName:
 	text "Water Gun"
 	done
 
-PoliwagsWaterGunDescription:
-	text "Does 10 damage plus 10 more damage"
-	line "for each <WATER> Energy attached to"
-	line "Poliwag but not used to pay for"
-	line "this attack's Energy cost. You can't"
-	line "add more than 20 damage in this way."
+LotadDescription:
+	text "It drifts on ponds with a broad leaf"
+	line "on its head, and ferries tiny"
+	line "Pokémon from shore to shore."
 	done
 
-TadpoleName:
-	text "Tadpole"
-	done
-
-PoliwagDescription:
-	text "Its newly grown legs prevent it"
-	line "from running. It appears to prefer"
-	line "swimming over trying to stand."
-	done
-
-PoliwhirlName:
-	text "Poliwhirl"
-	done
-
-AmnesiaName:
-	text "Amnesia"
-	done
-
-PoliwhirlsAmnesiaDescription:
-	text "Choose 1 of the Defending Pokémon's"
-	line "attacks. That Pokémon can't use that"
-	line "attack during your opponent's next"
-	line "turn."
+LombreName:
+	text "Lombre"
 	done
 
 DoubleslapName:
 	text "Doubleslap"
 	done
 
-PoliwhirlsDescription:
-	text "Capable of living in or out of"
-	line "water. When out of water, it sweats"
-	line "to keep its body slimy."
+LudicoloName:
+	text "Ludicolo"
 	done
 
-PoliwrathName:
-	text "Poliwrath"
-	done
-
-PoliwrathsWaterGunDescription:
-	text "Does 30 damage plus 10 more damage"
-	line "for each <WATER> Energy attached to"
-	line "Poliwrath but not used to pay for"
-	line "this attack's Energy cost. You"
-	line "can't add more than 20 damage in"
-	line "this way."
-	done
-
-WhirlpoolName:
-	text "Whirlpool"
-	done
-
-PoliwrathDescription:
-	text "An adept swimmer at both the front"
-	line "crawl and breaststroke. Easily"
-	line "overtakes the best human swimmers."
+LudicoloDescription:
+	text "Cheerful music fills it with energy."
+	line "It can't help dancing as soon as it"
+	line "hears a beat."
 	done
 
 TentacoolName:
@@ -1316,40 +1234,28 @@ TentacruelDescription:
 	line "to ensnare and immobilize prey."
 	done
 
-SeelName:
-	text "Seel"
+WingullName:
+	text "Wingull"
 	done
 
 HeadbuttName:
 	text "Headbutt"
 	done
 
-SeaLionName:
-	text "Sea Lion"
+WingullDescription:
+	text "It glides on sea breezes and tucks"
+	line "food away in all sorts of places for"
+	line "later."
 	done
 
-SeelDescription:
-	text "The protruding horn on its head is"
-	line "very hard. This horn is used for"
-	line "bashing through thick ice."
+PelipperName:
+	text "Pelipper"
 	done
 
-DewgongName:
-	text "Dewgong"
-	done
-
-AuroraBeamName:
-	text "Aurora Beam"
-	done
-
-IceBeamName:
-	text "Ice Beam"
-	done
-
-DewgongDescription:
-	text "Stores thermal energy in its body."
-	line "Swims at a steady 8 knots even in"
-	line "intensely cold waters."
+PelipperDescription:
+	text "It skims the waves, scooping up"
+	line "water and fish together. Its huge"
+	line "bill can carry small Pokémon."
 	done
 
 ShellderName:

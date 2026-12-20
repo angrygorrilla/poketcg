@@ -1333,10 +1333,6 @@ SilcoonName:
 	text "Silcoon"
 	done
 
-StiffenName:
-	text "Stiffen"
-	done
-
 StunSporeName:
 	text "Stun Spore"
 	done
@@ -1365,12 +1361,8 @@ BeautiflyDescription:
 	line "when another bug comes too close."
 	done
 
-WeedleName:
-	text "Weedle"
-	done
-
-PoisonStingName:
-	text "Poison Sting"
+SeedotName:
+	text "Seedot"
 	done
 
 MayInflictPoisonDescription:
@@ -1378,25 +1370,14 @@ MayInflictPoisonDescription:
 	line "Pokémon is now Poisoned."
 	done
 
-HairyBugName:
-	text "Hairy Bug"
+SeedotDescription:
+	text "It hangs from a branch by the tip of"
+	line "its head. A strong wind can knock it"
+	line "down among the acorns."
 	done
 
-WeedleDescription:
-	text "Often found in forests, eating"
-	line "leaves. It has a sharp, venomous"
-	line "stinger on its head."
-	done
-
-KakunaName:
-	text "Kakuna"
-	done
-
-KakunasStiffenDescription:
-	text "Flip a coin. If heads, prevent all"
-	line "damage done to Kakuna during your"
-	line "opponent's next turn. (Any other"
-	line "effects of attacks still happen.)"
+NuzleafName:
+	text "Nuzleaf"
 	done
 
 	ds $20

@@ -896,32 +896,6 @@ GetAttackName:
 
 ; returns carry if Defending Pokemon
 ; doesn't have an attack.
-CheckIfDefendingPokemonHasAnyAttack:
-	call SwapTurn
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Atk1Category]
-	cp POKEMON_POWER
-	jr nz, .has_attack
-	ld hl, wLoadedCard2Atk2Name
-	ld a, [hli]
-	or [hl]
-	jr nz, .has_attack
-	call SwapTurn
-	scf
-	ret
-.has_attack
-	call SwapTurn
-	or a
-	ret
-
-; overwrites HP and Stage data of the card that was
-; devolved in the Play Area to the values of new card.
-; if the damage exceeds HP of pre-evolution,
-; then HP is set to zero.
-; input:
-;	a = card index of pre-evolved card
 UpdateDevolvedCardHPAndStage:
 	push bc
 	push de
@@ -1564,21 +1538,6 @@ FoulOdorEffect:
 	ret
 
 ; If heads, prevent all damage done to user next turn
-KakunaStiffenEffect:
-	ldtx de, IfHeadsNoDamageNextTurnText
-	call TossCoin_BankB
-	jp nc, SetWasUnsuccessful
-	ld a, ATK_ANIM_PROTECT
-	ld [wLoadedAttackAnimation], a
-	ld a, SUBSTATUS1_NO_DAMAGE_STIFFEN
-	call ApplySubstatus1ToAttackingCard
-	ret
-
-KakunaPoisonPowder_AIEffect:
-	ld a, 10 / 2
-	lb de, 0, 10
-	jp UpdateExpectedAIDamage_AccountForPoison
-
 GolbatLeechLifeEffect:
 	ld hl, wDealtDamage
 	ld e, [hl]
@@ -1618,30 +1577,6 @@ ZubatLeechLifeEffect:
 	call ApplyAndAnimateHPRecovery
 	ret
 
-Twineedle_AIEffect:
-	ld a, 60 / 2
-	lb de, 0, 60
-	jp SetExpectedAIDamage
-
-; Flip 2 coins; deal 30x number of heads
-Twineedle_MultiplierEffect:
-	ld hl, 30
-	call LoadTxRam3
-	ldtx de, DamageCheckIfHeadsXDamageText
-	ld a, 2
-	call TossCoinATimes_BankB
-	ld e, a
-	add a
-	add e
-	call ATimes10
-	call SetDefiniteDamage
-	ret
-
-BeedrillPoisonSting_AIEffect:
-	ld a, 10 / 2
-	lb de, 0, 10
-	jp UpdateExpectedAIDamage_AccountForPoison
-
 ExeggcuteLeechSeedEffect:
 	ld hl, wDealtDamage
 	ld a, [hli]
@@ -1663,7 +1598,7 @@ FoulGas_PoisonOrConfusionEffect:
 	jp c, PoisonEffect
 	jp ConfusionEffect
 
-; an exact copy of KakunaStiffenEffect
+; an exact copy of NuzleafStiffenEffect
 ; If heads, prevent all damage done to user next turn
 Sprout_CheckDeckAndPlayArea:
 	call CheckIfDeckIsEmpty
@@ -2100,11 +2035,6 @@ NidorinoDoubleKick_MultiplierEffect:
 	call SetDefiniteDamage
 	ret
 
-WeedlePoisonSting_AIEffect:
-	ld a, 10 / 2
-	lb de, 0, 10
-	jp UpdateExpectedAIDamage_AccountForPoison
-
 GrovylePoisonPowder_AIEffect:
 	ld a, 10
 	lb de, 10, 10
@@ -2525,11 +2455,6 @@ VenomPowder_PoisonConfusion50PercentEffect:
 	ld [wNoEffectFromWhichStatus], a
 	ret
 
-TangelaPoisonPowder_AIEffect:
-	ld a, 10 / 2
-	lb de, 0, 10
-	jp UpdateExpectedAIDamage_AccountForPoison
-
 Heal_OncePerTurnCheck:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ldh [hTemp_ffa0], a
@@ -2627,18 +2552,6 @@ PetalDance_MultiplierEffect:
 	call SwapTurn
 	ret
 
-PoisonWhip_AIEffect:
-	ld a, 10
-	lb de, 10, 10
-	jp UpdateExpectedAIDamage_AccountForPoison
-
-; applies the damage bonus for attacks that get bonus
-; from extra Water energy cards.
-; this bonus is always 10 more damage for each extra Water energy
-; and is always capped at a maximum of 20 damage.
-; input:
-;	b = number of Water energy cards needed for paying Energy Cost
-;	c = number of colorless energy cards needed for paying Energy Cost
 ApplyExtraWaterEnergyDamageBonus:
 	ld a, [wMetronomeEnergyCost]
 	or a
@@ -3016,41 +2929,6 @@ JellyfishSting_AIEffect:
 	jp UpdateExpectedAIDamage_AccountForPoison
 
 ; returns carry if Defending Pokemon has no attacks
-PoliwhirlAmnesia_CheckAttacks:
-	call SwapTurn
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Atk1Category]
-	cp POKEMON_POWER
-	jr nz, .has_attack
-	ld hl, wLoadedCard2Atk2Name
-	ld a, [hli]
-	or [hl]
-	jr nz, .has_attack
-; has no attack
-	call SwapTurn
-	ldtx hl, NoAttackMayBeChoosenText
-	scf
-	ret
-.has_attack
-	call SwapTurn
-	or a
-	ret
-
-PoliwhirlAmnesia_PlayerSelectEffect:
-	call PlayerPickAttackForAmnesia
-	ret
-
-PoliwhirlAmnesia_AISelectEffect:
-	call AIPickAttackForAmnesia
-	ldh [hTemp_ffa0], a
-	ret
-
-PoliwhirlAmnesia_DisableEffect:
-	call ApplyAmnesiaToAttack
-	ret
-
 PlayerPickAttackForAmnesia:
 	ldtx hl, ChooseAttackOpponentWillNotBeAbleToUseText
 	call DrawWideTextBox_WaitForInput
@@ -3094,79 +2972,6 @@ ApplyAmnesiaToAttack:
 	call DrawWideTextBox_WaitForInput
 	call SwapTurn
 	ret
-
-PoliwhirlDoubleslap_AIEffect:
-	ld a, 60 / 2
-	lb de, 0, 60
-	jp SetExpectedAIDamage
-
-PoliwhirlDoubleslap_MultiplierEffect:
-	ld hl, 30
-	call LoadTxRam3
-	ldtx de, DamageCheckIfHeadsXDamageText
-	ld a, 2
-	call TossCoinATimes_BankB
-	ld e, a
-	add a
-	add e
-	call ATimes10
-	call SetDefiniteDamage
-	ret
-
-PoliwrathWaterGunEffect:
-	lb bc, 2, 1
-	jp ApplyExtraWaterEnergyDamageBonus
-
-Whirlpool_PlayerSelectEffect:
-	call SwapTurn
-	xor a ; PLAY_AREA_ARENA
-	call CreateArenaOrBenchEnergyCardList
-	jr c, .no_energy
-
-	ldtx hl, ChooseDiscardEnergyCardFromOpponentText
-	call DrawWideTextBox_WaitForInput
-	xor a ; PLAY_AREA_ARENA
-	bank1call DisplayEnergyDiscardScreen
-.loop_input
-	bank1call HandleEnergyDiscardMenuInput
-	jr c, .loop_input
-
-	call SwapTurn
-	ldh a, [hTempCardIndex_ff98]
-	ldh [hTemp_ffa0], a ; store selected card to discard
-	ret
-
-.no_energy
-	call SwapTurn
-	ld a, $ff
-	ldh [hTemp_ffa0], a
-	ret
-
-Whirlpool_AISelectEffect:
-	call AIPickEnergyCardToDiscardFromDefendingPokemon
-	ldh [hTemp_ffa0], a
-	ret
-
-Whirlpool_DiscardEffect:
-	call HandleNoDamageOrEffect
-	ret c ; return if attack had no effect
-	ldh a, [hTemp_ffa0]
-	cp $ff
-	ret z ; return if none selected
-
-	; discard Defending card's energy
-	; this doesn't update DUELVARS_ARENA_CARD_LAST_TURN_EFFECT
-	call SwapTurn
-	call PutCardInDiscardPile
-	; ld a, DUELVARS_ARENA_CARD_LAST_TURN_EFFECT
-	; call GetTurnDuelistVariable
-	; ld [hl], LAST_TURN_EFFECT_DISCARD_ENERGY
-	call SwapTurn
-	ret
-
-PoliwagWaterGunEffect:
-	lb bc, 1, 0
-	jp ApplyExtraWaterEnergyDamageBonus
 
 ClampEffect:
 	ld a, ATK_ANIM_HIT_EFFECT
@@ -5102,231 +4907,6 @@ MewtwoEnergyAbsorption_AddToHandEffect:
 	jr .loop
 
 ; returns carry if Strange Behavior cannot be used.
-StrangeBehavior_CheckDamage:
-; does Play Area have any damage counters?
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	ldh [hTemp_ffa0], a
-	call CheckIfPlayAreaHasAnyDamage
-	ldtx hl, NoPokemonWithDamageCountersText
-	jr c, .set_carry
-; can Slowbro receive any damage counters without KO-ing?
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	add DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	ldtx hl, CannotUseBecauseItWillBeKnockedOutText
-	cp 10 + 10
-	jr c, .set_carry
-; can Pkmn Power be used?
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	call CheckIsIncapableOfUsingPkmnPower
-	ret
-
-.set_carry
-	scf
-	ret
-
-StrangeBehavior_SelectAndSwapEffect:
-	ld a, DUELVARS_DUELIST_TYPE
-	call GetTurnDuelistVariable
-	cp DUELIST_TYPE_PLAYER
-	jr z, .player
-
-; not player
-	bank1call SetupPlayAreaScreen
-	bank1call PrintPlayAreaCardList_EnableLCD
-	ret
-
-.player
-	ldtx hl, ProcedureForStrangeBehaviorText
-	bank1call DrawWholeScreenTextBox
-
-	xor a
-	ldh [hCurSelectionItem], a
-	bank1call SetupPlayAreaScreen
-.start
-	bank1call PrintPlayAreaCardList_EnableLCD
-	push af
-	ldh a, [hCurSelectionItem]
-	ld hl, PlayAreaSelectionMenuParameters
-	call InitializeMenuParameters
-	pop af
-
-	ld [wNumMenuItems], a
-.loop_input
-	call DoFrame
-	call HandleMenuInput
-	jr nc, .loop_input
-	cp MENU_CANCEL
-	ret z ; return when B button is pressed
-
-	ldh [hCurSelectionItem], a
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ld hl, hTemp_ffa0
-	cp [hl]
-	jr z, .play_sfx ; can't select Slowbro itself
-
-	call GetCardDamageAndMaxHP
-	or a
-	jr z, .play_sfx ; can't select card without damage
-
-	call TryGiveDamageCounter_StrangeBehavior
-	jr c, .play_sfx
-	ld a, OPPACTION_6B15
-	call SetOppAction_SerialSendDuelData
-	jr .start
-
-.play_sfx
-	call PlaySFX_InvalidChoice
-	jr .loop_input
-
-StrangeBehavior_SwapEffect:
-	call TryGiveDamageCounter_StrangeBehavior
-	ret c
-	bank1call PrintPlayAreaCardList_EnableLCD
-	or a
-	ret
-
-; tries to give the damage counter to the target
-; chosen by the Player (hTemp_ffa0).
-; if the damage counter would KO card, then do
-; not give the damage counter and return carry.
-TryGiveDamageCounter_StrangeBehavior:
-	ldh a, [hTemp_ffa0]
-	add DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	sub 10
-	jr z, .set_carry  ; would bring HP to zero?
-; has enough HP to receive a damage counter
-	ld [hl], a
-	ldh a, [hTempPlayAreaLocation_ffa1]
-	add DUELVARS_ARENA_CARD_HP
-	ld l, a
-	ld a, 10
-	add [hl]
-	ld [hl], a
-	or a
-	ret
-.set_carry
-	scf
-	ret
-
-; returns carry if has no damage counters.
-SpacingOut_CheckDamage:
-	ld e, PLAY_AREA_ARENA
-	call GetCardDamageAndMaxHP
-	ldtx hl, NoDamageCountersText
-	cp 10
-	ret
-
-SpacingOut_Success50PercentEffect:
-	ldtx de, SuccessCheckIfHeadsAttackIsSuccessfulText
-	call TossCoin_BankB
-	ldh [hTemp_ffa0], a
-	jp nc, SetWasUnsuccessful
-	ld a, ATK_ANIM_RECOVER
-	ld [wLoadedAttackAnimation], a
-	ret
-
-SpacingOut_HealEffect:
-	ldh a, [hTemp_ffa0]
-	or a
-	ret z ; coin toss was tails
-	; unnecessary damage check, this was already
-	; checked in SpacingOut_CheckDamage
-	ld e, PLAY_AREA_ARENA
-	call GetCardDamageAndMaxHP
-	or a
-	ret z ; no damage counters
-	ld a, DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	add 10
-	ld [hl], a
-	ret
-
-; sets carry if no Trainer cards in the Discard Pile.
-Scavenge_CheckDiscardPile:
-	ld e, PLAY_AREA_ARENA
-	call GetPlayAreaCardAttachedEnergies
-	ld a, [wAttachedEnergies + PSYCHIC]
-	ldtx hl, NotEnoughPsychicEnergyText
-	cp 1
-	ret c ; return if no Psychic energy attached
-	call CreateTrainerCardListFromDiscardPile
-	ldtx hl, ThereAreNoTrainerCardsInDiscardPileText ; this is redundant
-	ret
-
-Scavenge_PlayerSelectEnergyEffect:
-	ld a, TYPE_ENERGY_PSYCHIC
-	call CreateListOfEnergyAttachedToArena
-	xor a ; PLAY_AREA_ARENA
-	bank1call DisplayEnergyDiscardScreen
-	bank1call HandleEnergyDiscardMenuInput
-	ret c
-	ldh a, [hTempCardIndex_ff98]
-	ldh [hTemp_ffa0], a
-	or a
-	ret
-
-Scavenge_AISelectEffect:
-; AI picks first Energy card in list
-	ld a, TYPE_ENERGY_PSYCHIC
-	call CreateListOfEnergyAttachedToArena
-	ld a, [wDuelTempList]
-	ldh [hTemp_ffa0], a
-; AI picks first Trainer card in list
-	call CreateTrainerCardListFromDiscardPile
-	ld a, [wDuelTempList]
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ret
-
-Scavenge_DiscardEffect:
-	ldh a, [hTemp_ffa0]
-	call PutCardInDiscardPile
-	ret
-
-Scavenge_PlayerSelectTrainerEffect:
-	call CreateTrainerCardListFromDiscardPile
-	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
-	ldtx hl, PleaseSelectCardText
-	ldtx de, PlayerDiscardPileText
-	bank1call SetCardListHeaderText
-.loop_input
-	bank1call DisplayCardList
-	jr c, .loop_input
-	ldh a, [hTempCardIndex_ff98]
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ret
-
-Scavenge_AddToHandEffect:
-	ldh a, [hTempPlayAreaLocation_ffa1]
-	call MoveDiscardPileCardToHand
-	call AddCardToHand
-	call IsPlayerTurn
-	ret c
-	ldh a, [hTempPlayAreaLocation_ffa1]
-	ldtx hl, WasPlacedInTheHandText
-	bank1call DisplayCardDetailScreen
-	ret
-
-; returns carry if Defending Pokemon has no attacks
-SlowpokeAmnesia_CheckAttacks:
-	call CheckIfDefendingPokemonHasAnyAttack
-	ldtx hl, NoAttackMayBeChoosenText
-	ret
-
-SlowpokeAmnesia_PlayerSelectEffect:
-	call PlayerPickAttackForAmnesia
-	ret
-
-SlowpokeAmnesia_AISelectEffect:
-	call AIPickAttackForAmnesia
-	ldh [hTemp_ffa0], a
-	ret
-
-SlowpokeAmnesia_DisableEffect:
-	call ApplyAmnesiaToAttack
-	ret
-
 JynxDoubleslap_AIEffect:
 	ld a, 20 / 2
 	lb de, 0, 20
@@ -5835,23 +5415,6 @@ ElectabuzzQuickAttack_DamageBoostEffect:
 	ret nc ; return if tails
 	ld a, 20
 	call AddToDamage
-	ret
-
-MagnemiteSelfdestructEffect:
-	ld a, 40
-	call DealRecoilDamageToSelf
-
-	ld a, TRUE
-	ld [wIsDamageToSelf], a
-	ld a, 10
-	call DealDamageToAllBenchedPokemon
-	call SwapTurn
-
-	xor a ; FALSE
-	ld [wIsDamageToSelf], a
-	ld a, 10
-	call DealDamageToAllBenchedPokemon
-	call SwapTurn
 	ret
 
 ZapdosThunder_Recoil50PercentEffect:
@@ -6422,52 +5985,6 @@ Gigashock_BenchDamageEffect:
 	call SwapTurn
 	ret
 
-MagnetonLv28SelfdestructEffect:
-	ld a, 80
-	call DealRecoilDamageToSelf
-
-; own bench
-	ld a, TRUE
-	ld [wIsDamageToSelf], a
-	ld a, 20
-	call DealDamageToAllBenchedPokemon
-
-; opponent's bench
-	call SwapTurn
-	xor a ; FALSE
-	ld [wIsDamageToSelf], a
-	ld a, 20
-	call DealDamageToAllBenchedPokemon
-	call SwapTurn
-	ret
-
-MagnetonSonicboom_UnaffectedByColorEffect:
-	ld hl, wDamage + 1
-	set UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, [hl]
-	ret
-
-MagnetonSonicboom_NullEffect:
-	ret
-
-MagnetonLv35SelfdestructEffect:
-	ld a, 100
-	call DealRecoilDamageToSelf
-
-; own bench
-	ld a, TRUE
-	ld [wIsDamageToSelf], a
-	ld a, 20
-	call DealDamageToAllBenchedPokemon
-
-; opponent's bench
-	call SwapTurn
-	xor a ; FALSE
-	ld [wIsDamageToSelf], a
-	ld a, 20
-	call DealDamageToAllBenchedPokemon
-	call SwapTurn
-	ret
-
 PealOfThunder_InitialEffect:
 	scf
 	ret
@@ -6528,135 +6045,6 @@ BigThunderEffect:
 	call ExchangeRNG
 	ld de, 70 ; damage to inflict
 	call RandomlyDamagePlayAreaPokemon
-	ret
-
-MagneticStormEffect:
-	ld a, DUELVARS_CARD_LOCATIONS
-	call GetTurnDuelistVariable
-
-; writes in wDuelTempList all deck indices
-; of Energy cards attached to Pokemon
-; in the Turn Duelist's Play Area.
-	ld de, wDuelTempList
-	ld c, 0
-.loop_card_locations
-	ld a, [hl]
-	and CARD_LOCATION_PLAY_AREA
-	jr z, .next_card_location
-
-; is a card that is in the Play Area
-	push hl
-	push de
-	push bc
-	ld a, l
-	call GetCardIDFromDeckIndex
-	call GetCardType
-	pop bc
-	pop de
-	pop hl
-	and TYPE_ENERGY
-	jr z, .next_card_location
-; is an Energy card attached to Pokemon in Play Area
-	ld a, l
-	ld [de], a
-	inc de
-	inc c
-.next_card_location
-	inc l
-	ld a, l
-	cp DECK_SIZE
-	jr c, .loop_card_locations
-	ld a, $ff ; terminating byte
-	ld [de], a
-
-; divide number of energy cards
-; by number of Pokemon in Play Area
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld b, a
-	ld a, c
-	ld c, -1
-.loop_division
-	inc c
-	sub b
-	jr nc, .loop_division
-	; c = floor(a / b)
-
-; evenly divides the Energy cards randomly
-; to every Pokemon in the Play Area.
-	push bc
-	ld hl, wDuelTempList
-	call CountCardsInDuelTempList
-	call ShuffleCards
-	ld d, c
-	ld e, PLAY_AREA_ARENA
-.start_attach
-	ld c, d
-	inc c
-	jr .check_done
-.attach_energy
-	ld a, [hli]
-	push hl
-	push de
-	push bc
-	call AddCardToHand
-	call PutHandCardInPlayArea
-	pop bc
-	pop de
-	pop hl
-.check_done
-	dec c
-	jr nz, .attach_energy
-; go to next Pokemon in Play Area
-	inc e ; next in Play Area
-	dec b
-	jr nz, .start_attach
-	pop bc
-
-	push hl
-	ld hl, hTempList
-
-; fill hTempList with PLAY_AREA_* locations
-; that have Pokemon in them.
-	push hl
-	xor a
-.loop_init
-	ld [hli], a
-	inc a
-	cp b
-	jr nz, .loop_init
-	pop hl
-
-; shuffle them and distribute
-; the remaining cards in random order.
-	ld a, b
-	call ShuffleCards
-	pop hl
-	ld de, hTempList
-.next_random_pokemon
-	ld a, [hl]
-	cp $ff
-	jr z, .done
-	push hl
-	push de
-	ld a, [de]
-	ld e, a
-	ld a, [hl]
-	call AddCardToHand
-	call PutHandCardInPlayArea
-	pop de
-	pop hl
-	inc hl
-	inc de
-	jr .next_random_pokemon
-
-.done
-	bank1call DrawDuelMainScene
-	bank1call DrawDuelHUDs
-	ldtx hl, TheEnergyCardFromPlayAreaWasMovedText
-	call DrawWideTextBox_WaitForInput
-	xor a
-	call DrawPlayAreaScreenToShowChanges
 	ret
 
 ElectrodeSonicboom_UnaffectedByColorEffect:
@@ -7191,65 +6579,18 @@ CometPunch_MultiplierEffect:
 	call SetDefiniteDamage
 	ret
 
-TaurosStomp_AIEffect:
+ZangooseStomp_AIEffect:
 	ld a, (20 + 30) / 2
 	lb de, 20, 30
 	jp SetExpectedAIDamage
 
-TaurosStomp_DamageBoostEffect:
+ZangooseStomp_DamageBoostEffect:
 	ld hl, 10
 	call LoadTxRam3
 	ldtx de, DamageCheckIfHeadsPlusDamageText
 	call TossCoin_BankB
 	ret nc ; tails
 	ld a, 10
-	call AddToDamage
-	ret
-
-Rampage_AIEffect:
-	ld e, PLAY_AREA_ARENA
-	call GetCardDamageAndMaxHP
-	call AddToDamage
-	jp SetDefiniteAIDamage
-
-Rampage_Confusion50PercentEffect:
-	ld e, PLAY_AREA_ARENA
-	call GetCardDamageAndMaxHP
-	call AddToDamage
-	ldtx de, IfTailsYourPokemonBecomesConfusedText
-	call TossCoin_BankB
-	ret c ; heads
-	call SwapTurn
-	call ConfusionEffect
-	call SwapTurn
-	ret
-
-FuryAttack_AIEffect:
-	ld a, (10 * 2) / 2
-	lb de, 0, 20
-	jp SetExpectedAIDamage
-
-FuryAttack_MultiplierEffect:
-	ld hl, 10
-	call LoadTxRam3
-	ld a, 2
-	ldtx de, DamageCheckIfHeadsXDamageText
-	call TossCoinATimes_BankB
-	call ATimes10
-	call SetDefiniteDamage
-	ret
-
-RetreatAidEffect:
-	scf
-	ret
-
-DodrioRage_AIEffect:
-	call DodrioRage_DamageBoostEffect
-	jp SetDefiniteAIDamage
-
-DodrioRage_DamageBoostEffect:
-	ld e, PLAY_AREA_ARENA
-	call GetCardDamageAndMaxHP
 	call AddToDamage
 	ret
 
@@ -11264,3 +10605,366 @@ DoubleLariat_MultiplierEffect:
 	sub c ; a = heads * 7
 	call ATimes10
 	jp SetDefiniteDamage
+
+; ---- Hoenn cards, third batch ----
+
+Expect0To20_AIEffect:
+	ld a, 20 / 2
+	lb de, 0, 20
+	jp SetExpectedAIDamage
+
+SteadyPunch_AIEffect:
+	ld a, 25
+	lb de, 20, 30
+	jp SetExpectedAIDamage
+
+SteadyPunch_DamageBoostEffect:
+	ld hl, 10
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsPlusDamageText
+	call TossCoin_BankB
+	ret nc
+	ld a, 10
+	jp AddToDamage
+
+FeintAttack_PlayerSelectEffect:
+	ldtx hl, ChooseOpponentsPokemonToDamageText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+	bank1call HasAlivePokemonInPlayArea
+.loop_input
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .loop_input
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	jp SwapTurn
+
+; go for a Benched Pokemon only if that would Knock it Out
+; and the Defending Pokemon would survive
+FeintAttack_AISelectEffect:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 40 + 1
+	ret c
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	ret c
+	call AIFindTargetForBenchAttack
+	ld b, a
+	add DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 40 + 1
+	ret nc
+	ld a, b
+	ldh [hTemp_ffa0], a
+	ret
+
+FeintAttack_DamageEffect:
+	call SwapTurn
+	ldh a, [hTemp_ffa0]
+	ld b, a
+	ld de, 40
+	call DealDamageToPlayAreaPokemon_RegularAnim
+	jp SwapTurn
+
+Blot_HealEffect:
+	ld de, 10
+	jp ApplyAndAnimateHPRecovery
+
+; shuffle a random card from the opponent's hand into their deck
+SurpriseEffect:
+	call SwapTurn
+	call CreateHandCardList
+	jr c, .done ; no cards in hand
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	call Random
+	ld e, a
+	ld d, $00
+	ld hl, wDuelTempList
+	add hl, de
+	ld a, [hl]
+	push af
+	call RemoveCardFromHand
+	call ReturnCardToDeck
+	pop af
+	ldtx hl, WasShuffledIntoTheDeckText
+	bank1call DisplayCardDetailScreen
+	call ShuffleCardsInDeck
+.done
+	jp SwapTurn
+
+HydroPunchEffect:
+	lb bc, 1, 2
+	jp ApplyExtraWaterEnergyDamageBonus
+
+PelipperWaterGunEffect:
+	lb bc, 0, 2
+	jp ApplyExtraWaterEnergyDamageBonus
+
+Charge_CheckDiscardPile:
+	lb bc, CARD_LOCATION_DISCARD_PILE, LIGHTNING_ENERGY
+	call FindCardInLocation
+	ldtx hl, NoLightningEnergyInDiscardPileText
+	ret
+
+Charge_AttachEffect:
+	lb bc, CARD_LOCATION_DISCARD_PILE, LIGHTNING_ENERGY
+	call FindCardInLocation
+	ret c
+	push af
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+	ld e, PLAY_AREA_ARENA
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	ret
+
+Gigashock2_PlayerSelectEffect:
+	call Gigashock2_SelectAllIfTwoOrLess
+	ret c
+	call SwapTurn
+	ld hl, hTempList
+	ld [hl], $ff
+.next
+	push hl
+	ldtx hl, ChoosePkmnInTheBenchToGiveDamageText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInBench
+.loop_input
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .loop_input
+	ldh a, [hTempList]
+	ld c, a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	cp c
+	jr nz, .not_chosen
+	call PlaySFX_InvalidChoice
+	jr .loop_input
+.not_chosen
+	pop hl
+	ld [hli], a
+	ld [hl], $ff
+	ld a, l
+	cp LOW(hTempList + 2)
+	jr nz, .next
+	jp SwapTurn
+
+Gigashock2_AISelectEffect:
+	call Gigashock2_SelectAllIfTwoOrLess
+	ret c
+	call AIFindTargetForBenchAttack
+	ld hl, hTempList
+	ld [hli], a
+	cp PLAY_AREA_BENCH_1
+	ld a, PLAY_AREA_BENCH_1
+	jr nz, .got_second
+	inc a ; PLAY_AREA_BENCH_2
+.got_second
+	ld [hli], a
+	ld [hl], $ff
+	ret
+
+; output:
+;	carry set if there was no need to choose
+Gigashock2_SelectAllIfTwoOrLess:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 3 + 1
+	ret nc
+	ld c, a
+	ld b, PLAY_AREA_BENCH_1
+	ld hl, hTempList
+.loop
+	ld a, b
+	cp c
+	jr z, .done
+	ld [hli], a
+	inc b
+	jr .loop
+.done
+	ld [hl], $ff
+	scf
+	ret
+
+AttractCurrent_PlayerSelectEffect:
+	call AttractCurrent_AISelectEffect
+	ret c
+	ldtx hl, ChoosePokemonToAttachEnergyCardText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+.loop_input
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .loop_input
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ret
+
+; output:
+;	carry set if there's no Energy card to attach
+AttractCurrent_AISelectEffect:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	lb bc, CARD_LOCATION_DECK, LIGHTNING_ENERGY
+	call FindCardInLocation
+	jr nc, .found
+	ld a, $ff
+.found
+	ldh [hTemp_ffa0], a
+	ret
+
+DriveOff_Check:
+	call OncePerTurnPower_Check
+	ret c
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ldtx hl, CanOnlyBeUsedInTheArenaText
+	jr nz, .set_carry
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ldtx hl, EffectNoPokemonOnTheBenchText
+	cp 2
+	ret
+.set_carry
+	scf
+	ret
+
+; the opponent picks which Benched Pokemon comes out.
+; in link duels it's always the first one, so that nothing has to be sent
+DriveOff_SwitchEffect:
+	ld a, DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	ld a, [wDuelType]
+	cp DUELTYPE_LINK
+	ld a, PLAY_AREA_BENCH_1
+	jr z, .got_pokemon
+	ldh a, [hTemp_ffa0]
+	push af
+	call SwapTurn
+	bank1call AIDoAction_ForcedSwitch
+	call SwapTurn
+	pop af
+	ldh [hTemp_ffa0], a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+.got_pokemon
+	ldh [hTemp_ffa0], a
+	call GustOfWind_SwitchEffect
+	bank1call DrawDuelMainScene
+	ret
+
+ToxicVibrationEffect:
+	ldtx de, IfHeadsPoisonedIfTailsAsleepText
+	call TossCoin_BankB
+	jp c, PoisonEffect
+	jp SleepEffect
+
+ChaoticNoiseEffect:
+	ldtx de, IfHeadsConfusedIfTailsAsleepText
+	call TossCoin_BankB
+	jp c, ConfusionEffect
+	jp SleepEffect
+
+Pester_AIEffect:
+	call Pester_DamageBoostEffect
+	jp SetDefiniteAIDamage
+
+Pester_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	or a
+	ret z
+	ld a, 20
+	jp AddToDamage
+
+TargetSlash_AIEffect:
+	call TargetSlash_DamageBoostEffect
+	jp SetDefiniteAIDamage
+
+TargetSlash_DamageBoostEffect:
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	call SwapTurn
+	ld a, e
+	cp SEVIPER
+	ret nz
+	ld a, 30
+	jp AddToDamage
+
+SuperSlash_AIEffect:
+	call SuperSlash_DamageBoostEffect
+	jp SetDefiniteAIDamage
+
+SuperSlash_DamageBoostEffect:
+	ld a, DUELVARS_ARENA_CARD_STAGE
+	call GetNonTurnDuelistVariable
+	or a ; cp BASIC
+	ret z
+	ld a, 30
+	jp AddToDamage
+
+DeadlyPoison_PlayerSelectEffect:
+	call DeadlyPoison_FindEnergy
+	ccf
+	ret nc ; no Grass Energy
+	ldtx hl, DiscardGrassEnergyToPoisonText
+	call YesOrNoMenuWithText
+	jr nc, .done
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+.done
+	or a
+	ret
+
+DeadlyPoison_AISelectEffect:
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and PSN_DBLPSN
+	jr z, DeadlyPoison_FindEnergy
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ret
+
+; output:
+;	[hTemp_ffa0] = attached Grass Energy, or $ff and carry if there's none
+DeadlyPoison_FindEnergy:
+	lb bc, CARD_LOCATION_ARENA, GRASS_ENERGY
+	call FindCardInLocation
+	jr nc, .found
+	ld a, $ff
+.found
+	ldh [hTemp_ffa0], a
+	ret
+
+DeadlyPoison_PoisonEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	call PutCardInDiscardPile
+	jp PoisonEffect
+
+Judgement_AIEffect:
+	ld a, 40
+	lb de, 0, 200
+	jp SetExpectedAIDamage
+
+Judgement_KnockOutEffect:
+	ldtx de, IfBothHeadsKnockedOutText
+	ld a, 2
+	call TossCoinATimes_BankB
+	cp 2
+	jr z, .knock_out
+	xor a
+	call SetDefiniteDamage
+	jp SetWasUnsuccessful
+.knock_out
+	ld a, 200
+	call SetDefiniteDamage
+	jp ElectrodeSonicboom_UnaffectedByColorEffect

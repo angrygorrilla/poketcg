@@ -356,18 +356,7 @@ GetAIScoreOfAttack:
 	sla a
 	cp c
 	jr c, .high_recoil_generic_checks
-	ld b, 0
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp MAGNEMITE_LV13
-	jr z, .magnemite1
-	ld b, 10 ; bench damage
-.magnemite1
-	ld a, 10
-	add b
-	ld b, a ; 20 bench damage if not MagnemiteLv13
+	ld b, 20 ; bench damage
 
 ; if this attack causes player to win the duel by
 ; knocking out own Pokémon, dismiss attack.
@@ -402,13 +391,11 @@ GetAIScoreOfAttack:
 	ld a, e
 	cp CHANSEY
 	jr z, .chansey
-	cp MAGNEMITE_LV13
-	jr z, .magnemite1_or_weezing
 	cp WEEZING
-	jr z, .magnemite1_or_weezing
+	jr z, .weezing
 	ld b, 20 ; bench damage
 	jr .check_bench_kos
-.magnemite1_or_weezing
+.weezing
 	ld b, 10 ; bench damage
 	jr .check_bench_kos
 .chansey

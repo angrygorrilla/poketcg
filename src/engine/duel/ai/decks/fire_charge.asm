@@ -34,7 +34,7 @@ AIActionTable_FireCharge:
 .list_arena
 	db JIGGLYPUFF_LV14
 	db CHANSEY
-	db TAUROS
+	db ZANGOOSE
 	db MAGMAR_LV24
 	db JIGGLYPUFF_LV12
 	db GROWLITHE
@@ -46,7 +46,7 @@ AIActionTable_FireCharge:
 	db GROWLITHE
 	db MAGMAR_LV24
 	db JIGGLYPUFF_LV12
-	db TAUROS
+	db ZANGOOSE
 	db $00
 
 .list_retreat
@@ -63,7 +63,7 @@ AIActionTable_FireCharge:
 	ai_energy JIGGLYPUFF_LV14, 2, +0
 	ai_energy WIGGLYTUFF,      3, +0
 	ai_energy CHANSEY,         4, +0
-	ai_energy TAUROS,          3, +0
+	ai_energy ZANGOOSE,          3, +0
 	db $00
 
 .list_prize

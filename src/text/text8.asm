@@ -205,12 +205,12 @@ Text06a1:
 	line "Bye!"
 	done
 
-FoundLv9SlowpokeText:
+FoundLv9DuskullText:
 	text "<RAMNAME>"
 	line "checked the wall!"
 	line ""
 	text "<RAMNAME>"
-	line "found a <Lv>9 Slowpoke!"
+	line "found a <Lv>9 Duskull!"
 	done
 
 Text06a3:

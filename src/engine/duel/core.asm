@@ -6805,6 +6805,7 @@ Func_6ba2:
 
 ; apply and/or refresh status conditions and other events that trigger between turns
 HandleBetweenTurnsEvents:
+	call HandleRainDish
 	call IsArenaPokemonAsleepOrPoisoned
 	jr c, .something_to_handle
 	cp PARALYZED
@@ -8516,3 +8517,52 @@ LoadDuelSymbolsFont:
 	ld de, v0Tiles2 + SYM_POISONED tiles
 	ld b, 1
 	jp CopyFontsOrDuelGraphicsTiles
+
+; remove 1 damage counter from every Ludicolo in play
+HandleRainDish:
+	ld a, MUK
+	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	ret c
+	call .heal
+	call SwapTurn
+	call .heal
+	jp SwapTurn
+
+.heal
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld a, e
+	pop de
+	cp LUDICOLO
+	jr nz, .next
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	or a
+	jr z, .next ; Knocked Out
+	call GetCardDamageAndMaxHP
+	or a
+	jr z, .next ; not damaged
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	add 10
+	ld [hl], a
+	push de
+	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	ldtx hl, RainDishHealText
+	call DrawWideTextBox_WaitForInput
+	pop de
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ret

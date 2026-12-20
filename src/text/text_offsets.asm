@@ -686,7 +686,7 @@ TextOffsets::
 	textpointer FlowerPowerText                                    ; 0x02aa
 	textpointer PsychicPowerText                                   ; 0x02ab
 	textpointer DreamEaterHaunterText                              ; 0x02ac
-	textpointer ScavengingSlowbroText                              ; 0x02ad
+	textpointer ScavengingDusclopsText                              ; 0x02ad
 	textpointer StrangePowerText                                   ; 0x02ae
 	textpointer StrangePsyshockText                                ; 0x02af
 	textpointer LovelyNidoranText                                  ; 0x02b0
@@ -736,7 +736,7 @@ TextOffsets::
 	textpointer FlowerPowerDescriptionText                         ; 0x02dc
 	textpointer PsychicPowerDescriptionText                        ; 0x02dd
 	textpointer DreamEaterHaunterDescriptionText                   ; 0x02de
-	textpointer ScavengingSlowbroDescriptionText                   ; 0x02df
+	textpointer ScavengingDusclopsDescriptionText                   ; 0x02df
 	textpointer StrangePowerDescriptionText                        ; 0x02e0
 	textpointer StrangePsyshockDescriptionText                     ; 0x02e1
 	textpointer LovelyNidoranDescriptionText                       ; 0x02e2
@@ -1007,7 +1007,7 @@ TextOffsets::
 	textpointer PikachuTradeCardName                               ; 0x03eb
 	textpointer SurfingPikachuTradeCardName                        ; 0x03ec
 	textpointer ElectabuzzTradeCardName                            ; 0x03ed
-	textpointer SlowpokeTradeCardName                              ; 0x03ee
+	textpointer DuskullTradeCardName                              ; 0x03ee
 	textpointer JigglypuffTradeCardName                            ; 0x03ef
 	textpointer ZapdosLegendaryCardName                            ; 0x03f0
 	textpointer MoltresLegendaryCardName                           ; 0x03f1
@@ -1699,7 +1699,7 @@ TextOffsets::
 	textpointer Text069f                                           ; 0x069f
 	textpointer Text06a0                                           ; 0x06a0
 	textpointer Text06a1                                           ; 0x06a1
-	textpointer FoundLv9SlowpokeText                               ; 0x06a2
+	textpointer FoundLv9DuskullText                               ; 0x06a2
 	textpointer Text06a3                                           ; 0x06a3
 	textpointer Text06a4                                           ; 0x06a4
 	textpointer Text06a5                                           ; 0x06a5
@@ -2087,7 +2087,7 @@ TextOffsets::
 	textpointer WormName                                           ; 0x0823
 	textpointer WurmpleDescription                                ; 0x0824
 	textpointer SilcoonName                                        ; 0x0825
-	textpointer StiffenName                                        ; 0x0826
+	textpointer SurpriseAttackName                                 ; 0x0826
 	textpointer PoisonBarbName                                     ; 0x0827
 	textpointer StunSporeName                                      ; 0x0828
 	textpointer CocoonName                                         ; 0x0829
@@ -2099,19 +2099,19 @@ TextOffsets::
 	textpointer ParallelGainName                                  ; 0x082f
 	textpointer ButterflyName                                      ; 0x0830
 	textpointer BeautiflyDescription                              ; 0x0831
-	textpointer WeedleName                                         ; 0x0832
-	textpointer PoisonStingName                                    ; 0x0833
+	textpointer SeedotName                                         ; 0x0832
+	textpointer AcornName                                          ; 0x0833
 	textpointer MayInflictPoisonDescription                        ; 0x0834
-	textpointer HairyBugName                                       ; 0x0835
-	textpointer WeedleDescription                                  ; 0x0836
-	textpointer KakunaName                                         ; 0x0837
-	textpointer KakunasStiffenDescription                          ; 0x0838
-	textpointer KakunaDescription                                  ; 0x0839
-	textpointer BeedrillName                                       ; 0x083a
-	textpointer TwineedleName                                      ; 0x083b
+	textpointer SteadyPunchName                                    ; 0x0835
+	textpointer SeedotDescription                                  ; 0x0836
+	textpointer NuzleafName                                         ; 0x0837
+	textpointer SteadyPunchDescription                              ; 0x0838
+	textpointer NuzleafDescription                                  ; 0x0839
+	textpointer ShiftryName                                       ; 0x083a
+	textpointer WilyName                                           ; 0x083b
 	textpointer DoubleAttackX30Description                         ; 0x083c
-	textpointer PoisonBeeName                                      ; 0x083d
-	textpointer BeedrillDescription                                ; 0x083e
+	textpointer FeintAttackName                                    ; 0x083d
+	textpointer ShiftryDescription                                ; 0x083e
 	textpointer EkansName                                          ; 0x083f
 	textpointer SpitPoisonName                                     ; 0x0840
 	textpointer WrapName                                           ; 0x0841
@@ -2244,22 +2244,22 @@ TextOffsets::
 	textpointer SelfdestructName                                   ; 0x08c0
 	textpointer WeezingsSelfdestructDescription                    ; 0x08c1
 	textpointer WeezingDescription                                 ; 0x08c2
-	textpointer TangelaName                                        ; 0x08c3
-	textpointer BindName                                           ; 0x08c4
-	textpointer VineName                                           ; 0x08c5
-	textpointer TangelaLv8Description                              ; 0x08c6
-	textpointer PoisonWhipName                                     ; 0x08c7
-	textpointer TangelaLv12Description                             ; 0x08c8
+	textpointer VolbeatName                                        ; 0x08c3
+	textpointer FeintAttackDescription                             ; 0x08c4
+	textpointer WickedName                                         ; 0x08c5
+	textpointer VolbeatDescription                              ; 0x08c6
+	textpointer BlotName                                           ; 0x08c7
+	textpointer IllumiseDescription                             ; 0x08c8
 	textpointer ScytherName                                        ; 0x08c9
 	textpointer SwordsDanceName                                    ; 0x08ca
 	textpointer SwordsDanceDescription                             ; 0x08cb
 	textpointer MantisName                                         ; 0x08cc
 	textpointer ScytherDescription                                 ; 0x08cd
-	textpointer PinsirName                                         ; 0x08ce
+	textpointer SeviperName                                         ; 0x08ce
 	textpointer IronGripName                                       ; 0x08cf
-	textpointer GuillotineName                                     ; 0x08d0
-	textpointer StagbeetleName                                     ; 0x08d1
-	textpointer PinsirDescription                                  ; 0x08d2
+	textpointer BlotDescription                                    ; 0x08d0
+	textpointer WaterWeedName                                      ; 0x08d1
+	textpointer SeviperDescription                                  ; 0x08d2
 	textpointer TorchicName                                     ; 0x08d3
 	textpointer TailRapDescription                                 ; 0x08d4
 	textpointer FireworksName                                      ; 0x08d5
@@ -2312,8 +2312,8 @@ TextOffsets::
 	textpointer BattleBlastDescription                             ; 0x0904
 	textpointer NumelDescription                                  ; 0x0905
 	textpointer CameruptName                                       ; 0x0906
-	textpointer StompName                                          ; 0x0907
-	textpointer StompDescription                                   ; 0x0908
+	textpointer SurpriseName                                       ; 0x0907
+	textpointer JollyName                                          ; 0x0908
 	textpointer AgilityName                                        ; 0x0909
 	textpointer ClawName                                           ; 0x090a
 	textpointer CameruptDescription                                ; 0x090b
@@ -2369,20 +2369,20 @@ TextOffsets::
 	textpointer HyperBeamName                                      ; 0x093d
 	textpointer Discard1EnergyFromTargetDescription                ; 0x093e
 	textpointer GolduckDescription                                 ; 0x093f
-	textpointer PoliwagName                                        ; 0x0940
+	textpointer LotadName                                        ; 0x0940
 	textpointer WaterGunName                                       ; 0x0941
-	textpointer PoliwagsWaterGunDescription                        ; 0x0942
-	textpointer TadpoleName                                        ; 0x0943
-	textpointer PoliwagDescription                                 ; 0x0944
-	textpointer PoliwhirlName                                      ; 0x0945
-	textpointer AmnesiaName                                        ; 0x0946
-	textpointer PoliwhirlsAmnesiaDescription                       ; 0x0947
+	textpointer LombreDescription                                ; 0x0942
+	textpointer RainDishName                                       ; 0x0943
+	textpointer LotadDescription                                 ; 0x0944
+	textpointer LombreName                                      ; 0x0945
+	textpointer RainDishDescription                                ; 0x0946
+	textpointer HydroPunchName                                  ; 0x0947
 	textpointer DoubleslapName                                     ; 0x0948
-	textpointer PoliwhirlsDescription                              ; 0x0949
-	textpointer PoliwrathName                                      ; 0x094a
-	textpointer PoliwrathsWaterGunDescription                      ; 0x094b
-	textpointer WhirlpoolName                                      ; 0x094c
-	textpointer PoliwrathDescription                               ; 0x094d
+	textpointer HydroPunchDescription                           ; 0x0949
+	textpointer LudicoloName                                      ; 0x094a
+	textpointer CarefreeName                                      ; 0x094b
+	textpointer SeagullName                                        ; 0x094c
+	textpointer LudicoloDescription                               ; 0x094d
 	textpointer TentacoolName                                      ; 0x094e
 	textpointer CowardiceName                                      ; 0x094f
 	textpointer CowardiceDescription                               ; 0x0950
@@ -2391,14 +2391,14 @@ TextOffsets::
 	textpointer TentacruelName                                     ; 0x0953
 	textpointer JellyfishStingName                                 ; 0x0954
 	textpointer TentacruelDescription                              ; 0x0955
-	textpointer SeelName                                           ; 0x0956
+	textpointer WingullName                                           ; 0x0956
 	textpointer HeadbuttName                                       ; 0x0957
-	textpointer SeaLionName                                        ; 0x0958
-	textpointer SeelDescription                                    ; 0x0959
-	textpointer DewgongName                                        ; 0x095a
-	textpointer AuroraBeamName                                     ; 0x095b
-	textpointer IceBeamName                                        ; 0x095c
-	textpointer DewgongDescription                                 ; 0x095d
+	textpointer PelippersWaterGunDescription                       ; 0x0958
+	textpointer WingullDescription                                    ; 0x0959
+	textpointer PelipperName                                        ; 0x095a
+	textpointer WaterBirdName                                      ; 0x095b
+	textpointer SuperThunderWaveName                               ; 0x095c
+	textpointer PelipperDescription                                 ; 0x095d
 	textpointer ShellderName                                       ; 0x095e
 	textpointer HideInShellName                                    ; 0x095f
 	textpointer HideInShellDescription                             ; 0x0960
@@ -2514,21 +2514,21 @@ TextOffsets::
 	textpointer GigashockName                                      ; 0x09ce
 	textpointer GigashockDescription                               ; 0x09cf
 	textpointer RaichuLv45Description                              ; 0x09d0
-	textpointer MagnemiteName                                      ; 0x09d1
-	textpointer ThunderWaveName                                    ; 0x09d2
-	textpointer MagnemitesSelfdestructDescription                  ; 0x09d3
-	textpointer MagnetName                                         ; 0x09d4
-	textpointer MagnemiteLv13Description                           ; 0x09d5
-	textpointer MagneticStormName                                  ; 0x09d6
-	textpointer MagneticStormDescription                           ; 0x09d7
-	textpointer MagnemiteLv15Description                           ; 0x09d8
-	textpointer MagnetonName                                       ; 0x09d9
-	textpointer MagnetonLv28sSelfdestructDescription               ; 0x09da
-	textpointer MagnetonLv28Description                            ; 0x09db
+	textpointer ElectrikeName                                      ; 0x09d1
+	textpointer ChargeName                                         ; 0x09d2
+	textpointer ChargeDescription                                  ; 0x09d3
+	textpointer ElectrikesThunderJoltDescription                   ; 0x09d4
+	textpointer ElectrikeLv13Description                           ; 0x09d5
+	textpointer ManectricsGigashockDescription                     ; 0x09d6
+	textpointer DischargeName                                      ; 0x09d7
+	textpointer ElectrikeLv15Description                           ; 0x09d8
+	textpointer ManectricName                                       ; 0x09d9
+	textpointer AttractCurrentName                                  ; 0x09da
+	textpointer ManectricLv28Description                            ; 0x09db
 	textpointer SonicboomName                                      ; 0x09dc
 	textpointer SonicboomDescription                               ; 0x09dd
-	textpointer MagnetonLv35sSelfdestructDescription               ; 0x09de
-	textpointer MagnetonLv35Description                            ; 0x09df
+	textpointer AttractCurrentDescription                           ; 0x09de
+	textpointer ManectricLv35Description                            ; 0x09df
 	textpointer VoltorbName                                        ; 0x09e0
 	textpointer BallName                                           ; 0x09e1
 	textpointer VoltorbDescription                                 ; 0x09e2
@@ -2695,19 +2695,19 @@ TextOffsets::
 	textpointer EmotionName                                        ; 0x0a83
 	textpointer PsyShadowName                                      ; 0x0a84
 	textpointer GardevoirDescription                                ; 0x0a85
-	textpointer SlowpokeName                                       ; 0x0a86
-	textpointer SlowpokesAmnesiaDescription                        ; 0x0a87
-	textpointer DopeyName                                          ; 0x0a88
-	textpointer SlowpokeLv9Description                             ; 0x0a89
-	textpointer SpacingOutName                                     ; 0x0a8a
-	textpointer SpacingOutDescription                              ; 0x0a8b
-	textpointer ScavengeName                                       ; 0x0a8c
-	textpointer ScavengeDescription                                ; 0x0a8d
-	textpointer SlowbroName                                        ; 0x0a8e
-	textpointer StrangeBehaviorName                                ; 0x0a8f
-	textpointer StrangeBehaviorDescription                         ; 0x0a90
-	textpointer HermitcrabName                                     ; 0x0a91
-	textpointer SlowbroDescription                                 ; 0x0a92
+	textpointer DuskullName                                       ; 0x0a86
+	textpointer ManectricsThunderJoltDescription                  ; 0x0a87
+	textpointer TinySwallowName                                    ; 0x0a88
+	textpointer DuskullLv9Description                             ; 0x0a89
+	textpointer DriveOffName                                       ; 0x0a8a
+	textpointer DriveOffDescription                                ; 0x0a8b
+	textpointer SwallowName                                        ; 0x0a8c
+	textpointer ToxicVibrationName                                 ; 0x0a8d
+	textpointer DusclopsName                                        ; 0x0a8e
+	textpointer ToxicVibrationDescription                          ; 0x0a8f
+	textpointer PesterName                                         ; 0x0a90
+	textpointer FireflyName                                        ; 0x0a91
+	textpointer DusclopsDescription                                 ; 0x0a92
 	textpointer GastlyName                                         ; 0x0a93
 	textpointer SleepingGasName                                    ; 0x0a94
 	textpointer MayInflictSleepDescription                         ; 0x0a95
@@ -2855,16 +2855,16 @@ TextOffsets::
 	textpointer PotSmashName                                       ; 0x0b23
 	textpointer WildDuckName                                       ; 0x0b24
 	textpointer FarfetchdDescription                               ; 0x0b25
-	textpointer DoduoName                                          ; 0x0b26
-	textpointer FuryAttackName                                     ; 0x0b27
-	textpointer TwinBirdName                                       ; 0x0b28
-	textpointer DoduoDescription                                   ; 0x0b29
-	textpointer DodrioName                                         ; 0x0b2a
-	textpointer RetreatAidName                                     ; 0x0b2b
-	textpointer RetreatAidDescription                              ; 0x0b2c
-	textpointer DodriosRageDescription                             ; 0x0b2d
-	textpointer TriplebirdName                                     ; 0x0b2e
-	textpointer DodrioDescription                                  ; 0x0b2f
+	textpointer TaillowName                                          ; 0x0b26
+	textpointer ChaoticNoiseName                                   ; 0x0b27
+	textpointer ChaoticNoiseDescription                            ; 0x0b28
+	textpointer TaillowDescription                                   ; 0x0b29
+	textpointer SwellowName                                         ; 0x0b2a
+	textpointer IllumiseName                                       ; 0x0b2b
+	textpointer TargetSlashName                                    ; 0x0b2c
+	textpointer TargetSlashDescription                              ; 0x0b2d
+	textpointer SuperSlashName                                     ; 0x0b2e
+	textpointer SwellowDescription                                  ; 0x0b2f
 	textpointer LickitungName                                      ; 0x0b30
 	textpointer TongueWrapName                                     ; 0x0b31
 	textpointer LickingName                                        ; 0x0b32
@@ -2880,11 +2880,11 @@ TextOffsets::
 	textpointer CometPunchName                                     ; 0x0b3c
 	textpointer ParentName                                         ; 0x0b3d
 	textpointer KangaskhanDescription                              ; 0x0b3e
-	textpointer TaurosName                                         ; 0x0b3f
-	textpointer RampageName                                        ; 0x0b40
-	textpointer RampageDescription                                 ; 0x0b41
-	textpointer WildBullName                                       ; 0x0b42
-	textpointer TaurosDescription                                  ; 0x0b43
+	textpointer ZangooseName                                         ; 0x0b3f
+	textpointer SuperSlashDescription                              ; 0x0b40
+	textpointer CatFerretName                                      ; 0x0b41
+	textpointer DeadlyPoisonName                                   ; 0x0b42
+	textpointer ZangooseDescription                                  ; 0x0b43
 	textpointer DittoName                                          ; 0x0b44
 	textpointer MorphName                                          ; 0x0b45
 	textpointer MorphDescription                                   ; 0x0b46
@@ -3073,3 +3073,27 @@ TextOffsets::
 	textpointer MetalEnergyDescription                             ; 0x0bfb
 	textpointer MetalPokemonText                                   ; 0x0bfc
 	textpointer MetalSymbolText                                    ; 0x0bfd
+	textpointer DeadlyPoisonDescription                            ; 0x0bfe
+	textpointer ExtraPoisonName                                    ; 0x0bff
+	textpointer FangSnakeName                                      ; 0x0c00
+	textpointer HauntName                                          ; 0x0c01
+	textpointer HauntDescription                                   ; 0x0c02
+	textpointer RequiemName                                        ; 0x0c03
+	textpointer DuskullLv18Description                             ; 0x0c04
+	textpointer JudgementName                                      ; 0x0c05
+	textpointer JudgementDescription                               ; 0x0c06
+	textpointer RandomCurseName                                    ; 0x0c07
+	textpointer RandomCurseDescription                             ; 0x0c08
+	textpointer BeckonName                                         ; 0x0c09
+	textpointer RainDishHealText                                   ; 0x0c0a
+	textpointer ChooseOpponentsPokemonToDamageText                 ; 0x0c0b
+	textpointer WasShuffledIntoTheDeckText                         ; 0x0c0c
+	textpointer WasAttachedText                                    ; 0x0c0d
+	textpointer NoLightningEnergyInDiscardPileText                 ; 0x0c0e
+	textpointer CanOnlyBeUsedInTheArenaText                        ; 0x0c0f
+	textpointer IfHeadsPoisonedIfTailsAsleepText                   ; 0x0c10
+	textpointer IfHeadsConfusedIfTailsAsleepText                   ; 0x0c11
+	textpointer DiscardGrassEnergyToPoisonText                     ; 0x0c12
+	textpointer IfBothHeadsKnockedOutText                          ; 0x0c13
+	textpointer SurpriseDescription                                ; 0x0c14
+	textpointer PesterDescription                                  ; 0x0c15

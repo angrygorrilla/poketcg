@@ -61,7 +61,7 @@ DeckPointers::
 UnnamedDeck:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,         20
-	card_item SLOWPOKE_LV9,            4
+	card_item DUSKULL_LV9,            4
 	card_item ZIGZAGOON,                4
 	card_item MEW_LV8,                 4
 	card_item SLAKING,            2
@@ -85,12 +85,12 @@ UnnamedDeck:
 	card_item LIGHTNING_ENERGY, 8
 	card_item GRASS_ENERGY,     8
 	card_item ZAPDOS_LV68,      4
-	card_item MAGNEMITE_LV15,   4
+	card_item ELECTRIKE_LV15,   4
 	card_item ELECTRODE_LV42,   4
 	card_item JOLTEON_LV24,     4
 	card_item VOLTORB,          4
 	card_item EEVEE,            4
-	card_item TANGELA_LV12,     4
+	card_item ILLUMISE,     4
 	card_item SCEPTILE_LV64,    4
 	card_item TREECKO,        4
 	card_item GROVYLE,          4
@@ -104,7 +104,7 @@ UnnamedDeck:
 	card_item SLAKOTH,                  4
 	card_item GASTLY_LV17,             4
 	card_item EEVEE,                   4
-	card_item TAUROS,                  4
+	card_item ZANGOOSE,                  4
 	card_item ENERGY_SEARCH,           2
 	card_item GAMBLER,                 2
 	card_item ITEM_FINDER,             2
@@ -121,7 +121,7 @@ UnnamedDeck:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,  4
 	card_item FIGHTING_ENERGY, 4
-	card_item WEEDLE,          4
+	card_item SEEDOT,          4
 	card_item CUBONE,          4
 	card_item MAROWAK_LV32,    4
 	card_item DRATINI,         4
@@ -164,8 +164,8 @@ UnnamedDeck:
 	card_item PSYCHIC_ENERGY,   10
 	card_item LIGHTNING_ENERGY, 10
 	card_item MAKUHITA,            4
-	card_item SLOWPOKE_LV9,      4
-	card_item SLOWBRO,           4
+	card_item DUSKULL_LV9,      4
+	card_item DUSCLOPS,           4
 	card_item RALTS,              4
 	card_item KIRLIA,           4
 	card_item GARDEVOIR,          4
@@ -192,8 +192,8 @@ UnnamedDeck:
 
 	deck_list_start
 	card_item PSYCHIC_ENERGY,  20
-	card_item SLOWPOKE_LV9,     4
-	card_item SLOWBRO,          4
+	card_item DUSKULL_LV9,     4
+	card_item DUSCLOPS,          4
 	card_item ZIGZAGOON,         4
 	card_item POOCHYENA,          4
 	card_item PORYGON,          4
@@ -206,8 +206,8 @@ UnnamedDeck:
 
 	deck_list_start
 	card_item PSYCHIC_ENERGY, 24
-	card_item SLOWPOKE_LV9,    4
-	card_item SLOWBRO,         4
+	card_item DUSKULL_LV9,    4
+	card_item DUSCLOPS,         4
 	card_item ZIGZAGOON,        4
 	card_item MEW_LV23,        4
 	card_item DROWZEE,         4
@@ -219,7 +219,7 @@ UnnamedDeck:
 
 	deck_list_start
 	card_item PSYCHIC_ENERGY,  24
-	card_item SLOWPOKE_LV9,     4
+	card_item DUSKULL_LV9,     4
 	card_item ZIGZAGOON,         4
 	card_item MEW_LV23,         4
 	card_item DROWZEE,          4
@@ -252,7 +252,7 @@ UnnamedDeck:
 	card_item LIGHTNING_ENERGY, 12
 	card_item ELECTRODE_LV42,    4
 	card_item ELECTABUZZ_LV20,   4
-	card_item MAGNEMITE_LV13,    4
+	card_item ELECTRIKE_LV13,    4
 	card_item EEVEE,             4
 	card_item ZAPDOS_LV40,       4
 	card_item JOLTEON_LV29,      4
@@ -271,7 +271,7 @@ UnnamedDeck:
 	card_item MACHOP,           4
 	card_item SKITTY_LV15,      4
 	card_item RATTATA,          4
-	card_item DODUO,            4
+	card_item TAILLOW,            4
 	card_item POKEDEX,          2
 	card_item PLUSPOWER,        2
 	card_item DEFENDER,         2
@@ -349,7 +349,7 @@ UnnamedDeck2:
 	card_item SCYTHER,            4
 	card_item SHROOMISH,              4
 	card_item JIGGLYPUFF_LV14,    4
-	card_item WEEDLE,             4
+	card_item SEEDOT,             4
 	card_item AERODACTYL,         4
 	deck_list_end
 
@@ -357,12 +357,12 @@ UnnamedDeck2:
 	card_item LIGHTNING_ENERGY, 8
 	card_item GRASS_ENERGY,     8
 	card_item ZAPDOS_LV68,      4
-	card_item MAGNEMITE_LV15,   4
+	card_item ELECTRIKE_LV15,   4
 	card_item ELECTRODE_LV35,   4
 	card_item JOLTEON_LV24,     4
 	card_item VOLTORB,          4
 	card_item EEVEE,            4
-	card_item TANGELA_LV12,     4
+	card_item ILLUMISE,     4
 	card_item SCEPTILE_LV64,    4
 	card_item TREECKO,        4
 	card_item GROVYLE,          4
@@ -389,7 +389,7 @@ UnnamedDeck2:
 	card_item POKEMON_BREEDER,    4
 	card_item PSYDUCK,            4
 	card_item JIGGLYPUFF_LV14,    4
-	card_item WEEDLE,             4
+	card_item SEEDOT,             4
 	card_item AERODACTYL,         4
 	card_item TREECKO,          4
 	card_item GROVYLE,            4
@@ -406,7 +406,7 @@ UnnamedDeck2:
 	card_item SCYTHER,          4
 	card_item SHROOMISH,            4
 	card_item JIGGLYPUFF_LV14,  4
-	card_item WEEDLE,           4
+	card_item SEEDOT,           4
 	deck_list_end
 
 	deck_list_start
@@ -415,7 +415,7 @@ UnnamedDeck2:
 	card_item MUDKIP,           4
 	card_item WAILMER,             4
 	card_item PSYDUCK,            4
-	card_item POLIWAG,            4
+	card_item LOTAD,            4
 	card_item MYSTERIOUS_FOSSIL,  4
 	card_item TENTACOOL,          4
 	card_item AERODACTYL,         4
@@ -429,7 +429,7 @@ UnnamedDeck2:
 	card_item MUDKIP,           4
 	card_item PSYDUCK,            4
 	card_item GOLDUCK,            4
-	card_item POLIWAG,            4
+	card_item LOTAD,            4
 	card_item MYSTERIOUS_FOSSIL,  4
 	card_item AERODACTYL,         4
 	card_item POTION,             4
@@ -437,11 +437,11 @@ UnnamedDeck2:
 
 	deck_list_start
 	card_item GRASS_ENERGY,    24
-	card_item PINSIR,           4
+	card_item SEVIPER,           4
 	card_item ZUBAT,            4
 	card_item GOLBAT,           4
-	card_item DODUO,            4
-	card_item DODRIO,           4
+	card_item TAILLOW,            4
+	card_item SWELLOW,           4
 	card_item JIGGLYPUFF_LV14,  4
 	card_item POKEMON_CENTER,   4
 	card_item PLUSPOWER,        3
@@ -453,7 +453,7 @@ UnnamedDeck2:
 	card_item LIGHTNING_ENERGY, 12
 	card_item ELECTRODE_LV42,    4
 	card_item ELECTABUZZ_LV20,   4
-	card_item MAGNEMITE_LV13,    4
+	card_item ELECTRIKE_LV13,    4
 	card_item EEVEE,             4
 	card_item ZAPDOS_LV40,       4
 	card_item JOLTEON_LV29,      4
@@ -467,8 +467,8 @@ UnnamedDeck2:
 
 	deck_list_start
 	card_item RAICHU_LV45,    4
-	card_item MAGNETON_LV28,  4
-	card_item MAGNETON_LV35,  4
+	card_item MANECTRIC_LV28,  4
+	card_item MANECTRIC_LV35,  4
 	card_item WATER_ENERGY,  24
 	card_item SEAKING,        4
 	card_item OMASTAR,        4
@@ -530,7 +530,7 @@ PracticePlayerDeck:
 	card_item HYPNO,          1
 	card_item WATER_ENERGY,   1
 	card_item PSYCHIC_ENERGY, 1
-	card_item SEEL,           1
+	card_item WINGULL,           1
 	card_item PSYCHIC_ENERGY, 1
 	card_item KIRLIA,        1
 	card_item POTION,         1
@@ -539,8 +539,8 @@ PracticePlayerDeck:
 	card_item PSYCHIC_ENERGY, 1
 	card_item RATTATA,        1
 	card_item GOLDEEN,        1
-	card_item SEEL,           1
-	card_item DEWGONG,        1
+	card_item WINGULL,           1
+	card_item PELIPPER,        1
 	card_item GOLDEEN,        1
 	card_item STARYU,         1
 	card_item LAPRAS,         1
@@ -629,8 +629,8 @@ TorchicAndFriendsDeck:
 	card_item MAGMAR_LV24,       1
 	card_item PIKACHU_LV12,      2
 	card_item RAICHU_LV40,       1
-	card_item MAGNEMITE_LV13,    2
-	card_item MAGNETON_LV28,     1
+	card_item ELECTRIKE_LV13,    2
+	card_item MANECTRIC_LV28,     1
 	card_item ZAPDOS_LV64,       1
 	card_item DIGLETT,           2
 	card_item DUGTRIO,           1
@@ -660,9 +660,9 @@ TorchicExtraDeck:
 	card_item WURMPLE,        2
 	card_item SILCOON,         1
 	card_item NIDORANM,        1
-	card_item PINSIR,          1
-	card_item SEEL,            2
-	card_item DEWGONG,         1
+	card_item SEVIPER,          1
+	card_item WINGULL,            2
+	card_item PELIPPER,         1
 	card_item GOLDEEN,         2
 	card_item SEAKING,         1
 	card_item RALTS,            2
@@ -681,8 +681,8 @@ MudkipAndFriendsDeck:
 	card_item MUDKIP,         2
 	card_item MARSHTOMP,        1
 	card_item SWAMPERT,        1
-	card_item SEEL,             2
-	card_item DEWGONG,          1
+	card_item WINGULL,             2
+	card_item PELIPPER,          1
 	card_item STARYU,           1
 	card_item STARMIE,          1
 	card_item GOLDEEN,          1
@@ -719,17 +719,17 @@ MudkipExtraDeck:
 	card_item NIDORANM,          1
 	card_item WURMPLE,          1
 	card_item SILCOON,           1
-	card_item WEEDLE,            1
-	card_item KAKUNA,            1
-	card_item PINSIR,            1
+	card_item SEEDOT,            1
+	card_item NUZLEAF,            1
+	card_item SEVIPER,            1
 	card_item TORCHIC,        2
 	card_item COMBUSKEN,        1
 	card_item MAGMAR_LV24,       1
 	card_item GROWLITHE,         1
 	card_item ARCANINE_LV45,     1
 	card_item PIKACHU_LV12,      2
-	card_item MAGNEMITE_LV13,    1
-	card_item MAGNETON_LV28,     1
+	card_item ELECTRIKE_LV13,    1
+	card_item MANECTRIC_LV28,     1
 	card_item ELECTABUZZ_LV35,   1
 	card_item GRASS_ENERGY,     30 ; irrelevant
 	deck_list_end
@@ -748,10 +748,10 @@ TreeckoAndFriendsDeck:
 	card_item NIDORANF,         2
 	card_item NIDORANM,         2
 	card_item NIDORINO,         1
-	card_item TANGELA_LV12,     1
+	card_item ILLUMISE,     1
 	card_item FLAREON_LV28,     1
-	card_item SEEL,             1
-	card_item DEWGONG,          1
+	card_item WINGULL,             1
+	card_item PELIPPER,          1
 	card_item KRABBY,           2
 	card_item KINGLER,          1
 	card_item GOLDEEN,          2
@@ -778,7 +778,7 @@ TreeckoExtraDeck:
 	card_item FIGHTING_ENERGY,   3
 	card_item PIKACHU_LV12,      2
 	card_item RAICHU_LV40,       1
-	card_item MAGNEMITE_LV13,    1
+	card_item ELECTRIKE_LV13,    1
 	card_item ELECTABUZZ_LV35,   1
 	card_item RALTS,              2
 	card_item KIRLIA,           1
@@ -812,8 +812,8 @@ LightningAndFireDeck:
 	card_item PIKACHU_LV12,             1
 	card_item PIKACHU_LV14,             1
 	card_item RAICHU_LV40,              1
-	card_item MAGNEMITE_LV13,           2
-	card_item MAGNETON_LV28,            1
+	card_item ELECTRIKE_LV13,           2
+	card_item MANECTRIC_LV28,            1
 	card_item VOLTORB,                  3
 	card_item ELECTRODE_LV35,           1
 	card_item ELECTRODE_LV42,           1
@@ -834,11 +834,11 @@ WaterAndFightingDeck:
 	card_item WATER_ENERGY,            12
 	card_item FIGHTING_ENERGY,         10
 	card_item DOUBLE_COLORLESS_ENERGY,  2
-	card_item POLIWAG,                  2
-	card_item POLIWHIRL,                1
-	card_item POLIWRATH,                1
-	card_item SEEL,                     2
-	card_item DEWGONG,                  1
+	card_item LOTAD,                  2
+	card_item LOMBRE,                1
+	card_item LUDICOLO,                1
+	card_item WINGULL,                     2
+	card_item PELIPPER,                  1
 	card_item GOLDEEN,                  2
 	card_item SEAKING,                  1
 	card_item STARYU,                   2
@@ -863,23 +863,23 @@ GrassAndPsychicDeck:
 	deck_list_start
 	card_item GRASS_ENERGY,   12
 	card_item PSYCHIC_ENERGY, 12
-	card_item WEEDLE,          2
-	card_item KAKUNA,          1
-	card_item BEEDRILL,        1
+	card_item SEEDOT,          2
+	card_item NUZLEAF,          1
+	card_item SHIFTRY,        1
 	card_item NIDORANF,        2
 	card_item NIDORINA,        1
 	card_item SHROOMISH,           2
 	card_item BRELOOM,        1
 	card_item EXEGGCUTE,       2
 	card_item EXEGGUTOR,       1
-	card_item PINSIR,          1
+	card_item SEVIPER,          1
 	card_item RALTS,            3
 	card_item KIRLIA,         2
 	card_item DROWZEE,         3
 	card_item HYPNO,           2
 	card_item JYNX,            1
 	card_item FARFETCHD,       1
-	card_item TAUROS,          1
+	card_item ZANGOOSE,          1
 	card_item BILL,            2
 	card_item ENERGY_SEARCH,   2
 	card_item GUST_OF_WIND,    2
@@ -936,8 +936,8 @@ LegendaryZapdosDeck:
 LegendaryArticunoDeck:
 	deck_list_start
 	card_item WATER_ENERGY,     25
-	card_item SEEL,              4
-	card_item DEWGONG,           3
+	card_item WINGULL,              4
+	card_item PELIPPER,           3
 	card_item LAPRAS,            4
 	card_item ARTICUNO_LV37,     2
 	card_item ARTICUNO_LV35,     2
@@ -1045,13 +1045,13 @@ ZappingSelfdestructDeck:
 	deck_list_start
 	card_item LIGHTNING_ENERGY,        24
 	card_item DOUBLE_COLORLESS_ENERGY,  2
-	card_item MAGNEMITE_LV13,           4
-	card_item MAGNETON_LV28,            3
+	card_item ELECTRIKE_LV13,           4
+	card_item MANECTRIC_LV28,            3
 	card_item VOLTORB,                  4
 	card_item ELECTRODE_LV35,           2
 	card_item ELECTABUZZ_LV35,          4
 	card_item KANGASKHAN,               2
-	card_item TAUROS,                   1
+	card_item ZANGOOSE,                   1
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     2
 	card_item SWITCH,                   2
@@ -1137,7 +1137,7 @@ FireChargeDeck:
 	card_item JIGGLYPUFF_LV14,          1
 	card_item WIGGLYTUFF,               1
 	card_item CHANSEY,                  2
-	card_item TAUROS,                   2
+	card_item ZANGOOSE,                   2
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     2
 	card_item ENERGY_RETRIEVAL,         2
@@ -1162,8 +1162,8 @@ ImRonaldDeck:
 	card_item ARCANINE_LV45,     1
 	card_item MUDKIP,          3
 	card_item MARSHTOMP,         2
-	card_item SEEL,              2
-	card_item DEWGONG,           1
+	card_item WINGULL,              2
+	card_item PELIPPER,           1
 	card_item LAPRAS,            2
 	card_item CUBONE,            3
 	card_item MAROWAK_LV26,      2
@@ -1189,11 +1189,11 @@ PowerfulRonaldDeck:
 	card_item MR_MIME,                 1
 	card_item JYNX,                    2
 	card_item MEWTWO_LV53,             1
-	card_item DODUO,                   2
-	card_item DODRIO,                  1
+	card_item TAILLOW,                   2
+	card_item SWELLOW,                  1
 	card_item LICKITUNG,               2
 	card_item KANGASKHAN,              2
-	card_item TAUROS,                  3
+	card_item ZANGOOSE,                  3
 	card_item ENERGY_RETRIEVAL,        2
 	card_item SUPER_ENERGY_RETRIEVAL,  1
 	card_item ENERGY_SEARCH,           1
@@ -1271,7 +1271,7 @@ MusclesforBrainsDeck:
 	card_item DELCATTY,                  2
 	card_item LICKITUNG,                1
 	card_item KANGASKHAN,               1
-	card_item TAUROS,                   2
+	card_item ZANGOOSE,                   2
 	card_item BILL,                     1
 	card_item ENERGY_REMOVAL,           1
 	card_item PLUSPOWER,                2
@@ -1314,9 +1314,9 @@ LovetoBattleDeck:
 	card_item MACHAMP,          2
 	card_item RATTATA,          3
 	card_item RATICATE,         2
-	card_item DODUO,            2
-	card_item DODRIO,           1
-	card_item TAUROS,           1
+	card_item TAILLOW,            2
+	card_item SWELLOW,           1
+	card_item ZANGOOSE,           1
 	card_item PLUSPOWER,        4
 	card_item DEFENDER,         4
 	card_item POTION,           3
@@ -1402,15 +1402,15 @@ WaterfrontPokemonDeck:
 	card_item SWAMPERT,         1
 	card_item PSYDUCK,           2
 	card_item GOLDUCK,           1
-	card_item POLIWAG,           2
-	card_item POLIWHIRL,         1
-	card_item POLIWRATH,         1
+	card_item LOTAD,           2
+	card_item LOMBRE,         1
+	card_item LUDICOLO,         1
 	card_item GOLDEEN,           2
 	card_item SEAKING,           1
 	card_item STARYU,            2
 	card_item STARMIE,           1
-	card_item SLOWPOKE_LV18,     2
-	card_item SLOWBRO,           1
+	card_item DUSKULL_LV18,     2
+	card_item DUSCLOPS,           1
 	card_item FARFETCHD,         1
 	card_item DRATINI,           2
 	card_item DRAGONAIR,         1
@@ -1430,7 +1430,7 @@ LonelyFriendsDeck:
 	card_item WATER_ENERGY,            9
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item SCYTHER,                 4
-	card_item POLIWAG,                 4
+	card_item LOTAD,                 4
 	card_item OMANYTE,                 2
 	card_item OMASTAR,                 1
 	card_item AERODACTYL,              1
@@ -1452,8 +1452,8 @@ SoundoftheWavesDeck:
 	card_item WATER_ENERGY,   24
 	card_item TENTACOOL,       2
 	card_item TENTACRUEL,      1
-	card_item SEEL,            3
-	card_item DEWGONG,         2
+	card_item WINGULL,            3
+	card_item PELIPPER,         2
 	card_item SHELLDER,        3
 	card_item CLOYSTER,        2
 	card_item KRABBY,          3
@@ -1498,9 +1498,9 @@ BoomBoomSelfdestructDeck:
 	card_item METAL_ENERGY, 8
 	card_item KOFFING,           4
 	card_item WEEZING,           3
-	card_item MAGNEMITE_LV15,    4
-	card_item MAGNETON_LV28,     2
-	card_item MAGNETON_LV35,     2
+	card_item ELECTRIKE_LV15,    4
+	card_item MANECTRIC_LV28,     2
+	card_item MANECTRIC_LV35,     2
 	card_item ARON,           4
 	card_item LAIRON,          3
 	card_item AGGRON,             2
@@ -1516,10 +1516,10 @@ PowerGeneratorDeck:
 	card_item PIKACHU_LV12,      2
 	card_item PIKACHU_LV14,      1
 	card_item RAICHU_LV40,       1
-	card_item MAGNEMITE_LV13,    1
-	card_item MAGNEMITE_LV15,    1
-	card_item MAGNETON_LV28,     1
-	card_item MAGNETON_LV35,     1
+	card_item ELECTRIKE_LV13,    1
+	card_item ELECTRIKE_LV15,    1
+	card_item MANECTRIC_LV28,     1
+	card_item MANECTRIC_LV35,     1
 	card_item VOLTORB,           3
 	card_item ELECTRODE_LV35,    1
 	card_item ELECTRODE_LV42,    1
@@ -1543,14 +1543,14 @@ EtceteraDeck:
 	card_item FIGHTING_ENERGY,  4
 	card_item PSYCHIC_ENERGY,   4
 	card_item WURMPLE,         1
-	card_item WEEDLE,           1
+	card_item SEEDOT,           1
 	card_item NIDORANF,         2
 	card_item ODDISH,           2
-	card_item TANGELA_LV12,     2
+	card_item ILLUMISE,     2
 	card_item TORCHIC,       2
 	card_item MAGMAR_LV31,      1
 	card_item PIKACHU_LV12,     2
-	card_item MAGNEMITE_LV13,   1
+	card_item ELECTRIKE_LV13,   1
 	card_item DIGLETT,          1
 	card_item MACHOP,           2
 	card_item GASTLY_LV8,       2
@@ -1577,8 +1577,8 @@ FlowerGardenDeck:
 	card_item BELLSPROUT,               2
 	card_item WEEPINBELL,               1
 	card_item VICTREEBEL,               1
-	card_item TANGELA_LV8,              2
-	card_item TANGELA_LV12,             1
+	card_item VOLBEAT,              2
+	card_item ILLUMISE,             1
 	card_item LICKITUNG,                2
 	card_item POKEMON_TRADER,           2
 	card_item POKEMON_BREEDER,          3
@@ -1662,8 +1662,8 @@ StrangePowerDeck:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,          25
 	card_item DOUBLE_COLORLESS_ENERGY,  1
-	card_item SLOWPOKE_LV9,             3
-	card_item SLOWBRO,                  2
+	card_item DUSKULL_LV9,             3
+	card_item DUSCLOPS,                  2
 	card_item DROWZEE,                  4
 	card_item HYPNO,                    3
 	card_item MR_MIME,                  2
@@ -1716,10 +1716,10 @@ LovelyNidoranDeck:
 	card_item MUK,              1
 	card_item KOFFING,          2
 	card_item WEEZING,          1
-	card_item PINSIR,           1
+	card_item SEVIPER,           1
 	card_item SKITTY_LV15,      2
 	card_item FARFETCHD,        2
-	card_item DODUO,            2
+	card_item TAILLOW,            2
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             2
 	card_item POKEMON_BREEDER,  2
@@ -1732,9 +1732,9 @@ LovelyNidoranDeck:
 PoisonDeck:
 	deck_list_start
 	card_item GRASS_ENERGY,           24
-	card_item WEEDLE,                  3
-	card_item KAKUNA,                  2
-	card_item BEEDRILL,                1
+	card_item SEEDOT,                  3
+	card_item NUZLEAF,                  2
+	card_item SHIFTRY,                1
 	card_item EKANS,                   4
 	card_item ARBOK,                   3
 	card_item NIDORANM,                4
@@ -1761,9 +1761,9 @@ AngerDeck:
 	card_item CUBONE,                   3
 	card_item RATTATA,                  3
 	card_item RATICATE,                 2
-	card_item DODUO,                    3
-	card_item DODRIO,                   2
-	card_item TAUROS,                   3
+	card_item TAILLOW,                    3
+	card_item SWELLOW,                   2
+	card_item ZANGOOSE,                   3
 	card_item PROFESSOR_OAK,            2
 	card_item BILL,                     3
 	card_item ENERGY_RETRIEVAL,         2
@@ -1814,7 +1814,7 @@ ReshuffleDeck:
 	card_item WIGGLYTUFF,               1
 	card_item LICKITUNG,                2
 	card_item KANGASKHAN,               1
-	card_item TAUROS,                   1
+	card_item ZANGOOSE,                   1
 	card_item BILL,                     2
 	card_item ENERGY_RETRIEVAL,         2
 	card_item ENERGY_REMOVAL,           1
@@ -1833,9 +1833,9 @@ ImakuniDeck:
 	card_item PSYCHIC_ENERGY, 16
 	card_item PSYDUCK,         4
 	card_item GOLDUCK,         3
-	card_item SLOWPOKE_LV9,    2
-	card_item SLOWPOKE_LV18,   2
-	card_item SLOWBRO,         3
+	card_item DUSKULL_LV9,    2
+	card_item DUSKULL_LV18,   2
+	card_item DUSCLOPS,         3
 	card_item DROWZEE,         4
 	card_item HYPNO,           3
 	card_item FARFETCHD,       4

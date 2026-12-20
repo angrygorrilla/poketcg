@@ -33,7 +33,7 @@ AIActionTable_ImRonald:
 
 .list_arena
 	db LAPRAS
-	db SEEL
+	db WINGULL
 	db TORCHIC
 	db CUBONE
 	db MUDKIP
@@ -43,7 +43,7 @@ AIActionTable_ImRonald:
 .list_bench
 	db TORCHIC
 	db MUDKIP
-	db SEEL
+	db WINGULL
 	db CUBONE
 	db GROWLITHE
 	db LAPRAS
@@ -59,8 +59,8 @@ AIActionTable_ImRonald:
 	ai_energy ARCANINE_LV45,  4, +0
 	ai_energy MUDKIP,       2, +0
 	ai_energy MARSHTOMP,      3, +0
-	ai_energy SEEL,           3, +0
-	ai_energy DEWGONG,        4, +0
+	ai_energy WINGULL,           3, +0
+	ai_energy PELIPPER,        4, +0
 	ai_energy LAPRAS,         3, +0
 	ai_energy CUBONE,         3, +0
 	ai_energy MAROWAK_LV26,   3, +0

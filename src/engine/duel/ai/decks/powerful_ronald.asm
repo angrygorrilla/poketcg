@@ -38,18 +38,18 @@ AIActionTable_PowerfulRonald:
 	db MR_MIME
 	db LICKITUNG
 	db HITMONLEE
-	db TAUROS
+	db ZANGOOSE
 	db JYNX
 	db MEWTWO_LV53
-	db DODUO
+	db TAILLOW
 	db $00
 
 .list_bench
 	db KANGASKHAN
 	db HITMONLEE
 	db HITMONCHAN
-	db TAUROS
-	db DODUO
+	db ZANGOOSE
+	db TAILLOW
 	db JYNX
 	db MEWTWO_LV53
 	db ELECTABUZZ_LV35
@@ -59,8 +59,8 @@ AIActionTable_PowerfulRonald:
 
 .list_retreat
 	ai_retreat KANGASKHAN, -1
-	ai_retreat DODUO,      -1
-	ai_retreat DODRIO,     -1
+	ai_retreat TAILLOW,      -1
+	ai_retreat SWELLOW,     -1
 	db $00
 
 .list_energy
@@ -70,11 +70,11 @@ AIActionTable_PowerfulRonald:
 	ai_energy MR_MIME,         2, +0
 	ai_energy JYNX,            3, +0
 	ai_energy MEWTWO_LV53,     2, +0
-	ai_energy DODUO,           3, -1
-	ai_energy DODRIO,          3, -1
+	ai_energy TAILLOW,           3, -1
+	ai_energy SWELLOW,          3, -1
 	ai_energy LICKITUNG,       2, +0
 	ai_energy KANGASKHAN,      4, -1
-	ai_energy TAUROS,          3, +0
+	ai_energy ZANGOOSE,          3, +0
 	db $00
 
 .list_prize

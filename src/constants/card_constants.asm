@@ -13,9 +13,9 @@
 	const WURMPLE                    ; $0c
 	const SILCOON                     ; $0d
 	const BEAUTIFLY                  ; $0e
-	const WEEDLE                      ; $0f
-	const KAKUNA                      ; $10
-	const BEEDRILL                    ; $11
+	const SEEDOT                      ; $0f
+	const NUZLEAF                      ; $10
+	const SHIFTRY                    ; $11
 	const EKANS                       ; $12
 	const ARBOK                       ; $13
 	const NIDORANF                    ; $14
@@ -42,10 +42,10 @@
 	const EXEGGUTOR                   ; $29
 	const KOFFING                     ; $2a
 	const WEEZING                     ; $2b
-	const TANGELA_LV8                 ; $2c
-	const TANGELA_LV12                ; $2d
+	const VOLBEAT                 ; $2c
+	const ILLUMISE                ; $2d
 	const SCYTHER                     ; $2e
-	const PINSIR                      ; $2f
+	const SEVIPER                      ; $2f
 	const TORCHIC                  ; $30
 	const COMBUSKEN                  ; $31
 	const BLAZIKEN                   ; $32
@@ -68,13 +68,13 @@
 	const SWAMPERT                   ; $43
 	const PSYDUCK                     ; $44
 	const GOLDUCK                     ; $45
-	const POLIWAG                     ; $46
-	const POLIWHIRL                   ; $47
-	const POLIWRATH                   ; $48
+	const LOTAD                     ; $46
+	const LOMBRE                   ; $47
+	const LUDICOLO                   ; $48
 	const TENTACOOL                   ; $49
 	const TENTACRUEL                  ; $4a
-	const SEEL                        ; $4b
-	const DEWGONG                     ; $4c
+	const WINGULL                        ; $4b
+	const PELIPPER                     ; $4c
 	const SHELLDER                    ; $4d
 	const CLOYSTER                    ; $4e
 	const KRABBY                      ; $4f
@@ -103,10 +103,10 @@
 	const SURFING_PIKACHU_ALT_LV13    ; $66
 	const RAICHU_LV40                 ; $67
 	const RAICHU_LV45                 ; $68
-	const MAGNEMITE_LV13              ; $69
-	const MAGNEMITE_LV15              ; $6a
-	const MAGNETON_LV28               ; $6b
-	const MAGNETON_LV35               ; $6c
+	const ELECTRIKE_LV13              ; $69
+	const ELECTRIKE_LV15              ; $6a
+	const MANECTRIC_LV28               ; $6b
+	const MANECTRIC_LV35               ; $6c
 	const VOLTORB                     ; $6d
 	const ELECTRODE_LV35              ; $6e
 	const ELECTRODE_LV42              ; $6f
@@ -143,9 +143,9 @@
 	const RALTS                        ; $8e
 	const KIRLIA                     ; $8f
 	const GARDEVOIR                    ; $90
-	const SLOWPOKE_LV9                ; $91
-	const SLOWPOKE_LV18               ; $92
-	const SLOWBRO                     ; $93
+	const DUSKULL_LV9                ; $91
+	const DUSKULL_LV18               ; $92
+	const DUSCLOPS                     ; $93
 	const GASTLY_LV8                  ; $94
 	const GASTLY_LV17                 ; $95
 	const HAUNTER_LV17                ; $96
@@ -179,12 +179,12 @@
 	const SKITTY_LV15                 ; $b2
 	const DELCATTY                     ; $b3
 	const FARFETCHD                   ; $b4
-	const DODUO                       ; $b5
-	const DODRIO                      ; $b6
+	const TAILLOW                       ; $b5
+	const SWELLOW                      ; $b6
 	const LICKITUNG                   ; $b7
 	const CHANSEY                     ; $b8
 	const KANGASKHAN                  ; $b9
-	const TAUROS                      ; $ba
+	const ZANGOOSE                      ; $ba
 	const DITTO                       ; $bb
 	const EEVEE                       ; $bc
 	const PORYGON                     ; $bd

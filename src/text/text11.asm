@@ -468,64 +468,30 @@ RaichuLv45Description:
 	line "voltage power."
 	done
 
-MagnemiteName:
-	text "Magnemite"
+ElectrikeName:
+	text "Electrike"
 	done
 
-ThunderWaveName:
-	text "Thunder Wave"
+ElectrikeLv13Description:
+	text "It stores static in its thick fur."
+	line "The whole body crackles just before"
+	line "a storm."
 	done
 
-MagnemitesSelfdestructDescription:
-	text "Does 10 damage to each Pokémon on"
-	line "each player's Bench. (Don't apply"
-	line "Weakness and Resistance for Benched"
-	line "Pokémon.) Magnemite does 40 damage"
-	line "to itself."
+ElectrikeLv15Description:
+	text "It sparks the muscles of its legs"
+	line "with electricity and dashes away"
+	line "faster than the eye can see."
 	done
 
-MagnetName:
-	text "Magnet"
+ManectricName:
+	text "Manectric"
 	done
 
-MagnemiteLv13Description:
-	text "Uses anti-gravity to stay suspended."
-	line "Appears without warning and uses"
-	line "attacks like Thunder Wave."
-	done
-
-MagneticStormName:
-	text "Magnetic Storm"
-	done
-
-MagneticStormDescription:
-	text "Remove all Energy cards attached to"
-	line "all of your Pokémon, then randomly"
-	line "reattach each of them."
-	done
-
-MagnemiteLv15Description:
-	text "It is born with the ability to defy"
-	line "gravity. Floats in air on powerful"
-	line "electromagnetic waves."
-	done
-
-MagnetonName:
-	text "Magneton"
-	done
-
-MagnetonLv28sSelfdestructDescription:
-	text "Does 20 damage to each Pokémon on"
-	line "each player's Bench. (Don't apply"
-	line "Weakness and Resistance for Benched"
-	line "Pokémon.)"
-	line "Magneton does 80 damage to itself."
-	done
-
-MagnetonLv28Description:
-	text "Formed by several Magnemites linked"
-	line "together. It frequently appears when"
-	line "sunspots flare up."
+ManectricLv28Description:
+	text "Its mane throws off sparks that can"
+	line "start fires. It sometimes calls"
+	line "thunderclouds to itself."
 	done
 
 SonicboomName:
@@ -540,18 +506,9 @@ SonicboomDescription:
 	line "happen.)"
 	done
 
-MagnetonLv35sSelfdestructDescription:
-	text "Does 20 damage to each Pokémon on"
-	line "each player's Bench. (Don't apply"
-	line "Weakness and Resistance for Benched"
-	line "Pokémon.) Magneton does 100 damage"
-	line "to itself."
-	done
-
-MagnetonLv35Description:
-	text "Formed by several Magnemites linked"
-	line "together. They frequently appear"
-	line "when sunspots flare up."
+ManectricLv35Description:
+	text "People say its nest is always found"
+	line "where lightning has just struck."
 	done
 
 VoltorbName:

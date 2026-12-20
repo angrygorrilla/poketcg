@@ -871,3 +871,351 @@ MetalPokemonText:
 MetalSymbolText:
 	textfw "<METAL>"
 	done
+
+SurpriseAttackName:
+	text "Surprise Attack"
+	done
+
+AcornName:
+	text "Acorn"
+	done
+
+SteadyPunchName:
+	text "Steady Punch"
+	done
+
+SteadyPunchDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 20 damage plus 10 more damage."
+	done
+
+WilyName:
+	text "Wily"
+	done
+
+FeintAttackName:
+	text "Feint Attack"
+	done
+
+FeintAttackDescription:
+	text "Choose 1 of your opponent's Pokémon."
+	line "This attack does 40 damage to that"
+	line "Pokémon. Don't apply Weakness and"
+	line "Resistance."
+	done
+
+WickedName:
+	text "Wicked"
+	done
+
+BlotName:
+	text "Blot"
+	done
+
+BlotDescription:
+	text "Remove 1 damage counter from Lotad."
+	done
+
+WaterWeedName:
+	text "Water Weed"
+	done
+
+SurpriseName:
+	text "Surprise"
+	done
+
+JollyName:
+	text "Jolly"
+	done
+
+LombreDescription:
+	text "It wakes at sunset and loves pranks."
+	line "Anglers often feel it tugging on"
+	line "their lines."
+	done
+
+RainDishName:
+	text "Rain Dish"
+	done
+
+RainDishDescription:
+	text "Between turns, remove 1 damage"
+	line "counter from Ludicolo."
+	done
+
+HydroPunchName:
+	text "Hydro Punch"
+	done
+
+HydroPunchDescription:
+	text "Does 50 damage plus 10 more damage"
+	line "for each <WATER> Energy attached to"
+	line "Ludicolo but not used to pay for"
+	line "this attack's Energy cost. You can't"
+	line "add more than 20 damage in this way."
+	done
+
+CarefreeName:
+	text "Carefree"
+	done
+
+SeagullName:
+	text "Seagull"
+	done
+
+PelippersWaterGunDescription:
+	text "Does 30 damage plus 10 more damage"
+	line "for each <WATER> Energy attached to"
+	line "Pelipper but not used to pay for"
+	line "this attack's Energy cost. You can't"
+	line "add more than 20 damage in this way."
+	done
+
+WaterBirdName:
+	text "Water Bird"
+	done
+
+SuperThunderWaveName:
+	text "Super Thunder Wave"
+	done
+
+ChargeName:
+	text "Charge"
+	done
+
+ChargeDescription:
+	text "Attach a <LIGHTNING> Energy card from"
+	line "your discard pile to Electrike."
+	done
+
+ElectrikesThunderJoltDescription:
+	text "Flip a coin. If tails, Electrike"
+	line "does 10 damage to itself."
+	done
+
+ManectricsGigashockDescription:
+	text "Does 10 damage to 2 of your"
+	line "opponent's Benched Pokémon (1 if"
+	line "there is only 1). (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+DischargeName:
+	text "Discharge"
+	done
+
+AttractCurrentName:
+	text "Attract Current"
+	done
+
+AttractCurrentDescription:
+	text "Search your deck for a <LIGHTNING>"
+	line "Energy card and attach it to 1 of"
+	line "your Pokémon. Shuffle your deck"
+	line "afterward."
+	done
+
+ManectricsThunderJoltDescription:
+	text "Flip a coin. If tails, Manectric"
+	line "does 10 damage to itself."
+	done
+
+TinySwallowName:
+	text "Tiny Swallow"
+	done
+
+DriveOffName:
+	text "Drive Off"
+	done
+
+DriveOffDescription:
+	text "Once during your turn (before your"
+	line "attack), if Swellow is your Active"
+	line "Pokémon, you may have your opponent"
+	line "switch the Defending Pokémon with a"
+	line "Benched Pokémon of their choice."
+	line "This power can't be used if Swellow"
+	line "is Asleep, Confused, or Paralyzed."
+	done
+
+SwallowName:
+	text "Swallow"
+	done
+
+ToxicVibrationName:
+	text "Toxic Vibration"
+	done
+
+ToxicVibrationDescription:
+	text "Flip a coin. If heads, the Defending"
+	line "Pokémon is now Poisoned. If tails,"
+	line "the Defending Pokémon is now Asleep."
+	done
+
+PesterName:
+	text "Pester"
+	done
+
+FireflyName:
+	text "Firefly"
+	done
+
+ChaoticNoiseName:
+	text "Chaotic Noise"
+	done
+
+ChaoticNoiseDescription:
+	text "Flip a coin. If heads, the Defending"
+	line "Pokémon is now Confused. If tails,"
+	line "the Defending Pokémon is now Asleep."
+	done
+
+IllumiseName:
+	text "Illumise"
+	done
+
+TargetSlashName:
+	text "Target Slash"
+	done
+
+TargetSlashDescription:
+	text "If the Defending Pokémon is Seviper,"
+	line "this attack does 10 damage plus 30"
+	line "more damage."
+	done
+
+SuperSlashName:
+	text "Super Slash"
+	done
+
+SuperSlashDescription:
+	text "If the Defending Pokémon is an"
+	line "Evolved Pokémon, this attack does 30"
+	line "damage plus 30 more damage."
+	done
+
+CatFerretName:
+	text "Cat Ferret"
+	done
+
+DeadlyPoisonName:
+	text "Deadly Poison"
+	done
+
+DeadlyPoisonDescription:
+	text "You may discard a <GRASS> Energy card"
+	line "attached to Seviper. If you do, the"
+	line "Defending Pokémon is now Poisoned."
+	done
+
+ExtraPoisonName:
+	text "Extra Poison"
+	done
+
+FangSnakeName:
+	text "Fang Snake"
+	done
+
+HauntName:
+	text "Haunt"
+	done
+
+HauntDescription:
+	text "Put 1 damage counter on the"
+	line "Defending Pokémon."
+	done
+
+RequiemName:
+	text "Requiem"
+	done
+
+DuskullLv18Description:
+	text "Its single red eye drifts from one"
+	line "side to the other as it hunts"
+	line "through the dark."
+	done
+
+JudgementName:
+	text "Judgement"
+	done
+
+JudgementDescription:
+	text "Flip 2 coins. If both of them are"
+	line "heads, the Defending Pokémon is"
+	line "Knocked Out."
+	done
+
+RandomCurseName:
+	text "Random Curse"
+	done
+
+RandomCurseDescription:
+	text "Put 5 damage counters on the"
+	line "Defending Pokémon."
+	done
+
+BeckonName:
+	text "Beckon"
+	done
+
+RainDishHealText:
+	text "Rain Dish removed 1 damage counter"
+	line "from Ludicolo."
+	done
+
+ChooseOpponentsPokemonToDamageText:
+	text "Choose 1 of your opponent's Pokémon"
+	line "to damage."
+	done
+
+WasShuffledIntoTheDeckText:
+	text "<RAMTEXT> was shuffled"
+	line "into the Deck."
+	done
+
+WasAttachedText:
+	text "<RAMTEXT> was attached."
+	done
+
+NoLightningEnergyInDiscardPileText:
+	text "No Lightning Energy in"
+	line "the Discard Pile."
+	done
+
+CanOnlyBeUsedInTheArenaText:
+	text "Can only be used as the"
+	line "Active Pokémon."
+	done
+
+IfHeadsPoisonedIfTailsAsleepText:
+	text "If Heads, opponent is Poisoned."
+	line "If Tails, opponent is Asleep."
+	done
+
+IfHeadsConfusedIfTailsAsleepText:
+	text "If Heads, opponent is Confused."
+	line "If Tails, opponent is Asleep."
+	done
+
+DiscardGrassEnergyToPoisonText:
+	text "Discard 1 Grass Energy?"
+	done
+
+IfBothHeadsKnockedOutText:
+	text "Knock Out check! If 2 Heads,"
+	line "opponent is Knocked Out."
+	done
+
+SurpriseDescription:
+	text "Choose a card from your opponent's"
+	line "hand at random and shuffle it into"
+	line "their deck."
+	done
+
+PesterDescription:
+	text "If the Defending Pokémon is Asleep,"
+	line "Confused, Paralyzed, or Poisoned,"
+	line "this attack does 20 damage plus 20"
+	line "more damage."
+	done

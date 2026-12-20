@@ -144,7 +144,7 @@ GreatQuakeCardList:
 	card_item RHYHORN,          3
 	card_item RHYDON,           2
 	card_item KANGASKHAN,       2
-	card_item TAUROS,           1
+	card_item ZANGOOSE,           1
 	card_item SNORLAX,          1
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             2
@@ -226,11 +226,11 @@ BlueWaterCardList:
 	card_item WATER_ENERGY,      25
 	card_item PSYDUCK,            2
 	card_item GOLDUCK,            1
-	card_item POLIWAG,            2
-	card_item POLIWHIRL,          1
-	card_item POLIWRATH,          1
-	card_item SEEL,               2
-	card_item DEWGONG,            1
+	card_item LOTAD,            2
+	card_item LOMBRE,          1
+	card_item LUDICOLO,          1
+	card_item WINGULL,               2
+	card_item PELIPPER,            1
 	card_item SHELLDER,           2
 	card_item CLOYSTER,           1
 	card_item KRABBY,             2
@@ -257,8 +257,8 @@ OnTheBeachCardList:
 	deck_list_start
 	card_item WATER_ENERGY,     16
 	card_item FIGHTING_ENERGY,  10
-	card_item SEEL,              2
-	card_item DEWGONG,           1
+	card_item WINGULL,              2
+	card_item PELIPPER,           1
 	card_item SHELLDER,          3
 	card_item CLOYSTER,          2
 	card_item KRABBY,            3
@@ -301,9 +301,9 @@ EnergyRemovalCardList:
 	card_item DOUBLE_COLORLESS_ENERGY,  3
 	card_item PSYDUCK,                  3
 	card_item GOLDUCK,                  2
-	card_item POLIWAG,                  4
-	card_item POLIWHIRL,                3
-	card_item POLIWRATH,                2
+	card_item LOTAD,                  4
+	card_item LOMBRE,                3
+	card_item LUDICOLO,                2
 	card_item GASTLY_LV17,              4
 	card_item HAUNTER_LV17,             3
 	card_item DRATINI,                  3
@@ -381,7 +381,7 @@ PokemonFluteCardList:
 	card_item LAPRAS,            2
 	card_item PIKACHU_LV12,      3
 	card_item RAICHU_LV40,       1
-	card_item MAGNEMITE_LV13,    2
+	card_item ELECTRIKE_LV13,    2
 	card_item ELECTABUZZ_LV35,   3
 	card_item RATTATA,           2
 	card_item RATICATE,          1
@@ -402,10 +402,10 @@ YellowFlashCardList:
 	card_item PIKACHU_LV14,      1
 	card_item RAICHU_LV40,       1
 	card_item RAICHU_LV45,       1
-	card_item MAGNEMITE_LV13,    2
-	card_item MAGNEMITE_LV15,    1
-	card_item MAGNETON_LV28,     1
-	card_item MAGNETON_LV35,     1
+	card_item ELECTRIKE_LV13,    2
+	card_item ELECTRIKE_LV15,    1
+	card_item MANECTRIC_LV28,     1
+	card_item MANECTRIC_LV35,     1
 	card_item VOLTORB,           3
 	card_item ELECTRODE_LV35,    1
 	card_item ELECTRODE_LV42,    1
@@ -432,9 +432,9 @@ ElectricShockCardList:
 	card_item PIKACHU_LV16,             1
 	card_item PIKACHU_ALT_LV16,         1
 	card_item RAICHU_LV40,              2
-	card_item MAGNEMITE_LV13,           2
-	card_item MAGNEMITE_LV15,           2
-	card_item MAGNETON_LV28,            2
+	card_item ELECTRIKE_LV13,           2
+	card_item ELECTRIKE_LV15,           2
+	card_item MANECTRIC_LV28,            2
 	card_item VOLTORB,                  4
 	card_item ELECTRODE_LV42,           3
 	card_item ZAPDOS_LV64,              1
@@ -450,13 +450,13 @@ ZappingSelfdestructCardList:
 	deck_list_start
 	card_item LIGHTNING_ENERGY,        24
 	card_item DOUBLE_COLORLESS_ENERGY,  2
-	card_item MAGNEMITE_LV13,           4
-	card_item MAGNETON_LV28,            3
+	card_item ELECTRIKE_LV13,           4
+	card_item MANECTRIC_LV28,            3
 	card_item VOLTORB,                  4
 	card_item ELECTRODE_LV35,           2
 	card_item ELECTABUZZ_LV35,          4
 	card_item KANGASKHAN,               2
-	card_item TAUROS,                   1
+	card_item ZANGOOSE,                   1
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     2
 	card_item SWITCH,                   2
@@ -471,15 +471,15 @@ InsectCollectionCardList:
 	card_item WURMPLE,         3
 	card_item SILCOON,          2
 	card_item BEAUTIFLY,       1
-	card_item WEEDLE,           3
-	card_item KAKUNA,           2
-	card_item BEEDRILL,         1
+	card_item SEEDOT,           3
+	card_item NUZLEAF,           2
+	card_item SHIFTRY,         1
 	card_item SHROOMISH,            4
 	card_item BRELOOM,         3
 	card_item VENONAT,          2
 	card_item VENOMOTH,         1
 	card_item SCYTHER,          1
-	card_item PINSIR,           1
+	card_item SEVIPER,           1
 	card_item BILL,             2
 	card_item POKEMON_BREEDER,  2
 	card_item SWITCH,           2
@@ -506,7 +506,7 @@ JungleCardList:
 	card_item BELLSPROUT,               2
 	card_item WEEPINBELL,               1
 	card_item VICTREEBEL,               1
-	card_item PINSIR,                   1
+	card_item SEVIPER,                   1
 	card_item LICKITUNG,                1
 	card_item KANGASKHAN,               1
 	card_item BILL,                     2
@@ -531,8 +531,8 @@ FlowerGardenCardList:
 	card_item BELLSPROUT,               2
 	card_item WEEPINBELL,               1
 	card_item VICTREEBEL,               1
-	card_item TANGELA_LV8,              2
-	card_item TANGELA_LV12,             1
+	card_item VOLBEAT,              2
+	card_item ILLUMISE,             1
 	card_item LICKITUNG,                2
 	card_item POKEMON_TRADER,           2
 	card_item POKEMON_BREEDER,          3
@@ -593,8 +593,8 @@ PsychicPowerCardList:
 	card_item RALTS,              3
 	card_item KIRLIA,           2
 	card_item GARDEVOIR,          1
-	card_item SLOWPOKE_LV18,     2
-	card_item SLOWBRO,           1
+	card_item DUSKULL_LV18,     2
+	card_item DUSCLOPS,           1
 	card_item GASTLY_LV8,        1
 	card_item GASTLY_LV17,       2
 	card_item HAUNTER_LV17,      1
@@ -641,11 +641,11 @@ DreamEaterHaunterCardList:
 	card_item REVIVE,                  3
 	deck_list_end
 
-ScavengingSlowbroCardList:
+ScavengingDusclopsCardList:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,   23
-	card_item SLOWPOKE_LV18,     4
-	card_item SLOWBRO,           3
+	card_item DUSKULL_LV18,     4
+	card_item DUSCLOPS,           3
 	card_item JYNX,              3
 	card_item MEWTWO_LV53,       2
 	card_item MEW_LV23,          2
@@ -664,8 +664,8 @@ StrangePowerCardList:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,          25
 	card_item DOUBLE_COLORLESS_ENERGY,  1
-	card_item SLOWPOKE_LV9,             3
-	card_item SLOWBRO,                  2
+	card_item DUSKULL_LV9,             3
+	card_item DUSCLOPS,                  2
 	card_item DROWZEE,                  4
 	card_item HYPNO,                    3
 	card_item MR_MIME,                  2
@@ -774,9 +774,9 @@ FlyinPokemonCardList:
 PoisonCardList:
 	deck_list_start
 	card_item GRASS_ENERGY,           24
-	card_item WEEDLE,                  3
-	card_item KAKUNA,                  2
-	card_item BEEDRILL,                1
+	card_item SEEDOT,                  3
+	card_item NUZLEAF,                  2
+	card_item SHIFTRY,                1
 	card_item EKANS,                   4
 	card_item ARBOK,                   3
 	card_item NIDORANM,                4
@@ -827,8 +827,8 @@ ReplaceEmAllCardList:
 	card_item SLAKOTH,                  4
 	card_item VIGOROTH,               3
 	card_item SLAKING,             2
-	card_item DODUO,                   3
-	card_item DODRIO,                  2
+	card_item TAILLOW,                   3
+	card_item SWELLOW,                  2
 	card_item PROFESSOR_OAK,           2
 	card_item IMPOSTER_PROFESSOR_OAK,  2
 	card_item LASS,                    2
@@ -917,7 +917,7 @@ FireChargeCardList:
 	card_item JIGGLYPUFF_LV14,          1
 	card_item WIGGLYTUFF,               1
 	card_item CHANSEY,                  2
-	card_item TAUROS,                   2
+	card_item ZANGOOSE,                   2
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     2
 	card_item ENERGY_RETRIEVAL,         2
@@ -939,7 +939,7 @@ TorchicAndFriendsCardList:
 	card_item SILCOON,          1
 	card_item NIDORANF,         2
 	card_item NIDORANM,         1
-	card_item PINSIR,           1
+	card_item SEVIPER,           1
 	card_item TORCHIC,       2
 	card_item COMBUSKEN,       1
 	card_item BLAZIKEN,        1
@@ -947,8 +947,8 @@ TorchicAndFriendsCardList:
 	card_item ARCANINE_LV45,    1
 	card_item NUMEL,           2
 	card_item MAGMAR_LV24,      1
-	card_item SEEL,             2
-	card_item DEWGONG,          1
+	card_item WINGULL,             2
+	card_item PELIPPER,          1
 	card_item GOLDEEN,          2
 	card_item SEAKING,          1
 	card_item RATTATA,          2
@@ -978,16 +978,16 @@ MudkipAndFriendsCardList:
 	card_item MUDKIP,          2
 	card_item MARSHTOMP,         1
 	card_item SWAMPERT,         1
-	card_item SEEL,              2
-	card_item DEWGONG,           1
+	card_item WINGULL,              2
+	card_item PELIPPER,           1
 	card_item GOLDEEN,           1
 	card_item SEAKING,           1
 	card_item STARYU,            1
 	card_item STARMIE,           1
 	card_item LAPRAS,            1
 	card_item PIKACHU_LV12,      2
-	card_item MAGNEMITE_LV13,    1
-	card_item MAGNETON_LV28,     1
+	card_item ELECTRIKE_LV13,    1
+	card_item MANECTRIC_LV28,     1
 	card_item ELECTABUZZ_LV35,   1
 	card_item RATTATA,           2
 	card_item RATICATE,          1
@@ -1013,10 +1013,10 @@ TreeckoAndFriendsCardList:
 	card_item NIDORANF,         2
 	card_item NIDORANM,         2
 	card_item NIDORINO,         1
-	card_item TANGELA_LV12,     1
+	card_item ILLUMISE,     1
 	card_item PIKACHU_LV12,     2
 	card_item RAICHU_LV40,      1
-	card_item MAGNEMITE_LV13,   1
+	card_item ELECTRIKE_LV13,   1
 	card_item ELECTABUZZ_LV35,  1
 	card_item RALTS,             2
 	card_item KIRLIA,          1
@@ -1075,9 +1075,9 @@ WaterBeetleCardList:
 	deck_list_start
 	card_item GRASS_ENERGY,     14
 	card_item WATER_ENERGY,     10
-	card_item WEEDLE,            2
-	card_item KAKUNA,            1
-	card_item BEEDRILL,          1
+	card_item SEEDOT,            2
+	card_item NUZLEAF,            1
+	card_item SHIFTRY,          1
 	card_item NIDORANM,          2
 	card_item NIDORINO,          1
 	card_item NIDOKING,          1
@@ -1085,9 +1085,9 @@ WaterBeetleCardList:
 	card_item WEEPINBELL,        1
 	card_item VICTREEBEL,        1
 	card_item SCYTHER,           1
-	card_item POLIWAG,           2
-	card_item POLIWHIRL,         1
-	card_item POLIWRATH,         1
+	card_item LOTAD,           2
+	card_item LOMBRE,         1
+	card_item LUDICOLO,         1
 	card_item KRABBY,            2
 	card_item KINGLER,           1
 	card_item MAGIKARP,          2
@@ -1096,7 +1096,7 @@ WaterBeetleCardList:
 	card_item ARTICUNO_LV35,     1
 	card_item LICKITUNG,         1
 	card_item KANGASKHAN,        1
-	card_item TAUROS,            1
+	card_item ZANGOOSE,            1
 	card_item PROFESSOR_OAK,     1
 	card_item BILL,              2
 	card_item ENERGY_RETRIEVAL,  1
@@ -1150,8 +1150,8 @@ LegendaryZapdosCardList:
 LegendaryArticunoCardList:
 	deck_list_start
 	card_item WATER_ENERGY,     25
-	card_item SEEL,              4
-	card_item DEWGONG,           3
+	card_item WINGULL,              4
+	card_item PELIPPER,           3
 	card_item LAPRAS,            4
 	card_item ARTICUNO_LV37,     2
 	card_item ARTICUNO_LV35,     2

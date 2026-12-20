@@ -28,7 +28,7 @@ EffectCommands::
 ; Function name examples
 ;	PoisonEffect                     ; generic effect shared by multiple attacks.
 ;	Paralysis50PercentEffect         ;
-;	KakunaStiffenEffect              ; unique effect from an attack known by multiple cards.
+;	NuzleafStiffenEffect              ; unique effect from an attack known by multiple cards.
 ;	SilcoonStiffenEffect             ;
 ;	AcidEffect                       ; unique effect from an attack known by a single card
 ;	FoulOdorEffect                   ;
@@ -71,10 +71,6 @@ VictreebelAcidEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, AcidEffect
 	db  $00
 
-PinsirIronGripEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
 GloomPoisonPowderEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
 	dbw EFFECTCMDTYPE_AI, GloomPoisonPowder_AIEffect
@@ -82,15 +78,6 @@ GloomPoisonPowderEffectCommands:
 
 GloomFoulOdorEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FoulOdorEffect
-	db  $00
-
-KakunaStiffenEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, KakunaStiffenEffect
-	db  $00
-
-KakunaPoisonPowderEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Poison50PercentEffect
-	dbw EFFECTCMDTYPE_AI, KakunaPoisonPowder_AIEffect
 	db  $00
 
 GolbatLeechLifeEffectCommands:
@@ -115,16 +102,6 @@ ZubatSupersonicEffectCommands:
 
 ZubatLeechLifeEffectCommands:
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ZubatLeechLifeEffect
-	db  $00
-
-BeedrillTwineedleEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Twineedle_MultiplierEffect
-	dbw EFFECTCMDTYPE_AI, Twineedle_AIEffect
-	db  $00
-
-BeedrillPoisonStingEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Poison50PercentEffect
-	dbw EFFECTCMDTYPE_AI, BeedrillPoisonSting_AIEffect
 	db  $00
 
 ExeggcuteHypnosisEffectCommands:
@@ -209,11 +186,6 @@ NidorinoDoubleKickEffectCommands:
 	dbw EFFECTCMDTYPE_AI, NidorinoDoubleKick_AIEffect
 	db  $00
 
-WeedlePoisonStingEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Poison50PercentEffect
-	dbw EFFECTCMDTYPE_AI, WeedlePoisonSting_AIEffect
-	db  $00
-
 SceptileEnergyTransEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyTrans_CheckPlayArea
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyTrans_TransferEffect
@@ -265,15 +237,6 @@ VenomothVenomPowderEffectCommands:
 	dbw EFFECTCMDTYPE_AI, VenomPowder_AIEffect
 	db  $00
 
-TangelaBindEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
-TangelaPoisonPowderEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
-	dbw EFFECTCMDTYPE_AI, TangelaPoisonPowder_AIEffect
-	db  $00
-
 VileplumeHealEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Heal_OncePerTurnCheck
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Heal_RemoveDamageEffect
@@ -282,15 +245,6 @@ VileplumeHealEffectCommands:
 VileplumePetalDanceEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PetalDance_MultiplierEffect
 	dbw EFFECTCMDTYPE_AI, PetalDance_AIEffect
-	db  $00
-
-TangelaStunSporeEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
-TangelaPoisonWhipEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
-	dbw EFFECTCMDTYPE_AI, PoisonWhip_AIEffect
 	db  $00
 
 OmastarWaterGunEffectCommands:
@@ -370,10 +324,6 @@ VaporeonWaterGunEffectCommands:
 	dbw EFFECTCMDTYPE_AI, VaporeonWaterGunEffect
 	db  $00
 
-DewgongIceBeamEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
 StarmieRecoverEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, StarmieRecover_CheckEnergyHP
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, StarmieRecover_PlayerSelectEffect
@@ -393,34 +343,6 @@ TentacruelSupersonicEffectCommands:
 TentacruelJellyfishStingEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
 	dbw EFFECTCMDTYPE_AI, JellyfishSting_AIEffect
-	db  $00
-
-PoliwhirlAmnesiaEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PoliwhirlAmnesia_CheckAttacks
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, PoliwhirlAmnesia_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoliwhirlAmnesia_DisableEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, PoliwhirlAmnesia_AISelectEffect
-	db  $00
-
-PoliwhirlDoubleslapEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoliwhirlDoubleslap_MultiplierEffect
-	dbw EFFECTCMDTYPE_AI, PoliwhirlDoubleslap_AIEffect
-	db  $00
-
-PoliwrathWaterGunEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoliwrathWaterGunEffect
-	dbw EFFECTCMDTYPE_AI, PoliwrathWaterGunEffect
-	db  $00
-
-PoliwrathWhirlpoolEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Whirlpool_DiscardEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Whirlpool_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, Whirlpool_AISelectEffect
-	db  $00
-
-PoliwagWaterGunEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoliwagWaterGunEffect
-	dbw EFFECTCMDTYPE_AI, PoliwagWaterGunEffect
 	db  $00
 
 CloysterClampEffectCommands:
@@ -702,38 +624,6 @@ MewtwoEnergyAbsorptionEffectCommands:
 	dbw EFFECTCMDTYPE_AI_SELECTION, MewtwoEnergyAbsorption_AISelectEffect
 	db  $00
 
-SlowbroStrangeBehaviorEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, StrangeBehavior_CheckDamage
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, StrangeBehavior_SelectAndSwapEffect
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, StrangeBehavior_SwapEffect
-	db  $00
-
-SlowbroPsyshockEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
-SlowpokeSpacingOutEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SpacingOut_CheckDamage
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SpacingOut_Success50PercentEffect
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, SpacingOut_HealEffect
-	db  $00
-
-SlowpokeScavengeEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Scavenge_CheckDiscardPile
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Scavenge_PlayerSelectEnergyEffect
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Scavenge_AddToHandEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Scavenge_PlayerSelectTrainerEffect
-	dbw EFFECTCMDTYPE_DISCARD_ENERGY, Scavenge_DiscardEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, Scavenge_AISelectEffect
-	db  $00
-
-SlowpokeAmnesiaEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SlowpokeAmnesia_CheckAttacks
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SlowpokeAmnesia_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SlowpokeAmnesia_DisableEffect
-	dbw EFFECTCMDTYPE_AI_SELECTION, SlowpokeAmnesia_AISelectEffect
-	db  $00
-
 JynxDoubleslapEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, JynxDoubleslap_MultiplierEffect
 	dbw EFFECTCMDTYPE_AI, JynxDoubleslap_AIEffect
@@ -849,14 +739,6 @@ ElectabuzzQuickAttackEffectCommands:
 	dbw EFFECTCMDTYPE_AI, ElectabuzzQuickAttack_AIEffect
 	db  $00
 
-MagnemiteThunderWaveEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
-MagnemiteSelfdestructEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MagnemiteSelfdestructEffect
-	db  $00
-
 ZapdosThunderEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ZapdosThunder_Recoil50PercentEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ZapdosThunder_RecoilEffect
@@ -935,24 +817,6 @@ RaichuGigashockEffectCommands:
 	dbw EFFECTCMDTYPE_AI_SELECTION, Gigashock_AISelectEffect
 	db  $00
 
-MagnetonThunderWaveEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
-	db  $00
-
-MagnetonLv28SelfdestructEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MagnetonLv28SelfdestructEffect
-	db  $00
-
-MagnetonSonicboomEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MagnetonSonicboom_UnaffectedByColorEffect
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MagnetonSonicboom_NullEffect
-	dbw EFFECTCMDTYPE_AI, MagnetonSonicboom_UnaffectedByColorEffect
-	db  $00
-
-MagnetonLv35SelfdestructEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MagnetonLv35SelfdestructEffect
-	db  $00
-
 ZapdosPealOfThunderEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PealOfThunder_InitialEffect
 	dbw EFFECTCMDTYPE_PKMN_POWER_TRIGGER, PealOfThunder_RandomlyDamageEffect
@@ -960,10 +824,6 @@ ZapdosPealOfThunderEffectCommands:
 
 ZapdosBigThunderEffectCommands:
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, BigThunderEffect
-	db  $00
-
-MagnemiteMagneticStormEffectCommands:
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MagneticStormEffect
 	db  $00
 
 ElectrodeSonicboomEffectCommands:
@@ -1029,30 +889,6 @@ KangaskhanFetchEffectCommands:
 KangaskhanCometPunchEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, CometPunch_MultiplierEffect
 	dbw EFFECTCMDTYPE_AI, CometPunch_AIEffect
-	db  $00
-
-TaurosStompEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TaurosStomp_DamageBoostEffect
-	dbw EFFECTCMDTYPE_AI, TaurosStomp_AIEffect
-	db  $00
-
-TaurosRampageEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Rampage_Confusion50PercentEffect
-	dbw EFFECTCMDTYPE_AI, Rampage_AIEffect
-	db  $00
-
-DoduoFuryAttackEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FuryAttack_MultiplierEffect
-	dbw EFFECTCMDTYPE_AI, FuryAttack_AIEffect
-	db  $00
-
-DodrioRetreatAidEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, RetreatAidEffect
-	db  $00
-
-DodrioRageEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DodrioRage_DamageBoostEffect
-	dbw EFFECTCMDTYPE_AI, DodrioRage_AIEffect
 	db  $00
 
 DragonairSlamEffectCommands:
@@ -1366,8 +1202,8 @@ GustOfWindEffectCommands:
 ; ---- effects for cards added by this hack ----
 
 ScytherRazorEdgeEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TaurosStomp_DamageBoostEffect
-	dbw EFFECTCMDTYPE_AI, TaurosStomp_AIEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ZangooseStomp_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, ZangooseStomp_AIEffect
 	db  $00
 
 GrowlitheFetchStickEffectCommands:
@@ -1725,4 +1561,157 @@ AggronDoubleLariatEffectCommands:
 	db  $00
 
 MetalEnergyEffectCommands:
+	db  $00
+
+SeedotSurpriseAttackEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
+	dbw EFFECTCMDTYPE_AI, HornHazard_AIEffect
+	db  $00
+
+NuzleafSteadyPunchEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SteadyPunch_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, SteadyPunch_AIEffect
+	db  $00
+
+ShiftryFeintAttackEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FeintAttack_DamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, FeintAttack_AISelectEffect
+	db  $00
+
+LotadBlotEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Blot_HealEffect
+	db  $00
+
+LombreSurpriseEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, SurpriseEffect
+	db  $00
+
+LombreFurySwipesEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TripleCoin20_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, TripleCoin20_AIEffect
+	db  $00
+
+LudicoloRainDishEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, TransparencyEffect
+	db  $00
+
+LudicoloHydroPunchEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HydroPunchEffect
+	dbw EFFECTCMDTYPE_AI, HydroPunchEffect
+	db  $00
+
+WingullSurpriseAttackEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
+	dbw EFFECTCMDTYPE_AI, Expect0To20_AIEffect
+	db  $00
+
+PelipperWaterGunEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PelipperWaterGunEffect
+	dbw EFFECTCMDTYPE_AI, PelipperWaterGunEffect
+	db  $00
+
+ElectrikeSuperThunderWaveEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
+	db  $00
+
+ElectrikeChargeEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Charge_CheckDiscardPile
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Charge_AttachEffect
+	db  $00
+
+ManectricThundershockEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
+	db  $00
+
+ManectricGigashockEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Gigashock_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Gigashock2_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, Gigashock2_AISelectEffect
+	db  $00
+
+ManectricAttractCurrentEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, EnergySpike_AttachEnergyEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, AttractCurrent_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, AttractCurrent_AISelectEffect
+	db  $00
+
+SwellowDriveOffEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DriveOff_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DriveOff_SwitchEffect
+	db  $00
+
+VolbeatToxicVibrationEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ToxicVibrationEffect
+	db  $00
+
+IllumiseChaoticNoiseEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ChaoticNoiseEffect
+	db  $00
+
+ZangooseTargetSlashEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TargetSlash_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, TargetSlash_AIEffect
+	db  $00
+
+ZangooseSuperSlashEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SuperSlash_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, SuperSlash_AIEffect
+	db  $00
+
+SeviperDeadlyPoisonEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DeadlyPoison_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DeadlyPoison_PoisonEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, DeadlyPoison_AISelectEffect
+	db  $00
+
+DuskullDarkMindEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GengarDarkMind_DamageBenchEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, GengarDarkMind_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, GengarDarkMind_AISelectEffect
+	db  $00
+
+DuskullSurpriseEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, SurpriseEffect
+	db  $00
+
+DuskullConfuseRayEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Confusion50PercentEffect
+	db  $00
+
+DusclopsJudgementEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Judgement_KnockOutEffect
+	dbw EFFECTCMDTYPE_AI, Judgement_AIEffect
+	db  $00
+
+ElectrikeThunderJoltEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ThunderJolt_Recoil50PercentEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ThunderJolt_RecoilEffect
+	db  $00
+
+ManectricThunderJoltEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ThunderJolt_Recoil50PercentEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ThunderJolt_RecoilEffect
+	db  $00
+
+VolbeatPesterEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Pester_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, Pester_AIEffect
+	db  $00
+
+IllumisePesterEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Pester_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, Pester_AIEffect
+	db  $00
+
+DuskullHauntEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ElectrodeSonicboom_UnaffectedByColorEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ElectrodeSonicboom_NullEffect
+	dbw EFFECTCMDTYPE_AI, ElectrodeSonicboom_UnaffectedByColorEffect
+	db  $00
+
+DusclopsRandomCurseEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ElectrodeSonicboom_UnaffectedByColorEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ElectrodeSonicboom_NullEffect
+	dbw EFFECTCMDTYPE_AI, ElectrodeSonicboom_UnaffectedByColorEffect
 	db  $00

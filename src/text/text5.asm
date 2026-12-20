@@ -352,10 +352,10 @@ RetreatingBookText:
 	text "Retreating your Active Pokémon to"
 	line "the Bench is a good strategy in"
 	line "certain situations! Retreating a "
-	line "Pokémon requires Energy cards."
-	line "Dodrio's Retreat Aid decreases the "
-	line "number of Energy cards required to"
-	line "retreat. If you retreat right away,"
+	line "Pokémon requires Energy cards, but"
+	line "some Pokémon, such as Swellow and"
+	line "Pelipper, can retreat for free."
+	line "If you retreat right away,"
 	line "your Pokémon won't get knocked out!"
 	done
 

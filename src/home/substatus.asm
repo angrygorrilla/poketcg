@@ -590,38 +590,9 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 	pop hl
 	ret
 
-; return, in a, the retreat cost of the card in wLoadedCard1,
-; adjusting for any Dodrio's Retreat Aid Pkmn Power that is active.
+; return, in a, the retreat cost of the card in wLoadedCard1
 GetLoadedCard1RetreatCost::
-	ld c, 0
-	ld a, DUELVARS_BENCH
-	call GetTurnDuelistVariable
-.check_bench_loop
-	ld a, [hli]
-	cp -1
-	jr z, .no_more_bench
-	call GetCardIDFromDeckIndex
-	ld a, e
-	cp DODRIO
-	jr nz, .not_dodrio
-	inc c
-.not_dodrio
-	jr .check_bench_loop
-.no_more_bench
-	ld a, c
-	or a
-	jr nz, .dodrio_found
-.muk_found
-	ld a, [wLoadedCard1RetreatCost] ; return regular retreat cost
-	ret
-.dodrio_found
-	ld a, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
-	jr c, .muk_found
 	ld a, [wLoadedCard1RetreatCost]
-	sub c ; apply Retreat Aid for each Pkmn Power-capable Dodrio
-	ret nc
-	xor a
 	ret
 
 ; return carry if the turn holder's arena Pokemon is affected by Acid and can't retreat

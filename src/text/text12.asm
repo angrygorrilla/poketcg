@@ -4,75 +4,24 @@ GardevoirDescription:
 	line "bit of its psychic power."
 	done
 
-SlowpokeName:
-	text "Slowpoke"
+DuskullName:
+	text "Duskull"
 	done
 
-SlowpokesAmnesiaDescription:
-	text "Choose 1 of the Defending Pokémon's"
-	line "attacks. That Pokémon can't use"
-	line "that attack during your opponent's"
-	line "next turn."
+DuskullLv9Description:
+	text "It passes through walls to chase"
+	line "what it is after, but gives up at"
+	line "sunrise."
 	done
 
-DopeyName:
-	text "Dopey"
+DusclopsName:
+	text "Dusclops"
 	done
 
-SlowpokeLv9Description:
-	text "Incredibly slow and dopey. It takes"
-	line "5 seconds for it to feel pain when"
-	line "under attack."
-	done
-
-SpacingOutName:
-	text "Spacing Out"
-	done
-
-SpacingOutDescription:
-	text "Flip a coin. If heads, remove a"
-	line "damage counter from Slowpoke. This"
-	line "attack can't be used if Slowpoke"
-	line "has no damage counters on it."
-	done
-
-ScavengeName:
-	text "Scavenge"
-	done
-
-ScavengeDescription:
-	text "Discard 1 <PSYCHIC> Energy card attached"
-	line "to Slowpoke in order to use this"
-	line "attack. Put a Trainer card from your"
-	line "discard pile into your hand."
-	done
-
-SlowbroName:
-	text "Slowbro"
-	done
-
-StrangeBehaviorName:
-	text "Strange Behavior"
-	done
-
-StrangeBehaviorDescription:
-	text "As often as you like during your"
-	line "turn (before your attack), you may"
-	line "move 1 damage counter from 1 of your"
-	line "Pokémon to Slowbro as long as you"
-	line "don't Knock Out Slowbro. This power"
-	line "can't be used if Slowbro is Asleep,"
-	line "Confused, or Paralyzed."
-	done
-
-HermitcrabName:
-	text "Hermitcrab"
-	done
-
-SlowbroDescription:
-	text "The Shellder that is latched onto"
-	line "Slowpoke's tail is said to feed on"
-	line "the host's left-over scraps."
+DusclopsDescription:
+	text "Its body is hollow. Nothing that"
+	line "falls into it has ever been seen"
+	line "again."
 	done
 
 GastlyName:
@@ -691,51 +640,24 @@ FarfetchdDescription:
 	line "much like a metal sword."
 	done
 
-DoduoName:
-	text "Doduo"
+TaillowName:
+	text "Taillow"
 	done
 
-FuryAttackName:
-	text "Fury Attack"
+TaillowDescription:
+	text "It stands up to much bigger foes,"
+	line "but cries when it is alone and"
+	line "hungry."
 	done
 
-TwinBirdName:
-	text "Twin Bird"
+SwellowName:
+	text "Swellow"
 	done
 
-DoduoDescription:
-	text "A bird that makes up for its poor"
-	line "flying with its fast foot speed."
-	line "Leaves giant footprints."
-	done
-
-DodrioName:
-	text "Dodrio"
-	done
-
-RetreatAidName:
-	text "Retreat Aid"
-	done
-
-RetreatAidDescription:
-	text "As long as Dodrio is Benched, pay"
-	line "<COLORLESS> less to retreat your Active"
-	line "Pokémon."
-	done
-
-DodriosRageDescription:
-	text "Does 10 damage plus 10 more damage"
-	line "for each damage counter on Dodrio."
-	done
-
-TriplebirdName:
-	text "Triplebird"
-	done
-
-DodrioDescription:
-	text "Uses its three brains to execute"
-	line "complex plans. While two heads"
-	line "sleep, one head stays awake."
+SwellowDescription:
+	text "It circles high above and drops into"
+	line "a steep dive when it spots prey. It"
+	line "takes great care of its wings."
 	done
 
 LickitungName:
@@ -807,29 +729,14 @@ KangaskhanDescription:
 	line "it is three years old."
 	done
 
-TaurosName:
-	text "Tauros"
+ZangooseName:
+	text "Zangoose"
 	done
 
-RampageName:
-	text "Rampage"
-	done
-
-RampageDescription:
-	text "Does 20 damage plus 10 more damage"
-	line "for each damage counter on Tauros."
-	line "Flip a coin. If tails, Tauros is"
-	line "now Confused (after doing damage)."
-	done
-
-WildBullName:
-	text "Wild Bull"
-	done
-
-TaurosDescription:
-	text "When it targets an enemy, it charges"
-	line "furiously while whipping its body"
-	line "with its long tails."
+ZangooseDescription:
+	text "It has feuded with Seviper for ages."
+	line "It fights on its hind legs with its"
+	line "sharp claws out."
 	done
 
 DittoName:

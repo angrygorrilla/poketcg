@@ -277,8 +277,8 @@ DreamEaterHaunterText:
 	text "Dream Eater Haunter"
 	done
 
-ScavengingSlowbroText:
-	text "Scavenging Slowbro"
+ScavengingDusclopsText:
+	text "Judging Dusclops"
 	done
 
 StrangePowerText:
@@ -504,9 +504,9 @@ DreamEaterHaunterDescriptionText:
 	line "to cause great damage!"
 	done
 
-ScavengingSlowbroDescriptionText:
-	text "Continually draw Trainer "
-	line "Cards from the Discard Pile!"
+ScavengingDusclopsDescriptionText:
+	text "Flip two Heads to Knock Out"
+	line "the Defending Pokémon!"
 	done
 
 StrangePowerDescriptionText:
@@ -571,7 +571,7 @@ FireChargeDescriptionText:
 
 TorchicAndFriendsDescriptionText:
 	text "A Fire, Grass and Water Deck:"
-	line "Torchic, Pinsir and Seel"
+	line "Torchic, Seviper and Wingull"
 	done
 
 MudkipAndFriendsDescriptionText:
@@ -590,7 +590,7 @@ PsychicMachampDescriptionText:
 	done
 
 WaterBeetleDescriptionText:
-	text "An Evolution Deck with Weedle, "
+	text "An Evolution Deck with Seedot, "
 	line "Nidoran♂ and Bellsprout."
 	done
 
@@ -1892,8 +1892,8 @@ ElectabuzzTradeCardName:
 	text "<Lv>20 ELECTABUZZ"
 	done
 
-SlowpokeTradeCardName:
-	text "<Lv>9 SLOWPOKE"
+DuskullTradeCardName:
+	text "<Lv>9 DUSKULL"
 	done
 
 JigglypuffTradeCardName:

@@ -1493,8 +1493,8 @@ ChallengeCupPrizeCards:
 	db ELECTABUZZ_LV20
 	tx ElectabuzzTradeCardName
 
-	db SLOWPOKE_LV9
-	tx SlowpokeTradeCardName
+	db DUSKULL_LV9
+	tx DuskullTradeCardName
 
 	db MEWTWO_ALT_LV60
 	tx MewtwoTradeCardName

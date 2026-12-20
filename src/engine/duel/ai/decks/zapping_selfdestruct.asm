@@ -34,16 +34,16 @@ AIActionTable_ZappingSelfdestruct:
 .list_arena
 	db KANGASKHAN
 	db ELECTABUZZ_LV35
-	db TAUROS
-	db MAGNEMITE_LV13
+	db ZANGOOSE
+	db ELECTRIKE_LV13
 	db VOLTORB
 	db $00
 
 .list_bench
-	db MAGNEMITE_LV13
+	db ELECTRIKE_LV13
 	db VOLTORB
 	db ELECTABUZZ_LV35
-	db TAUROS
+	db ZANGOOSE
 	db KANGASKHAN
 	db $00
 
@@ -52,13 +52,13 @@ AIActionTable_ZappingSelfdestruct:
 	db $00
 
 .list_energy
-	ai_energy MAGNEMITE_LV13,  3, +1
-	ai_energy MAGNETON_LV28,   4, +0
+	ai_energy ELECTRIKE_LV13,  3, +1
+	ai_energy MANECTRIC_LV28,   4, +0
 	ai_energy VOLTORB,         3, +1
 	ai_energy ELECTRODE_LV35,  3, +0
 	ai_energy ELECTABUZZ_LV35, 1, +0
 	ai_energy KANGASKHAN,      2, -2
-	ai_energy TAUROS,          3, +0
+	ai_energy ZANGOOSE,          3, +0
 	db $00
 
 .list_prize

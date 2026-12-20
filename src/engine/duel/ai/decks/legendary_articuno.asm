@@ -35,27 +35,27 @@ AIActionTable_LegendaryArticuno:
 	db CHANSEY
 	db LAPRAS
 	db DITTO
-	db SEEL
+	db WINGULL
 	db ARTICUNO_LV35
 	db ARTICUNO_LV37
 	db $00
 
 .list_bench
 	db ARTICUNO_LV35
-	db SEEL
+	db WINGULL
 	db LAPRAS
 	db CHANSEY
 	db DITTO
 	db $00
 
 .list_retreat
-	ai_retreat SEEL,  -3
+	ai_retreat WINGULL,  -3
 	ai_retreat DITTO, -3
 	db $00
 
 .list_energy
-	ai_energy SEEL,          3, +1
-	ai_energy DEWGONG,       4, +0
+	ai_energy WINGULL,          3, +1
+	ai_energy PELIPPER,       4, +0
 	ai_energy LAPRAS,        3, +0
 	ai_energy ARTICUNO_LV35, 4, +1
 	ai_energy ARTICUNO_LV37, 3, +0
@@ -81,7 +81,7 @@ AIActionTable_LegendaryArticuno:
 ; prioritizes playing energy cards to each Pokémon.
 ; first, it makes sure that all Lapras have at least
 ; 3 energy cards before moving on to Articuno,
-; and then to Dewgong and Seel
+; and then to Pelipper and Wingull
 ScoreLegendaryArticunoCards:
 	call SwapTurn
 	call CountPrizes
@@ -92,7 +92,7 @@ ScoreLegendaryArticunoCards:
 ; player prizes >= 3
 ; if Lapras has more than half HP and
 ; can use second attack, check next for Articuno
-; otherwise, check if Articuno or Dewgong
+; otherwise, check if Articuno or Pelipper
 ; have more than half HP and can use second attack
 ; and if so, the next Pokémon to check is Lapras
 	ld a, LAPRAS
@@ -101,7 +101,7 @@ ScoreLegendaryArticunoCards:
 	ld a, ARTICUNO_LV35
 	call CheckForBenchIDAtHalfHPAndCanUseSecondAttack
 	jr c, .lapras
-	ld a, DEWGONG
+	ld a, PELIPPER
 	call CheckForBenchIDAtHalfHPAndCanUseSecondAttack
 	jr c, .lapras
 	jr .articuno
@@ -128,26 +128,26 @@ ScoreLegendaryArticunoCards:
 	ld a, ARTICUNO_LV35
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
-	jr nc, .dewgong
+	jr nc, .pelipper
 	ld a, ARTICUNO_LV35
 	call RaiseAIScoreToAllMatchingIDsInBench
 	ret
 
-.dewgong
-	ld a, DEWGONG
+.pelipper
+	ld a, PELIPPER
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
-	jr nc, .seel
-	ld a, DEWGONG
+	jr nc, .wingull
+	ld a, PELIPPER
 	call RaiseAIScoreToAllMatchingIDsInBench
 	ret
 
-.seel
-	ld a, SEEL
+.wingull
+	ld a, WINGULL
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	ret nc
-	ld a, SEEL
+	ld a, WINGULL
 	call RaiseAIScoreToAllMatchingIDsInBench
 	ret
 
