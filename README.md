@@ -1,31 +1,73 @@
-# Pokémon TCG [![Build Status][ci-badge]][ci]
+# Pokémon TCG Quickstart
 
-This is a disassembly of Pokémon TCG.
+A ROM hack of *Pokémon Trading Card Game* (Game Boy Color, US version) that cuts the
+tutorial and adds 12 new cards. It is built on the [pret/poketcg][pret] disassembly.
 
-It builds the following ROM:
+This is an unofficial fan project, not affiliated with Nintendo, Creatures or The Pokémon Company.
+**No ROM is provided here, and please don't upload one.**
 
-- Pokémon Trading Card Game (U) [C][!].gbc `sha1: 0f8670a583255cff3e5b7ca71b5d7454d928fc48`
-- DMGAXQE0.I78.patch `sha1: 3efeae633fde122e2651502aecbb2614131d1327`
+## What's different
 
-To assemble, first install [RGBDS](https://github.com/gbdev/rgbds/releases) and put it in your path.  
-Then run `make` in your shell.
+**No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
+lecture and the forced practice duel are gone. Sam still offers both if you talk to him.
 
-This will output a file named "poketcg.gbc".
+**12 new cards**, found in booster packs and listed at the end of each set in the Card Album.
 
+| Card | Type | HP | Attacks | Set | Rarity |
+|---|---|---|---|---|---|
+| Scyther Lv17 | Grass | 50 | Razor Edge (GC): 20, +10 on heads | Evolution | ◆ |
+| Onix Lv25 | Fighting | 90 | Stone Grip (FF): 20, may paralyze · Cave-in (FFFC): 50 | Evolution | ◆ |
+| Drowzee Lv18 | Psychic | 50 | Drowsy Haze (P): 10, may cause sleep · Dream Nibble (PPC): 20, heal 10 | Evolution | ● |
+| Growlithe Lv12 | Fire | 60 | Fetch Stick (C): draw a card · Flame Dash (RRC): 30 | Mystery | ◆ |
+| Eevee Lv15 | Colorless | 50 | Curious Sniff (C): draw a card · Playful Pounce (CC): 20 | Mystery | ● |
+| Lapras Lv27 | Water | 80 | Sea Lullaby (W): sleep · Tidal Wave (WWC): 40 | Laboratory | ★ |
+| Voltorb Lv16 | Lightning | 50 | Static Spark (L): 10, may paralyze | Laboratory | ● |
+| Snorlax Lv35 | Colorless | 100 | Contagious Yawn (CC): sleep · Belly Flop (CCCC): 40 | Laboratory | ★ |
 
-## See also
+| Trainer | Effect | Set | Rarity |
+|---|---|---|---|
+| Field Medic | Remove 1 damage counter from each of your damaged Pokémon | Evolution | ◆ |
+| Care Package | Draw until you have 5 cards in hand | Mystery | ◆ |
+| Lucky Coins | Flip 3 coins; draw a card for each heads | Mystery | ● |
+| Fresh Start | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
 
-- [**Wiki**][wiki] (includes [tutorials][tutorials])
-- [**Symbols**][symbols]
-- [**Tools**][tools]
+![Art for the four new Trainer cards](docs/new-trainers.png)
 
-You can find us on [Discord (pret, #poketcg)](https://discord.gg/d5dubZ3).
+The Trainers have new art. The Pokémon reuse art already in the game.
 
-For other pret projects, see [pret.github.io](https://pret.github.io/).
+### Known limits
 
-[wiki]: https://github.com/pret/poketcg/wiki
-[tutorials]: https://github.com/pret/poketcg/wiki/Tutorials
-[symbols]: https://github.com/pret/poketcg/tree/symbols
-[tools]: https://github.com/pret/gb-asm-tools
-[ci]: https://github.com/pret/poketcg/actions
-[ci-badge]: https://github.com/pret/poketcg/actions/workflows/main.yml/badge.svg
+- Computer opponents don't have the new cards in their decks, and the AI has no logic for
+  playing the new Trainers.
+- Don't link, trade or Card Pop! with an unmodified game. It doesn't know the new cards.
+
+## Play
+
+1. Get the `.bps` patch for this hack.
+2. Apply it to your own copy of the US ROM with a BPS patcher such as Flips or Rom Patcher JS.
+   The original's SHA-1 must be `0f8670a583255cff3e5b7ca71b5d7454d928fc48`.
+
+## Build
+
+Install [RGBDS][rgbds] 1.0.4, `make` and a C compiler, then run:
+
+```
+make
+```
+
+This produces `poketcg_quickstart.gbc`. To make a patch you can share:
+
+```
+make bps BASEROM=path/to/original.gbc
+```
+
+## Add your own cards
+
+See [docs/ADDING_CARDS.md](docs/ADDING_CARDS.md).
+
+## Credits
+
+Disassembly by [pret][pret] and its contributors.
+
+[pret]: https://github.com/pret/poketcg
+[rgbds]: https://github.com/gbdev/rgbds/releases/tag/v1.0.4
