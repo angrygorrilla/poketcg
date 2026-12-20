@@ -8465,3 +8465,41 @@ DecideLinkDuelVariables:
 	ret
 
 	ret ; stray ret
+
+; Silcoon's Hard Cocoon: when damaged by an attack, flip a coin
+; and reduce the damage by 30 if heads
+; input/output:
+;	de = damage
+ApplyHardCocoon::
+	ld a, [wTempNonTurnDuelistCardID]
+	cp SILCOON
+	ret nz
+	ld a, [wLoadedAttackCategory]
+	and RESIDUAL
+	ret nz
+	ld a, e
+	or d
+	ret z
+	ld a, MUK
+	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	ret c
+	push de
+	call SwapTurn
+	xor a
+	ld [wDuelDisplayedScreen], a
+	ldtx de, HardCocoonCheckText
+	call TossCoin
+	push af
+	call SwapTurn
+	call DrawDuelMainScene
+	pop af
+	pop de
+	ret nc ; tails
+	ld hl, -30
+	add hl, de
+	ld e, l
+	ld d, h
+	bit 7, h
+	ret z
+	ld de, 0
+	ret

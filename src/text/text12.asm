@@ -428,99 +428,41 @@ DevolutionBeamDescription:
 	line "hand."
 	done
 
-PidgeyName:
-	text "Pidgey"
+SlakothName:
+	text "Slakoth"
 	done
 
-TinyBirdName:
-	text "Tiny Bird"
+SlakothDescription:
+	text "It sleeps almost all day long. Just"
+	line "looking at one is enough to make you"
+	line "yawn."
 	done
 
-PidgeyDescription:
-	text "A common sight in forests and woods."
-	line "It flaps its wings at ground level"
-	line "to kick up blinding sand."
+VigorothName:
+	text "Vigoroth"
 	done
 
-PidgeottoName:
-	text "Pidgeotto"
+VigorothDescription:
+	text "It can't bear to sit still. Even"
+	line "standing in one place for a minute"
+	line "makes it restless."
 	done
 
-MirrorMoveName:
-	text "Mirror Move"
+SlakingName:
+	text "Slaking"
 	done
 
-PidgeottosMirrorMoveDescription:
-	text "If Pidgeotto was attacked last turn,"
-	line "do the final result of that attack"
-	line "on Pidgeotto to the Defending"
-	line "Pokémon."
+NosepassDescription:
+	text "Its magnetic nose always points"
+	line "north. It barely moves at all, even"
+	line "over a whole year."
 	done
 
-BirdName:
-	text "Bird"
-	done
-
-PidgeottoDescription:
-	text "Very protective of its sprawling"
-	line "territory, this Pokémon will"
-	line "fiercely peck at any intruder."
-	done
-
-PidgeotName:
-	text "Pidgeot"
-	done
-
-SlicingWindName:
-	text "Slicing Wind"
-	done
-
-SlicingWildDescription:
-	text "Does 30 damage to 1 of your"
-	line "opponent's Pokémon chosen at random."
-	line "Don't apply Weakness and Resistance"
-	line "for this attack. (Any other effects"
-	line "that would happen after applying"
-	line "Weakness and Resistance still"
-	line "happen.)"
-	done
-
-GaleName:
-	text "Gale"
-	done
-
-GaleDescription:
-	text "Switch Pidgeot with 1 of your"
-	line "Benched Pokémon chosen at random."
-	line "If your opponent has any Benched"
-	line "Pokémon, switch the Defending"
-	line "Pokémon with 1 of them chosen at"
-	line "random. (Do the damage before"
-	line "switching the Pokémon.)"
-	done
-
-PidgeotLv38Description:
-	text "This Pokémon flies at Mach 2 speed,"
-	line "seeking prey. Its large talons are"
-	line "feared as wicked weapons."
-	done
-
-HurricaneName:
-	text "Hurricane"
-	done
-
-HurricaneDescription:
-	text "Unless this attack Knocks Out the"
-	line "Defending Pokémon, return the"
-	line "Defending Pokémon and all cards"
-	line "attached to it to your opponent's"
-	line "hand."
-	done
-
-PidgeotLv40Description:
-	text "When hunting, it skims the surface"
-	line "of water at high speed to pick off"
-	line "unwary prey such as Magikarp."
+SlakingDescription:
+	text "It lies down all day and eats"
+	line "whatever it can reach. Saving up"
+	line "energy makes it frighteningly"
+	line "strong."
 	done
 
 RattataName:
@@ -582,61 +524,24 @@ MightyenaDescription:
 	line "about to attack."
 	done
 
-ClefairyName:
-	text "Clefairy"
+ZigzagoonName:
+	text "Zigzagoon"
 	done
 
-SingName:
-	text "Sing"
+ZigzagoonDescription:
+	text "It zigzags through the grass,"
+	line "sniffing everything. It is very good"
+	line "at finding lost things."
 	done
 
-MetronomeName:
-	text "Metronome"
+LinooneName:
+	text "Linoone"
 	done
 
-ClefairysMetronomeDescription:
-	text "Choose 1 of the Defending Pokémon's"
-	line "attacks. Metronome copies that"
-	line "attack except for its Energy costs."
-	line "(No matter what type the Defending"
-	line "Pokemon is, Clefairy's type is"
-	line "still Colorless.)"
-	done
-
-FairyName:
-	text "Fairy"
-	done
-
-ClefairyDescription:
-	text "Its magical and cute appeal has many"
-	line "admirers. It is rare and found only"
-	line "in certain areas."
-	done
-
-ClefableName:
-	text "Clefable"
-	done
-
-ClefablesMetronomeDescription:
-	text "Choose 1 of the Defending Pokémon's"
-	line "attacks. Metronome copies that"
-	line "attack except for its Energy costs."
-	line "(No matter what type the Defending"
-	line "Pokémon is, Clefable's type is"
-	line "still Colorless.)"
-	done
-
-ClefablesMinimizeDescription:
-	text "All damage done by attacks to"
-	line "Clefable during your opponent's next"
-	line "turn is reduced by 20 (after"
-	line "applying Weakness and Resistance)."
-	done
-
-ClefableDescription:
-	text "A timid Fairy Pokémon that is rarely"
-	line "seen. It will run and hide the"
-	line "moment it senses people."
+LinooneDescription:
+	text "It sprints in a straight line at"
+	line "great speed, but has real trouble"
+	line "with gentle curves."
 	done
 
 JigglypuffName:
@@ -729,74 +634,30 @@ WigglytuffDescription:
 	line "inflate itself to an enormous size."
 	done
 
-MeowthName:
-	text "Meowth"
+SkittyName:
+	text "Skitty"
 	done
 
-CatPunchName:
-	text "Cat Punch"
+SkittyLv14Description:
+	text "It can't resist anything that moves,"
+	line "and will chase its own tail around"
+	line "in circles until it is dizzy."
 	done
 
-CatPunchDescription:
-	text "Does 20 damage to 1 of your"
-	line "opponent's Pokémon chosen at random."
-	line "Don't apply Weakness and Resistance"
-	line "for this attack. (Any other effects"
-	line "that would happen after applying"
-	line "Weakness and Resistance still"
-	line "happen.)"
+SkittyLv15Description:
+	text "Its charming looks make it a"
+	line "favorite with Trainers. In the wild"
+	line "it lives in holes in trees."
 	done
 
-ScratchCatName:
-	text "Scratch Cat"
+DelcattyName:
+	text "Delcatty"
 	done
 
-MeowthLv14Description:
-	text "Appears to be more active at night."
-	line "It loves round and shiny things, so"
-	line "it can't stop from picking them up."
-	done
-
-PayDayName:
-	text "Pay Day"
-	done
-
-PayDayDescription:
-	text "Flip a coin. If heads, draw a card."
-	done
-
-MeowthLv15Description:
-	text "Adores circular objects. Wanders"
-	line "the streets on a nightly basis to"
-	line "look for dropped loose change."
-	done
-
-PersianName:
-	text "Persian"
-	done
-
-PounceName:
-	text "Pounce"
-	done
-
-PounceDescription:
-	text "If the Defending Pokémon attacks"
-	line "Persian during your opponent's next"
-	line "turn, any damage done by the attack"
-	line "is reduced by 10 (after applying"
-	line "Weakness and Resistance). (Benching"
-	line "or evolving either Pokémon ends this"
-	line "effect.)"
-	done
-
-ClassyCatName:
-	text "Classy Cat"
-	done
-
-PersianDescription:
-	text "Although its fur has many admirers,"
-	line "it is tough to raise as a pet"
-	line "because of its fickle meanness."
+DelcattyDescription:
+	text "It goes where it likes and never"
+	line "keeps a nest. It simply walks off if"
+	line "another Pokémon picks a fight."
 	done
 
 FarfetchdName:

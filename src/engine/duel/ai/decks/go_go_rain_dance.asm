@@ -33,14 +33,14 @@ AIActionTable_GoGoRainDance:
 
 .list_arena
 	db LAPRAS
-	db HORSEA
+	db WAILMER
 	db GOLDEEN
 	db MUDKIP
 	db $00
 
 .list_bench
 	db MUDKIP
-	db HORSEA
+	db WAILMER
 	db GOLDEEN
 	db LAPRAS
 	db $00
@@ -48,7 +48,7 @@ AIActionTable_GoGoRainDance:
 .list_retreat
 	ai_retreat MUDKIP,  -3
 	ai_retreat MARSHTOMP, -2
-	ai_retreat HORSEA,    -1
+	ai_retreat WAILMER,    -1
 	db $00
 
 .list_energy
@@ -57,8 +57,8 @@ AIActionTable_GoGoRainDance:
 	ai_energy SWAMPERT, 5, +0
 	ai_energy GOLDEEN,   1, +0
 	ai_energy SEAKING,   2, +0
-	ai_energy HORSEA,    2, +0
-	ai_energy SEADRA,    3, +0
+	ai_energy WAILMER,    2, +0
+	ai_energy WAILORD,    3, +0
 	ai_energy LAPRAS,    3, +0
 	db $00
 

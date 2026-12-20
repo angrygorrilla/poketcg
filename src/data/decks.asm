@@ -62,11 +62,11 @@ UnnamedDeck:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,         20
 	card_item SLOWPOKE_LV9,            4
-	card_item CLEFAIRY,                4
+	card_item ZIGZAGOON,                4
 	card_item MEW_LV8,                 4
-	card_item PIDGEOT_LV40,            2
-	card_item PIDGEOTTO,               2
-	card_item PIDGEY,                  4
+	card_item SLAKING,            2
+	card_item VIGOROTH,               2
+	card_item SLAKOTH,                  4
 	card_item IMAKUNI_CARD,            2
 	card_item GAMBLER,                 2
 	card_item PROFESSOR_OAK,           2
@@ -99,9 +99,9 @@ UnnamedDeck:
 
 	deck_list_start
 	card_item FIRE_ENERGY,            24
-	card_item PIDGEOT_LV40,            4
+	card_item SLAKING,            4
 	card_item TORCHIC,              4
-	card_item PIDGEY,                  4
+	card_item SLAKOTH,                  4
 	card_item GASTLY_LV17,             4
 	card_item EEVEE,                   4
 	card_item TAUROS,                  4
@@ -127,11 +127,11 @@ UnnamedDeck:
 	card_item DRATINI,         4
 	card_item DRAGONAIR,       4
 	card_item DRAGONITE_LV41,  4
-	card_item MEOWTH_LV14,     4
+	card_item SKITTY_LV14,     4
 	card_item DITTO,           4
-	card_item PIDGEY,          4
-	card_item PIDGEOTTO,       4
-	card_item PIDGEOT_LV40,    4
+	card_item SLAKOTH,          4
+	card_item VIGOROTH,       4
+	card_item SLAKING,    4
 	card_item JIGGLYPUFF_LV13, 4
 	card_item POKEMON_BREEDER, 4
 	deck_list_end
@@ -163,7 +163,7 @@ UnnamedDeck:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,   10
 	card_item LIGHTNING_ENERGY, 10
-	card_item MANKEY,            4
+	card_item MAKUHITA,            4
 	card_item SLOWPOKE_LV9,      4
 	card_item SLOWBRO,           4
 	card_item RALTS,              4
@@ -177,9 +177,9 @@ UnnamedDeck:
 
 	deck_list_start
 	card_item FIRE_ENERGY,     24
-	card_item PIDGEOT_LV40,     4
+	card_item SLAKING,     4
 	card_item TORCHIC,       4
-	card_item PIDGEY,           4
+	card_item SLAKOTH,           4
 	card_item GASTLY_LV17,      4
 	card_item HAUNTER_LV17,     4
 	card_item RATTATA,          4
@@ -194,7 +194,7 @@ UnnamedDeck:
 	card_item PSYCHIC_ENERGY,  20
 	card_item SLOWPOKE_LV9,     4
 	card_item SLOWBRO,          4
-	card_item CLEFAIRY,         4
+	card_item ZIGZAGOON,         4
 	card_item POOCHYENA,          4
 	card_item PORYGON,          4
 	card_item GASTLY_LV17,      4
@@ -208,7 +208,7 @@ UnnamedDeck:
 	card_item PSYCHIC_ENERGY, 24
 	card_item SLOWPOKE_LV9,    4
 	card_item SLOWBRO,         4
-	card_item CLEFAIRY,        4
+	card_item ZIGZAGOON,        4
 	card_item MEW_LV23,        4
 	card_item DROWZEE,         4
 	card_item POOCHYENA,         4
@@ -220,7 +220,7 @@ UnnamedDeck:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,  24
 	card_item SLOWPOKE_LV9,     4
-	card_item CLEFAIRY,         4
+	card_item ZIGZAGOON,         4
 	card_item MEW_LV23,         4
 	card_item DROWZEE,          4
 	card_item HYPNO,            4
@@ -269,7 +269,7 @@ UnnamedDeck:
 	card_item HITMONCHAN,       4
 	card_item DIGLETT,          4
 	card_item MACHOP,           4
-	card_item MEOWTH_LV15,      4
+	card_item SKITTY_LV15,      4
 	card_item RATTATA,          4
 	card_item DODUO,            4
 	card_item POKEDEX,          2
@@ -331,23 +331,23 @@ UnnamedDeck2:
 	card_item DRATINI,         4
 	card_item DRAGONAIR,       4
 	card_item DRAGONITE_LV41,  4
-	card_item MEOWTH_LV14,     4
+	card_item SKITTY_LV14,     4
 	card_item DITTO,           4
-	card_item PIDGEY,          4
-	card_item PIDGEOTTO,       4
-	card_item PIDGEOT_LV38,    4
+	card_item SLAKOTH,          4
+	card_item VIGOROTH,       4
+	card_item SLAKING,    4
 	card_item JIGGLYPUFF_LV13, 4
 	card_item POKEMON_BREEDER, 4
 	deck_list_end
 
 	deck_list_start
 	card_item GRASS_ENERGY,      24
-	card_item CLEFAIRY,           4
-	card_item CLEFABLE,           4
-	card_item CATERPIE,           4
+	card_item ZIGZAGOON,           4
+	card_item LINOONE,           4
+	card_item WURMPLE,           4
 	card_item MYSTERIOUS_FOSSIL,  4
 	card_item SCYTHER,            4
-	card_item PARAS,              4
+	card_item SHROOMISH,              4
 	card_item JIGGLYPUFF_LV14,    4
 	card_item WEEDLE,             4
 	card_item AERODACTYL,         4
@@ -384,7 +384,7 @@ UnnamedDeck2:
 
 	deck_list_start
 	card_item GRASS_ENERGY,      20
-	card_item CATERPIE,           4
+	card_item WURMPLE,           4
 	card_item MYSTERIOUS_FOSSIL,  4
 	card_item POKEMON_BREEDER,    4
 	card_item PSYDUCK,            4
@@ -401,10 +401,10 @@ UnnamedDeck2:
 	card_item PLUSPOWER,        4
 	card_item BILL,             4
 	card_item POKEMON_CENTER,   4
-	card_item CATERPIE,         4
+	card_item WURMPLE,         4
 	card_item NIDORANM,         4
 	card_item SCYTHER,          4
-	card_item PARAS,            4
+	card_item SHROOMISH,            4
 	card_item JIGGLYPUFF_LV14,  4
 	card_item WEEDLE,           4
 	deck_list_end
@@ -413,7 +413,7 @@ UnnamedDeck2:
 	card_item WATER_ENERGY,      24
 	card_item SWAMPERT,          4
 	card_item MUDKIP,           4
-	card_item HORSEA,             4
+	card_item WAILMER,             4
 	card_item PSYDUCK,            4
 	card_item POLIWAG,            4
 	card_item MYSTERIOUS_FOSSIL,  4
@@ -625,7 +625,7 @@ TorchicAndFriendsDeck:
 	card_item BLAZIKEN,         1
 	card_item GROWLITHE,         2
 	card_item ARCANINE_LV45,     1
-	card_item PONYTA,            2
+	card_item NUMEL,            2
 	card_item MAGMAR_LV24,       1
 	card_item PIKACHU_LV12,      2
 	card_item RAICHU_LV40,       1
@@ -638,7 +638,7 @@ TorchicAndFriendsDeck:
 	card_item MACHOKE,           1
 	card_item RATTATA,           2
 	card_item RATICATE,          1
-	card_item MEOWTH_LV14,       1
+	card_item SKITTY_LV14,       1
 	card_item PROFESSOR_OAK,     1
 	card_item BILL,              2
 	card_item SWITCH,            1
@@ -657,8 +657,8 @@ TorchicExtraDeck:
 	card_item TREECKO,       1
 	card_item GROVYLE,         1
 	card_item NIDORANF,        2
-	card_item CATERPIE,        2
-	card_item METAPOD,         1
+	card_item WURMPLE,        2
+	card_item SILCOON,         1
 	card_item NIDORANM,        1
 	card_item PINSIR,          1
 	card_item SEEL,            2
@@ -697,7 +697,7 @@ MudkipAndFriendsDeck:
 	card_item HITMONCHAN,       1
 	card_item RATTATA,          2
 	card_item RATICATE,         1
-	card_item MEOWTH_LV14,      1
+	card_item SKITTY_LV14,      1
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             1
 	card_item SWITCH,           1
@@ -716,8 +716,8 @@ MudkipExtraDeck:
 	card_item LIGHTNING_ENERGY,  4
 	card_item NIDORANF,          2
 	card_item NIDORANM,          1
-	card_item CATERPIE,          1
-	card_item METAPOD,           1
+	card_item WURMPLE,          1
+	card_item SILCOON,           1
 	card_item WEEDLE,            1
 	card_item KAKUNA,            1
 	card_item PINSIR,            1
@@ -742,8 +742,8 @@ TreeckoAndFriendsDeck:
 	card_item TREECKO,        2
 	card_item GROVYLE,          1
 	card_item SCEPTILE_LV67,    1
-	card_item CATERPIE,         2
-	card_item METAPOD,          1
+	card_item WURMPLE,         2
+	card_item SILCOON,          1
 	card_item NIDORANF,         2
 	card_item NIDORANM,         2
 	card_item NIDORINO,         1
@@ -757,7 +757,7 @@ TreeckoAndFriendsDeck:
 	card_item SEAKING,          1
 	card_item VAPOREON_LV42,    1
 	card_item JIGGLYPUFF_LV14,  1
-	card_item MEOWTH_LV14,      1
+	card_item SKITTY_LV14,      1
 	card_item EEVEE,            2
 	card_item KANGASKHAN,       1
 	card_item PROFESSOR_OAK,    1
@@ -804,8 +804,8 @@ LightningAndFireDeck:
 	card_item BLAZIKEN,                1
 	card_item GROWLITHE,                2
 	card_item ARCANINE_LV45,            1
-	card_item PONYTA,                   2
-	card_item RAPIDASH,                 1
+	card_item NUMEL,                   2
+	card_item CAMERUPT,                 1
 	card_item MAGMAR_LV24,              1
 	card_item MAGMAR_LV31,              1
 	card_item PIKACHU_LV12,             1
@@ -842,8 +842,8 @@ WaterAndFightingDeck:
 	card_item SEAKING,                  1
 	card_item STARYU,                   2
 	card_item STARMIE,                  1
-	card_item SANDSHREW,                2
-	card_item SANDSLASH,                1
+	card_item PHANPY,                2
+	card_item DONPHAN,                1
 	card_item MACHOP,                   3
 	card_item MACHOKE,                  2
 	card_item MACHAMP,                  1
@@ -867,8 +867,8 @@ GrassAndPsychicDeck:
 	card_item BEEDRILL,        1
 	card_item NIDORANF,        2
 	card_item NIDORINA,        1
-	card_item PARAS,           2
-	card_item PARASECT,        1
+	card_item SHROOMISH,           2
+	card_item BRELOOM,        1
 	card_item EXEGGCUTE,       2
 	card_item EXEGGUTOR,       1
 	card_item PINSIR,          1
@@ -983,8 +983,8 @@ FirstStrikeDeck:
 	card_item MACHAMP,          2
 	card_item HITMONCHAN,       2
 	card_item HITMONLEE,        4
-	card_item MANKEY,           4
-	card_item PRIMEAPE,         1
+	card_item MAKUHITA,           4
+	card_item HARIYAMA,         1
 	card_item POTION,           2
 	card_item DEFENDER,         2
 	card_item PLUSPOWER,        2
@@ -1024,8 +1024,8 @@ GoGoRainDanceDeck:
 	card_item SWAMPERT,               2
 	card_item GOLDEEN,                 4
 	card_item SEAKING,                 3
-	card_item HORSEA,                  3
-	card_item SEADRA,                  2
+	card_item WAILMER,                  3
+	card_item WAILORD,                  2
 	card_item LAPRAS,                  2
 	card_item PROFESSOR_OAK,           2
 	card_item POKEMON_BREEDER,         1
@@ -1258,15 +1258,15 @@ MusclesforBrainsDeck:
 	deck_list_start
 	card_item FIGHTING_ENERGY,         26
 	card_item DOUBLE_COLORLESS_ENERGY,  2
-	card_item MANKEY,                   1
-	card_item PRIMEAPE,                 1
+	card_item MAKUHITA,                   1
+	card_item HARIYAMA,                 1
 	card_item MACHOP,                   3
 	card_item MACHOKE,                  2
 	card_item MACHAMP,                  2
 	card_item HITMONLEE,                2
 	card_item HITMONCHAN,               2
-	card_item MEOWTH_LV15,              3
-	card_item PERSIAN,                  2
+	card_item SKITTY_LV15,              3
+	card_item DELCATTY,                  2
 	card_item LICKITUNG,                1
 	card_item KANGASKHAN,               1
 	card_item TAUROS,                   2
@@ -1288,8 +1288,8 @@ HeatedBattleDeck:
 	card_item FIGHTING_ENERGY,  15
 	card_item MAGMAR_LV24,       4
 	card_item ELECTABUZZ_LV35,   2
-	card_item MANKEY,            3
-	card_item PRIMEAPE,          2
+	card_item MAKUHITA,            3
+	card_item HARIYAMA,          2
 	card_item HITMONLEE,         3
 	card_item HITMONCHAN,        3
 	card_item KANGASKHAN,        2
@@ -1305,8 +1305,8 @@ HeatedBattleDeck:
 LovetoBattleDeck:
 	deck_list_start
 	card_item FIGHTING_ENERGY, 26
-	card_item MANKEY,           2
-	card_item PRIMEAPE,         1
+	card_item MAKUHITA,           2
+	card_item HARIYAMA,         1
 	card_item MACHOP,           4
 	card_item MACHOKE,          3
 	card_item MACHAMP,          2
@@ -1330,8 +1330,8 @@ ExcavationDeck:
 	card_item CLOYSTER,            1
 	card_item OMANYTE,             3
 	card_item OMASTAR,             2
-	card_item SANDSHREW,           4
-	card_item SANDSLASH,           2
+	card_item PHANPY,           4
+	card_item DONPHAN,           2
 	card_item CUBONE,              3
 	card_item MAROWAK_LV32,        1
 	card_item HITMONCHAN,          3
@@ -1351,8 +1351,8 @@ BlisteringPokemonDeck:
 	card_item FIGHTING_ENERGY,         8
 	card_item PSYCHIC_ENERGY,          5
 	card_item DOUBLE_COLORLESS_ENERGY, 2
-	card_item PONYTA,                  3
-	card_item RAPIDASH,                2
+	card_item NUMEL,                  3
+	card_item CAMERUPT,                2
 	card_item ONIX,                    4
 	card_item CUBONE,                  4
 	card_item MAROWAK_LV26,            2
@@ -1455,8 +1455,8 @@ SoundoftheWavesDeck:
 	card_item CLOYSTER,        2
 	card_item KRABBY,          3
 	card_item KINGLER,         2
-	card_item HORSEA,          2
-	card_item SEADRA,          1
+	card_item WAILMER,          2
+	card_item WAILORD,          1
 	card_item LAPRAS,          3
 	card_item BILL,            3
 	card_item POKEMON_TRADER,  2
@@ -1539,7 +1539,7 @@ EtceteraDeck:
 	card_item LIGHTNING_ENERGY, 4
 	card_item FIGHTING_ENERGY,  4
 	card_item PSYCHIC_ENERGY,   4
-	card_item CATERPIE,         1
+	card_item WURMPLE,         1
 	card_item WEEDLE,           1
 	card_item NIDORANF,         2
 	card_item ODDISH,           2
@@ -1624,7 +1624,7 @@ GhostDeck:
 	card_item HAUNTER_LV17,             2
 	card_item HAUNTER_LV22,             2
 	card_item GENGAR,                   4
-	card_item MEOWTH_LV15,              3
+	card_item SKITTY_LV15,              3
 	card_item DITTO,                    3
 	card_item PROFESSOR_OAK,            2
 	card_item BILL,                     1
@@ -1640,7 +1640,7 @@ NapTimeDeck:
 	deck_list_start
 	card_item GRASS_ENERGY,     8
 	card_item PSYCHIC_ENERGY,  18
-	card_item PARAS,            4
+	card_item SHROOMISH,            4
 	card_item EXEGGCUTE,        4
 	card_item GASTLY_LV8,       4
 	card_item HAUNTER_LV17,     2
@@ -1688,10 +1688,9 @@ FlyinPokemonDeck:
 	card_item ZUBAT,                    4
 	card_item GOLBAT,                   3
 	card_item FLYING_PIKACHU,           2
-	card_item PIDGEY,                   4
-	card_item PIDGEOTTO,                3
-	card_item PIDGEOT_LV38,             1
-	card_item PIDGEOT_LV40,             1
+	card_item SLAKOTH,                   4
+	card_item VIGOROTH,                3
+	card_item SLAKING,             2
 	card_item POOCHYENA,                  4
 	card_item MIGHTYENA,                   3
 	card_item IMPOSTER_PROFESSOR_OAK,   2
@@ -1715,7 +1714,7 @@ LovelyNidoranDeck:
 	card_item KOFFING,          2
 	card_item WEEZING,          1
 	card_item PINSIR,           1
-	card_item MEOWTH_LV15,      2
+	card_item SKITTY_LV15,      2
 	card_item FARFETCHD,        2
 	card_item DODUO,            2
 	card_item PROFESSOR_OAK,    1
@@ -1804,10 +1803,10 @@ ReshuffleDeck:
 	card_item NINETALES_LV35,           3
 	card_item GROWLITHE,                2
 	card_item ARCANINE_LV45,            1
-	card_item PONYTA,                   2
-	card_item PIDGEY,                   4
-	card_item PIDGEOTTO,                3
-	card_item PIDGEOT_LV38,             2
+	card_item NUMEL,                   2
+	card_item SLAKOTH,                   4
+	card_item VIGOROTH,                3
+	card_item SLAKING,             2
 	card_item JIGGLYPUFF_LV13,          1
 	card_item WIGGLYTUFF,               1
 	card_item LICKITUNG,                2

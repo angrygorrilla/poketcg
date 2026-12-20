@@ -4380,7 +4380,7 @@ AIDecide_Recycle:
 	jr .loop_2
 
 .meowth
-	cp MEOWTH_LV15
+	cp SKITTY_LV15
 	jr nz, .loop_2
 	ld a, b
 	ld [wce08 + 4], a
@@ -5743,12 +5743,12 @@ AIDecide_PokemonTrader_BlisteringPokemon:
 	ld b, MAROWAK_LV26
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
-	ld b, PONYTA
-	ld a, RAPIDASH
+	ld b, NUMEL
+	ld a, CAMERUPT
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .find_duplicates
-	ld a, PONYTA
-	ld b, RAPIDASH
+	ld a, NUMEL
+	ld b, CAMERUPT
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .find_duplicates
 	jr .no_carry
@@ -5796,12 +5796,12 @@ AIDecide_PokemonTrader_SoundOfTheWaves:
 	ld b, CLOYSTER
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .choose_hand
-	ld b, HORSEA
-	ld a, SEADRA
+	ld b, WAILMER
+	ld a, WAILORD
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .choose_hand
-	ld a, HORSEA
-	ld b, SEADRA
+	ld a, WAILMER
+	ld b, WAILORD
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .choose_hand
 	ld b, TENTACOOL
@@ -5824,7 +5824,7 @@ AIDecide_PokemonTrader_SoundOfTheWaves:
 	ld a, KRABBY
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
-	ld a, HORSEA
+	ld a, WAILMER
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
 	ld a, SHELLDER

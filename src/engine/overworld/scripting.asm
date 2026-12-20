@@ -1191,8 +1191,8 @@ ScriptCommand_PickNextMan1RequestedCard:
 Man1RequestedCardsList:
 	db GRAVELER
 	db OMASTAR
-	db PARASECT
-	db RAPIDASH
+	db BRELOOM
+	db CAMERUPT
 	db WEEZING
 .end
 

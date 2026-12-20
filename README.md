@@ -35,9 +35,9 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 
 The Trainers have new art. The Pokémon reuse art already in the game.
 
-## Hoenn batch (this branch)
+## Hoenn cards (this branch)
 
-The start of a third-generation version. 15 cards are replaced with cards from EX Ruby & Sapphire:
+The start of a third-generation version. So far, 37 cards are replaced with cards from EX Ruby & Sapphire:
 
 | Replaced | With |
 |---|---|
@@ -46,9 +46,19 @@ The start of a third-generation version. 15 cards are replaced with cards from E
 | Squirtle, Wartortle, Blastoise | Mudkip, Marshtomp, Swampert |
 | Abra, Kadabra, Alakazam | Ralts, Kirlia, Gardevoir |
 | Spearow, Fearow | Poochyena, Mightyena |
+| Caterpie, Metapod, Butterfree | Wurmple, Silcoon, Beautifly |
+| Paras, Parasect | Shroomish, Breloom |
+| Pidgey, Pidgeotto, Pidgeot Lv40 | Slakoth, Vigoroth, Slaking |
+| Pidgeot Lv38 | Nosepass (decks use Slaking instead) |
+| Both Meowth, Persian | Both Skitty, Delcatty |
+| Clefairy, Clefable | Zigzagoon, Linoone |
+| Mankey, Primeape | Makuhita, Hariyama |
+| Sandshrew, Sandslash | Phanpy, Donphan |
+| Ponyta, Rapidash | Numel, Camerupt |
+| Horsea, Seadra | Wailmer, Wailord |
 
 Starter decks, opponents' decks, mail and books are updated to match, and computer opponents
-can use Water Call, Firestarter and Psy Shadow.
+can use Water Call, Firestarter, Psy Shadow and Energy Draw.
 
 **The art is a placeholder** (a type symbol, with one dot per evolution stage). To replace it, save a
 64x48, 4-color indexed PNG over the file of the same name in `src/gfx/cards/`.
@@ -60,6 +70,11 @@ Differences from the printed cards:
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
 - Energy Burst counts Energy cards, so Double Colorless Energy counts once.
 - Swift ignores Weakness and Resistance, but not other effects.
+- Numel's Burn Off does 20 damage on heads instead of causing Burned.
+- Beautifly has no Withering Dust, because a card can only have two attacks or powers.
+- Poké-Bodies and Poké-Powers are both shown as Pokémon Powers, so Muk's Toxic Gas stops both.
+- Max Energy Source counts Energy cards too.
+- Hariyama and the others with more than one printing use just one or two of them.
 - The printed cards have no levels, so the levels are made up (the game needs them).
 
 ### Known limits

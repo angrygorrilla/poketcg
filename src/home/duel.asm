@@ -1555,6 +1555,7 @@ PlayAttackAnimation_DealAttackDamage::
 	call TryExecuteEffectCommandFunction
 	call ApplyDamageModifiers_DamageToTarget
 	call ApplyTransparencyIfApplicable
+	bank1call ApplyHardCocoon
 	ld hl, wDealtDamage
 	ld [hl], e
 	inc hl
@@ -1648,6 +1649,8 @@ HandleConfusionDamageToSelf::
 ; use Pokemon Power
 UsePokemonPower::
 	call ResetAttackAnimationIsPlaying
+	call CheckLazyPower
+	jr c, DisplayUsePokemonPowerScreen_WaitForInput
 	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
 	call TryExecuteEffectCommandFunction
 	jr c, DisplayUsePokemonPowerScreen_WaitForInput

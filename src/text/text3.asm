@@ -426,7 +426,7 @@ BlueWaterDescriptionText:
 
 OnTheBeachDescriptionText:
 	text "A well balanced Deck"
-	line "of Sandshrew and Water Pokémon!"
+	line "of Phanpy and Water Pokémon!"
 	done
 
 ParalyzeDescriptionText:
@@ -561,7 +561,7 @@ TrafficLightDescriptionText:
 
 FirePokemonDescriptionText:
 	text "With Fire Pokémon like Blaziken, "
-	line "Rapidash and Magmar, it's hot!"
+	line "Camerupt and Magmar, it's hot!"
 	done
 
 FireChargeDescriptionText:

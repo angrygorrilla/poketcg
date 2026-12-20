@@ -120,11 +120,11 @@ Script_Ishihara:
 	print_text_quit_fully Text072c
 
 .check_if_clefable_owned
-	jump_if_card_owned CLEFABLE, .check_if_clefable_in_collection
+	jump_if_card_owned LINOONE, .check_if_clefable_in_collection
 	print_text_quit_fully Text072d
 
 .check_if_clefable_in_collection
-	jump_if_card_in_collection CLEFABLE, .do_clefable_trade
+	jump_if_card_in_collection LINOONE, .do_clefable_trade
 	print_text_quit_fully Text072e
 
 .do_clefable_trade
@@ -133,7 +133,7 @@ Script_Ishihara:
 	zero_out_event_value EVENT_ISHIHARA_WANTS_TO_TRADE
 	print_npc_text Text072f
 	print_text Text0730
-	take_card CLEFABLE
+	take_card LINOONE
 	give_card SURFING_PIKACHU_LV13
 	show_card_received_screen SURFING_PIKACHU_LV13
 	print_text_quit_fully Text0731

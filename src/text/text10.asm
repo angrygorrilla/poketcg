@@ -45,8 +45,8 @@ SnakeName:
 
 EkansDescription:
 	text "Moves silently and stealthily. Eats"
-	line "the eggs of birds, such as Pidgey"
-	line "and small birds, whole."
+	line "the eggs of birds that nest on the"
+	line "ground, whole."
 	done
 
 ArbokName:
@@ -367,16 +367,12 @@ VileplumeDescription:
 	line "head is heavy and hard to hold up."
 	done
 
-ParasName:
-	text "Paras"
+ShroomishName:
+	text "Shroomish"
 	done
 
 ScratchName:
 	text "Scratch"
-	done
-
-SporeName:
-	text "Spore"
 	done
 
 InflictSleepDescription:
@@ -387,24 +383,24 @@ MushroomName:
 	text "Mushroom"
 	done
 
-ParasDescription:
-	text "Burrows to suck tree roots."
-	line "The mushrooms on its back grow by"
-	line "drawing nutrients from the bug host."
+ShroomishDescription:
+	text "It lives in damp soil deep in"
+	line "forests. When startled, it shakes"
+	line "out a cloud of harmful spores."
 	done
 
-ParasectName:
-	text "Parasect"
+BreloomName:
+	text "Breloom"
 	done
 
 SlashName:
 	text "Slash"
 	done
 
-ParasectDescription:
-	text "A host-parasite pair in which the"
-	line "parasite mushroom has taken over"
-	line "the host bug. Prefers damp places."
+BreloomDescription:
+	text "Its short arms stretch out when it"
+	line "punches. Light steps bring it close"
+	line "to its foe in an instant."
 	done
 
 VenonatName:
@@ -960,30 +956,18 @@ ArcanineLv45Description:
 	line "as if on wings."
 	done
 
-PonytaName:
-	text "Ponyta"
+NumelName:
+	text "Numel"
 	done
 
-SmashKickName:
-	text "Smash Kick"
+NumelDescription:
+	text "Hot magma fills its hump. It is so"
+	line "slow to notice things that it may"
+	line "not know it has been hit."
 	done
 
-FlameTailName:
-	text "Flame Tail"
-	done
-
-FireHorseName:
-	text "Fire Horse"
-	done
-
-PonytaDescription:
-	text "Its hooves are 10 times harder than"
-	line "diamonds. It can trample anything"
-	line "flat in moments."
-	done
-
-RapidashName:
-	text "Rapidash"
+CameruptName:
+	text "Camerupt"
 	done
 
 StompName:
@@ -1001,17 +985,10 @@ AgilityName:
 	text "Agility"
 	done
 
-RapidashsAgilityDescription:
-	text "Flip a coin. If heads, during your"
-	line "opponent's next turn, prevent all"
-	line "effects of attacks, including"
-	line "damage, done to Rapidash."
-	done
-
-RapidashDescription:
-	text "Very competitive, this Pokémon will"
-	line "chase anything that moves fast in"
-	line "the hopes of racing it."
+CameruptDescription:
+	text "The humps on its back are volcanoes."
+	line "When it loses its temper, they erupt"
+	line "with boiling magma."
 	done
 
 MagmarName:
@@ -1475,15 +1452,8 @@ KinglerDescription:
 	line "unwieldy to use."
 	done
 
-HorseaName:
-	text "Horsea"
-	done
-
-OpponentAttackMayDoNothingDescription:
-	text "If the Defending Pokémon tries to"
-	line "attack during your opponent's next"
-	line "turn, your opponent flips a coin."
-	line "If tails, that attack does nothing."
+WailmerName:
+	text "Wailmer"
 	done
 
 DragonName:

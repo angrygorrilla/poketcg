@@ -10,9 +10,9 @@
 	const GROVYLE                     ; $09
 	const SCEPTILE_LV64               ; $0a
 	const SCEPTILE_LV67               ; $0b
-	const CATERPIE                    ; $0c
-	const METAPOD                     ; $0d
-	const BUTTERFREE                  ; $0e
+	const WURMPLE                    ; $0c
+	const SILCOON                     ; $0d
+	const BEAUTIFLY                  ; $0e
 	const WEEDLE                      ; $0f
 	const KAKUNA                      ; $10
 	const BEEDRILL                    ; $11
@@ -29,8 +29,8 @@
 	const ODDISH                      ; $1c
 	const GLOOM                       ; $1d
 	const VILEPLUME                   ; $1e
-	const PARAS                       ; $1f
-	const PARASECT                    ; $20
+	const SHROOMISH                       ; $1f
+	const BRELOOM                    ; $20
 	const VENONAT                     ; $21
 	const VENOMOTH                    ; $22
 	const BELLSPROUT                  ; $23
@@ -55,8 +55,8 @@
 	const GROWLITHE                   ; $36
 	const ARCANINE_LV34               ; $37
 	const ARCANINE_LV45               ; $38
-	const PONYTA                      ; $39
-	const RAPIDASH                    ; $3a
+	const NUMEL                      ; $39
+	const CAMERUPT                    ; $3a
 	const MAGMAR_LV24                 ; $3b
 	const MAGMAR_LV31                 ; $3c
 	const FLAREON_LV22                ; $3d
@@ -79,8 +79,8 @@
 	const CLOYSTER                    ; $4e
 	const KRABBY                      ; $4f
 	const KINGLER                     ; $50
-	const HORSEA                      ; $51
-	const SEADRA                      ; $52
+	const WAILMER                      ; $51
+	const WAILORD                      ; $52
 	const GOLDEEN                     ; $53
 	const SEAKING                     ; $54
 	const STARYU                      ; $55
@@ -117,12 +117,12 @@
 	const ZAPDOS_LV40                 ; $74
 	const ZAPDOS_LV64                 ; $75
 	const ZAPDOS_LV68                 ; $76
-	const SANDSHREW                   ; $77
-	const SANDSLASH                   ; $78
+	const PHANPY                   ; $77
+	const DONPHAN                   ; $78
 	const DIGLETT                     ; $79
 	const DUGTRIO                     ; $7a
-	const MANKEY                      ; $7b
-	const PRIMEAPE                    ; $7c
+	const MAKUHITA                      ; $7b
+	const HARIYAMA                    ; $7c
 	const MACHOP                      ; $7d
 	const MACHOKE                     ; $7e
 	const MACHAMP                     ; $7f
@@ -161,23 +161,23 @@
 	const MEW_LV8                     ; $a0
 	const MEW_LV15                    ; $a1
 	const MEW_LV23                    ; $a2
-	const PIDGEY                      ; $a3
-	const PIDGEOTTO                   ; $a4
-	const PIDGEOT_LV38                ; $a5
-	const PIDGEOT_LV40                ; $a6
+	const SLAKOTH                      ; $a3
+	const VIGOROTH                   ; $a4
+	const NOSEPASS                ; $a5
+	const SLAKING                ; $a6
 	const RATTATA                     ; $a7
 	const RATICATE                    ; $a8
 	const POOCHYENA                     ; $a9
 	const MIGHTYENA                      ; $aa
-	const CLEFAIRY                    ; $ab
-	const CLEFABLE                    ; $ac
+	const ZIGZAGOON                    ; $ab
+	const LINOONE                    ; $ac
 	const JIGGLYPUFF_LV12             ; $ad
 	const JIGGLYPUFF_LV13             ; $ae
 	const JIGGLYPUFF_LV14             ; $af
 	const WIGGLYTUFF                  ; $b0
-	const MEOWTH_LV14                 ; $b1
-	const MEOWTH_LV15                 ; $b2
-	const PERSIAN                     ; $b3
+	const SKITTY_LV14                 ; $b1
+	const SKITTY_LV15                 ; $b2
+	const DELCATTY                     ; $b3
 	const FARFETCHD                   ; $b4
 	const DODUO                       ; $b5
 	const DODRIO                      ; $b6

@@ -8,6 +8,8 @@
 ;	Arena Pokemon to Bench in case Arena card will be KO'd.
 HandleAIEnergyTrans:
 	ld [wce06], a
+	call CheckLazyPower
+	ret c
 
 ; choose to randomly return
 	farcall AIChooseRandomlyNotToDoAction
@@ -410,6 +412,10 @@ AIEnergyTransTransferEnergyToBench:
 ;	- Curse.
 ; returns carry if turn ended.
 HandleAIPkmnPowers:
+	call CheckLazyPower
+	ccf
+	ret nc ; return no carry if Slaking prevents it
+
 	ld a, MUK
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
 	ccf
@@ -468,14 +474,14 @@ HandleAIPkmnPowers:
 
 .shift
 	cp VENOMOTH
-	jr nz, .peek
+	jr nz, .energy_draw
 	call HandleAIShift
 	jr .next_1
 
-.peek
-	cp MANKEY
+.energy_draw
+	cp DELCATTY
 	jr nz, .strange_behavior
-	call HandleAIPeek
+	call HandleAIEnergyDraw
 	jr .next_1
 
 .strange_behavior
@@ -697,92 +703,6 @@ HandleAIShift:
 	or a
 	ret
 
-; checks whether AI uses Peek.
-; input:
-;	c = Play Area location (PLAY_AREA_*) of Mankey.
-HandleAIPeek:
-	ld a, c
-	ldh [hTemp_ffa0], a
-	ld a, 50
-	call Random
-	cp 3
-	ret nc ; return 47 out of 50 times
-
-; choose what to use Peek on at random
-	ld a, 3
-	call Random
-	or a
-	jr z, .check_ai_prizes
-	cp 2
-	jr c, .check_player_hand
-
-; check Player's Deck
-	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
-	call GetNonTurnDuelistVariable
-	cp DECK_SIZE - 1
-	ret nc ; return if Player has one or no cards in Deck
-	ld a, AI_PEEK_TARGET_DECK
-	jr .use_peek
-
-.check_ai_prizes
-	ld a, DUELVARS_PRIZES
-	call GetTurnDuelistVariable
-	ld hl, wAIPeekedPrizes
-	and [hl]
-	ld [hl], a
-	or a
-	ret z ; return if no prizes
-
-	ld c, a
-	ld b, $1
-	ld d, 0
-.loop_prizes
-	ld a, c
-	and b
-	jr nz, .found_prize
-	sla b
-	inc d
-	jr .loop_prizes
-.found_prize
-; remove this prize's flag from the prize list
-; and use Peek on first one in list (lowest bit set)
-	ld a, c
-	sub b
-	ld [hl], a
-	ld a, AI_PEEK_TARGET_PRIZE
-	add d
-	jr .use_peek
-
-.check_player_hand
-	call SwapTurn
-	call CreateHandCardList
-	call SwapTurn
-	or a
-	ret z ; return if no cards in Hand
-; shuffle list and pick the first entry to Peek
-	ld hl, wDuelTempList
-	call CountCardsInDuelTempList
-	call ShuffleCards
-	ld a, [wDuelTempList]
-	or AI_PEEK_TARGET_HAND
-
-.use_peek
-	push af
-	ld a, [wce08]
-	ldh [hTempCardIndex_ff9f], a
-	ld a, OPPACTION_USE_PKMN_POWER
-	bank1call AIMakeDecision
-	pop af
-	ldh [hAIPkmnPowerEffectParam], a
-	ld a, OPPACTION_EXECUTE_PKMN_POWER_EFFECT
-	bank1call AIMakeDecision
-	ld a, OPPACTION_DUEL_MAIN_SCENE
-	bank1call AIMakeDecision
-	ret
-
-; checks whether AI uses Strange Behavior.
-; input:
-;	c = Play Area location (PLAY_AREA_*) of Slowbro.
 HandleAIStrangeBehavior:
 	ld a, c
 	or a
@@ -951,6 +871,9 @@ HandleAICurse:
 
 ; handles AI logic for Cowardice
 HandleAICowardice:
+	call CheckLazyPower
+	ret c
+
 	ld a, MUK
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
 	ret c ; return if there's Muk in play
@@ -1100,3 +1023,24 @@ HandleAIEnergyPowers:
 	ld a, OPPACTION_DUEL_MAIN_SCENE
 	bank1call AIMakeDecision
 	ret
+
+; AI logic for Delcatty's Energy Draw.
+; only used with more than 1 Energy card in hand and enough cards left to draw
+; input:
+;	c = Play Area location (PLAY_AREA_*) of Delcatty
+HandleAIEnergyDraw:
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE - 10
+	ret nc
+	push bc
+	farcall ListEnergyCardsInHand
+	pop bc
+	ret c ; no Energy
+	ld hl, wDuelTempList
+	ld a, [hli]
+	ld e, a
+	ld a, [hl]
+	cp $ff
+	ret z ; only 1 Energy
+	jp HandleAIEnergyPowers.use_power ; e = card to discard

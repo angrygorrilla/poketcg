@@ -35,20 +35,20 @@ AIActionTable_FirstStrike:
 	db HITMONCHAN
 	db MACHOP
 	db HITMONLEE
-	db MANKEY
+	db MAKUHITA
 	db $00
 
 .list_bench
 	db MACHOP
 	db HITMONLEE
 	db HITMONCHAN
-	db MANKEY
+	db MAKUHITA
 	db $00
 
 .list_retreat
 	ai_retreat MACHOP,  -1
 	ai_retreat MACHOKE, -1
-	ai_retreat MANKEY,  -2
+	ai_retreat MAKUHITA,  -2
 	db $00
 
 .list_energy
@@ -57,8 +57,8 @@ AIActionTable_FirstStrike:
 	ai_energy MACHAMP,    4, -1
 	ai_energy HITMONCHAN, 3, +0
 	ai_energy HITMONLEE,  3, +0
-	ai_energy MANKEY,     2, -1
-	ai_energy PRIMEAPE,   3, -1
+	ai_energy MAKUHITA,     2, -1
+	ai_energy HARIYAMA,   3, -1
 	db $00
 
 .list_prize

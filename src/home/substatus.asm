@@ -297,6 +297,9 @@ HandleCantAttackSubstatus::
 	ldtx hl, UnableToAttackDueToBoneAttackText
 	cp SUBSTATUS2_BONE_ATTACK
 	jr z, .return_with_cant_attack
+	ldtx hl, UnableToAttackDueToLoafingText
+	cp SUBSTATUS2_LOAFING_NOW
+	jr z, .return_with_cant_attack
 	or a
 	ret
 .return_with_cant_attack
@@ -703,8 +706,11 @@ UpdateSubstatusConditions_EndOfTurn::
 	push hl
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetTurnDuelistVariable
-	xor a
-	ld [hl], a
+	ld [hl], 0
+	cp SUBSTATUS2_LOAFING
+	jr nz, .not_loafing
+	ld [hl], SUBSTATUS2_LOAFING_NOW
+.not_loafing
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
 	call GetTurnDuelistVariable
 	pop hl
@@ -826,4 +832,20 @@ ClearChangedTypesIfMuk::
 	ld [hli], a
 	dec c
 	jr nz, .zero_changed_types_loop
+	ret
+
+; Slaking's Lazy: return carry and text in hl if the opponent of the turn
+; duelist has Slaking as their Arena Pokemon
+CheckLazyPower::
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	call SwapTurn
+	ldtx hl, UnableDueToLazyText
+	ld a, e
+	cp SLAKING
+	scf
+	ret z
+	or a
 	ret

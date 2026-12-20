@@ -1,32 +1,17 @@
-HorseaDescription:
-	text "Known to shoot down flying bugs with"
-	line "precision blasts of ink from the"
-	line "surface of the water."
+WailmerDescription:
+	text "It fills its body with sea water so"
+	line "it can bounce on land like a ball."
+	line "It sprays water from its nose."
 	done
 
-SeadraName:
-	text "Seadra"
+WailordName:
+	text "Wailord"
 	done
 
-SeadrasWaterGunDescription:
-	text "Does 20 damage plus 10 more damage"
-	line "for each <WATER> Energy attached to"
-	line "Seadra but not used to pay for this"
-	line "attack's Energy cost. You can't add"
-	line "more than 20 damage in this way."
-	done
-
-SeadrasAgilityDescription:
-	text "Flip a coin. If heads, during your"
-	line "opponent's next turn, prevent all "
-	line "effects of attacks, including"
-	line "damage, done to Seadra."
-	done
-
-SeadraDescription:
-	text "Capable of swimming backward by"
-	line "rapidly flapping its wing-like"
-	line "pectoral fins and stout tail."
+WailordDescription:
+	text "The largest of all Pokémon. It leaps"
+	line "from the sea and lands with a splash"
+	line "that can be heard for miles."
 	done
 
 GoldeenName:
@@ -796,33 +781,24 @@ ZapdosLv68Description:
 	line "and lightning showers down."
 	done
 
-SandshrewName:
-	text "Sandshrew"
+PhanpyName:
+	text "Phanpy"
 	done
 
-SandAttackName:
-	text "Sand-attack"
+PhanpyDescription:
+	text "It is small but strong enough to"
+	line "carry an adult. It sprays water with"
+	line "its trunk when it plays."
 	done
 
-SandshrewDescription:
-	text "Burrows deep underground in arid"
-	line "locations far from water. It only"
-	line "emerges to hunt for food."
+DonphanName:
+	text "Donphan"
 	done
 
-SandslashName:
-	text "Sandslash"
-	done
-
-TripleAttackX20Description:
-	text "Flip 3 coins. This attack does 20"
-	line "damage times the number of heads."
-	done
-
-SandslashDescription:
-	text "Curls up into a spiny ball when"
-	line "threatened. It can roll while curled"
-	line "up to attack or escape."
+DonphanDescription:
+	text "It curls up and rolls at its foe."
+	line "Its hide is so hard that even a car"
+	line "would bounce off it."
 	done
 
 DiglettName:
@@ -868,56 +844,24 @@ DugtrioDescription:
 	line "burrowing 60 miles underground."
 	done
 
-MankeyName:
-	text "Mankey"
+MakuhitaName:
+	text "Makuhita"
 	done
 
-PeekName:
-	text "Peek"
+MakuhitaDescription:
+	text "However often it is knocked down, it"
+	line "gets back up. It eats a lot and"
+	line "trains hard every day."
 	done
 
-PeekDescription:
-	text "Once during your turn (before your"
-	line "attack), you may look at one of the"
-	line "following: the top card of either"
-	line "player's deck, a random card from"
-	line "your opponent's hand, or one of"
-	line "either player's Prizes."
+HariyamaName:
+	text "Hariyama"
 	done
 
-PeekDescriptionCont:
-	text "This power can't be used if Mankey"
-	line "is Asleep, Confused, or Paralyzed."
-	done
-
-PigMonkeyName:
-	text "Pig Monkey"
-	done
-
-MankeyDescription:
-	text "Extremely quick to anger. It could"
-	line "be docile one moment, then thrashing"
-	line "away the next."
-	done
-
-PrimeapeName:
-	text "Primeape"
-	done
-
-TantrumName:
-	text "Tantrum"
-	done
-
-TantrumDescription:
-	text "Flip a coin. If tails, Primeape is"
-	line "now Confused (after doing damage)."
-	done
-
-PrimeapeDescription:
-	text "Always furious and tenacious to"
-	line "boot. It will not abandon chasing"
-	line "its quarry until its quarry is"
-	line "caught."
+HariyamaDescription:
+	text "It loves to test its strength"
+	line "against big foes. A stomp of its"
+	line "foot can shake the ground."
 	done
 
 MachopName:

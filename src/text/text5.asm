@@ -689,8 +689,8 @@ OriginalGameBoyCardsBookText:
 	line "for Game Boy includes many "
 	line "original cards, like the "
 	line ""
-	text "<Lv>14 Meowth with the Cat Punch "
-	line "attack. There are many new cards,"
+	text "<Lv>14 Skitty that runs errands "
+	line "for you. There are many new cards,"
 	line "so go search them out!"
 	done
 

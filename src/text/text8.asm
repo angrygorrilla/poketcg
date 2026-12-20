@@ -710,44 +710,44 @@ Text06f4:
 	text "Pika Pika"
 	line "Pika Pika Pikachu!"
 	line "Pikachu's cute, but I prefer"
-	line "Clefairy!"
+	line "Zigzagoon!"
 	line "I'll give you this Pikachu"
-	line "if you give me a Clefairy!"
+	line "if you give me a Zigzagoon!"
 	done
 
 Text06f5:
 	text "Hi!"
-	line "Did you bring me a Clefairy?"
-	line "Would you trade your Clefairy"
+	line "Did you bring me a Zigzagoon?"
+	line "Would you trade your Zigzagoon"
 	line "for my Pikachu?"
 	done
 
 Text06f6:
-	text "I want a Clefairy!"
-	line "Fairy, fairy, fairy!"
+	text "I want a Zigzagoon!"
+	line "Zig, zag, zig, zag!"
 	done
 
 Text06f7:
 	text "Hi..."
-	line "Do you have a Clefairy..."
+	line "Do you have a Zigzagoon..."
 	done
 
 Text06f8:
 	text "Then let's trade!"
-	line "Pikachu for a Clefairy!"
+	line "Pikachu for a Zigzagoon!"
 	line "Oops!"
-	line "Your Clefairy is in your deck!"
+	line "Your Zigzagoon is in your deck!"
 	line "I can't take that!"
 	line "Please trade me another time!"
 	done
 
 Text06f9:
 	text "OK then let's trade!"
-	line "Pikachu for Clefairy."
+	line "Pikachu for Zigzagoon."
 	done
 
 Text06fa:
-	text "<RAMNAME> traded a Clefairy"
+	text "<RAMNAME> traded a Zigzagoon"
 	line "for a Pikachu!"
 	done
 
@@ -1064,10 +1064,10 @@ Text0729:
 	text "Hello, <RAMNAME>."
 	line "I guess you're here because you"
 	line "heard the rumor that I'm looking"
-	line "for a Clefable..."
+	line "for a Linoone..."
 	line "I'm thinking about trading"
 	line "my Surfing Pikachu for it."
-	line "Do you have a Clefable?"
+	line "Do you have a Linoone?"
 	done
 
 Text072a:
@@ -1075,10 +1075,10 @@ Text072a:
 	line "Are you enjoying the "
 	line "Pokémon Trading Card Game?"
 	line "By the way, I'm looking for a "
-	line "Clefable..."
+	line "Linoone..."
 	line "I'm thinking about trading"
 	line "my Surfing Pikachu for it."
-	line "Do you have a Clefable?"
+	line "Do you have a Linoone?"
 	done
 
 Text072b:
@@ -1100,7 +1100,7 @@ Text072d:
 	done
 
 Text072e:
-	text "Hmm, I see all the Clefable cards "
+	text "Hmm, I see all the Linoone cards "
 	line "you own are in your Deck."
 	line "I can't very well take a card"
 	line "you are using in duels."
@@ -1114,12 +1114,12 @@ Text072f:
 	done
 
 Text0730:
-	text "<RAMNAME> traded a Clefable"
+	text "<RAMNAME> traded a Linoone"
 	line "for a Surfing Pikachu!"
 	done
 
 Text0731:
-	text "Thank you for this Clefable."
+	text "Thank you for this Linoone."
 	line "You've been a great help!"
 	done
 

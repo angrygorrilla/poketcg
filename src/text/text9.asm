@@ -1280,10 +1280,6 @@ SceptileName:
 	text "Sceptile"
 	done
 
-MegaDrainName:
-	text "Mega Drain"
-	done
-
 SceptileLv64Description:
 	text "The seeds on its back are packed with"
 	line "nutrients. It tends the trees of its"
@@ -1314,12 +1310,8 @@ SceptileLv67Description:
 	line "in the jungle."
 	done
 
-CaterpieName:
-	text "Caterpie"
-	done
-
-StringShotName:
-	text "String Shot"
+WurmpleName:
+	text "Wurmple"
 	done
 
 MayInflictParalysisDescription:
@@ -1331,25 +1323,18 @@ WormName:
 	text "Worm"
 	done
 
-CaterpieDescription:
-	text "Its short feet are tipped with"
-	line "suction pads that enable it to"
-	line "tirelessly climb slopes and walls."
+WurmpleDescription:
+	text "It sticks to branches with sucker"
+	line "feet and strips tree bark to drink"
+	line "the sap inside."
 	done
 
-MetapodName:
-	text "Metapod"
+SilcoonName:
+	text "Silcoon"
 	done
 
 StiffenName:
 	text "Stiffen"
-	done
-
-MetapodsStiffenDescription:
-	text "Flip a coin. If heads, prevent all"
-	line "damage done to Metapod during your"
-	line "opponent's next turn. (Any other"
-	line "effects of attacks still happen.)"
 	done
 
 StunSporeName:
@@ -1360,51 +1345,24 @@ CocoonName:
 	text "Cocoon"
 	done
 
-MetapodDescription:
-	text "It is vulnerable to attack because"
-	line "its shell is soft, exposing its weak"
-	line "and tender body."
+SilcoonDescription:
+	text "Strong silk ties it to a branch. It"
+	line "hangs still and waits quietly for"
+	line "the day it will evolve."
 	done
 
-ButterfreeName:
-	text "Butterfree"
-	done
-
-WhirlwindName:
-	text "Whirlwind"
-	done
-
-WhirlwindDescription:
-	text "If your opponent has any Benched"
-	line "Pokémon, he or she chooses 1 of them"
-	line "and switches it with the Defending"
-	line "Pokémon. (Do the damage before"
-	line "switching the Pokémon.)"
-	done
-
-ButterfreesMegaDrainDescription:
-	text "Remove a number of damage counters"
-	line "from Butterfree equal to half the"
-	line "damage done to the Defending Pokémon"
-	line "(after applying Weakness and"
-	line "Resistance) (rounded up to the"
-	line "nearest 10)."
-	done
-
-ButterfreesMegaDrainDescriptionCont:
-	text "If Butterfree has fewer damage"
-	line "counters than that, remove all of"
-	line "them."
+BeautiflyName:
+	text "Beautifly"
 	done
 
 ButterflyName:
 	text "Butterfly"
 	done
 
-ButterfreeDescription:
-	text "In battle, it flaps its wings at"
-	line "high speed to release highly toxic"
-	line "dust into the air."
+BeautiflyDescription:
+	text "It loves flower pollen and visits"
+	line "fields in bloom. It can be fierce"
+	line "when another bug comes too close."
 	done
 
 WeedleName:
