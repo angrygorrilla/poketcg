@@ -6,6 +6,8 @@ tutorial and adds 12 new cards. It is built on the [pret/poketcg][pret] disassem
 This is an unofficial fan project, not affiliated with Nintendo, Creatures or The Pokémon Company.
 **No ROM is provided here, and please don't upload one.**
 
+**▶ [Open the patcher](https://angrygorrilla.github.io/poketcg/)** to make the game in your browser, at normal or fast speed.
+
 ## What's different
 
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
@@ -128,8 +130,12 @@ Differences from the printed cards:
 
 ## Play
 
-**Easiest way:** download [`docs/TCG_Hoenn_Patcher.html`](docs/TCG_Hoenn_Patcher.html), open it in your browser and choose
-your own original US ROM. The patching happens on your device, with nothing to install or upload.
+**Easiest way:** [open the patcher](https://angrygorrilla.github.io/poketcg/) in your browser and choose your own
+original US ROM. The patching happens on your device, with nothing to install or upload. There are two versions
+with the same cards:
+
+- [Normal speed](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Patcher.html) (the `hoenn` branch)
+- [Fast](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Fast_Patcher.html) (the `speedup` branch)
 
 Or use a separate patching tool:
 
