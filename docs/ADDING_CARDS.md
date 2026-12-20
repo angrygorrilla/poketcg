@@ -34,5 +34,5 @@ Pokémon have room for two attacks or Pokémon Powers in `data/cards.asm`. For a
    (`no_attack` for an unused slot).
 2. In the card, replace the `db 0` after the Pokédex number with that constant.
 
-Fill the slots in order: the game stops listing a card's attacks at the first empty slot
-on the overview page.
+Fill the slots in order: the overview page only switches to its compact one-row-per-attack
+layout when slot 3 is used.
