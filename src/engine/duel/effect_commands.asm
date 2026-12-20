@@ -1617,3 +1617,61 @@ GustOfWindEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, GustOfWind_PlayerSelection
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, GustOfWind_SwitchEffect
 	db  $00
+
+; ---- effects for cards added by this hack ----
+
+ScytherRazorEdgeEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TaurosStomp_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, TaurosStomp_AIEffect
+	db  $00
+
+GrowlitheFetchStickEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FetchEffect
+	db  $00
+
+LaprasSeaLullabyEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SleepEffect
+	db  $00
+
+VoltorbStaticSparkEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
+	db  $00
+
+OnixStoneGripEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Paralysis50PercentEffect
+	db  $00
+
+DrowzeeDrowsyHazeEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Sleep50PercentEffect
+	db  $00
+
+DrowzeeDreamNibbleEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, BulbasaurLeechSeedEffect
+	db  $00
+
+EeveeCuriousSniffEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FetchEffect
+	db  $00
+
+SnorlaxContagiousYawnEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SleepEffect
+	db  $00
+
+FieldMedicEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonCenter_DamageCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FieldMedicEffect
+	db  $00
+
+CarePackageEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CarePackage_HandDeckCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, CarePackageEffect
+	db  $00
+
+LuckyCoinsEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokeBall_DeckCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LuckyCoinsEffect
+	db  $00
+
+FreshStartEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FreshStartEffect
+	db  $00

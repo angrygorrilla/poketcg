@@ -9271,25 +9271,7 @@ GamblerEffect:
 	ldtx de, CardCheckIfHeads8CardsIfTails1CardText
 	call TossCoin_BankB
 	ldh [hTemp_ffa0], a
-; discard Gambler card from hand
-	ldh a, [hTempCardIndex_ff9f]
-	call RemoveCardFromHand
-	call PutCardInDiscardPile
-
-; shuffle cards into deck
-	call CreateHandCardList
-	call SortCardsInDuelTempListByID
-	ld hl, wDuelTempList
-.loop_return_deck
-	ld a, [hli]
-	cp $ff
-	jr z, .check_coin_toss
-	call RemoveCardFromHand
-	call ReturnCardToDeck
-	jr .loop_return_deck
-
-.check_coin_toss
-	call ShuffleCardsInDeck
+	call DiscardPlayedCardAndShuffleHandIntoDeck
 	ld c, 8
 	ldh a, [hTemp_ffa0]
 	or a
@@ -9309,6 +9291,27 @@ GamblerEffect:
 	jr nz, .draw_loop
 .done
 	ret
+
+FreshStartEffect:
+	call DiscardPlayedCardAndShuffleHandIntoDeck
+	ld c, 5
+	jr GamblerEffect.draw_cards
+
+; shared by Gambler and Fresh Start
+DiscardPlayedCardAndShuffleHandIntoDeck:
+	ldh a, [hTempCardIndex_ff9f]
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	call CreateHandCardList
+	call SortCardsInDuelTempListByID
+	ld hl, wDuelTempList
+.loop_return_deck
+	ld a, [hli]
+	cp $ff
+	jp z, ShuffleCardsInDeck
+	call RemoveCardFromHand
+	call ReturnCardToDeck
+	jr .loop_return_deck
 
 ; return carry if not enough cards in hand to discard
 ; or if there are no cards in the Discard Pile
@@ -10315,10 +10318,63 @@ Pokedex_OrderDeckCardsEffect:
 	jr nz, .loop_place_deck
 	ret
 
+; heal 10 damage from each of the turn duelist's damaged Pokemon
+FieldMedicEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	ld a, e
+	ldh [hTempPlayAreaLocation_ff9d], a
+	call GetCardDamageAndMaxHP
+	or a
+	jr z, .next_pkmn
+	push de
+	ld a, 10
+	call HealPlayAreaCardHP
+	pop de
+.next_pkmn
+	inc e
+	dec d
+	jr nz, .loop_play_area
+	ret
+
+; return carry if the deck is empty, or if there are already
+; 5 cards in hand (not counting the Care Package being played)
+CarePackage_HandDeckCheck:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	ldtx hl, TooManyCardsInHandText
+	cp 5 + 1
+	ccf
+	ret c
+	jp PokeBall_DeckCheck
+
+CarePackageEffect:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	; the played card is still in hand at this point
+	cpl
+	add 5 + 1 + 1 ; a = 6 - hand size
+	jr DrawNCardsEffect
+
+LuckyCoinsEffect:
+	ldtx de, LuckyCoinsTossText
+	ld a, 3
+	call TossCoinATimes_BankB
+	or a
+	ret z
+	jr DrawNCardsEffect
+
 BillEffect:
 	ld a, 2
+;	fallthrough
+
+; draw a cards, showing each one if it is the player's turn
+DrawNCardsEffect:
+	ld c, a
 	bank1call DisplayDrawNCardsScreen
-	ld c, 2
 .loop_draw
 	call DrawCardFromDeck
 	jr c, .done

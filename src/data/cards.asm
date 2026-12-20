@@ -232,6 +232,18 @@ CardPointers::
 	dw PokemonFluteCard
 	dw GamblerCard
 	dw RecycleCard
+	dw ScytherLv17Card
+	dw GrowlitheLv12Card
+	dw LaprasLv27Card
+	dw VoltorbLv16Card
+	dw OnixLv25Card
+	dw DrowzeeLv18Card
+	dw EeveeLv15Card
+	dw SnorlaxLv35Card
+	dw FieldMedicCard
+	dw CarePackageCard
+	dw LuckyCoinsCard
+	dw FreshStartCard
 	dw NULL
 	assert_table_length NUM_CARDS + 2
 
@@ -10221,4 +10233,466 @@ RecycleCard:
 	db RECYCLE
 	dw RecycleEffectCommands ; effect commands
 	tx RecycleDescription ; description
+	dw NONE ; description (cont)
+
+; ---- cards added by this hack ----
+
+; reuses Scyther's existing artwork; point gfx at a new image to give it its own
+ScytherLv17Card:
+	db TYPE_PKMN_GRASS ; type
+	gfx ScytherCardGfx ; gfx
+	tx ScytherName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	db SCYTHER_LV17
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy GRASS, 1, COLORLESS, 1 ; energies
+	tx RazorEdgeName ; name
+	tx RazorEdgeDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw ScytherRazorEdgeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	; attack 2
+	energy 0 ; energies
+	dw NONE ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 0 ; retreat cost
+	db WR_FIRE ; weakness
+	db WR_FIGHTING ; resistance
+	tx MantisName ; category
+	db 123 ; Pokedex number
+	db 0
+	db 17 ; level
+	db 4, 11 ; length
+	dw 123 * 10 ; weight
+	tx ScytherDescription ; description
+	db 0 ; AI info
+
+; reuses Growlithe's existing artwork; point gfx at a new image to give it its own
+GrowlitheLv12Card:
+	db TYPE_PKMN_FIRE ; type
+	gfx GrowlitheCardGfx ; gfx
+	tx GrowlitheName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	db GROWLITHE_LV12
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx FetchStickName ; name
+	tx DrawACardDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw GrowlitheFetchStickEffectCommands ; effect commands
+	db DRAW_CARD ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy FIRE, 2, COLORLESS, 1 ; energies
+	tx FlameDashName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx PuppyName ; category
+	db 58 ; Pokedex number
+	db 0
+	db 12 ; level
+	db 2, 4 ; length
+	dw 42 * 10 ; weight
+	tx GrowlitheDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+; reuses Lapras's existing artwork; point gfx at a new image to give it its own
+LaprasLv27Card:
+	db TYPE_PKMN_WATER ; type
+	gfx LaprasCardGfx ; gfx
+	tx LaprasName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	db LAPRAS_LV27
+	db 80 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy WATER, 1 ; energies
+	tx SeaLullabyName ; name
+	tx InflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaprasSeaLullabyEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_LULLABY ; animation
+
+	; attack 2
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx TidalWaveName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	db 2 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx TransportName ; category
+	db 131 ; Pokedex number
+	db 0
+	db 27 ; level
+	db 8, 2 ; length
+	dw 485 * 10 ; weight
+	tx LaprasDescription ; description
+	db 0 ; AI info
+
+; reuses Voltorb's existing artwork; point gfx at a new image to give it its own
+VoltorbLv16Card:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx VoltorbCardGfx ; gfx
+	tx VoltorbName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	db VOLTORB_LV16
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx StaticSparkName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw VoltorbStaticSparkEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy 0 ; energies
+	dw NONE ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx BallName ; category
+	db 100 ; Pokedex number
+	db 0
+	db 16 ; level
+	db 1, 8 ; length
+	dw 23 * 10 ; weight
+	tx VoltorbDescription ; description
+	db AI_INFO_UNK_05 | HAS_EVOLUTION ; AI info
+
+; reuses Onix's existing artwork; point gfx at a new image to give it its own
+OnixLv25Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx OnixCardGfx ; gfx
+	tx OnixName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	db ONIX_LV25
+	db 90 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 2 ; energies
+	tx StoneGripName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw OnixStoneGripEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 3, COLORLESS, 1 ; energies
+	tx CaveInName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_STONE_BARRAGE ; animation
+
+	db 3 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx RockSnakeName ; category
+	db 95 ; Pokedex number
+	db 0
+	db 25 ; level
+	db 28, 10 ; length
+	dw 463 * 10 ; weight
+	tx OnixDescription ; description
+	db 0 ; AI info
+
+; reuses Drowzee's existing artwork; point gfx at a new image to give it its own
+DrowzeeLv18Card:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx DrowzeeCardGfx ; gfx
+	tx DrowzeeName ; name
+	db CIRCLE ; rarity
+	db EVOLUTION | NONE ; sets
+	db DROWZEE_LV18
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy PSYCHIC, 1 ; energies
+	tx DrowsyHazeName ; name
+	tx MayInflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DrowzeeDrowsyHazeEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLEEPING_GAS ; animation
+
+	; attack 2
+	energy PSYCHIC, 2, COLORLESS, 1 ; energies
+	tx DreamNibbleName ; name
+	tx DreamNibbleDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DrowzeeDreamNibbleEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db HEALING_EQUALS_10_HP
+	db ATK_ANIM_DRAIN ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx HypnosisName ; category
+	db 96 ; Pokedex number
+	db 0
+	db 18 ; level
+	db 3, 3 ; length
+	dw 71 * 10 ; weight
+	tx DrowzeeDescription ; description
+	db AI_INFO_UNK_03 | HAS_EVOLUTION ; AI info
+
+; reuses Eevee's existing artwork; point gfx at a new image to give it its own
+EeveeLv15Card:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx EeveeCardGfx ; gfx
+	tx EeveeName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	db EEVEE_LV15
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx CuriousSniffName ; name
+	tx DrawACardDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw EeveeCuriousSniffEffectCommands ; effect commands
+	db DRAW_CARD ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx PlayfulPounceName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_PSYCHIC ; resistance
+	tx EvolutionName ; category
+	db 133 ; Pokedex number
+	db 0
+	db 15 ; level
+	db 1, 0 ; length
+	dw 14 * 10 ; weight
+	tx EeveeDescription ; description
+	db AI_INFO_BENCH_UTILITY | HAS_EVOLUTION ; AI info
+
+; reuses Snorlax's existing artwork; point gfx at a new image to give it its own
+SnorlaxLv35Card:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx SnorlaxCardGfx ; gfx
+	tx SnorlaxName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	db SNORLAX_LV35
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx ContagiousYawnName ; name
+	tx InflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SnorlaxContagiousYawnEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLEEP ; animation
+
+	; attack 2
+	energy COLORLESS, 4 ; energies
+	tx BellyFlopName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 4 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_PSYCHIC ; resistance
+	tx SleepingName ; category
+	db 143 ; Pokedex number
+	db 0
+	db 35 ; level
+	db 6, 11 ; length
+	dw 1014 * 10 ; weight
+	tx SnorlaxDescription ; description
+	db 0 ; AI info
+
+FieldMedicCard:
+	db TYPE_TRAINER ; type
+	gfx FieldMedicCardGfx ; gfx
+	tx FieldMedicName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	db FIELD_MEDIC
+	dw FieldMedicEffectCommands ; effect commands
+	tx FieldMedicDescription ; description
+	dw NONE ; description (cont)
+
+CarePackageCard:
+	db TYPE_TRAINER ; type
+	gfx CarePackageCardGfx ; gfx
+	tx CarePackageName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	db CARE_PACKAGE
+	dw CarePackageEffectCommands ; effect commands
+	tx CarePackageDescription ; description
+	dw NONE ; description (cont)
+
+LuckyCoinsCard:
+	db TYPE_TRAINER ; type
+	gfx LuckyCoinsCardGfx ; gfx
+	tx LuckyCoinsName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	db LUCKY_COINS
+	dw LuckyCoinsEffectCommands ; effect commands
+	tx LuckyCoinsDescription ; description
+	dw NONE ; description (cont)
+
+FreshStartCard:
+	db TYPE_TRAINER ; type
+	gfx FreshStartCardGfx ; gfx
+	tx FreshStartName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	db FRESH_START
+	dw FreshStartEffectCommands ; effect commands
+	tx FreshStartDescription ; description
 	dw NONE ; description (cont)

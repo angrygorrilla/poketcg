@@ -2361,3 +2361,22 @@ GamblerCardGfx::
 RecycleCardGfx::
 	INCBIN "gfx/cards/recycle.2bpp"
 	INCBIN "gfx/cards/recycle.pal"
+
+; cards added by this hack
+SECTION "Card Gfx 12", ROMX
+
+FieldMedicCardGfx::
+	INCBIN "gfx/cards/fieldmedic.2bpp"
+	INCBIN "gfx/cards/fieldmedic.pal"
+
+CarePackageCardGfx::
+	INCBIN "gfx/cards/carepackage.2bpp"
+	INCBIN "gfx/cards/carepackage.pal"
+
+LuckyCoinsCardGfx::
+	INCBIN "gfx/cards/luckycoins.2bpp"
+	INCBIN "gfx/cards/luckycoins.pal"
+
+FreshStartCardGfx::
+	INCBIN "gfx/cards/freshstart.2bpp"
+	INCBIN "gfx/cards/freshstart.pal"

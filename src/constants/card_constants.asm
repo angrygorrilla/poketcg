@@ -227,4 +227,17 @@
 	const POKEMON_FLUTE               ; $e2
 	const GAMBLER                     ; $e3
 	const RECYCLE                     ; $e4
+; cards added by this hack
+	const SCYTHER_LV17                ; $e5
+	const GROWLITHE_LV12              ; $e6
+	const LAPRAS_LV27                 ; $e7
+	const VOLTORB_LV16                ; $e8
+	const ONIX_LV25                   ; $e9
+	const DROWZEE_LV18                ; $ea
+	const EEVEE_LV15                  ; $eb
+	const SNORLAX_LV35                ; $ec
+	const FIELD_MEDIC                 ; $ed
+	const CARE_PACKAGE                ; $ee
+	const LUCKY_COINS                 ; $ef
+	const FRESH_START                 ; $f0
 DEF NUM_CARDS EQU const_value - 1
