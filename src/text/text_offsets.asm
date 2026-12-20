@@ -3097,3 +3097,13 @@ TextOffsets::
 	textpointer IfBothHeadsKnockedOutText                          ; 0x0c13
 	textpointer SurpriseDescription                                ; 0x0c14
 	textpointer PesterDescription                                  ; 0x0c15
+	textpointer WitheringDustName                                  ; 0x0c16
+	textpointer WitheringDustDescription                           ; 0x0c17
+	textpointer PoisonResistanceName                               ; 0x0c18
+	textpointer PoisonResistanceDescription                        ; 0x0c19
+	textpointer GlowingScreenName                                  ; 0x0c1a
+	textpointer GlowingScreenDescription                           ; 0x0c1b
+	textpointer UpliftingGlowName                                  ; 0x0c1c
+	textpointer UpliftingGlowDescription                           ; 0x0c1d
+	textpointer AmnesiaName                                        ; 0x0c1e
+	textpointer AmnesiaDescription                                 ; 0x0c1f

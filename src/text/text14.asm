@@ -1219,3 +1219,52 @@ PesterDescription:
 	line "this attack does 20 damage plus 20"
 	line "more damage."
 	done
+
+WitheringDustName:
+	text "Withering Dust"
+	done
+
+WitheringDustDescription:
+	text "As long as Beautifly is in play,"
+	line "don't apply Resistance for any"
+	line "Active Pokémon."
+	done
+
+PoisonResistanceName:
+	text "Poison Resistance"
+	done
+
+PoisonResistanceDescription:
+	text "Zangoose can't be Poisoned."
+	done
+
+GlowingScreenName:
+	text "Glowing Screen"
+	done
+
+GlowingScreenDescription:
+	text "As long as Volbeat is in play, any"
+	line "damage done to Illumise by attacks"
+	line "from <FIGHTING> Pokémon is reduced"
+	line "by 30."
+	done
+
+UpliftingGlowName:
+	text "Uplifting Glow"
+	done
+
+UpliftingGlowDescription:
+	text "As long as Illumise is in play,"
+	line "Volbeat's Retreat Cost is 0."
+	done
+
+AmnesiaName:
+	text "Amnesia"
+	done
+
+AmnesiaDescription:
+	text "Choose 1 of the Defending Pokémon's"
+	line "attacks. That Pokémon can't use that"
+	line "attack during your opponent's next"
+	line "turn."
+	done

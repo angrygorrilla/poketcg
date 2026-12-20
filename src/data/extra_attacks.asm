@@ -9,10 +9,18 @@ ENDM
 
 	const_def 1
 	const EXTRA_ATTACKS_AGGRON ; 1
+	const EXTRA_ATTACKS_BEAUTIFLY
+	const EXTRA_ATTACKS_ZANGOOSE
+	const EXTRA_ATTACKS_ILLUMISE
+	const EXTRA_ATTACKS_VOLBEAT
 
 ExtraAttackPointers::
 	dw NULL
 	dw AggronExtraAttacks
+	dw BeautiflyExtraAttacks
+	dw ZangooseExtraAttacks
+	dw IllumiseExtraAttacks
+	dw VolbeatExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -28,6 +36,78 @@ AggronExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 4
+	no_attack
+
+BeautiflyExtraAttacks:
+	; attack 3
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx ParallelGainName ; name
+	tx ParallelGainDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw BeautiflyParallelGainEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db HEALING_EQUALS_10_HP
+	db ATK_ANIM_WHIRLWIND ; animation
+
+	; attack 4
+	no_attack
+
+ZangooseExtraAttacks:
+	; attack 3
+	energy COLORLESS, 3 ; energies
+	tx SuperSlashName ; name
+	tx SuperSlashDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_PLUS ; category
+	dw ZangooseSuperSlashEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	; attack 4
+	no_attack
+
+IllumiseExtraAttacks:
+	; attack 3
+	energy GRASS, 1, COLORLESS, 1 ; energies
+	tx PesterName ; name
+	tx PesterDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw IllumisePesterEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 4
+	no_attack
+
+VolbeatExtraAttacks:
+	; attack 3
+	energy GRASS, 1, COLORLESS, 1 ; energies
+	tx PesterName ; name
+	tx PesterDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw VolbeatPesterEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
 
 	; attack 4
 	no_attack

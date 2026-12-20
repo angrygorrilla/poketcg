@@ -566,6 +566,20 @@ BeautiflyCard:
 	tx SilcoonName ; pre-evo name
 
 	; attack 1
+	energy 0 ; energies
+	tx WitheringDustName ; name
+	tx WitheringDustDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw BeautiflyWitheringDustEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
 	energy GRASS, 1 ; energies
 	tx StunSporeName ; name
 	tx MayInflictParalysisDescription ; description
@@ -579,26 +593,12 @@ BeautiflyCard:
 	db 0
 	db ATK_ANIM_POWDER_HIT_POISON ; animation
 
-	; attack 2
-	energy GRASS, 1, COLORLESS, 2 ; energies
-	tx ParallelGainName ; name
-	tx ParallelGainDescription ; description
-	dw NONE ; description (cont)
-	db 50 ; damage
-	db DAMAGE_NORMAL ; category
-	dw BeautiflyParallelGainEffectCommands ; effect commands
-	db NONE ; flags 1
-	db HEAL_USER ; flags 2
-	db NONE ; flags 3
-	db HEALING_EQUALS_10_HP
-	db ATK_ANIM_WHIRLWIND ; animation
-
 	db 0 ; retreat cost
 	db WR_FIRE ; weakness
 	db NONE ; resistance
 	tx ButterflyName ; category
 	db 16 ; Pokedex number (Hoenn)
-	db 0
+	db EXTRA_ATTACKS_BEAUTIFLY ; extra attacks
 	db 28 ; level
 	db 3, 3 ; length
 	dw 63 * 10 ; weight
@@ -2096,6 +2096,20 @@ VolbeatCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
+	energy 0 ; energies
+	tx UpliftingGlowName ; name
+	tx UpliftingGlowDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw VolbeatUpliftingGlowEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
 	energy COLORLESS, 1 ; energies
 	tx ToxicVibrationName ; name
 	tx ToxicVibrationDescription ; description
@@ -2109,26 +2123,12 @@ VolbeatCard:
 	db 0
 	db ATK_ANIM_SUPERSONIC ; animation
 
-	; attack 2
-	energy GRASS, 1, COLORLESS, 1 ; energies
-	tx PesterName ; name
-	tx PesterDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_PLUS ; category
-	dw VolbeatPesterEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_HIT ; animation
-
 	db 1 ; retreat cost
 	db WR_FIRE ; weakness
 	db NONE ; resistance
 	tx FireflyName ; category
 	db 86 ; Pokedex number (Hoenn)
-	db 0
+	db EXTRA_ATTACKS_VOLBEAT ; extra attacks
 	db 8 ; level
 	db 2, 4 ; length
 	dw 39 * 10 ; weight
@@ -2147,6 +2147,20 @@ IllumiseCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
+	energy 0 ; energies
+	tx GlowingScreenName ; name
+	tx GlowingScreenDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw IllumiseGlowingScreenEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
 	energy COLORLESS, 1 ; energies
 	tx ChaoticNoiseName ; name
 	tx ChaoticNoiseDescription ; description
@@ -2160,26 +2174,12 @@ IllumiseCard:
 	db 0
 	db ATK_ANIM_SUPERSONIC ; animation
 
-	; attack 2
-	energy GRASS, 1, COLORLESS, 1 ; energies
-	tx PesterName ; name
-	tx PesterDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_PLUS ; category
-	dw IllumisePesterEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_HIT ; animation
-
 	db 1 ; retreat cost
 	db WR_FIRE ; weakness
 	db NONE ; resistance
 	tx FireflyName ; category
 	db 87 ; Pokedex number (Hoenn)
-	db 0
+	db EXTRA_ATTACKS_ILLUMISE ; extra attacks
 	db 12 ; level
 	db 2, 0 ; length
 	dw 39 * 10 ; weight
@@ -9338,6 +9338,20 @@ ZangooseCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
+	energy 0 ; energies
+	tx PoisonResistanceName ; name
+	tx PoisonResistanceDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
 	energy COLORLESS, 1 ; energies
 	tx TargetSlashName ; name
 	tx TargetSlashDescription ; description
@@ -9351,26 +9365,12 @@ ZangooseCard:
 	db 0
 	db ATK_ANIM_SLASH ; animation
 
-	; attack 2
-	energy COLORLESS, 3 ; energies
-	tx SuperSlashName ; name
-	tx SuperSlashDescription ; description
-	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_PLUS ; category
-	dw ZangooseSuperSlashEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_SLASH ; animation
-
 	db 1 ; retreat cost
 	db WR_FIGHTING ; weakness
 	db NONE ; resistance
 	tx CatFerretName ; category
 	db 123 ; Pokedex number (Hoenn)
-	db 0
+	db EXTRA_ATTACKS_ZANGOOSE ; extra attacks
 	db 32 ; level
 	db 4, 3 ; length
 	dw 89 * 10 ; weight

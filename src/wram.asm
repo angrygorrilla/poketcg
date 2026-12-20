@@ -836,6 +836,10 @@ wAIBestAttack::
 wAIBestAttackScore::
 	ds $1
 
+; attack slot of the next Pokemon Power used through OppAction_UsePokemonPower
+wPkmnPowerSlot::
+	ds $1
+
 wDuelFinishParam:: ; cce8
 	ds $1
 

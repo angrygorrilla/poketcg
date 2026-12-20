@@ -48,9 +48,17 @@ QueueStatusCondition:
 	jr z, .cant_induce_status
 	cp MYSTERIOUS_FOSSIL
 	jr z, .cant_induce_status
+	; Zangoose's Poison Resistance prevents it from being Poisoned...
+	cp ZANGOOSE
+	jr nz, .not_zangoose
+	bit POISONED_F, c
+	jr z, .can_induce_status
+	jr .check_power
+.not_zangoose
 	; Snorlax's Thick Skinned prevents it from being statused...
 	cp SNORLAX
 	jr nz, .can_induce_status
+.check_power
 	call SwapTurn
 	xor a ; PLAY_AREA_ARENA
 	; ...unless already so, or if affected by Muk's Toxic Gas
@@ -824,6 +832,8 @@ HandleDefendingPokemonAttackSelection:
 	pop af
 
 	ld [wNumMenuItems], a
+	farcall GetAttackMenuTopRow
+	ld [wMenuCursorYOffset], a
 	call EnableLCD
 .loop_input
 	call DoFrame
@@ -848,12 +858,26 @@ HandleDefendingPokemonAttackSelection:
 	inc hl
 	ld e, [hl]
 	call SwapTurn
+	call .RedrawIfTallMenu
 	or a
 	ret
 
 .set_carry
 	call SwapTurn
+	call .RedrawIfTallMenu
 	scf
+	ret
+
+; a menu of 3 or 4 attacks covers part of the duel scene
+.RedrawIfTallMenu:
+	ld a, [wNumMenuItems]
+	cp 3
+	ret c
+	push de
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	pop de
 	ret
 
 .open_atk_page
@@ -1095,31 +1119,46 @@ AIPickEnergyCardToDiscardFromDefendingPokemon:
 
 ; handles AI logic to pick attack for Amnesia
 AIPickAttackForAmnesia:
-; load Defending Pokemon attacks
 	call SwapTurn
 	ld e, PLAY_AREA_ARENA
 	call GetPlayAreaCardAttachedEnergies
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ld d, a
+; choose the last attack that the Defending Pokemon has enough energy for
+	ld e, NUM_ATTACK_SLOTS - 1
+.loop_usable
+	push de
+	bank1call CheckIfEnoughEnergiesForGivenAttack
+	pop de
+	jr nc, .chosen
+	dec e
+	bit 7, e
+	jr z, .loop_usable
+; otherwise, the first slot that is an attack and not a Pkmn Power
+	ld a, d
 	call LoadCardDataToBuffer2_FromDeckIndex
-; if has no attack 1 name, return
-	ld hl, wLoadedCard2Atk1Name
+	ld e, FIRST_ATTACK_OR_PKMN_POWER
+.loop_any
+	ld a, e
+	ld hl, wLoadedCard2Atk1
+	call GetAttackSlotFromHL
+	ld bc, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, bc
 	ld a, [hli]
 	or [hl]
-	jr z, .chosen
-
-; if Defending Pokemon has enough energy for second attack, choose it
-	ld e, SECOND_ATTACK
-	bank1call CheckIfEnoughEnergiesForGivenAttack
-	jr nc, .chosen
-; otherwise if first attack isn't a Pkmn Power, choose it instead.
-	ld e, FIRST_ATTACK_OR_PKMN_POWER
-	ld a, [wLoadedCard2Atk1Category]
+	jr z, .next_any
+	ld bc, CARD_DATA_ATTACK1_CATEGORY - (CARD_DATA_ATTACK1_NAME + 1)
+	add hl, bc
+	ld a, [hl]
 	cp POKEMON_POWER
 	jr nz, .chosen
-; if it is a Pkmn Power, choose second attack.
-	ld e, SECOND_ATTACK
+.next_any
+	inc e
+	ld a, e
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_any
+	ld e, FIRST_ATTACK_OR_PKMN_POWER
 .chosen
 	ld a, e
 	call SwapTurn
@@ -2927,6 +2966,48 @@ JellyfishSting_AIEffect:
 	jp UpdateExpectedAIDamage_AccountForPoison
 
 ; returns carry if Defending Pokemon has no attacks
+; Amnesia: the Defending Pokemon can't use the chosen attack next turn.
+; any card can use AmnesiaEffectCommands.
+; returns carry if the Defending Pokemon has no attacks (only Pkmn Powers or empty slots)
+Amnesia_CheckAttacks:
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld e, FIRST_ATTACK_OR_PKMN_POWER
+.loop
+	ld a, e
+	ld hl, wLoadedCard2Atk1
+	call GetAttackSlotFromHL
+	ld bc, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, bc
+	ld a, [hli]
+	or [hl]
+	jr z, .next
+	ld bc, CARD_DATA_ATTACK1_CATEGORY - (CARD_DATA_ATTACK1_NAME + 1)
+	add hl, bc
+	ld a, [hl]
+	cp POKEMON_POWER
+	jr nz, .has_attack
+.next
+	inc e
+	ld a, e
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	call SwapTurn
+	ldtx hl, NoAttackMayBeChoosenText
+	scf
+	ret
+.has_attack
+	call SwapTurn
+	or a
+	ret
+
+Amnesia_AISelectEffect:
+	call AIPickAttackForAmnesia
+	ldh [hTemp_ffa0], a
+	ret
+
 PlayerPickAttackForAmnesia:
 	ldtx hl, ChooseAttackOpponentWillNotBeAbleToUseText
 	call DrawWideTextBox_WaitForInput

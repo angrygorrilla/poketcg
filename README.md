@@ -48,11 +48,18 @@ The first step toward Pokémon-ex, Special Energy, more types and a roguelike mo
 - The Attack menu grows taller to fit 3 or 4 attacks. A card's overview page lists them one per row
   without the damage, which shows on each attack's own page.
 - The computer scores every slot when choosing an attack and attaching Energy.
-- First example: **Aggron has its third attack back** (Retaliate, Mega Punch, Double Lariat).
+- **Aggron has its third attack back** (Retaliate, Mega Punch, Double Lariat).
+- **Beautifly, Zangoose, Illumise and Volbeat have their Poké-Bodies** as well as both attacks:
+  Withering Dust (no Resistance while Beautifly is in play), Poison Resistance (Zangoose can't be
+  Poisoned), Glowing Screen (Fighting attacks do 30 less to your Pokémon while Volbeat is in play)
+  and Uplifting Glow (Volbeat retreats free while Illumise is in play).
+- **A card with two active Pokémon Powers** asks which one to use when you pick it from the
+  Pkmn Power screen.
+- **Amnesia** works with any number of attacks (the text and effect are ready; no card uses it yet).
 
-Still to do for the slots: choosing between two active Pokémon Powers on one card, the Amnesia effect
-(it can only pick one of the first two attacks), and a few computer decisions that still look at
-the first two attacks only (retreating, evolving, Trainer cards).
+Still to do for the slots: the computer only uses the first Pokémon Power on a card, a Power in
+slot 2–4 that works "when you play" the card won't trigger, and a few computer decisions still look
+at the first two attacks only (retreating, evolving, Trainer cards).
 
 ## Hoenn cards
 
@@ -102,23 +109,21 @@ Differences from the printed cards:
 
 - Metal Energy is a basic Energy with no extra effect. In the printed set it was a Special Energy that
   also reduced damage to Metal Pokémon.
-- Aggron has no Mega Punch, because a card can only have two attacks or powers.
 - Effects that let a player pick a type (Conversion and Shift) only offer the original six.
 - Duskull and Dusclops have no Weakness, because theirs is Darkness.
-- Volbeat, Illumise and Zangoose have their two attacks but not their Poké-Bodies.
 - Shiftry's Feint Attack ignores Weakness and Resistance, but not other effects.
 - Random Curse puts all 5 damage counters on the one Defending Pokémon.
 - Judgement does 200 damage on two heads, so an effect that prevents damage also stops it.
 - Seviper's Extra Poison only does its 20 damage, because there are no Pokémon-ex.
 - Surprise picks the card at random and shows it to both players.
 - Swellow's Drive Off always brings out the first Benched Pokémon in link duels.
-- Darkness Pokémon are Colorless, because the game has no Darkness type.
+- Darkness Pokémon are Colorless, because the game has no Darkness type, so Glowing Screen only
+  covers Fighting.
 - There is no Burned condition, so Sceptile's Lizard Poison tops out at Asleep and Poisoned.
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
 - Energy Burst counts Energy cards, so Double Colorless Energy counts once.
 - Swift ignores Weakness and Resistance, but not other effects.
 - Numel's Burn Off does 20 damage on heads instead of causing Burned.
-- Beautifly has no Withering Dust, because a card can only have two attacks or powers.
 - Poké-Bodies and Poké-Powers are both shown as Pokémon Powers, so Muk's Toxic Gas stops both.
 - Max Energy Source counts Energy cards too.
 - Hariyama and the others with more than one printing use just one or two of them.

@@ -1715,3 +1715,26 @@ DusclopsRandomCurseEffectCommands:
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ElectrodeSonicboom_NullEffect
 	dbw EFFECTCMDTYPE_AI, ElectrodeSonicboom_UnaffectedByColorEffect
 	db  $00
+
+BeautiflyWitheringDustEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ThickSkinnedEffect
+	db  $00
+
+ZangoosePoisonResistanceEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ThickSkinnedEffect
+	db  $00
+
+IllumiseGlowingScreenEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ThickSkinnedEffect
+	db  $00
+
+VolbeatUpliftingGlowEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ThickSkinnedEffect
+	db  $00
+
+AmnesiaEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Amnesia_CheckAttacks
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, PlayerPickAttackForAmnesia
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ApplyAmnesiaToAttack
+	dbw EFFECTCMDTYPE_AI_SELECTION, Amnesia_AISelectEffect
+	db  $00

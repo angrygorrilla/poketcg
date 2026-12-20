@@ -98,6 +98,26 @@ HandleDamageReductionExceptSubstatus2::
 	jr z, .invisible_wall
 	cp KABUTO
 	jr z, .kabuto_armor
+	cp ILLUMISE
+	jr z, .glowing_screen
+	ret
+
+; -30 against attacks from Fighting Pokemon while a Volbeat is in play
+.glowing_screen
+	call SwapTurn
+	call GetArenaCardColor
+	call SwapTurn
+	cp FIGHTING
+	ret nz
+	ld a, VOLBEAT
+	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	ret nc
+	ld hl, -30
+	add hl, de
+	ld e, l
+	ld d, h
+	ret c
+	ld de, 0 ; less than 30 damage
 	ret
 
 .no_damage
@@ -592,6 +612,25 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 
 ; return, in a, the retreat cost of the card in wLoadedCard1
 GetLoadedCard1RetreatCost::
+	ld a, [wLoadedCard1ID]
+	cp VOLBEAT
+	jr nz, .normal
+	; Volbeat's Uplifting Glow: no Retreat Cost while an Illumise is in play
+	ld a, [wLoadedCard1RetreatCost]
+	push af
+	ld a, MUK
+	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	jr c, .pop_normal
+	ld a, ILLUMISE
+	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	jr nc, .pop_normal
+	pop af
+	xor a
+	ret
+.pop_normal
+	pop af
+	ret
+.normal
 	ld a, [wLoadedCard1RetreatCost]
 	ret
 

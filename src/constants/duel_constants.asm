@@ -250,7 +250,7 @@ DEF NO_DAMAGE_OR_EFFECT_NSHIELD      EQU $05
 	const OPPACTION_NO_ACTION_10              ; $10
 	const OPPACTION_TOSS_COIN_A_TIMES         ; $11
 	const OPPACTION_6B30                      ; $12
-	const OPPACTION_NO_ACTION_13              ; $13
+	const OPPACTION_SET_PKMN_POWER_SLOT       ; $13
 	const OPPACTION_USE_METRONOME_ATTACK      ; $14
 	const OPPACTION_6B15                      ; $15
 	const OPPACTION_DUEL_MAIN_SCENE           ; $16

@@ -226,6 +226,8 @@ SetupDuel:
 	call SetupText
 	call LoadDuelSymbolsFont
 	call SetDefaultConsolePalettes
+	xor a
+	ld [wPkmnPowerSlot], a
 	call EnableLCD
 	ret
 
@@ -1125,7 +1127,7 @@ SwitchAttackPage:
 ;   if pokemon's first attack slot isn't empty or a Pokemon Power: <card_index>, 0
 ;   if pokemon's second attack slot isn't empty or a Pokemon Power: <card_index>, 1
 ; return the amount of non-empty, non-Pokemon Power attacks in a.
-PrintAndLoadAttacksToDuelTempList:
+PrintAndLoadAttacksToDuelTempList::
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ldh [hTempCardIndex_ff98], a
@@ -1236,7 +1238,7 @@ PrintAndLoadAttacksToDuelTempList:
 
 ; input: a = number of attacks in the Attack menu
 ; output: a = row of the first one (the box is one row above)
-GetAttackMenuTopRow:
+GetAttackMenuTopRow::
 	cp 3
 	jr nc, .tall
 	ld a, 13
@@ -5690,8 +5692,10 @@ DisplayPlayAreaScreenToUsePkmnPower:
 	jr nz, .asm_6447
 	ld a, [hl]
 	ldh [hTempCardIndex_ff98], a
+	call ChoosePkmnPowerSlot
+	jp c, .asm_6435
+	ldh a, [hTempCardIndex_ff98]
 	ld d, a
-	ld e, FIRST_ATTACK_OR_PKMN_POWER
 	call CopyAttackDataAndDamage_FromDeckIndex
 	call DisplayUsePokemonPowerScreen
 	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
@@ -5704,6 +5708,11 @@ DisplayPlayAreaScreenToUsePkmnPower:
 	ldtx hl, UseThisPokemonPowerText
 	call YesOrNoMenuWithText
 	jp c, .asm_6435
+	; tell a link opponent which of the card's Pokemon Powers this is
+	ld a, [wSelectedAttack]
+	ldh [hTemp_ffa0], a
+	ld a, OPPACTION_SET_PKMN_POWER_SLOT
+	call SetOppAction_SerialSendDuelData
 	ldh a, [hTempCardIndex_ff98]
 	ldh [hTemp_ffa0], a
 	or a
@@ -5747,7 +5756,6 @@ DisplayPlayAreaScreenToUsePkmnPower:
 	call PrintPlayAreaCardHeader
 	call PrintPlayAreaCardLocation
 	call .PrintCardNameIfHasPkmnPower
-	ld a, [wLoadedCard1Atk1Category]
 	call SetNextElementOfList
 	pop bc
 	pop hl
@@ -5760,16 +5768,117 @@ DisplayPlayAreaScreenToUsePkmnPower:
 	ret
 
 .PrintCardNameIfHasPkmnPower:
-	ld a, [wLoadedCard1Atk1Category]
-	cp POKEMON_POWER
-	ret nz
+; print the name of the card's (first) Pokemon Power, if any.
+; return a = POKEMON_POWER if it has one, 0 otherwise.
+	xor a
+	call FindNextPkmnPowerSlot
+	jr nc, .has_power
+	xor a
+	ret
+.has_power
+	call GetLoadedCard1AttackSlot
+	ld de, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, de
 	ld a, [wCurPlayAreaY]
 	inc a
 	ld e, a
 	ld d, 4
-	ld hl, wLoadedCard1Atk1Name
 	call InitTextPrinting_ProcessTextFromPointerToID
+	ld a, POKEMON_POWER
 	ret
+
+; input: a = first attack slot of wLoadedCard1 to check
+; output: a = first Pokemon Power slot from there, or carry if none
+FindNextPkmnPowerSlot:
+	cp NUM_ATTACK_SLOTS
+	jr nc, .none
+	push af
+	call GetLoadedCard1AttackSlot
+	ld de, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, de
+	ld a, [hli]
+	or [hl]
+	jr z, .next
+	ld de, CARD_DATA_ATTACK1_CATEGORY - (CARD_DATA_ATTACK1_NAME + 1)
+	add hl, de
+	ld a, [hl]
+	cp POKEMON_POWER
+	jr nz, .next
+	pop af
+	or a
+	ret
+.next
+	pop af
+	inc a
+	jr FindNextPkmnPowerSlot
+.none
+	scf
+	ret
+
+; for the card at hTempCardIndex_ff98, return in e the attack slot of the
+; Pokemon Power to use. if it has two, let the player choose (carry if cancelled).
+ChoosePkmnPowerSlot:
+	ldh a, [hTempCardIndex_ff98]
+	call LoadCardDataToBuffer1_FromDeckIndex
+	xor a
+	call FindNextPkmnPowerSlot
+	ld e, a
+	inc a
+	push de
+	call FindNextPkmnPowerSlot
+	pop de
+	jr nc, .two_powers
+	or a
+	ret
+.two_powers
+	ld d, a
+	push de
+	call DrawWideTextBox
+	pop de
+	push de
+	ld a, e
+	ld e, 13
+	call .PrintPowerName
+	pop de
+	push de
+	ld a, d
+	ld e, 15
+	call .PrintPowerName
+	xor a
+	ld hl, .menu_parameters
+	call InitializeMenuParameters
+.loop
+	call DoFrame
+	call HandleMenuInput
+	jr nc, .loop
+	pop de
+	cp MENU_CANCEL
+	jr z, .cancel
+	ldh a, [hCurMenuItem]
+	or a
+	ret z ; first Pokemon Power (e)
+	ld e, d
+	or a
+	ret
+.cancel
+	scf
+	ret
+
+; print the name of Pokemon Power slot a at 2,e
+.PrintPowerName:
+	call GetLoadedCard1AttackSlot
+	ld bc, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, bc
+	ld d, 2
+	jp InitTextPrinting_ProcessTextFromPointerToID
+
+.menu_parameters
+	db 1, 13 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db 2 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
 
 ; display the screen that prompts the player to use the selected card's
 ; Pokemon Power. Includes the card's information above, and the Pokemon Power's
@@ -5787,10 +5896,10 @@ DisplayUsePokemonPowerScreen::
 	call PrintPlayAreaCardInformationAndLocation
 	lb de, 1, 4
 	call InitTextPrinting
-	ld hl, wLoadedCard1Atk1Name
+	ld hl, wLoadedAttackName
 	call InitTextPrinting_ProcessTextFromPointerToID
 	lb de, 1, 6
-	ld hl, wLoadedCard1Atk1Description
+	ld hl, wLoadedAttackDescription
 	call PrintAttackOrCardDescription
 	ret
 
@@ -6546,7 +6655,7 @@ OppActionTable:
 	dw OppAction_NoAction
 	dw OppAction_TossCoinATimes
 	dw OppAction_6b30
-	dw OppAction_NoAction
+	dw OppAction_SetPkmnPowerSlot
 	dw OppAction_UseMetronomeAttack
 	dw OppAction_6b15
 	dw OppAction_DrawDuelMainScene
@@ -6740,10 +6849,19 @@ OppAction_ForceSwitchActive:
 	call SerialSendByte
 	ret
 
+; a link opponent is about to use the Pokemon Power in slot [hTemp_ffa0]
+OppAction_SetPkmnPowerSlot:
+	ldh a, [hTemp_ffa0]
+	ld [wPkmnPowerSlot], a
+	ret
+
 OppAction_UsePokemonPower:
 	ldh a, [hTempCardIndex_ff9f]
 	ld d, a
-	ld e, FIRST_ATTACK_OR_PKMN_POWER
+	ld a, [wPkmnPowerSlot]
+	ld e, a
+	xor a
+	ld [wPkmnPowerSlot], a ; the first slot unless told otherwise
 	call CopyAttackDataAndDamage_FromDeckIndex
 	ldh a, [hTemp_ffa0]
 	ldh [hTempPlayAreaLocation_ff9d], a
