@@ -35,7 +35,22 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 
 The Trainers have new art. The Pokémon reuse art already in the game.
 
-## Hoenn cards (this branch)
+## Speed-up (this branch)
+
+The same cards as the `hoenn` branch, with less waiting:
+
+- **Text** prints at least twice as fast at every Message Speed setting. New games start on the fastest
+  setting, which is instant. Holding B skips the delay at any speed.
+- **Walking** is 2x, or 4x while holding B (it was 2x). Other characters walk at 2x, and trips across the
+  world map are 3x.
+- **Duel animations**, screen shakes and flashes are 2x. Pauses such as the opponent's thinking time are
+  much shorter. In new games, holding B also skips shuffling and drawing animations.
+- **Screen fades** take half as long, and fanfares can be cut short with A or B.
+
+Music, the title screen, the credits and characters standing still keep their normal speed. Saves from the
+`hoenn` branch work; pick the last Message Speed in the Config menu for instant text.
+
+## Hoenn cards
 
 The start of a third-generation version. So far, 61 cards are replaced with cards from EX Ruby & Sapphire and EX Sandstorm,
 and there is a new Metal type with its own Energy card:

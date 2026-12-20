@@ -962,14 +962,11 @@ FindPlayerMovementWithOffset:
 Func_c66c:
 	push hl
 	push bc
-	ld c, $1
+	ld c, 2 ; pixels per frame
 	ldh a, [hKeysHeld]
 	bit B_PAD_B, a
 	jr z, .asm_c67e
-	ld a, [wd338]
-	cp $2
-	jr c, .asm_c67e
-	inc c
+	ld c, 4
 .asm_c67e
 	ld a, [wPlayerDirection]
 	call Func_c694
@@ -980,6 +977,7 @@ Func_c66c:
 Func_c687:
 	push bc
 	ld a, [wd33a]
+	add a ; twice as fast
 	ld c, a
 	ld a, [wd339]
 	call Func_c694

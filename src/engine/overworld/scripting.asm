@@ -1306,11 +1306,15 @@ ScriptCommand_SetActiveNPCCoords:
 	jp IncreaseScriptPointerBy3
 
 ScriptCommand_DoFrames:
+	srl c ; wait half as long
+	jr nz, .loop
+	inc c
+.loop
 	push bc
 	call DoFrameIfLCDEnabled
 	pop bc
 	dec c
-	jr nz, ScriptCommand_DoFrames
+	jr nz, .loop
 	jp IncreaseScriptPointerBy2
 
 ScriptCommand_JumpIfActiveNPCCoordsMatch:
