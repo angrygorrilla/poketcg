@@ -1320,7 +1320,7 @@ HandleColorChangeScreen:
 ; draw and apply palette to color icons
 	ld hl, ColorTileAndBGP
 	lb de, 2, 0
-	ld c, NUM_COLORED_TYPES - 1 ; no room for Metal
+	ld c, NUM_COLORED_TYPES - 2 ; no room for Metal and Darkness
 .loop_colors
 	ld a, [hli]
 	push de
@@ -1414,6 +1414,7 @@ ColorToTextSymbol:
 	tx FightingSymbolText
 	tx PsychicSymbolText
 	tx MetalSymbolText
+	tx DarknessSymbolText
 
 DrawSymbolOnPlayAreaCursor:
 	ld c, a
@@ -2397,7 +2398,7 @@ Shift_OncePerTurnCheck:
 	ldh [hTemp_ffa0], a
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	and USED_PKMN_POWER_THIS_TURN
+	call AndUsedPkmnPowerFlag
 	jr nz, .already_used
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	call CheckIsIncapableOfUsingPkmnPower
@@ -2461,7 +2462,7 @@ Shift_ChangeColorEffect:
 	ldh a, [hTemp_ffa0]
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call SetUsedPkmnPowerFlag
 
 	ldh a, [hTemp_ffa0]
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
@@ -2497,7 +2498,7 @@ Heal_OncePerTurnCheck:
 	ldh [hTemp_ffa0], a
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	and USED_PKMN_POWER_THIS_TURN
+	call AndUsedPkmnPowerFlag
 	jr nz, .already_used
 
 	call CheckIfPlayAreaHasAnyDamage
@@ -2553,7 +2554,7 @@ Heal_RemoveDamageEffect:
 	ldh a, [hTemp_ffa0]
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call SetUsedPkmnPowerFlag
 	ldh a, [hAIPkmnPowerEffectParam]
 	or a
 	ret z ; return if coin was tails
@@ -3979,7 +3980,7 @@ Curse_CheckDamageAndBench:
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
 	ldtx hl, OnlyOncePerTurnText
-	and USED_PKMN_POWER_THIS_TURN
+	call AndUsedPkmnPowerFlag
 	jr nz, .set_carry
 
 ; fail if Opponent only has 1 Pokemon in Play Area
@@ -4104,7 +4105,7 @@ Curse_TransferDamageEffect:
 	ldh a, [hTempList]
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call SetUsedPkmnPowerFlag
 
 ; figure out the type of duelist that used Curse.
 ; if it was the player, no need to draw the Play Area screen.
@@ -6556,7 +6557,7 @@ StepIn_BenchCheck:
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
 	ldtx hl, OnlyOncePerTurnText
-	and USED_PKMN_POWER_THIS_TURN
+	call AndUsedPkmnPowerFlag
 	jr nz, .set_carry
 
 	ldh a, [hTempPlayAreaLocation_ff9d]
@@ -6573,7 +6574,7 @@ StepIn_SwitchEffect:
 	call SwapArenaWithBenchPokemon
 	ld a, DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call SetUsedPkmnPowerFlag
 	ret
 
 DragoniteLv45Slam_AIEffect:
@@ -7020,7 +7021,7 @@ AISelectConversionColor:
 	jr nz, .loop_energy
 
 ; otherwise, just select a random energy.
-	ld a, NUM_COLORED_TYPES - 1 ; excludes Metal, like the Player's menu
+	ld a, NUM_COLORED_TYPES - 2 ; excludes Metal and Darkness, like the Player's menu
 	call Random
 	ldh [hTemp_ffa0], a
 	ret
@@ -9979,7 +9980,7 @@ OncePerTurnPower_Check:
 	ldh [hTemp_ffa0], a
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	and USED_PKMN_POWER_THIS_TURN
+	call AndUsedPkmnPowerFlag
 	jr nz, .already_used
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	jp CheckIsIncapableOfUsingPkmnPower
@@ -9999,7 +10000,7 @@ AttachEnergyWithPower:
 	ldh a, [hTemp_ffa0]
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call SetUsedPkmnPowerFlag
 	ldh a, [hPlayAreaEffectTarget]
 	call DrawPlayAreaScreenToShowChanges
 	jp ExchangeRNG
@@ -10598,7 +10599,7 @@ EnergyDraw_DiscardDrawEffect:
 	ldh a, [hTemp_ffa0]
 	add DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call SetUsedPkmnPowerFlag
 	ld a, 3
 	jp DrawNCardsEffect
 
@@ -10918,7 +10919,7 @@ DriveOff_Check:
 DriveOff_SwitchEffect:
 	ld a, DUELVARS_ARENA_CARD_FLAGS
 	call GetTurnDuelistVariable
-	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call SetUsedPkmnPowerFlag
 	ld a, [wDuelType]
 	cp DUELTYPE_LINK
 	ld a, PLAY_AREA_BENCH_1
@@ -11047,3 +11048,31 @@ Judgement_KnockOutEffect:
 	ld a, 200
 	call SetDefiniteDamage
 	jp ElectrodeSonicboom_UnaffectedByColorEffect
+
+; each card has one "used this turn" flag for the Power in slot 1
+; and one for a Power in slots 2-4, picked by [wSelectedAttack].
+GetUsedPkmnPowerMask:
+	ld a, [wSelectedAttack]
+	or a
+	ld a, USED_PKMN_POWER_THIS_TURN
+	ret z
+	ld a, USED_PKMN_POWER2_THIS_TURN
+	ret
+
+; input: a = card flags. output: a = the flag for this Power, z set if unused
+AndUsedPkmnPowerFlag:
+	push bc
+	ld b, a
+	call GetUsedPkmnPowerMask
+	and b
+	pop bc
+	ret
+
+; sets the flag for this Power in [hl]; keeps af
+SetUsedPkmnPowerFlag:
+	push af
+	call GetUsedPkmnPowerMask
+	or [hl]
+	ld [hl], a
+	pop af
+	ret

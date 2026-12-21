@@ -428,7 +428,7 @@ CheckEnergyNeededForAttack:
 	ld hl, wAttachedEnergies
 	ld de, wLoadedAttackEnergyCost
 	ld b, 0
-	ld c, (NUM_TYPES / 2) - 1
+	ld c, NUM_COLORED_TYPES / 2
 
 .loop
 	; check all basic energy cards except colorless
@@ -450,14 +450,10 @@ CheckEnergyNeededForAttack:
 ; if attacks are added to the game with energy requirements of
 ; two different basic energy types, then this routine only accounts
 ; for the type with the highest index
-	; metal shares its byte with colorless
+	; colorless is in the high nybble of the last byte
 	ld a, [de]
 	swap a
-	call CheckIfEnoughParticularAttachedEnergy
-
-	; colorless
-	ld a, [de]
-	and %00001111
+	and $0f
 	ld b, a ; colorless energy still needed
 	ld a, [wTempLoadedAttackEnergyCost]
 	ld hl, wTempLoadedAttackEnergyNeededAmount
@@ -546,6 +542,7 @@ ConvertColorToEnergyCardID:
 	db FIGHTING_ENERGY
 	db PSYCHIC_ENERGY
 	db METAL_ENERGY
+	db DARKNESS_ENERGY
 	db DOUBLE_COLORLESS_ENERGY
 
 ; returns carry if loaded attack effect has
@@ -876,8 +873,10 @@ CheckEnergyNeededForAttackAfterDiscard:
 
 ; color energy
 ; decrease respective attached energy by 1.
+; (card IDs aren't in color order, so use the card's type)
 	ld hl, wAttachedEnergies
-	dec a
+	ld a, [wLoadedCard1Type]
+	and TYPE_PKMN
 	ld c, a
 	ld b, $00
 	add hl, bc
@@ -903,7 +902,7 @@ CheckEnergyNeededForAttackAfterDiscard:
 	ld hl, wAttachedEnergies
 	ld de, wLoadedAttackEnergyCost
 	ld b, 0
-	ld c, (NUM_TYPES / 2) - 1
+	ld c, NUM_COLORED_TYPES / 2
 .loop
 	; check all basic energy cards except colorless
 	ld a, [de]
@@ -915,11 +914,9 @@ CheckEnergyNeededForAttackAfterDiscard:
 	dec c
 	jr nz, .loop
 
-	; metal shares its byte with colorless
+	; colorless is in the high nybble of the last byte
 	ld a, [de]
 	swap a
-	call CheckIfEnoughParticularAttachedEnergy
-	ld a, [de]
 	and $0f
 	ld b, a ; colorless energy still needed
 	ld a, [wTempLoadedAttackEnergyCost]
@@ -1640,13 +1637,23 @@ CheckEnergyFlagsNeededInList:
 	jr .check_energy
 .metal
 	cp METAL_ENERGY
-	jr nz, .colorless
+	jr nz, .darkness
 	ld a, METAL_F
 	jr .check_energy
+.darkness
+	cp DARKNESS_ENERGY
+	jr nz, .colorless
+	ld a, DARKNESS_F
+	jr .check_energy
 .colorless
+	; there's no Colorless bit: a Colorless cost sets them all
 	cp DOUBLE_COLORLESS_ENERGY
 	jr nz, .loop_cards
-	ld a, COLORLESS_F
+	ld a, e
+	inc a
+	jr nz, .loop_cards
+	scf
+	ret
 
 ; if energy card matches required energy, return carry
 .check_energy
@@ -1745,13 +1752,20 @@ GetAttacksEnergyCostBits:
 	ld a, [hli]
 	ld b, a
 	and $f0
-	jr z, .colorless
+	jr z, .darkness
 	ld a, METAL_F
 	or c
 	ld c, a
-.colorless
+.darkness
 	ld a, b
 	and $0f
+	jr z, .colorless
+	ld a, DARKNESS_F
+	or c
+	ld c, a
+.colorless
+	ld a, [hl]
+	and $f0
 	jr z, .done
 	ld a, %11111111
 	or c ; unnecessary
@@ -2221,7 +2235,7 @@ CheckIfNoSurplusEnergyForAttack:
 	ld hl, wAttachedEnergies
 	ld de, wLoadedAttackEnergyCost
 	ld b, 0
-	ld c, (NUM_TYPES / 2) - 1
+	ld c, NUM_COLORED_TYPES / 2
 .loop
 	; check all basic energy cards except colorless
 	ld a, [de]
@@ -2233,13 +2247,10 @@ CheckIfNoSurplusEnergyForAttack:
 	dec c
 	jr nz, .loop
 
-	; metal shares its byte with colorless
+	; colorless is in the high nybble of the last byte
 	ld a, [de]
 	swap a
-	call CalculateParticularAttachedEnergyNeeded
-	; colorless
-	ld a, [de]
-	and %00001111
+	and $0f
 	ld b, a
 	ld hl, wTempLoadedAttackEnergyCost
 	ld a, [wTotalAttachedEnergies]

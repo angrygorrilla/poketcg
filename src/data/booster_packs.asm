@@ -217,7 +217,7 @@ BoosterPack_EvolutionPsychic::
 
 BoosterPack_EvolutionTrainer::
 	booster_set EVOLUTION ; booster pack set
-	dw GenerateRandomEnergy ; energy or energy generation function
+	dw DARKNESS_ENERGY ; energy or energy generation function
 
 ; Card Type Chances
 	db 16 ; Grass Type Chance

@@ -399,7 +399,7 @@ Func_b088:
 	cp FILTER_ENERGY
 	jr z, .asm_b0f5
 	ld a, c
-	cp b
+	call MatchCardTypeFilter
 	jr nz, .asm_b0dd
 	jr .asm_b0fc
 .asm_b0f5

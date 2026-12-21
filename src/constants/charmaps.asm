@@ -434,8 +434,8 @@ ENDM
 	txsymbol "FIGHTING"   ; $05
 	txsymbol "PSYCHIC"    ; $06
 	txsymbol "METAL"      ; $07
-	txsymbol "COLORLESS"  ; $08
-	txsymbol "ASLEEP"     ; $09
+	txsymbol "DARKNESS"   ; $08
+	txsymbol "COLORLESS"  ; $09
 	txsymbol "CONFUSED"   ; $0a
 	txsymbol "PARALYZED"  ; $0b
 	txsymbol "CURSOR_U"   ; $0c
@@ -477,5 +477,6 @@ ENDM
 	txsymbol "PRIZE"      ; $30
 	const_def $38
 	txsymbol "POISONED"   ; $38, only loaded during duels
+	txsymbol "ASLEEP"     ; $39, only loaded during duels
 
 SETCHARMAP main

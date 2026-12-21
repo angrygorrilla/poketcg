@@ -840,6 +840,10 @@ wAIBestAttackScore::
 wPkmnPowerSlot::
 	ds $1
 
+; attack slot being checked by HandleAIPkmnPowers
+wAIPowerSlot::
+	db
+
 wDuelFinishParam:: ; cce8
 	ds $1
 

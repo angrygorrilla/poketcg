@@ -1085,7 +1085,7 @@ CreateFilteredCardList:
 	cp FILTER_ENERGY
 	jr z, .check_energy
 	ld a, c
-	cp b
+	call MatchCardTypeFilter
 	jr nz, .loop_card_ids
 	jr .add_card
 .check_energy
@@ -1389,7 +1389,7 @@ CountNumberOfCardsOfType:
 	jr z, .check_energy
 	ld a, l
 	pop hl
-	cp b
+	call MatchCardTypeFilter
 	jr nz, .loop_cards
 	jr .incr_count
 
@@ -2922,11 +2922,20 @@ PrintConfirmationCardList:
 
 ; energy card
 	sub TYPE_ENERGY
+	cp DARKNESS
+	ld b, ICON_TILE_DARKNESS
+	jr z, .got_energy_tile ; (from VRAM bank 1 on CGB)
+	cp COLORLESS
+	ld b, ICON_TILE_COLORLESS
+	jr z, .got_energy_tile
 	ld b, a
 	add b
 	add b
 	add b ; *4
 	add ICON_TILE_FIRE
+	jr .got_tile
+.got_energy_tile
+	ld a, b
 	jr .got_tile
 
 .trainer_card
@@ -2943,6 +2952,11 @@ PrintConfirmationCardList:
 
 	call GetCardTypeIconPalette
 	ld b, a
+	ld a, [wLoadedCard1Type]
+	cp TYPE_ENERGY_DARKNESS
+	jr nz, .got_pal
+	ld b, ICON_DARKNESS_ATTR
+.got_pal
 	ld a, [wConsole]
 	cp CONSOLE_CGB
 	jr nz, .skip_pal
@@ -3595,4 +3609,15 @@ PrintTotalNumberOfCardsInCollection:
 	ld a, h
 	sbc b
 	ld h, a
+	ret
+
+; returns z if card type a matches filter b.
+; there's no room for a Darkness filter, so the Metal one shows both.
+MatchCardTypeFilter:
+	cp b
+	ret z
+	cp TYPE_PKMN_DARKNESS
+	ret nz
+	ld a, b
+	cp FILTER_METAL
 	ret

@@ -780,11 +780,19 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	ld e, FIGHTING_ENERGY
 	jr .set_carry
 .psychic
+	ld a, b
+	and $0f
 	ld e, PSYCHIC_ENERGY
+	jr nz, .set_carry
 	ld a, [hl]
 	and $f0
-	jr z, .set_carry
 	ld e, METAL_ENERGY
+	jr nz, .set_carry
+	ld a, [hl]
+	and $0f
+	ld e, DARKNESS_ENERGY
+	jr nz, .set_carry
+	ld e, PSYCHIC_ENERGY ; no colored Energy needed
 
 .set_carry
 	lb bc, TRUE, FALSE

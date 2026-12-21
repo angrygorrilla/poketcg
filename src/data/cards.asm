@@ -245,6 +245,7 @@ CardPointers::
 	dw LuckyCoinsCard
 	dw FreshStartCard
 	dw MetalEnergyCard
+	dw DarknessEnergyCard
 	dw NULL
 	assert_table_length NUM_CARDS + 2
 
@@ -7275,7 +7276,7 @@ DuskullLv9Card:
 	db ATK_ANIM_DARK_MIND ; animation
 
 	db 1 ; retreat cost
-	db NONE ; weakness
+	db WR_DARKNESS ; weakness
 	db WR_FIGHTING ; resistance
 	tx RequiemName ; category
 	db 148 ; Pokedex number (Hoenn)
@@ -7326,7 +7327,7 @@ DuskullLv18Card:
 	db ATK_ANIM_CONFUSE_RAY ; animation
 
 	db 1 ; retreat cost
-	db NONE ; weakness
+	db WR_DARKNESS ; weakness
 	db WR_FIGHTING ; resistance
 	tx RequiemName ; category
 	db 148 ; Pokedex number (Hoenn)
@@ -7377,7 +7378,7 @@ DusclopsCard:
 	db ATK_ANIM_NIGHTMARE ; animation
 
 	db 1 ; retreat cost
-	db NONE ; weakness
+	db WR_DARKNESS ; weakness
 	db WR_FIGHTING ; resistance
 	tx BeckonName ; category
 	db 149 ; Pokedex number (Hoenn)
@@ -8460,7 +8461,7 @@ RaticateCard:
 	db AI_INFO_UNK_03 ; AI info
 
 PoochyenaCard:
-	db TYPE_PKMN_COLORLESS ; type
+	db TYPE_PKMN_DARKNESS ; type
 	gfx PoochyenaCardGfx ; gfx
 	tx PoochyenaName ; name
 	db CIRCLE ; rarity
@@ -8471,7 +8472,7 @@ PoochyenaCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 1 ; energies
+	energy DARKNESS, 1 ; energies
 	tx ShadowBindName ; name
 	tx ShadowBindDescription ; description
 	dw NONE ; description (cont)
@@ -8511,7 +8512,7 @@ PoochyenaCard:
 	db AI_INFO_UNK_03 | HAS_EVOLUTION ; AI info
 
 MightyenaCard:
-	db TYPE_PKMN_COLORLESS ; type
+	db TYPE_PKMN_DARKNESS ; type
 	gfx MightyenaCardGfx ; gfx
 	tx MightyenaName ; name
 	db DIAMOND ; rarity
@@ -8536,7 +8537,7 @@ MightyenaCard:
 	db ATK_ANIM_HIT ; animation
 
 	; attack 2
-	energy COLORLESS, 3 ; energies
+	energy DARKNESS, 1, COLORLESS, 2 ; energies
 	tx AmbushName ; name
 	tx AmbushDescription ; description
 	dw NONE ; description (cont)
@@ -10707,4 +10708,15 @@ MetalEnergyCard:
 	db METAL_ENERGY
 	dw MetalEnergyEffectCommands ; effect commands
 	tx MetalEnergyDescription ; description
+	dw NONE ; description (cont)
+
+DarknessEnergyCard:
+	db TYPE_ENERGY_DARKNESS ; type
+	gfx DarknessEnergyCardGfx ; gfx
+	tx DarknessEnergyName ; name
+	db CIRCLE ; rarity
+	db ENERGY | NONE ; sets
+	db DARKNESS_ENERGY
+	dw DarknessEnergyEffectCommands ; effect commands
+	tx DarknessEnergyDescription ; description
 	dw NONE ; description (cont)

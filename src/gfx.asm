@@ -43,6 +43,11 @@ INCBIN "gfx/duel/box_messages.2bpp"
 
 PoisonedSymbolGraphics::
 INCBIN "gfx/duel/poisoned_symbol.2bpp"
+AsleepSymbolGraphics:: ; right after PoisonedSymbolGraphics
+INCBIN "gfx/duel/asleep_symbol.2bpp"
+
+CgbDarknessIconGraphics::
+INCBIN "gfx/duel/cgb_darkness_icon.2bpp"
 
 DmgSgbEnergyIconGraphics::
 INCBIN "gfx/duel/dmg_sgb_energy_icon.2bpp"
@@ -2393,3 +2398,7 @@ FreshStartCardGfx::
 MetalEnergyCardGfx::
 	INCBIN "gfx/cards/metalenergy.2bpp"
 	INCBIN "gfx/cards/metalenergy.pal"
+
+DarknessEnergyCardGfx::
+	INCBIN "gfx/cards/darknessenergy.2bpp"
+	INCBIN "gfx/cards/darknessenergy.pal"

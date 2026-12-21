@@ -56,10 +56,23 @@ The first step toward Pokémon-ex, Special Energy, more types and a roguelike mo
 - **A card with two active Pokémon Powers** asks which one to use when you pick it from the
   Pkmn Power screen.
 - **Amnesia** works with any number of attacks (the text and effect are ready; no card uses it yet).
+- **Each Pokémon Power works from any slot.** Two Powers on one card can both be used in the same
+  turn, a "when you play this card" Power triggers wherever it is, and the computer uses Powers in
+  any slot.
+- **Darkness type** (see below).
+- Each attack's Energy cost now takes 5 bytes (one nybble per type), so a Pokémon card is 2 bytes longer.
 
-Still to do for the slots: the computer only uses the first Pokémon Power on a card, a Power in
-slot 2–4 that works "when you play" the card won't trigger, and a few computer decisions still look
-at the first two attacks only (retreating, evolving, Trainer cards).
+Still to do for the slots: a few computer decisions still look at the first two attacks only
+(retreating, evolving, Trainer cards).
+
+**Darkness type:** Poochyena and Mightyena are Darkness Pokémon with their printed Darkness costs,
+and Duskull and Dusclops are weak to Darkness again. Darkness Energy is a basic Energy: it's always
+in Evolution packs of the Trainer kind and sometimes wherever packs give random Energy, and the
+opponents with Poochyena now run a few. Glowing Screen covers Darkness attacks too. Limits:
+there's no room for an 11th deck builder tab, so Darkness Pokémon are listed under the Metal tab;
+the Darkness Energy icon in card lists needs a Game Boy Color (the original Game Boy shows the
+Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless icon; and the Asleep
+mark is now only loaded during duels, like Poisoned.
 
 ## Hoenn cards
 
@@ -110,15 +123,12 @@ Differences from the printed cards:
 - Metal Energy is a basic Energy with no extra effect. In the printed set it was a Special Energy that
   also reduced damage to Metal Pokémon.
 - Effects that let a player pick a type (Conversion and Shift) only offer the original six.
-- Duskull and Dusclops have no Weakness, because theirs is Darkness.
 - Shiftry's Feint Attack ignores Weakness and Resistance, but not other effects.
 - Random Curse puts all 5 damage counters on the one Defending Pokémon.
 - Judgement does 200 damage on two heads, so an effect that prevents damage also stops it.
 - Seviper's Extra Poison only does its 20 damage, because there are no Pokémon-ex.
 - Surprise picks the card at random and shows it to both players.
 - Swellow's Drive Off always brings out the first Benched Pokémon in link duels.
-- Darkness Pokémon are Colorless, because the game has no Darkness type, so Glowing Screen only
-  covers Fighting.
 - There is no Burned condition, so Sceptile's Lizard Poison tops out at Asleep and Poisoned.
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
 - Energy Burst counts Energy cards, so Double Colorless Energy counts once.

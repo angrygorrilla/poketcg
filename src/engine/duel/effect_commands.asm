@@ -1563,6 +1563,9 @@ AggronDoubleLariatEffectCommands:
 MetalEnergyEffectCommands:
 	db  $00
 
+DarknessEnergyEffectCommands:
+	db  $00
+
 SeedotSurpriseAttackEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
 	dbw EFFECTCMDTYPE_AI, HornHazard_AIEffect

@@ -3107,3 +3107,7 @@ TextOffsets::
 	textpointer UpliftingGlowDescription                           ; 0x0c1d
 	textpointer AmnesiaName                                        ; 0x0c1e
 	textpointer AmnesiaDescription                                 ; 0x0c1f
+	textpointer DarknessEnergyName                                 ; 0x0c20
+	textpointer DarknessEnergyDescription                          ; 0x0c21
+	textpointer DarknessPokemonText                                ; 0x0c22
+	textpointer DarknessSymbolText                                 ; 0x0c23

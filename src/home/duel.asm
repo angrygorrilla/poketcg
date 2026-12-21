@@ -1341,8 +1341,7 @@ ProcessPlayedPokemonCard::
 	call ClearChangedTypesIfMuk
 	ldh a, [hTempCardIndex_ff98]
 	ld d, a
-	ld e, FIRST_ATTACK_OR_PKMN_POWER
-	call CopyAttackDataAndDamage_FromDeckIndex
+	bank1call LoadPlayedCardPower
 	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
 	ldh a, [hTempCardIndex_ff98]
 	ldh [hTempCardIndex_ff9f], a
@@ -1925,6 +1924,7 @@ TranslateColorToWR::
 
 InvertedPowersOf2::
 	db $80, $40, $20, $10, $08, $04, $02, $01
+	db $00 ; COLORLESS has no weakness/resistance bit
 
 ; given a damage value at wDamage:
 ; - if the turn holder's arena card is weak to its own color: double damage

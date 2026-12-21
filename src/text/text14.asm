@@ -1268,3 +1268,19 @@ AmnesiaDescription:
 	line "attack during your opponent's next"
 	line "turn."
 	done
+
+DarknessEnergyName:
+	text "Darkness Energy"
+	done
+
+DarknessEnergyDescription:
+	text "Provides 1 <DARKNESS> Energy."
+	done
+
+DarknessPokemonText:
+	text "Darkness Pokémon"
+	done
+
+DarknessSymbolText:
+	textfw "<DARKNESS>"
+	done

@@ -191,7 +191,8 @@ UnnamedDeck:
 	deck_list_end
 
 	deck_list_start
-	card_item PSYCHIC_ENERGY,  20
+	card_item PSYCHIC_ENERGY,  18
+	card_item DARKNESS_ENERGY,  2
 	card_item DUSKULL_LV9,     4
 	card_item DUSCLOPS,          4
 	card_item ZIGZAGOON,         4
@@ -205,7 +206,8 @@ UnnamedDeck:
 	deck_list_end
 
 	deck_list_start
-	card_item PSYCHIC_ENERGY, 24
+	card_item PSYCHIC_ENERGY, 22
+	card_item DARKNESS_ENERGY, 2
 	card_item DUSKULL_LV9,    4
 	card_item DUSCLOPS,         4
 	card_item ZIGZAGOON,        4
@@ -1685,8 +1687,9 @@ StrangePowerDeck:
 
 FlyinPokemonDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,            13
-	card_item LIGHTNING_ENERGY,        10
+	card_item GRASS_ENERGY,            11
+	card_item LIGHTNING_ENERGY,         8
+	card_item DARKNESS_ENERGY,          4
 	card_item DOUBLE_COLORLESS_ENERGY,  2
 	card_item ZUBAT,                    4
 	card_item GOLBAT,                   3

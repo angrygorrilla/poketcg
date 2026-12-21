@@ -435,67 +435,72 @@ HandleAIPkmnPowers:
 	jr nz, .next_2
 
 .loop_play_area
+	xor a
+	ld [wAIPowerSlot], a
+.loop_slots
 	ld a, DUELVARS_ARENA_CARD
 	add c
 	call GetTurnDuelistVariable
 	ld [wce08], a
-
-	push af
 	push bc
 	ld d, a
 	ld a, c
 	ldh [hTempPlayAreaLocation_ff9d], a
-	ld e, FIRST_ATTACK_OR_PKMN_POWER
+	ld a, [wAIPowerSlot]
+	ld e, a
 	call CopyAttackDataAndDamage_FromDeckIndex
 	ld a, [wLoadedAttackCategory]
 	cp POKEMON_POWER
-	jr z, .execute_effect
-	pop bc
-	jr .next_3
-
-.execute_effect
+	jr nz, .next_slot
 	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
 	bank1call TryExecuteEffectCommandFunction
-	pop bc
-	jr c, .next_3
+	jr c, .next_slot
 
 ; TryExecuteEffectCommandFunction was successful,
-; so check what Pkmn Power this is through card's ID.
-	pop af
-	call GetCardIDFromDeckIndex
-	ld a, e
+; so check what Pkmn Power this is (by its effect, so it works in any slot).
+	ld a, [wAIPowerSlot]
+	ld [wPkmnPowerSlot], a
+	call GetAIPkmnPowerOwnerID
+	pop bc
 	push bc
 
 ; heal
 	cp VILEPLUME
 	jr nz, .shift
 	call HandleAIHeal
-	jr .next_1
+	jr .next_slot
 
 .shift
 	cp VENOMOTH
 	jr nz, .energy_draw
 	call HandleAIShift
-	jr .next_1
+	jr .next_slot
 
 .energy_draw
 	cp DELCATTY
 	jr nz, .curse
 	call HandleAIEnergyDraw
-	jr .next_1
+	jr .next_slot
 
 .curse
 	cp GENGAR
 	jr nz, .energy_powers
 	call z, HandleAICurse
 	jr c, .done
-	jr .next_1
+	jr .next_slot
 
 .energy_powers
 	call HandleAIEnergyPowers
 
-.next_1
+.next_slot
+	xor a
+	ld [wPkmnPowerSlot], a
 	pop bc
+	ld a, [wAIPowerSlot]
+	inc a
+	ld [wAIPowerSlot], a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_slots
 .next_2
 	inc c
 	ld a, c
@@ -503,13 +508,58 @@ HandleAIPkmnPowers:
 	jr nz, .loop_play_area
 	ret
 
-.next_3
-	pop af
-	jr .next_2
-
 .done
 	pop bc
 	ret
+
+; output: a = the card ID whose AI handler fits the Power in wLoadedAttack,
+; found by its effect commands, or else the ID of the card using it ([wce08])
+GetAIPkmnPowerOwnerID:
+	ld a, [wLoadedAttackEffectCommands]
+	ld e, a
+	ld a, [wLoadedAttackEffectCommands + 1]
+	ld d, a
+	ld hl, .PowerOwners
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .card_id
+	ld a, c
+	cp e
+	jr nz, .no
+	ld a, b
+	cp d
+	jr nz, .no
+	ld a, [hl]
+	ret
+.no
+	inc hl
+	jr .loop
+.card_id
+	ld a, [wce08]
+	call GetCardIDFromDeckIndex
+	ld a, e
+	ret
+
+.PowerOwners
+	dw VileplumeHealEffectCommands
+	db VILEPLUME
+	dw VenomothShiftEffectCommands
+	db VENOMOTH
+	dw DelcattyEnergyDrawEffectCommands
+	db DELCATTY
+	dw GengarCurseEffectCommands
+	db GENGAR
+	dw SwampertWaterCallEffectCommands
+	db SWAMPERT
+	dw GardevoirPsyShadowEffectCommands
+	db GARDEVOIR
+	dw BlazikenFirestarterEffectCommands
+	db BLAZIKEN
+	dw NULL
 
 ; checks whether AI uses Heal on Pokemon in Play Area.
 ; input:

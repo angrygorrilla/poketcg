@@ -754,8 +754,9 @@ ScienceCorpsCardList:
 
 FlyinPokemonCardList:
 	deck_list_start
-	card_item GRASS_ENERGY,            13
-	card_item LIGHTNING_ENERGY,        10
+	card_item GRASS_ENERGY,            11
+	card_item LIGHTNING_ENERGY,         8
+	card_item DARKNESS_ENERGY,          4
 	card_item DOUBLE_COLORLESS_ENERGY,  2
 	card_item ZUBAT,                    4
 	card_item GOLBAT,                   3

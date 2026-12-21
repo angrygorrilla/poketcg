@@ -222,7 +222,7 @@ SetupDuel:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $39, $9f
+	lb de, $3a, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call SetDefaultConsolePalettes
@@ -1313,11 +1313,8 @@ CheckIfEnoughEnergiesForGivenAttack:
 	inc de
 	dec c
 	jr nz, .next_energy_type_pair
-	ld a, [de] ; metal energy
+	ld a, [de] ; colorless energy, in the high nybble of the last byte
 	swap a
-	call CheckIfEnoughEnergiesOfType
-	jr c, .not_usable_or_not_enough_energies
-	ld a, [de] ; colorless energy
 	and $f
 	ld b, a
 	ld a, [wAttachedEnergiesAccum]
@@ -4409,7 +4406,7 @@ PrintAttackOrPkmnPowerInformation:
 	add hl, bc
 	ld c, e
 	ld b, 2 ; bc = 2, e
-	lb de, NUM_TYPES / 2, 0
+	lb de, ENERGY_COST_LENGTH, 0
 .energy_loop
 	ld a, [hl]
 	swap a
@@ -4456,7 +4453,7 @@ PrintCardPageWeaknessesOrResistances:
 	; which bits are set and therefore which WR_* values are active.
 	; a is kept updated with the equivalent TYPE_* constant.
 	inc a
-	cp 8
+	cp NUM_COLORED_TYPES + 1
 	jr nc, .done
 	rl d
 	jr nc, .loop
@@ -6098,10 +6095,8 @@ DisplayOpponentUsedAttackScreen:
 	ld [wCardPageNumber], a
 	ld a, [wSelectedAttack]
 	call GetLoadedCard1AttackSlot
-	inc hl
-	inc hl
-	inc hl
-	inc hl ; name
+	ld de, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1
+	add hl, de ; name
 	ld e, 1
 	call PrintAttackOrPkmnPowerInformation
 	lb de, 1, 4
@@ -6608,7 +6603,7 @@ DoLinkOpponentTurn:
 	ld a, [wDuelDisplayedScreen]
 	cp CHECK_PLAY_AREA
 	jr nz, .asm_6932
-	lb de, $39, $9f
+	lb de, $3a, $9f
 	call SetupText
 .asm_6932
 	call ResetDoFrameFunction_Bank1
@@ -7324,16 +7319,16 @@ ConvertSpecialTrainerCardToPokemon::
 
 .trainer_to_pkmn_data
 	db 10                 ; CARD_DATA_HP
-	ds $07                ; CARD_DATA_ATTACK1_NAME - (CARD_DATA_HP + 1)
+	ds CARD_DATA_ATTACK1_NAME - (CARD_DATA_HP + 1)
 	tx DiscardName        ; CARD_DATA_ATTACK1_NAME
 	tx DiscardDescription ; CARD_DATA_ATTACK1_DESCRIPTION
-	ds $03                ; CARD_DATA_ATTACK1_CATEGORY - (CARD_DATA_ATTACK1_DESCRIPTION + 2)
+	ds CARD_DATA_ATTACK1_CATEGORY - (CARD_DATA_ATTACK1_DESCRIPTION + 2)
 	db POKEMON_POWER      ; CARD_DATA_ATTACK1_CATEGORY
 	dw TrainerCardAsPokemonEffectCommands ; CARD_DATA_ATTACK1_EFFECT_COMMANDS
-	ds $18                ; CARD_DATA_RETREAT_COST - (CARD_DATA_ATTACK1_EFFECT_COMMANDS + 2)
+	ds CARD_DATA_RETREAT_COST - (CARD_DATA_ATTACK1_EFFECT_COMMANDS + 2)
 	ds NUM_EXTRA_ATTACK_SLOTS * ATTACK_DATA_LENGTH ; attack slots 3 and 4 (in WRAM only)
 	db UNABLE_RETREAT     ; CARD_DATA_RETREAT_COST
-	ds $0d                ; PKMN_CARD_DATA_LENGTH - (CARD_DATA_RETREAT_COST + 1)
+	ds PKMN_CARD_DATA_LENGTH - (CARD_DATA_RETREAT_COST + 1)
 
 ; this function applies all status conditions in order
 ; that have been added to the wStatusConditionQueue
@@ -7854,6 +7849,7 @@ SetAllPlayAreaPokemonCanEvolve:
 	ld l, DUELVARS_ARENA_CARD_FLAGS
 .next_pkmn_loop
 	res USED_PKMN_POWER_THIS_TURN_F, [hl]
+	res USED_PKMN_POWER2_THIS_TURN_F, [hl]
 	set CAN_EVOLVE_THIS_TURN_F, [hl]
 	inc l
 	dec c
@@ -8315,7 +8311,7 @@ Func_7364:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $39, $9f
+	lb de, $3a, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call DrawWideTextBox
@@ -8694,12 +8690,29 @@ ApplyHardCocoon::
 LoadDuelSymbolsFont:
 	call LoadSymbolsFont
 	ld a, [wFirstTextTile]
+	ld b, 2 ; Poisoned and Asleep
+	cp SYM_ASLEEP + 1
+	jr nc, .load
+	dec b ; Poisoned only
 	cp SYM_POISONED + 1
 	ret c
+.load
 	ld hl, PoisonedSymbolGraphics
 	ld de, v0Tiles2 + SYM_POISONED tiles
-	ld b, 1
 	jp CopyFontsOrDuelGraphicsTiles
+
+; the Darkness card symbol has no room among the other card symbols,
+; so on CGB it's loaded to the same tiles in VRAM bank 1
+LoadDarknessIconTiles::
+	ld a, [wConsole]
+	cp CONSOLE_CGB
+	ret nz
+	call BankswitchVRAM1
+	ld hl, CgbDarknessIconGraphics
+	ld de, v0Tiles1 + (ICON_TILE_DARKNESS - $80) tiles
+	ld b, 4
+	call CopyFontsOrDuelGraphicsTiles
+	jp BankswitchVRAM0
 
 ; remove 1 damage counter from every Ludicolo in play
 HandleRainDish:
@@ -8749,3 +8762,40 @@ HandleRainDish:
 	dec d
 	jr nz, .loop
 	ret
+
+; loads the Power of a played Pokemon card (deck index d) into wLoadedAttack:
+; a Power that triggers when played if there is one, else the first Power,
+; else slot 1.
+LoadPlayedCardPower::
+	ld e, 0
+.loop
+	push de
+	call CopyAttackDataAndDamage_FromDeckIndex
+	pop de
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	jr nz, .next
+	ld hl, wLoadedAttackEffectCommands
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, EFFECTCMDTYPE_PKMN_POWER_TRIGGER
+	push de
+	call CheckMatchingCommand
+	pop de
+	ret nc ; found a Power that triggers when played
+.next
+	inc e
+	ld a, e
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+; none triggers: use the first Power, or slot 1
+	push de
+	ld a, 0
+	call FindNextPkmnPowerSlot
+	pop de
+	ld e, a
+	jr nc, .copy
+	ld e, FIRST_ATTACK_OR_PKMN_POWER
+.copy
+	jp CopyAttackDataAndDamage_FromDeckIndex

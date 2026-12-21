@@ -36,3 +36,10 @@ Pokémon have room for two attacks or Pokémon Powers in `data/cards.asm`. For a
 
 Fill the slots in order: the overview page only switches to its compact one-row-per-attack
 layout when slot 3 is used.
+
+## Types
+
+There are 9 types: Fire, Grass, Lightning, Water, Fighting, Psychic, Metal, Darkness and Colorless.
+Use `TYPE_PKMN_DARKNESS` / `TYPE_PKMN_METAL` for the card type, `WR_DARKNESS` / `WR_METAL` for
+Weakness and Resistance, and `energy DARKNESS, 1, COLORLESS, 2` style costs. Energy card types are
+now $10-$18 and Trainers $20 (bits 4 and 5), and an attack's cost is `ENERGY_COST_LENGTH` (5) bytes.

@@ -946,6 +946,10 @@ _PrintCardList:
 	db $f8 ; icon tile
 	tx MetalPokemonText
 
+	; Darkness
+	db $fc ; icon tile (the Colorless one)
+	tx DarknessPokemonText
+
 	; Colorless
 	db $fc ; icon tile
 	tx ColorlessPokemonText

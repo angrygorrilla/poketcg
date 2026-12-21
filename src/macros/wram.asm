@@ -28,7 +28,7 @@ ds 1
 ENDM
 
 MACRO atk_data_struct
-\1EnergyCost::     ds NUM_TYPES / 2
+\1EnergyCost::     ds ENERGY_COST_LENGTH
 \1Name::           ds 2
 \1Description::    ds 4
 \1Damage::         ds 1

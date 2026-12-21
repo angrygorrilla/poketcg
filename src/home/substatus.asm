@@ -102,13 +102,16 @@ HandleDamageReductionExceptSubstatus2::
 	jr z, .glowing_screen
 	ret
 
-; -30 against attacks from Fighting Pokemon while a Volbeat is in play
+; -30 against attacks from Fighting and Darkness Pokemon while a Volbeat is in play
 .glowing_screen
 	call SwapTurn
 	call GetArenaCardColor
 	call SwapTurn
 	cp FIGHTING
+	jr z, .glowing_screen_type
+	cp DARKNESS
 	ret nz
+.glowing_screen_type
 	ld a, VOLBEAT
 	call CountPokemonWithActivePkmnPowerInBothPlayAreas
 	ret nc

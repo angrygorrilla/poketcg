@@ -69,7 +69,7 @@ CreateCardSetList:
 .loop_basic_energy_cards
 	inc e
 	ld a, e
-	cp METAL_ENERGY + 1
+	cp DARKNESS_ENERGY + 1
 	jr z, .skip_energy_cards
 	cp DOUBLE_COLORLESS_ENERGY
 	jr nz, .add_basic_energy
@@ -395,6 +395,8 @@ PrintCardSetListEntries:
 	jr c, .energy_card
 	cp METAL_ENERGY
 	jr z, .metal_energy_card
+	cp DARKNESS_ENERGY
+	jr z, .darkness_energy_card
 	cp SCEPTILE_LV64
 	jr z, .phantom_card
 	cp MEW_LV15
@@ -432,6 +434,9 @@ PrintCardSetListEntries:
 	pop bc
 	ret
 
+.darkness_energy_card
+	ld a, DOUBLE_COLORLESS_ENERGY + 2 ; show it as E09
+	jr .energy_card
 .metal_energy_card
 	ld a, DOUBLE_COLORLESS_ENERGY + 1 ; show it as E08
 .energy_card

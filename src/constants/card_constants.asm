@@ -241,4 +241,5 @@
 	const LUCKY_COINS                 ; $ef
 	const FRESH_START                 ; $f0
 	const METAL_ENERGY                ; $f1
+	const DARKNESS_ENERGY             ; $f2
 DEF NUM_CARDS EQU const_value - 1
