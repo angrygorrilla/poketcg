@@ -116,7 +116,13 @@ MainDuelLoop:
 	ld a, BOXMSG_DECISION
 	call DrawDuelBoxMessage
 	ldtx hl, DecisionText
-	call DrawWideTextBox_WaitForInput
+	call DrawWideTextBox_PrintText
+	call EnableLCD
+	ld a, 20 ; show "Decision" briefly instead of waiting for a button
+.decision_delay
+	call DoFrame
+	dec a
+	jr nz, .decision_delay
 	call EmptyScreen
 	ldh a, [hWhoseTurn]
 	push af
@@ -169,8 +175,12 @@ MainDuelLoop:
 	ldh [hWhoseTurn], a
 	call DrawWideTextBox_PrintText
 	call EnableLCD
+; A or B cuts the jingle short and leaves the result screen at once
 .wait_song
 	call DoFrame
+	ldh a, [hKeysPressed]
+	and PAD_A | PAD_B
+	jr nz, .skipped
 	call AssertSongFinished
 	or a
 	jr nz, .wait_song
@@ -179,6 +189,13 @@ MainDuelLoop:
 	jr z, .tied_duel
 	call PlayDefaultSong
 	call WaitForWideTextBoxInput
+	jr .result_done
+.skipped
+	ld a, [wDuelFinished]
+	cp TURN_PLAYER_TIED
+	jr z, .tied_duel
+	call PlayDefaultSong
+.result_done
 	call FinishQueuedAnimations
 	call ResetSerial
 	ld a, PLAYER_TURN

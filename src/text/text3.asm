@@ -1148,15 +1148,12 @@ UnusedText034f: ; Unused
 	text "Normal"
 	done
 
-UnusedText0350: ; Unused
-	text "Freeze Screen"
-	done
-
 PCMenuOptionsText:
 	text "Card Album"
 	line "Read Mail"
 	line "Glossary"
 	line "Print"
+	line "Get Packs"
 	line "Shut Down"
 	done
 

@@ -1219,8 +1219,14 @@ PCMenu:
 	ldh a, [hCurMenuItem]
 	cp e
 	jr nz, .exit
-	cp $4
+	cp $5
 	jr z, .exit
+	cp $4
+	jr nz, .not_packs
+	call PCMenu_GetPacks
+	call DisplayPCMenu
+	jr .loop
+.not_packs
 	call Func_c2a3
 	ld a, [wSelectedPCMenuItem]
 	ld hl, PointerTable_c846
@@ -1246,9 +1252,64 @@ PointerTable_c846:
 	dw PCMenu_Print
 
 DisplayPCMenu:
+	ld a, SINGLE_SPACED
+	ld [wLineSeparation], a
 	ld a, [wSelectedPCMenuItem]
 	ld hl, PCMenuParams
 	farcall InitAndPrintMenu
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	ret
+
+; lets the player pick a set and receive one of its booster packs,
+; as many times as they like, to fill the collection quickly for testing
+PCMenu_GetPacks:
+	xor a
+	ld [wUnused_HPRecoverAmount], a
+	call DisplayPCPackMenu
+.loop
+	ld a, 1 << AUTO_CLOSE_TEXTBOX
+	call SetOverworldNPCFlags
+.wait_input
+	call DoFrameIfLCDEnabled
+	call HandleMenuInput
+	jr nc, .wait_input
+	ld a, e
+	ld [wUnused_HPRecoverAmount], a
+	ldh a, [hCurMenuItem]
+	cp e
+	ret nz ; B pressed
+	cp 4
+	ret z ; Back
+	ld c, a
+	ld b, 0
+	ld hl, .boosters
+	add hl, bc
+	ld a, [hl]
+	push af
+	call Func_c2a3
+	xor a
+	ld [wAnotherBoosterPack], a
+	pop af
+	farcall GiveBoosterPack
+	ld hl, DisplayPCPackMenu
+	call ReturnToOverworldWithCallback
+	jr .loop
+
+.boosters
+	db BOOSTER_COLOSSEUM_NEUTRAL
+	db BOOSTER_EVOLUTION_NEUTRAL
+	db BOOSTER_MYSTERY_NEUTRAL
+	db BOOSTER_LABORATORY_NEUTRAL
+
+DisplayPCPackMenu:
+	ld a, SINGLE_SPACED
+	ld [wLineSeparation], a
+	ld a, [wUnused_HPRecoverAmount]
+	ld hl, PCPackMenuParams
+	farcall InitAndPrintMenu
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
 	ret
 
 PCMenu_CardAlbum:

@@ -849,7 +849,7 @@ TextOffsets::
 	textpointer UnusedText034d                                     ; 0x034d
 	textpointer UnusedText034e                                     ; 0x034e
 	textpointer UnusedText034f                                     ; 0x034f
-	textpointer UnusedText0350                                     ; 0x0350
+	textpointer PCPackMenuOptionsText                              ; 0x0350
 	textpointer PCMenuOptionsText                                  ; 0x0351
 	textpointer TurnedPCOnText                                     ; 0x0352
 	textpointer TurnedPCOffText                                    ; 0x0353

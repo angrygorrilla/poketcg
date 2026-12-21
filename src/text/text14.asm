@@ -1571,3 +1571,10 @@ MagmarExName:
 	text "Magmar ex"
 	done
 
+PCPackMenuOptionsText:
+	text "Colosseum"
+	line "Evolution"
+	line "Mystery"
+	line "Laboratory"
+	line "Back"
+	done
