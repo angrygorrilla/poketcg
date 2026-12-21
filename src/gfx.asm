@@ -2408,3 +2408,43 @@ DarknessEnergyCardGfx::
 SneaselExCardGfx::
 	INCBIN "gfx/cards/sneaselex.2bpp"
 	INCBIN "gfx/cards/sneaselex.pal"
+
+ChanseyExCardGfx::
+	INCBIN "gfx/cards/chanseyex.2bpp"
+	INCBIN "gfx/cards/chanseyex.pal"
+
+ElectabuzzExCardGfx::
+	INCBIN "gfx/cards/electabuzzex.2bpp"
+	INCBIN "gfx/cards/electabuzzex.pal"
+
+HitmonchanExCardGfx::
+	INCBIN "gfx/cards/hitmonchanex.2bpp"
+	INCBIN "gfx/cards/hitmonchanex.pal"
+
+LaprasExCardGfx::
+	INCBIN "gfx/cards/laprasex.2bpp"
+	INCBIN "gfx/cards/laprasex.pal"
+
+MewtwoExCardGfx::
+	INCBIN "gfx/cards/mewtwoex.2bpp"
+	INCBIN "gfx/cards/mewtwoex.pal"
+
+ScytherExCardGfx::
+	INCBIN "gfx/cards/scytherex.2bpp"
+	INCBIN "gfx/cards/scytherex.pal"
+
+AggronExCardGfx::
+	INCBIN "gfx/cards/aggronex.2bpp"
+	INCBIN "gfx/cards/aggronex.pal"
+
+GardevoirExCardGfx::
+	INCBIN "gfx/cards/gardevoirex.2bpp"
+	INCBIN "gfx/cards/gardevoirex.pal"
+
+RaichuExCardGfx::
+	INCBIN "gfx/cards/raichuex.2bpp"
+	INCBIN "gfx/cards/raichuex.pal"
+
+MagmarExCardGfx::
+	INCBIN "gfx/cards/magmarex.2bpp"
+	INCBIN "gfx/cards/magmarex.pal"

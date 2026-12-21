@@ -3158,3 +3158,4 @@ TextOffsets::
 	textpointer MagmarExSmokescreenDescription                     ; 0x0c50
 	textpointer SuperSingeName                                     ; 0x0c51
 	textpointer MagmarExName                                       ; 0x0c52
+	textpointer ExtraPoisonDescription                             ; 0x0c53

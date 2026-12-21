@@ -1661,6 +1661,10 @@ ZangooseSuperSlashEffectCommands:
 	dbw EFFECTCMDTYPE_AI, SuperSlash_AIEffect
 	db  $00
 
+SeviperExtraPoisonEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ExtraPoison_StatusEffect
+	db  $00
+
 SeviperDeadlyPoisonEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DeadlyPoison_PlayerSelectEffect
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DeadlyPoison_PoisonEffect

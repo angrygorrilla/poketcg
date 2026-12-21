@@ -2277,11 +2277,11 @@ SeviperCard:
 	; attack 2
 	energy COLORLESS, 2 ; energies
 	tx ExtraPoisonName ; name
-	dw NONE ; description
+	tx ExtraPoisonDescription ; description
 	dw NONE ; description (cont)
 	db 20 ; damage
 	db DAMAGE_NORMAL ; category
-	dw NONE ; effect commands
+	dw SeviperExtraPoisonEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -10734,7 +10734,7 @@ DarknessEnergyCard:
 
 ChanseyExCard:
 	db TYPE_PKMN_COLORLESS ; type
-	gfx ChanseyCardGfx ; gfx
+	gfx ChanseyExCardGfx ; gfx
 	tx ChanseyExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
@@ -10785,7 +10785,7 @@ ChanseyExCard:
 
 ElectabuzzExCard:
 	db TYPE_PKMN_LIGHTNING ; type
-	gfx ElectabuzzLv35CardGfx ; gfx
+	gfx ElectabuzzExCardGfx ; gfx
 	tx ElectabuzzExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
@@ -10836,7 +10836,7 @@ ElectabuzzExCard:
 
 HitmonchanExCard:
 	db TYPE_PKMN_FIGHTING ; type
-	gfx HitmonchanCardGfx ; gfx
+	gfx HitmonchanExCardGfx ; gfx
 	tx HitmonchanExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
@@ -10887,7 +10887,7 @@ HitmonchanExCard:
 
 LaprasExCard:
 	db TYPE_PKMN_WATER ; type
-	gfx LaprasCardGfx ; gfx
+	gfx LaprasExCardGfx ; gfx
 	tx LaprasExName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
@@ -10938,7 +10938,7 @@ LaprasExCard:
 
 MewtwoExCard:
 	db TYPE_PKMN_PSYCHIC ; type
-	gfx MewtwoLv60CardGfx ; gfx
+	gfx MewtwoExCardGfx ; gfx
 	tx MewtwoExName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
@@ -10989,7 +10989,7 @@ MewtwoExCard:
 
 ScytherExCard:
 	db TYPE_PKMN_GRASS ; type
-	gfx ScytherCardGfx ; gfx
+	gfx ScytherExCardGfx ; gfx
 	tx ScytherExName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
@@ -11091,7 +11091,7 @@ SneaselExCard:
 
 AggronExCard:
 	db TYPE_PKMN_METAL ; type
-	gfx AggronCardGfx ; gfx
+	gfx AggronExCardGfx ; gfx
 	tx AggronExName ; name
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
@@ -11142,7 +11142,7 @@ AggronExCard:
 
 GardevoirExCard:
 	db TYPE_PKMN_PSYCHIC ; type
-	gfx GardevoirCardGfx ; gfx
+	gfx GardevoirExCardGfx ; gfx
 	tx GardevoirExName ; name
 	db STAR ; rarity
 	db MYSTERY | NONE ; sets
@@ -11193,7 +11193,7 @@ GardevoirExCard:
 
 RaichuExCard:
 	db TYPE_PKMN_LIGHTNING ; type
-	gfx RaichuLv45CardGfx ; gfx
+	gfx RaichuExCardGfx ; gfx
 	tx RaichuExName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
@@ -11244,7 +11244,7 @@ RaichuExCard:
 
 MagmarExCard:
 	db TYPE_PKMN_FIRE ; type
-	gfx MagmarLv31CardGfx ; gfx
+	gfx MagmarExCardGfx ; gfx
 	tx MagmarExName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets

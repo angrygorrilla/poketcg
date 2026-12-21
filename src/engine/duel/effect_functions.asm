@@ -11010,6 +11010,17 @@ SuperSlash_DamageBoostEffect:
 	ld a, 30
 	jp AddToDamage
 
+; Seviper's Extra Poison: the Defending Pokemon is now Asleep and Poisoned,
+; but only if it's a Pokemon-ex
+ExtraPoison_StatusEffect:
+	ld a, [wTempNonTurnDuelistCardID]
+	cp FIRST_POKEMON_EX
+	ret c
+	cp LAST_POKEMON_EX + 1
+	ret nc
+	call PoisonEffect
+	jp SleepEffect
+
 DeadlyPoison_PlayerSelectEffect:
 	call DeadlyPoison_FindEnergy
 	ccf

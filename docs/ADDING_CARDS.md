@@ -43,3 +43,9 @@ There are 9 types: Fire, Grass, Lightning, Water, Fighting, Psychic, Metal, Dark
 Use `TYPE_PKMN_DARKNESS` / `TYPE_PKMN_METAL` for the card type, `WR_DARKNESS` / `WR_METAL` for
 Weakness and Resistance, and `energy DARKNESS, 1, COLORLESS, 2` style costs. Energy card types are
 now $10-$18 and Trainers $20 (bits 4 and 5), and an attack's cost is `ENERGY_COST_LENGTH` (5) bytes.
+
+## Pokémon-ex art
+
+A Pokémon-ex card gets its own copy of the art with an "ex" badge in the corner, so it can be told apart
+at a glance. Make it with `python3 tools/add_ex_badge.py src/gfx/cards/<regular>.png src/gfx/cards/<name>ex.png`,
+add a `<Name>ExCardGfx` entry at the end of `src/gfx.asm`, and point the card's `gfx` line at it.

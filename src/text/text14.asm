@@ -1578,3 +1578,9 @@ PCPackMenuOptionsText:
 	line "Laboratory"
 	line "Back"
 	done
+
+ExtraPoisonDescription:
+	text "If the Defending Pokémon is"
+	line "Pokémon-ex, the Defending Pokémon"
+	line "is now Asleep and Poisoned."
+	done

@@ -78,9 +78,10 @@ mark is now only loaded during duels, like Poisoned.
 left). Eleven ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
 Hitmonchan ex, Lapras ex, Magmar ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
 Pikachu), and Aggron ex and Gardevoir ex (evolve from Lairon and Kirlia). Their card text shows the ex
-rule. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
+rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
+and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
 - ex cards had no level printed; here the level is half their HP.
-- They use the art of the regular card (Sneasel ex has a placeholder).
+- They use the art of the regular card with the badge added (Sneasel ex has a placeholder).
 - Aerodactyl ex, Kabutops ex, Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
 - Gardevoir ex's Feedback puts damage counters, but Defender and Metal Energy still reduce them.
 - The computer doesn't yet value Knocking Out a Pokémon-ex more than another Pokémon.
@@ -168,7 +169,6 @@ Differences from the printed cards:
 - Shiftry's Feint Attack ignores Weakness and Resistance, but not other effects.
 - Random Curse puts all 5 damage counters on the one Defending Pokémon.
 - Judgement does 200 damage on two heads, so an effect that prevents damage also stops it.
-- Seviper's Extra Poison only does its 20 damage, because there are no Pokémon-ex.
 - Surprise picks the card at random and shows it to both players.
 - Swellow's Drive Off always brings out the first Benched Pokémon in link duels.
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
