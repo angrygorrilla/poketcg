@@ -113,7 +113,7 @@ HandleAIEnergyTrans:
 	ldh [hAIEnergyTransEnergyCard], a
 
 	push de
-	ld d, 30
+	ld d, 8
 .small_delay_loop
 	call DoFrame
 	dec d
@@ -134,7 +134,7 @@ HandleAIEnergyTrans:
 ; transfer is done, perform delay
 ; and return to main scene.
 .done_transfer
-	ld d, 60
+	ld d, 15
 .big_delay_loop
 	call DoFrame
 	dec d
@@ -376,7 +376,7 @@ AIEnergyTransTransferEnergyToBench:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ldh [hAIEnergyTransPlayAreaLocation], a
 
-	ld d, 30
+	ld d, 8
 .small_delay_loop
 	call DoFrame
 	dec d
@@ -394,7 +394,7 @@ AIEnergyTransTransferEnergyToBench:
 ; transfer is done, perform delay
 ; and return to main scene.
 .done_transfer
-	ld d, 60
+	ld d, 15
 .big_delay_loop
 	call DoFrame
 	dec d

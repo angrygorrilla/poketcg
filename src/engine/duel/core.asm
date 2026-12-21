@@ -1457,7 +1457,7 @@ DisplayDrawNCardsScreen:
 	ld hl, wNumCardsTryingToDraw
 	cp [hl]
 	jr c, .anim_drawing_cards_loop
-	ld c, 30
+	ld c, 8
 .wait_loop
 	call DoFrame
 	call CheckSkipDelayAllowed
@@ -1858,7 +1858,7 @@ HandleDuelSetup:
 
 .place_prize
 	push de
-	ld b, 20 ; frames to delay
+	ld b, 5 ; frames to delay
 .loop_delay
 	call DoFrame
 	call CheckSkipDelayAllowed
@@ -2256,7 +2256,7 @@ PlayShuffleAndDrawCardsAnimation:
 	cp 7
 	jr c, .draw_card
 
-	ld c, 30
+	ld c, 8
 .wait_loop
 	call DoFrame
 	call CheckSkipDelayAllowed
@@ -2327,7 +2327,7 @@ ENDR
 	ldtx hl, DeckHasXCardsText
 	call DrawWideTextBox_PrintText
 	call EnableLCD
-	ld a, 60
+	ld a, 20
 .loop_wait
 	call DoFrame
 	dec a
@@ -3622,7 +3622,7 @@ TurnDuelistTakePrizes:
 	cp DUELIST_TYPE_LINK_OPP
 	jr z, .link_opponent
 	call AIDoAction_TakePrize
-	ld c, 60
+	ld c, 15
 .delay_loop
 	call DoFrame
 	dec c
@@ -6411,7 +6411,7 @@ AIMakeDecision:
 .delay_loop
 	call DoFrame
 	ld a, [wVBlankCounter]
-	cp 60
+	cp 15
 	jr c, .delay_loop
 
 .skip_delay
@@ -8345,7 +8345,7 @@ _TossCoin::
 	jr z, .wait_serial_byte_recv
 
 ; delay coin flip for AI opponent
-	ld a, 30
+	ld a, 8
 .ai_coin_toss_delay
 	call DoFrame
 	dec a

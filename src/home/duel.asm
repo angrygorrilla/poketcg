@@ -2072,7 +2072,7 @@ PrintKnockedOut::
 	call LoadTxRam2
 	ldtx hl, WasKnockedOutText
 	call DrawWideTextBox_PrintText
-	ld a, 40
+	ld a, 20
 .wait_frames
 	call DoFrame
 	dec a

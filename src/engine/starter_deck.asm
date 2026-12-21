@@ -116,14 +116,16 @@ InitSaveData:
 ; saved configuration options
 	ld a, 2
 	ld [sPrinterContrastLevel], a
-	ld a, TEXT_SPEED_3
+	ld a, TEXT_SPEED_5
 	ld [sTextSpeed], a
 	ld [wTextSpeed], a
 
 ; miscellaneous data
 	xor a
 	ld [sAnimationsDisabled], a
-	ld [sSkipDelayAllowed], a
+	inc a ; TRUE
+	ld [sSkipDelayAllowed], a ; hold B to skip
+	xor a
 	ld [s0a004], a
 	ld [sTotalCardPopsDone], a
 	ld [sReceivedLegendaryCards], a
