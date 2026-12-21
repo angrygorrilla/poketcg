@@ -1988,7 +1988,9 @@ ApplyAttachedPlusPower::
 	ret
 
 ; reduces de by 20 points for each Defender found in location b
+; (and by 10 for each Metal Energy, if that Pokemon is Metal)
 ApplyAttachedDefender::
+	bank1call ApplyMetalEnergy
 	push de
 	call GetTurnDuelistVariable
 	ld de, DEFENDER

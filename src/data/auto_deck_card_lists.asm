@@ -3,8 +3,8 @@
 
 AllFightingPokemonCardList:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 21
-	card_item METAL_ENERGY, 5
+	card_item FIGHTING_ENERGY, 22
+	card_item METAL_ENERGY, 4
 	card_item PHANPY,        2
 	card_item DONPHAN,        1
 	card_item DIGLETT,          2
@@ -156,8 +156,8 @@ GreatQuakeCardList:
 
 BoneAttackCardList:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 19
-	card_item METAL_ENERGY, 5
+	card_item FIGHTING_ENERGY, 20
+	card_item METAL_ENERGY, 4
 	card_item PHANPY,        3
 	card_item DONPHAN,        2
 	card_item ARON,          3
@@ -201,8 +201,8 @@ ExcavationCardList:
 
 RockCrusherCardList:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 13
-	card_item METAL_ENERGY, 11
+	card_item FIGHTING_ENERGY, 20
+	card_item METAL_ENERGY, 4
 	card_item DOUBLE_COLORLESS_ENERGY,  2
 	card_item DIGLETT,                  4
 	card_item DUGTRIO,                  2

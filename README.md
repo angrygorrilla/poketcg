@@ -66,13 +66,24 @@ Still to do for the slots: a few computer decisions still look at the first two 
 (retreating, evolving, Trainer cards).
 
 **Darkness type:** Poochyena and Mightyena are Darkness Pokémon with their printed Darkness costs,
-and Duskull and Dusclops are weak to Darkness again. Darkness Energy is a basic Energy: it's always
-in Evolution packs of the Trainer kind and sometimes wherever packs give random Energy, and the
-opponents with Poochyena now run a few. Glowing Screen covers Darkness attacks too. Limits:
+and Duskull and Dusclops are weak to Darkness again. Darkness Energy is always in Evolution packs
+of the Trainer kind and sometimes wherever packs give random Energy, and the opponents with
+Poochyena now run a few. Glowing Screen covers Darkness attacks too. Limits:
 there's no room for an 11th deck builder tab, so Darkness Pokémon are listed under the Metal tab;
 the Darkness Energy icon in card lists needs a Game Boy Color (the original Game Boy shows the
 Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless icon; and the Asleep
 mark is now only loaded during duels, like Poisoned.
+
+**Special Energy:** Metal and Darkness Energy are Special Energy cards, as printed in the EX era:
+up to 4 per deck, and they don't count for effects that ask for basic Energy (Energy Retrieval,
+Energy Search and so on).
+- Darkness Energy: if the Darkness Pokémon it's attached to attacks, the attack does 10 more damage
+  to the Active Pokémon for each Darkness Energy (before Weakness and Resistance).
+- Metal Energy: damage done by attacks to the Metal Pokémon it's attached to is 10 less for each
+  Metal Energy (after Weakness and Resistance), on the Bench too.
+- Opponents' decks with the Aron line now run 4 Metal Energy and more of their other Energy.
+- The computer's own damage estimate doesn't count its Darkness Energy bonus yet (it does count the
+  player's, and Metal Energy on both sides).
 
 ## Hoenn cards
 
@@ -109,8 +120,8 @@ and there is a new Metal type with its own Energy card:
 
 **Metal type:** it has its own icon, deck builder tab and printer label. Metal Energy comes from booster
 packs: always in Evolution packs of the Fighting kind, and sometimes wherever packs give random Energy.
-The Mudkip & Friends starter deck includes 2. Opponents whose decks have the Aron line now run Metal
-Energy in place of some or all of their Fighting Energy, and attach and use it.
+The Mudkip & Friends starter deck includes 2. Opponents whose decks have the Aron line run up to 4 Metal
+Energy (it's a Special Energy, see above), and attach and use it.
 
 Starter decks, opponents' decks, mail and books are updated to match, and computer opponents
 can use Water Call, Firestarter, Psy Shadow and Energy Draw. They don't use Swellow's Drive Off.
@@ -120,8 +131,6 @@ can use Water Call, Firestarter, Psy Shadow and Energy Draw. They don't use Swel
 
 Differences from the printed cards:
 
-- Metal Energy is a basic Energy with no extra effect. In the printed set it was a Special Energy that
-  also reduced damage to Metal Pokémon.
 - Effects that let a player pick a type (Conversion and Shift) only offer the original six.
 - Shiftry's Feint Attack ignores Weakness and Resistance, but not other effects.
 - Random Curse puts all 5 damage counters on the one Defending Pokémon.

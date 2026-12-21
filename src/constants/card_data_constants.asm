@@ -141,6 +141,9 @@ DEF TYPE_ENERGY EQU const_value
 	const TYPE_TRAINER_UNUSED          ; $21
 DEF NUM_CARD_TYPES EQU const_value - 1
 
+; Metal, Darkness and Double Colorless Energy are Special Energy cards
+DEF TYPE_ENERGY_FIRST_SPECIAL EQU TYPE_ENERGY_METAL
+
 DEF TYPE_PKMN      EQU %1111 ; extracts the color from an Energy card type
 DEF TYPE_ENERGY_F  EQU 4
 DEF TYPE_TRAINER_F EQU 5

@@ -2219,8 +2219,8 @@ TryAddCardToDeck:
 .CheckIfCanAddCardWithSameName
 	call LoadCardDataToBuffer1_FromCardID
 	ld a, [wLoadedCard1Type]
-	cp TYPE_ENERGY_DOUBLE_COLORLESS
-	jr z, .double_colorless
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr nc, .double_colorless ; Special Energy and Trainers are limited
 	; basic energy cards have no limit
 	and TYPE_ENERGY
 	cp TYPE_ENERGY

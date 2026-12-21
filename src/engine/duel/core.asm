@@ -8799,3 +8799,64 @@ LoadPlayedCardPower::
 	ld e, FIRST_ATTACK_OR_PKMN_POWER
 .copy
 	jp CopyAttackDataAndDamage_FromDeckIndex
+
+; Darkness Energy: if the turn holder's Active Pokemon is Darkness,
+; its attack does 10 more damage (de) to the Active Pokemon for each
+; Darkness Energy attached to it (before applying Weakness and Resistance).
+ApplyDarknessEnergy::
+	ld a, e
+	or d
+	ret z ; the attack does no damage
+	xor a ; PLAY_AREA_ARENA
+	call GetPlayAreaCardColor
+	cp DARKNESS
+	ret nz
+	push hl
+	push bc
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+	ld b, CARD_LOCATION_ARENA
+	push de
+	ld de, DARKNESS_ENERGY
+	call CountCardIDInLocation
+	pop de
+	ld l, a
+	ld h, 10
+	call HtimesL
+	add hl, de
+	ld e, l
+	ld d, h
+	pop bc
+	pop hl
+	ret
+
+; Metal Energy: damage done by attacks (de) to the turn holder's Pokemon
+; in location b is reduced by 10 for each Metal Energy attached to it,
+; if that Pokemon is Metal (after applying Weakness and Resistance).
+ApplyMetalEnergy::
+	push hl
+	push bc
+	ld a, b
+	and $f ; play area location
+	call GetPlayAreaCardColor
+	cp METAL
+	jr nz, .done
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+	push de
+	ld de, METAL_ENERGY
+	call CountCardIDInLocation
+	pop de
+	ld l, a
+	ld h, 10
+	call HtimesL
+	ld a, e
+	sub l
+	ld e, a
+	ld a, d
+	sbc h
+	ld d, a
+.done
+	pop bc
+	pop hl
+	ret

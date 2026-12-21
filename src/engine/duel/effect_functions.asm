@@ -635,7 +635,7 @@ CreateEnergyCardListFromDiscardPile:
 	or a
 	jr z, .copy
 	ld a, [wLoadedCard2Type]
-	cp TYPE_ENERGY_DOUBLE_COLORLESS
+	cp TYPE_ENERGY_FIRST_SPECIAL
 	jr nc, .next_card
 
 .copy
@@ -790,8 +790,8 @@ LookForCardsInDeck:
 	jr z, .set_carry
 	call GetCardIDFromDeckIndex
 	call GetCardType
-	cp TYPE_ENERGY_DOUBLE_COLORLESS
-	jr z, .loop_deck_energy
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr nc, .loop_deck_energy ; Special Energy or Trainer
 	and TYPE_ENERGY
 	jr z, .loop_deck_energy
 	or a
@@ -6161,7 +6161,7 @@ EnergySpike_PlayerSelectEffect:
 	jr c, .try_cancel
 	call GetCardIDFromDeckIndex
 	call GetCardType
-	cp TYPE_ENERGY_DOUBLE_COLORLESS
+	cp TYPE_ENERGY_FIRST_SPECIAL
 	jr nc, .select_card ; not a Basic Energy card
 	and TYPE_ENERGY
 	jr z, .select_card ; not a Basic Energy card
@@ -6199,10 +6199,10 @@ EnergySpike_PlayerSelectEffect:
 	ld a, l
 	call GetCardIDFromDeckIndex
 	call GetCardType
-	and TYPE_ENERGY
-	jr z, .next_card
-	cp TYPE_ENERGY_DOUBLE_COLORLESS
-	jr c, .play_sfx
+	cp TYPE_ENERGY
+	jr c, .next_card ; Pokemon
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr c, .play_sfx ; basic Energy
 .next_card
 	inc l
 	ld a, l
@@ -7745,7 +7745,7 @@ CheckIfCardIsBasicEnergy:
 	ld a, [wLoadedCard2Type]
 	cp TYPE_ENERGY
 	jr c, .not_basic_energy
-	cp TYPE_ENERGY_DOUBLE_COLORLESS
+	cp TYPE_ENERGY_FIRST_SPECIAL
 	jr nc, .not_basic_energy
 ; is basic energy
 	or a

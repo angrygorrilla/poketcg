@@ -999,8 +999,8 @@ FirstStrikeDeck:
 
 RockCrusherDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 13
-	card_item METAL_ENERGY, 11
+	card_item FIGHTING_ENERGY, 20
+	card_item METAL_ENERGY, 4
 	card_item DOUBLE_COLORLESS_ENERGY,  2
 	card_item DIGLETT,                  4
 	card_item DUGTRIO,                  2
@@ -1210,9 +1210,9 @@ PowerfulRonaldDeck:
 
 InvincibleRonaldDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,            7
-	card_item FIRE_ENERGY,             6
-	card_item METAL_ENERGY, 7
+	card_item GRASS_ENERGY,            9
+	card_item FIRE_ENERGY,             7
+	card_item METAL_ENERGY, 4
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item GRIMER,                  3
 	card_item MUK,                     2
@@ -1376,8 +1376,8 @@ BlisteringPokemonDeck:
 
 HardPokemonDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 15
-	card_item METAL_ENERGY, 10
+	card_item FIGHTING_ENERGY, 21
+	card_item METAL_ENERGY, 4
 	card_item ARON,          4
 	card_item LAIRON,         3
 	card_item AGGRON,            2
@@ -1495,9 +1495,9 @@ PikachuDeck:
 
 BoomBoomSelfdestructDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,      8
-	card_item LIGHTNING_ENERGY, 14
-	card_item METAL_ENERGY, 8
+	card_item GRASS_ENERGY,      10
+	card_item LIGHTNING_ENERGY, 16
+	card_item METAL_ENERGY, 4
 	card_item KOFFING,           4
 	card_item WEEZING,           3
 	card_item ELECTRIKE_LV15,    4
