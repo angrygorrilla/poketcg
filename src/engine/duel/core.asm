@@ -7653,6 +7653,13 @@ CountKnockedOutPokemon:
 	cp TYPE_TRAINER
 	jr z, .next ; jump if this is a trainer card (Clefairy Doll or Mysterious Fossil)
 	inc b
+	ld a, [de]
+	push de
+	call GetCardIDFromDeckIndex
+	call IsPokemonExCardID
+	pop de
+	jr nc, .next
+	inc b ; a Pokemon-ex gives 2 Prize cards
 .next
 	inc hl
 	inc de
@@ -8859,4 +8866,81 @@ ApplyMetalEnergy::
 .done
 	pop bc
 	pop hl
+	ret
+
+; ---- Pokemon-ex
+
+; returns carry if card ID e is a Pokemon-ex
+IsPokemonExCardID::
+	ld a, e
+	cp FIRST_POKEMON_EX
+	ccf
+	ret nc
+	cp LAST_POKEMON_EX + 1
+	ret
+
+; Chansey ex's Healing Egg: removes up to 2 damage counters from each of
+; the turn holder's Benched Pokemon (not from Chansey ex itself)
+HealingEggHeal::
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	dec a
+	ret z ; no Benched Pokemon
+	ld d, a
+	ld e, PLAY_AREA_BENCH_1
+	ld a, ATK_ANIM_HEALING_WIND_PLAY_AREA
+	ld [wLoadedAttackAnimation], a
+.loop
+	push de
+	call GetCardDamageAndMaxHP
+	or a
+	jr z, .next ; not damaged
+	ld c, 20
+	cp c
+	jr nc, .heal
+	ld c, a ; only 1 damage counter
+.heal
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	add c
+	ld [hl], a
+	ld b, e
+	ld c, $01
+	ldh a, [hWhoseTurn]
+	ld h, a
+	call PlayAttackAnimation
+	call WaitAttackAnimation
+.next
+	pop de
+	inc e
+	dec d
+	jr nz, .loop
+	ret
+
+; returns in a the amount of Energy attached to all Pokemon in play
+CountEnergyAttachedInBothPlayAreas::
+	call .count
+	ld d, b
+	call SwapTurn
+	call .count
+	call SwapTurn
+	ld a, b
+	add d
+	ret
+
+.count
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, 0
+	ld e, PLAY_AREA_ARENA
+.loop
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	add b
+	ld b, a
+	inc e
+	dec c
+	jr nz, .loop
 	ret

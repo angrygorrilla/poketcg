@@ -1296,3 +1296,225 @@ DarknessPokemonText:
 DarknessSymbolText:
 	textfw "<DARKNESS>"
 	done
+
+PokemonExRuleDescription:
+	text "When Pokémon-ex has been Knocked"
+	line "Out, your opponent takes 2 Prize"
+	line "cards."
+	done
+
+
+HealingEggDescription:
+	text "Remove 2 damage counters (1 if there"
+	line "is only 1) from each of your"
+	line "Pokémon. Remove no damage counters"
+	line "from Chansey ex."
+	done
+
+
+HealingEggName:
+	text "Healing Egg"
+	done
+
+
+ChanseyExDoubleEdgeDescription:
+	text "Chansey ex does 60 damage to itself."
+	done
+
+
+ElectabuzzExQuickAttackDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 40 damage plus 20 more damage."
+	done
+
+
+HitmonchanExSteadyPunchDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 10 damage plus 10 more damage."
+	done
+
+
+SkyUppercutDescription:
+	text "This attack's damage is not affected"
+	line "by Resistance."
+	done
+
+
+SkyUppercutName:
+	text "Sky Uppercut"
+	done
+
+
+EnergyBallDescription:
+	text "Does 10 damage plus 10 more damage"
+	line "for each Energy attached to Lapras"
+	line "ex but not used to pay for this"
+	line "attack's Energy cost. You can't add"
+	line "more than 20 damage in this way."
+	done
+
+
+EnergyBallName:
+	text "Energy Ball"
+	done
+
+
+InflictConfusionExDescription:
+	text "The Defending Pokémon is now"
+	line "Confused."
+	done
+
+
+MewtwoExEnergyAbsorptionDescription:
+	text "Attach up to 2 Energy cards from"
+	line "your discard pile to Mewtwo ex."
+	done
+
+
+ScytherExAgilityDescription:
+	text "Flip a coin. If heads, prevent all"
+	line "effects of an attack, including"
+	line "damage, done to Scyther ex during"
+	line "your opponent's next turn."
+	done
+
+
+DoubleScratchDescription:
+	text "Flip 2 coins. This attack does 10"
+	line "damage times the number of heads."
+	done
+
+
+DoubleScratchName:
+	text "Double Scratch"
+	done
+
+
+BeatUpDescription:
+	text "Flip a coin for each of your Pokémon"
+	line "in play (including Sneasel ex). This"
+	line "attack does 20 damage times the"
+	line "number of heads."
+	done
+
+
+BeatUpName:
+	text "Beat Up"
+	done
+
+
+AggronExRendDescription:
+	text "If the Defending Pokémon has any"
+	line "damage counters on it, this attack"
+	line "does 30 damage plus 30 more damage."
+	done
+
+
+MetalSurgeDescription:
+	text "Does 20 damage to each of your"
+	line "opponent's Benched Pokémon. (Don't"
+	line "apply Weakness and Resistance for"
+	line "Benched Pokémon.)"
+	done
+
+
+MetalSurgeName:
+	text "Metal Surge"
+	done
+
+
+FeedbackDescription:
+	text "Count the number of cards in your"
+	line "opponent's hand. Put that many"
+	line "damage counters on the Defending"
+	line "Pokémon."
+	done
+
+
+FeedbackName:
+	text "Feedback"
+	done
+
+
+PsystormDescription:
+	text "Does 10 damage times the total"
+	line "amount of Energy attached to all"
+	line "Pokémon in play."
+	done
+
+
+PsystormName:
+	text "Psystorm"
+	done
+
+
+DazzleBlastName:
+	text "Dazzle Blast"
+	done
+
+
+MegaThunderboltDescription:
+	text "Discard all Energy cards attached to"
+	line "Raichu ex."
+	done
+
+
+MegaThunderboltName:
+	text "Mega Thunderbolt"
+	done
+
+
+ChanseyExName:
+	text "Chansey ex"
+	done
+
+
+ElectabuzzExName:
+	text "Electabuzz ex"
+	done
+
+
+HitmonchanExName:
+	text "Hitmonchan ex"
+	done
+
+
+LaprasExName:
+	text "Lapras ex"
+	done
+
+
+MewtwoExName:
+	text "Mewtwo ex"
+	done
+
+
+ScytherExName:
+	text "Scyther ex"
+	done
+
+
+SharpClawName:
+	text "Sharp Claw"
+	done
+
+
+SneaselExName:
+	text "Sneasel ex"
+	done
+
+
+AggronExName:
+	text "Aggron ex"
+	done
+
+
+GardevoirExName:
+	text "Gardevoir ex"
+	done
+
+
+RaichuExName:
+	text "Raichu ex"
+	done
+

@@ -1741,3 +1741,68 @@ AmnesiaEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ApplyAmnesiaToAttack
 	dbw EFFECTCMDTYPE_AI_SELECTION, Amnesia_AISelectEffect
 	db  $00
+
+ChanseyExHealingEggEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, HealingEgg_HealEffect
+	db  $00
+
+ChanseyExDoubleEdgeEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ChanseyExDoubleEdgeEffect
+	db  $00
+
+ElectabuzzExQuickAttackEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ElectabuzzQuickAttack_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, ElectabuzzExQuickAttack_AIEffect
+	db  $00
+
+HitmonchanExSteadyPunchEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SteadyPunch_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, HitmonchanExSteadyPunch_AIEffect
+	db  $00
+
+HitmonchanExSkyUppercutEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SkyUppercut_IgnoreResistanceEffect
+	dbw EFFECTCMDTYPE_AI, SkyUppercut_AIEffect
+	db  $00
+
+LaprasExEnergyBallEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyBall_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, EnergyBall_AIEffect
+	db  $00
+
+LaprasExConfuseRayEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ConfusionEffect
+	db  $00
+
+SneaselExDoubleScratchEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleScratch_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, DoubleScratch_AIEffect
+	db  $00
+
+SneaselExBeatUpEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, BeatUp_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, BeatUp_AIEffect
+	db  $00
+
+AggronExRendEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Rend30_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, Rend30_AIEffect
+	db  $00
+
+AggronExMetalSurgeEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MetalSurge_BenchDamageEffect
+	db  $00
+
+GardevoirExFeedbackEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Feedback_DamageEffect
+	dbw EFFECTCMDTYPE_AI, Feedback_AIEffect
+	db  $00
+
+GardevoirExPsystormEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Psystorm_DamageEffect
+	dbw EFFECTCMDTYPE_AI, Psystorm_AIEffect
+	db  $00
+
+RaichuExDazzleBlastEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Confusion50PercentEffect
+	db  $00

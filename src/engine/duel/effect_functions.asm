@@ -11076,3 +11076,151 @@ SetUsedPkmnPowerFlag:
 	ld [hl], a
 	pop af
 	ret
+
+; ---- Pokemon-ex attacks
+
+HealingEgg_HealEffect:
+	bank1call HealingEggHeal
+	ret
+
+ChanseyExDoubleEdgeEffect:
+	ld a, 60
+	jp DealRecoilDamageToSelf
+
+ElectabuzzExQuickAttack_AIEffect:
+	ld a, 50
+	lb de, 40, 60
+	jp SetExpectedAIDamage
+
+HitmonchanExSteadyPunch_AIEffect:
+	ld a, 15
+	lb de, 10, 20
+	jp SetExpectedAIDamage
+
+SkyUppercut_AIEffect:
+	call SkyUppercut_IgnoreResistanceEffect
+	jp SetDefiniteAIDamage
+
+; adds back the 30 that Resistance to the attacker's type takes away
+SkyUppercut_IgnoreResistanceEffect:
+	xor a ; PLAY_AREA_ARENA
+	call GetPlayAreaCardColor
+	call TranslateColorToWR
+	ld b, a
+	call SwapTurn
+	call GetArenaCardResistance
+	call SwapTurn
+	and b
+	ret z
+	ld a, 30
+	jp AddToDamage
+
+EnergyBall_AIEffect:
+	call EnergyBall_DamageBoostEffect
+	jp SetDefiniteAIDamage
+
+; +10 for each Energy not used to pay the cost (1), up to +20
+EnergyBall_DamageBoostEffect:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	sub 1
+	ret c
+	ret z
+	cp 2
+	jr c, .got_amount
+	ld a, 2
+.got_amount
+	call ATimes10
+	jp AddToDamage
+
+DoubleScratch_AIEffect:
+	ld a, 10
+	lb de, 0, 20
+	jp SetExpectedAIDamage
+
+DoubleScratch_MultiplierEffect:
+	ld hl, 10
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 2
+	call TossCoinATimes_BankB
+	call ATimes10
+	jp SetDefiniteDamage
+
+; expects 10 per Pokemon in play, up to 20 per Pokemon
+BeatUp_AIEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	call ATimes10
+	push af
+	add a
+	ld e, a
+	ld d, 0
+	pop af
+	jp SetExpectedAIDamage
+
+BeatUp_MultiplierEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	call TossCoinATimes_BankB
+	add a
+	call ATimes10
+	jp SetDefiniteDamage
+
+Rend30_AIEffect:
+	call Rend30_DamageBoostEffect
+	jp SetDefiniteAIDamage
+
+Rend30_DamageBoostEffect:
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	call SwapTurn
+	or a
+	ret z
+	ld a, 30
+	jp AddToDamage
+
+MetalSurge_BenchDamageEffect:
+	call SwapTurn
+	ld a, 20
+	call DealDamageToAllBenchedPokemon
+	jp SwapTurn
+
+Feedback_AIEffect:
+	call Feedback_SetDamage
+	jp SetDefiniteAIDamage
+
+; puts 1 damage counter for each card in the opponent's hand
+Feedback_DamageEffect:
+	call Feedback_SetDamage
+	jp ElectrodeSonicboom_UnaffectedByColorEffect
+
+Feedback_SetDamage:
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	call SwapTurn
+	jr SetDamageToATimes10
+
+Psystorm_AIEffect:
+	call Psystorm_DamageEffect
+	jp SetDefiniteAIDamage
+
+Psystorm_DamageEffect:
+	bank1call CountEnergyAttachedInBothPlayAreas
+;	fallthrough
+
+; damage = 10 * a (at most 250)
+SetDamageToATimes10:
+	cp 26
+	jr c, .got_amount
+	ld a, 25
+.got_amount
+	call ATimes10
+	jp SetDefiniteDamage

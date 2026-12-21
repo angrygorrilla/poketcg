@@ -2402,3 +2402,7 @@ MetalEnergyCardGfx::
 DarknessEnergyCardGfx::
 	INCBIN "gfx/cards/darknessenergy.2bpp"
 	INCBIN "gfx/cards/darknessenergy.pal"
+
+SneaselExCardGfx::
+	INCBIN "gfx/cards/sneaselex.2bpp"
+	INCBIN "gfx/cards/sneaselex.pal"

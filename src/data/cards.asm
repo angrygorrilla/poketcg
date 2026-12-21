@@ -246,6 +246,16 @@ CardPointers::
 	dw FreshStartCard
 	dw MetalEnergyCard
 	dw DarknessEnergyCard
+	dw ChanseyExCard
+	dw ElectabuzzExCard
+	dw HitmonchanExCard
+	dw LaprasExCard
+	dw MewtwoExCard
+	dw ScytherExCard
+	dw SneaselExCard
+	dw AggronExCard
+	dw GardevoirExCard
+	dw RaichuExCard
 	dw NULL
 	assert_table_length NUM_CARDS + 2
 
@@ -10720,3 +10730,513 @@ DarknessEnergyCard:
 	dw DarknessEnergyEffectCommands ; effect commands
 	tx DarknessEnergyDescription ; description
 	dw NONE ; description (cont)
+
+ChanseyExCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx ChanseyCardGfx ; gfx
+	tx ChanseyExName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	db CHANSEY_EX
+	db 120 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx HealingEggName ; name
+	tx HealingEggDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw ChanseyExHealingEggEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx DoubleEdgeName ; name
+	tx ChanseyExDoubleEdgeDescription ; description
+	dw NONE ; description (cont)
+	db 80 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ChanseyExDoubleEdgeEffectCommands ; effect commands
+	db HIGH_RECOIL ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 60
+	db ATK_ANIM_HIT_RECOIL ; animation
+
+	db 3 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx EggName ; category
+	db 113 ; Pokedex number
+	db 0
+	db 60 ; level
+	db 3, 7 ; length
+	dw 76 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+ElectabuzzExCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx ElectabuzzLv35CardGfx ; gfx
+	tx ElectabuzzExName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	db ELECTABUZZ_EX
+	db 90 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx ThundershockName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ElectabuzzThundershockEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy LIGHTNING, 2, COLORLESS, 1 ; energies
+	tx QuickAttackName ; name
+	tx ElectabuzzExQuickAttackDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_PLUS ; category
+	dw ElectabuzzExQuickAttackEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	db 2 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx ElectricName ; category
+	db 125 ; Pokedex number
+	db 0
+	db 45 ; level
+	db 3, 7 ; length
+	dw 66 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+HitmonchanExCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx HitmonchanCardGfx ; gfx
+	tx HitmonchanExName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	db HITMONCHAN_EX
+	db 90 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1 ; energies
+	tx SteadyPunchName ; name
+	tx HitmonchanExSteadyPunchDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw HitmonchanExSteadyPunchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx SkyUppercutName ; name
+	tx SkyUppercutDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw HitmonchanExSkyUppercutEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	db 2 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx PunchingName ; category
+	db 107 ; Pokedex number
+	db 0
+	db 45 ; level
+	db 4, 7 ; length
+	dw 111 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+LaprasExCard:
+	db TYPE_PKMN_WATER ; type
+	gfx LaprasCardGfx ; gfx
+	tx LaprasExName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	db LAPRAS_EX
+	db 110 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy WATER, 1 ; energies
+	tx EnergyBallName ; name
+	tx EnergyBallDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw LaprasExEnergyBallEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WATER_GUN ; animation
+
+	; attack 2
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx ConfuseRayName ; name
+	tx InflictConfusionExDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaprasExConfuseRayEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_CONFUSE_RAY ; animation
+
+	db 3 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx TransportName ; category
+	db 131 ; Pokedex number
+	db 0
+	db 55 ; level
+	db 8, 2 ; length
+	dw 485 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+MewtwoExCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx MewtwoLv60CardGfx ; gfx
+	tx MewtwoExName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	db MEWTWO_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy PSYCHIC, 1 ; energies
+	tx EnergyAbsorptionName ; name
+	tx MewtwoExEnergyAbsorptionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw MewtwoEnergyAbsorptionEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy PSYCHIC, 2, COLORLESS, 1 ; energies
+	tx PsyburnName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	db 3 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx GeneticName ; category
+	db 150 ; Pokedex number
+	db 0
+	db 50 ; level
+	db 6, 7 ; length
+	dw 269 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+ScytherExCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx ScytherCardGfx ; gfx
+	tx ScytherExName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	db SCYTHER_EX
+	db 80 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy GRASS, 1 ; energies
+	tx AgilityName ; name
+	tx ScytherExAgilityDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RaichuAgilityEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	; attack 2
+	energy GRASS, 2, COLORLESS, 1 ; energies
+	tx SlashName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	db 1 ; retreat cost
+	db WR_FIRE ; weakness
+	db WR_FIGHTING ; resistance
+	tx MantisName ; category
+	db 123 ; Pokedex number
+	db 0
+	db 40 ; level
+	db 4, 11 ; length
+	dw 123 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+SneaselExCard:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx SneaselExCardGfx ; gfx
+	tx SneaselExName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	db SNEASEL_EX
+	db 80 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy DARKNESS, 1 ; energies
+	tx DoubleScratchName ; name
+	tx DoubleScratchDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw SneaselExDoubleScratchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_MULTIPLE_SLASH ; animation
+
+	; attack 2
+	energy DARKNESS, 2, COLORLESS, 1 ; energies
+	tx BeatUpName ; name
+	tx BeatUpDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_X ; category
+	dw SneaselExBeatUpEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_MULTIPLE_SLASH ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_PSYCHIC ; resistance
+	tx SharpClawName ; category
+	db 215 ; Pokedex number (National)
+	db 0
+	db 40 ; level
+	db 2, 11 ; length
+	dw 617 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+AggronExCard:
+	db TYPE_PKMN_METAL ; type
+	gfx AggronCardGfx ; gfx
+	tx AggronExName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	db AGGRON_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx LaironName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 3 ; energies
+	tx RendName ; name
+	tx AggronExRendDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_PLUS ; category
+	dw AggronExRendEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	; attack 2
+	energy METAL, 2, COLORLESS, 3 ; energies
+	tx MetalSurgeName ; name
+	tx MetalSurgeDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw AggronExMetalSurgeEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_HIT ; animation
+
+	db 4 ; retreat cost
+	db WR_FIGHTING | WR_FIRE ; weakness
+	db WR_GRASS ; resistance
+	tx IronArmorName ; category
+	db 72 ; Pokedex number (Hoenn)
+	db 0
+	db 75 ; level
+	db 6, 11 ; length
+	dw 794 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+GardevoirExCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx GardevoirCardGfx ; gfx
+	tx GardevoirExName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	db GARDEVOIR_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx KirliaName ; pre-evo name
+
+	; attack 1
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
+	tx FeedbackName ; name
+	tx FeedbackDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_X ; category
+	dw GardevoirExFeedbackEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	; attack 2
+	energy PSYCHIC, 1, COLORLESS, 3 ; energies
+	tx PsystormName ; name
+	tx PsystormDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw GardevoirExPsystormEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	db 2 ; retreat cost
+	db WR_GRASS | WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx EmbraceName ; category
+	db 31 ; Pokedex number (Hoenn)
+	db 0
+	db 75 ; level
+	db 5, 3 ; length
+	dw 107 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+RaichuExCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx RaichuLv45CardGfx ; gfx
+	tx RaichuExName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	db RAICHU_EX
+	db 100 ; hp
+	db STAGE1 ; stage
+	tx PikachuName ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx DazzleBlastName ; name
+	tx MayInflictConfusionDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RaichuExDazzleBlastEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy LIGHTNING, 2, COLORLESS, 1 ; energies
+	tx MegaThunderboltName ; name
+	tx MegaThunderboltDescription ; description
+	dw NONE ; description (cont)
+	db 120 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ZapdosThunderboltEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 9
+	db ATK_ANIM_THUNDERBOLT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx MouseName ; category
+	db 26 ; Pokedex number
+	db 0
+	db 50 ; level
+	db 2, 7 ; length
+	dw 66 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info

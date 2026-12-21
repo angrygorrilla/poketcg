@@ -850,7 +850,7 @@ WaterAndFightingDeck:
 	card_item MACHOP,                   3
 	card_item MACHOKE,                  2
 	card_item MACHAMP,                  1
-	card_item HITMONCHAN,               1
+	card_item HITMONCHAN_EX, 1
 	card_item RHYHORN,                  2
 	card_item RHYDON,                   1
 	card_item PROFESSOR_OAK,            1
@@ -920,7 +920,8 @@ LegendaryZapdosDeck:
 	card_item LIGHTNING_ENERGY, 25
 	card_item VOLTORB,           4
 	card_item ELECTRODE_LV35,    3
-	card_item ELECTABUZZ_LV35,   4
+	card_item ELECTABUZZ_LV35,   3
+	card_item ELECTABUZZ_EX, 1
 	card_item JOLTEON_LV29,      2
 	card_item ZAPDOS_LV40,       1
 	card_item ZAPDOS_LV64,       1
@@ -943,7 +944,8 @@ LegendaryArticunoDeck:
 	card_item LAPRAS,            4
 	card_item ARTICUNO_LV37,     2
 	card_item ARTICUNO_LV35,     2
-	card_item CHANSEY,           3
+	card_item CHANSEY,           2
+	card_item CHANSEY_EX, 1
 	card_item DITTO,             2
 	card_item PROFESSOR_OAK,     2
 	card_item POKEMON_TRADER,    2
@@ -963,7 +965,8 @@ LegendaryDragoniteDeck:
 	card_item BLAZIKEN,                2
 	card_item MAGIKARP,                 3
 	card_item GYARADOS,                 2
-	card_item LAPRAS,                   2
+	card_item LAPRAS,                   1
+	card_item LAPRAS_EX, 1
 	card_item KANGASKHAN,               2
 	card_item DRATINI,                  4
 	card_item DRAGONAIR,                3
@@ -1006,7 +1009,8 @@ RockCrusherDeck:
 	card_item DUGTRIO,                  2
 	card_item ARON,                  4
 	card_item LAIRON,                 3
-	card_item AGGRON,                    2
+	card_item AGGRON,                    1
+	card_item AGGRON_EX, 1
 	card_item ONIX,                     3
 	card_item RHYHORN,                  3
 	card_item PROFESSOR_OAK,            2
@@ -1089,7 +1093,8 @@ StrangePsyshockDeck:
 	card_item PSYCHIC_ENERGY, 22
 	card_item RALTS,            4
 	card_item KIRLIA,         3
-	card_item GARDEVOIR,        2
+	card_item GARDEVOIR,        1
+	card_item GARDEVOIR_EX, 1
 	card_item MR_MIME,         2
 	card_item CHANSEY,         3
 	card_item KANGASKHAN,      3
@@ -1114,7 +1119,7 @@ WondersofScienceDeck:
 	card_item WEEZING,                 3
 	card_item MEWTWO_LV53,             2
 	card_item MEWTWO_ALT_LV60,         1
-	card_item MEWTWO_LV60,             1
+	card_item MEWTWO_EX, 1
 	card_item PORYGON,                 2
 	card_item IMPOSTER_PROFESSOR_OAK,  1
 	card_item PROFESSOR_OAK,           2
@@ -1216,7 +1221,8 @@ InvincibleRonaldDeck:
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item GRIMER,                  3
 	card_item MUK,                     2
-	card_item SCYTHER,                 4
+	card_item SCYTHER,                 3
+	card_item SCYTHER_EX, 1
 	card_item MAGMAR_LV31,             3
 	card_item ARON,                 3
 	card_item LAIRON,                2
@@ -1483,7 +1489,8 @@ PikachuDeck:
 	card_item SURFING_PIKACHU_LV13,     2
 	card_item SURFING_PIKACHU_ALT_LV13,	2
 	card_item RAICHU_LV40,              2
-	card_item RAICHU_LV45,              2
+	card_item RAICHU_LV45,              1
+	card_item RAICHU_EX, 1
 	card_item BILL,                     4
 	card_item SWITCH,                   4
 	card_item POKE_BALL,                4
@@ -1687,7 +1694,8 @@ StrangePowerDeck:
 
 FlyinPokemonDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,            11
+	card_item GRASS_ENERGY,            10
+	card_item SNEASEL_EX, 1
 	card_item LIGHTNING_ENERGY,         8
 	card_item DARKNESS_ENERGY,          4
 	card_item DOUBLE_COLORLESS_ENERGY,  2

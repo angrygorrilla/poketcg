@@ -242,4 +242,17 @@
 	const FRESH_START                 ; $f0
 	const METAL_ENERGY                ; $f1
 	const DARKNESS_ENERGY             ; $f2
+; Pokemon-ex: the opponent takes 2 Prize cards when one is Knocked Out
+DEF FIRST_POKEMON_EX EQU const_value
+	const CHANSEY_EX                    ; $f3
+	const ELECTABUZZ_EX                 ; $f4
+	const HITMONCHAN_EX                 ; $f5
+	const LAPRAS_EX                     ; $f6
+	const MEWTWO_EX                     ; $f7
+	const SCYTHER_EX                    ; $f8
+	const SNEASEL_EX                    ; $f9
+	const AGGRON_EX                     ; $fa
+	const GARDEVOIR_EX                  ; $fb
+	const RAICHU_EX                     ; $fc
+DEF LAST_POKEMON_EX EQU const_value - 1
 DEF NUM_CARDS EQU const_value - 1

@@ -74,6 +74,18 @@ the Darkness Energy icon in card lists needs a Game Boy Color (the original Game
 Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless icon; and the Asleep
 mark is now only loaded during duels, like Poisoned.
 
+**Pokémon-ex:** when a Pokémon-ex is Knocked Out, the opponent takes 2 Prize cards (1 if only 1 is
+left). Ten ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
+Hitmonchan ex, Lapras ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
+Pikachu), and Aggron ex and Gardevoir ex (evolve from Lairon and Kirlia). Their card text shows the ex
+rule. They're star-rarity cards in booster packs, and ten opponents' decks now run one each. Limits:
+- ex cards had no level printed; here the level is half their HP.
+- They use the art of the regular card (Sneasel ex has a placeholder).
+- Magmar ex, Aerodactyl ex, Kabutops ex, Typhlosion ex and Wailord ex aren't in: Burn doesn't exist in
+  this game, and the others' Pokémon aren't in it yet.
+- Gardevoir ex's Feedback puts damage counters, but Defender and Metal Energy still reduce them.
+- The computer doesn't yet value Knocking Out a Pokémon-ex more than another Pokémon.
+
 **Special Energy:** Metal and Darkness Energy are Special Energy cards, as printed in the EX era:
 up to 4 per deck, and they don't count for effects that ask for basic Energy (Energy Retrieval,
 Energy Search and so on).
