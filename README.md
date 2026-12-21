@@ -121,6 +121,13 @@ with the same cards:
 
 - [Normal speed](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Patcher.html) (the `hoenn` branch)
 - [Fast](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Fast_Patcher.html) (the `speedup` branch)
+- [Test build: bigger cards](https://angrygorrilla.github.io/poketcg/TCG_BigCards_Test_Patcher.html) (the `bigcards` branch, work in progress)
+
+The site rebuilds itself: each push to `hoenn`, `speedup` or `bigcards` runs the
+[Patchers workflow](.github/workflows/patchers.yml). It builds the original game from the untouched `master`
+branch (checked against the SHA-1 below), builds all three versions, makes each patcher with
+`tools/make_patcher.py`, checks every patch rebuilds its version exactly, and publishes the pages to the
+`gh-pages` branch. No game file is stored or uploaded at any point.
 
 Or use a separate patching tool:
 
