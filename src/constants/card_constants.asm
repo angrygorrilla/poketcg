@@ -254,5 +254,6 @@ DEF FIRST_POKEMON_EX EQU const_value
 	const AGGRON_EX                     ; $fa
 	const GARDEVOIR_EX                  ; $fb
 	const RAICHU_EX                     ; $fc
+	const MAGMAR_EX                     ; $fd
 DEF LAST_POKEMON_EX EQU const_value - 1
 DEF NUM_CARDS EQU const_value - 1

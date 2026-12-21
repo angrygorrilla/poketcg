@@ -1519,8 +1519,7 @@ WailordTakeDownEffectCommands:
 	db  $00
 
 NumelBurnOffEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
-	dbw EFFECTCMDTYPE_AI, HornHazard_AIEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Burn50PercentEffect
 	db  $00
 
 CameruptLavaBurnEffectCommands:
@@ -1805,4 +1804,8 @@ GardevoirExPsystormEffectCommands:
 
 RaichuExDazzleBlastEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Confusion50PercentEffect
+	db  $00
+
+MagmarExSuperSingeEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, BurnEffect
 	db  $00

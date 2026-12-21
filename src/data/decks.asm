@@ -809,7 +809,7 @@ LightningAndFireDeck:
 	card_item ARCANINE_LV45,            1
 	card_item NUMEL,                   2
 	card_item CAMERUPT,                 1
-	card_item MAGMAR_LV24,              1
+	card_item MAGMAR_EX, 1
 	card_item MAGMAR_LV31,              1
 	card_item PIKACHU_LV12,             1
 	card_item PIKACHU_LV14,             1

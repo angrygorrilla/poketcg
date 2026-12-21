@@ -209,9 +209,10 @@ LizardPoisonName:
 LizardPoisonDescription:
 	text "With 1 Energy attached to Sceptile,"
 	line "the Defending Pokémon is now Asleep."
-	line "With 2, it is now Poisoned instead."
-	line "With 3 or more, it is now both"
-	line "Asleep and Poisoned."
+	line "With 2, it is now Poisoned. With 3,"
+	line "it is now Asleep and Poisoned. With"
+	line "4 or more, it is now Asleep, Burned"
+	line "and Poisoned."
 	done
 
 TailRapName:
@@ -1516,5 +1517,57 @@ GardevoirExName:
 
 RaichuExName:
 	text "Raichu ex"
+	done
+
+BurnCheckText:
+	text "Burn check!"
+	line "If Heads, opponent is Burned."
+	done
+
+
+PokemonsBurnCheckText:
+	text "<RAMTEXT>'s Burn check."
+	line "If Tails, 20 damage."
+	done
+
+
+Received20DamageDueToBurnText:
+	text "<RAMTEXT> received"
+	line "20 damage due to Burn."
+	done
+
+
+ThereWasNoEffectFromBurnText:
+	text "There was no effect"
+	line "from Burn."
+	done
+
+
+MayInflictBurnDescription:
+	text "Flip a coin. If heads, the Defending"
+	line "Pokémon is now Burned."
+	done
+
+
+InflictBurnDescription:
+	text "The Defending Pokémon is now Burned."
+	done
+
+
+MagmarExSmokescreenDescription:
+	text "If the Defending Pokémon tries to"
+	line "attack during your opponent's next"
+	line "turn, your opponent flips a coin. If"
+	line "tails, that attack does nothing."
+	done
+
+
+SuperSingeName:
+	text "Super Singe"
+	done
+
+
+MagmarExName:
+	text "Magmar ex"
 	done
 

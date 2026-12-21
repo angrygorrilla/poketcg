@@ -75,16 +75,22 @@ Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless i
 mark is now only loaded during duels, like Poisoned.
 
 **Pokémon-ex:** when a Pokémon-ex is Knocked Out, the opponent takes 2 Prize cards (1 if only 1 is
-left). Ten ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
-Hitmonchan ex, Lapras ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
+left). Eleven ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
+Hitmonchan ex, Lapras ex, Magmar ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
 Pikachu), and Aggron ex and Gardevoir ex (evolve from Lairon and Kirlia). Their card text shows the ex
-rule. They're star-rarity cards in booster packs, and ten opponents' decks now run one each. Limits:
+rule. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
 - ex cards had no level printed; here the level is half their HP.
 - They use the art of the regular card (Sneasel ex has a placeholder).
-- Magmar ex, Aerodactyl ex, Kabutops ex, Typhlosion ex and Wailord ex aren't in: Burn doesn't exist in
-  this game, and the others' Pokémon aren't in it yet.
+- Aerodactyl ex, Kabutops ex, Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
 - Gardevoir ex's Feedback puts damage counters, but Defender and Metal Energy still reduce them.
 - The computer doesn't yet value Knocking Out a Pokémon-ex more than another Pokémon.
+
+**Burned:** a new Special Condition, as in the EX era. Between turns, the owner of a Burned Pokémon
+flips a coin: tails puts 2 damage counters (20 damage) on it. Burned stacks with Poisoned and with
+Asleep, Confused or Paralyzed, and goes away like the others (retreating, evolving, Full Heal).
+A flame mark shows next to the Poison mark. Magmar ex's Super Singe, Numel's Burn Off and
+Sceptile's Lizard Poison (4 or more Energy) cause it, as printed. The computer doesn't yet aim for it
+or worry about it when choosing attacks.
 
 **Special Energy:** Metal and Darkness Energy are Special Energy cards, as printed in the EX era:
 up to 4 per deck, and they don't count for effects that ask for basic Energy (Energy Retrieval,
@@ -150,11 +156,9 @@ Differences from the printed cards:
 - Seviper's Extra Poison only does its 20 damage, because there are no Pokémon-ex.
 - Surprise picks the card at random and shows it to both players.
 - Swellow's Drive Off always brings out the first Benched Pokémon in link duels.
-- There is no Burned condition, so Sceptile's Lizard Poison tops out at Asleep and Poisoned.
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
 - Energy Burst counts Energy cards, so Double Colorless Energy counts once.
 - Swift ignores Weakness and Resistance, but not other effects.
-- Numel's Burn Off does 20 damage on heads instead of causing Burned.
 - Poké-Bodies and Poké-Powers are both shown as Pokémon Powers, so Muk's Toxic Gas stops both.
 - Max Energy Source counts Energy cards too.
 - Hariyama and the others with more than one printing use just one or two of them.

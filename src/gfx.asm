@@ -45,6 +45,8 @@ PoisonedSymbolGraphics::
 INCBIN "gfx/duel/poisoned_symbol.2bpp"
 AsleepSymbolGraphics:: ; right after PoisonedSymbolGraphics
 INCBIN "gfx/duel/asleep_symbol.2bpp"
+BurnedSymbolGraphics:: ; right after AsleepSymbolGraphics
+INCBIN "gfx/duel/burned_symbol.2bpp"
 
 CgbDarknessIconGraphics::
 INCBIN "gfx/duel/cgb_darkness_icon.2bpp"

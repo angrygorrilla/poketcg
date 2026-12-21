@@ -256,6 +256,7 @@ CardPointers::
 	dw AggronExCard
 	dw GardevoirExCard
 	dw RaichuExCard
+	dw MagmarExCard
 	dw NULL
 	assert_table_length NUM_CARDS + 2
 
@@ -2786,9 +2787,9 @@ NumelCard:
 	; attack 2
 	energy FIRE, 1, COLORLESS, 1 ; energies
 	tx BurnOffName ; name
-	tx TailsNoDamageDescription ; description
+	tx MayInflictBurnDescription ; description
 	dw NONE ; description (cont)
-	db 20 ; damage
+	db 0 ; damage
 	db DAMAGE_NORMAL ; category
 	dw NumelBurnOffEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -11238,5 +11239,56 @@ RaichuExCard:
 	db 50 ; level
 	db 2, 7 ; length
 	dw 66 * 10 ; weight
+	tx PokemonExRuleDescription ; description
+	db 0 ; AI info
+
+MagmarExCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx MagmarLv31CardGfx ; gfx
+	tx MagmarExName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	db MAGMAR_EX
+	db 90 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIRE, 1 ; energies
+	tx SmokescreenName ; name
+	tx MagmarExSmokescreenDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmarSmokescreenEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_DARK_GAS ; animation
+
+	; attack 2
+	energy FIRE, 2, COLORLESS, 1 ; energies
+	tx SuperSingeName ; name
+	tx InflictBurnDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmarExSuperSingeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx SpitfireName ; category
+	db 126 ; Pokedex number
+	db 0
+	db 45 ; level
+	db 4, 3 ; length
+	dw 98 * 10 ; weight
 	tx PokemonExRuleDescription ; description
 	db 0 ; AI info

@@ -4,11 +4,11 @@ Poison50PercentEffect:
 	ret nc
 
 PoisonEffect:
-	lb bc, CNF_SLP_PRZ, POISONED
+	lb bc, CNF_SLP_PRZ | BURNED, POISONED
 	jr QueueStatusCondition
 
 DoublePoisonEffect:
-	lb bc, CNF_SLP_PRZ, DOUBLE_POISONED
+	lb bc, CNF_SLP_PRZ | BURNED, DOUBLE_POISONED
 	jr QueueStatusCondition
 
 Paralysis50PercentEffect:
@@ -27,6 +27,15 @@ Confusion50PercentEffect:
 
 ConfusionEffect:
 	lb bc, PSN_DBLPSN, CONFUSED
+	jr QueueStatusCondition
+
+Burn50PercentEffect:
+	ldtx de, BurnCheckText
+	call TossCoin_BankB
+	ret nc
+
+BurnEffect:
+	lb bc, $ff ^ BURNED, BURNED
 	jr QueueStatusCondition
 
 Sleep50PercentEffect:
@@ -6512,7 +6521,14 @@ MirrorMove_AfterDamage:
 
 MirrorMove_ExecuteStatusEffect:
 	ld c, a
-	and PSN_DBLPSN
+	and BURNED
+	jr z, .not_burned
+	push bc
+	call BurnEffect
+	pop bc
+.not_burned
+	ld a, c
+	and POISONED | DOUBLE_POISONED
 	jr z, .cnf_slp_prz
 	ld b, a
 	cp DOUBLE_POISONED
@@ -9839,6 +9855,10 @@ LizardPoisonEffect:
 	jp z, SleepEffect ; 1 energy
 	dec a
 	jp z, PoisonEffect ; 2 energies
+	dec a
+	jr z, .asleep_and_poisoned ; 3 energies
+	call BurnEffect ; 4 or more energies
+.asleep_and_poisoned
 	call PoisonEffect
 	jp SleepEffect
 
@@ -11006,7 +11026,7 @@ DeadlyPoison_PlayerSelectEffect:
 DeadlyPoison_AISelectEffect:
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetNonTurnDuelistVariable
-	and PSN_DBLPSN
+	and POISONED | DOUBLE_POISONED
 	jr z, DeadlyPoison_FindEnergy
 	ld a, $ff
 	ldh [hTemp_ffa0], a

@@ -3149,3 +3149,12 @@ TextOffsets::
 	textpointer AggronExName                                       ; 0x0c47
 	textpointer GardevoirExName                                    ; 0x0c48
 	textpointer RaichuExName                                       ; 0x0c49
+	textpointer BurnCheckText                                      ; 0x0c4a
+	textpointer PokemonsBurnCheckText                              ; 0x0c4b
+	textpointer Received20DamageDueToBurnText                      ; 0x0c4c
+	textpointer ThereWasNoEffectFromBurnText                       ; 0x0c4d
+	textpointer MayInflictBurnDescription                          ; 0x0c4e
+	textpointer InflictBurnDescription                             ; 0x0c4f
+	textpointer MagmarExSmokescreenDescription                     ; 0x0c50
+	textpointer SuperSingeName                                     ; 0x0c51
+	textpointer MagmarExName                                       ; 0x0c52

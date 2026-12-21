@@ -125,8 +125,8 @@ FullHealName:
 
 FullHealDescription:
 	text "Your Active Pokémon is no longer"
-	line "Asleep, Confused, Paralyzed, or"
-	line "Poisoned."
+	line "Asleep, Burned, Confused, Paralyzed,"
+	line "or Poisoned."
 	done
 
 ReviveName:

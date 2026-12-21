@@ -222,7 +222,7 @@ SetupDuel:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $3a, $9f
+	lb de, $3b, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call SetDefaultConsolePalettes
@@ -5558,10 +5558,16 @@ FaceDownCardTileNumbers:
 	db $dc, $01 ; stage 2 special
 
 ; given a card's status in a, print the Poison symbol at bc if it's poisoned
+; (if it isn't poisoned but is burned, print the Burn symbol there)
 CheckPrintPoisoned:
 	push af
-	and POISONED
+	bit POISONED_F, a
+	jr nz, .poison
+	and BURNED
 	jr z, .print
+.burn
+	ld a, SYM_BURNED
+	jr .print
 .poison
 	ld a, SYM_POISONED
 .print
@@ -5569,12 +5575,19 @@ CheckPrintPoisoned:
 	pop af
 	ret
 
-; given a card's status in a, print the Poison symbol at bc if it's double poisoned
+; given a card's status in a, print a second Poison symbol at bc if it's double poisoned,
+; or else the Burn symbol if it's both poisoned and burned
 CheckPrintDoublePoisoned:
 	push af
-	and DOUBLE_POISONED & (POISONED ^ $ff)
-	jr nz, CheckPrintPoisoned.poison ; double poisoned (print SYM_POISONED)
-	jr CheckPrintPoisoned.print ; not double poisoned (print SYM_SPACE)
+	bit DOUBLE_POISONED_F, a
+	jr nz, CheckPrintPoisoned.poison
+	bit POISONED_F, a
+	jr z, .space
+	and BURNED
+	jr nz, CheckPrintPoisoned.burn
+.space
+	xor a ; SYM_SPACE
+	jr CheckPrintPoisoned.print
 
 ; given a card's status in a, print the Confusion, Sleep, or Paralysis symbol at bc
 ; for each of those status that is active
@@ -6603,7 +6616,7 @@ DoLinkOpponentTurn:
 	ld a, [wDuelDisplayedScreen]
 	cp CHECK_PLAY_AREA
 	jr nz, .asm_6932
-	lb de, $3a, $9f
+	lb de, $3b, $9f
 	call SetupText
 .asm_6932
 	call ResetDoFrameFunction_Bank1
@@ -7018,13 +7031,15 @@ HandleBetweenTurnsEvents:
 	; has status condition
 	call HandlePoisonDamage
 	jr c, .discard_pluspower
+	call HandleBurnDamage
+	jr c, .discard_pluspower
 	call HandleSleepCheck
 	ld a, [hl]
 	and CNF_SLP_PRZ
 	cp PARALYZED
 	jr nz, .discard_pluspower
 	; heal paralysis
-	ld a, DOUBLE_POISONED
+	ld a, DOUBLE_POISONED | BURNED
 	and [hl]
 	ld [hl], a
 	call RedrawTurnDuelistsMainSceneOrDuelHUD
@@ -7047,6 +7062,8 @@ HandleBetweenTurnsEvents:
 	or a
 	jr z, .asm_6c3a
 	call HandlePoisonDamage
+	jr c, .asm_6c3a
+	call HandleBurnDamage
 	jr c, .asm_6c3a
 	call HandleSleepCheck
 .asm_6c3a
@@ -7089,8 +7106,8 @@ IsArenaPokemonAsleepOrPoisoned:
 	or a
 	ret z
 	; note that POISONED | DOUBLE_POISONED is the same as just DOUBLE_POISONED ($c0)
-	; poison status masking is normally done with PSN_DBLPSN ($f0)
-	and POISONED | DOUBLE_POISONED
+	; (Burned also has to be handled between turns)
+	and POISONED | DOUBLE_POISONED | BURNED
 	jr nz, .set_carry
 	ld a, [hl]
 	and CNF_SLP_PRZ
@@ -7179,6 +7196,34 @@ PrintCardNameFromCardIDInTextBox:
 ; handles the sleep check for the NonTurn Duelist
 ; heals sleep status if coin is heads, else
 ; it plays sleeping animation
+; between turns, the owner of a Burned Pokemon flips a coin:
+; if tails, it takes 20 damage. returns carry if it's Knocked Out.
+HandleBurnDamage:
+	or a
+	bit BURNED_F, [hl]
+	ret z ; not burned
+	push hl
+	ld a, [wTempNonTurnDuelistCardID]
+	ld e, a
+	call LoadCardDataToBuffer1_FromCardID
+	ld a, 18
+	call CopyCardNameAndLevel
+	ld [hl], TX_END
+	ld hl, wTxRam2
+	xor a
+	ld [hli], a
+	ld [hl], a
+	ldtx de, PokemonsBurnCheckText
+	call TossCoin
+	jr nc, .tails
+	pop hl
+	or a
+	ret
+.tails
+	ld a, BURN_DAMAGE
+	ldtx hl, Received20DamageDueToBurnText
+	jp HandlePoisonDamage.burned
+
 HandleSleepCheck:
 	ld a, [hl]
 	and CNF_SLP_PRZ
@@ -7205,7 +7250,7 @@ HandleSleepCheck:
 ; coin toss was heads, cure sleep status
 	pop hl
 	push hl
-	ld a, DOUBLE_POISONED
+	ld a, DOUBLE_POISONED | BURNED
 	and [hl]
 	ld [hl], a
 	ld a, DUEL_ANIM_HEAL
@@ -7238,6 +7283,7 @@ HandlePoisonDamage:
 	ldtx hl, Received20DamageDueToPoisonText
 
 .not_double_poisoned
+.burned
 	push af
 	ld [wDuelAnimDamage + 0], a
 	xor a
@@ -7709,8 +7755,12 @@ PrintThereWasNoEffectFromStatusText::
 	ldtx hl, ThereWasNoEffectFromPoisonConfusionText
 	cp POISONED | CONFUSED
 	ret z
-	and PSN_DBLPSN
+	and POISONED | DOUBLE_POISONED
 	jr nz, .poison
+	ld a, c
+	and BURNED
+	ldtx hl, ThereWasNoEffectFromBurnText
+	ret nz
 	ld a, c
 	and CNF_SLP_PRZ
 	ldtx hl, ThereWasNoEffectFromParalysisText
@@ -8318,7 +8368,7 @@ Func_7364:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $3a, $9f
+	lb de, $3b, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call DrawWideTextBox
@@ -8458,6 +8508,9 @@ PlayStatusConditionQueueAnimations::
 	jr z, .got_anim
 	ld e, ATK_ANIM_POISON
 	cp DOUBLE_POISONED
+	jr z, .got_anim
+	ld e, ATK_ANIM_SMALL_FLAME
+	cp BURNED
 	jr z, .got_anim
 	ld e, ATK_ANIM_CONFUSION
 	cp CONFUSED
@@ -8697,7 +8750,10 @@ ApplyHardCocoon::
 LoadDuelSymbolsFont:
 	call LoadSymbolsFont
 	ld a, [wFirstTextTile]
-	ld b, 2 ; Poisoned and Asleep
+	ld b, 3 ; Poisoned, Asleep and Burned
+	cp SYM_BURNED + 1
+	jr nc, .load
+	dec b ; Poisoned and Asleep
 	cp SYM_ASLEEP + 1
 	jr nc, .load
 	dec b ; Poisoned only

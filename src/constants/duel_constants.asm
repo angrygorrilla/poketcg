@@ -134,17 +134,20 @@ DEF NO_STATUS       EQU $00
 DEF CONFUSED        EQU $01
 DEF ASLEEP          EQU $02
 DEF PARALYZED       EQU $03
+DEF BURNED          EQU $20 ; can be combined with the others
 DEF POISONED        EQU $80
 DEF DOUBLE_POISONED EQU $c0
 
 
 DEF DOUBLE_POISONED_F EQU 6
 DEF POISONED_F        EQU 7
+DEF BURNED_F          EQU 5
 
 
 DEF CNF_SLP_PRZ   EQU $0f ; confused, asleep or paralyzed
-DEF PSN_DBLPSN    EQU $f0 ; poisoned or double poisoned
+DEF PSN_DBLPSN    EQU $f0 ; poisoned, double poisoned or burned (markers kept between other conditions)
 DEF PSN_DAMAGE    EQU 10
+DEF BURN_DAMAGE   EQU 20
 DEF DBLPSN_DAMAGE EQU 20
 
 ; substatus conditions (DUELVARS_ARENA_CARD_SUBSTATUS*)
