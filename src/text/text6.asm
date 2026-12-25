@@ -1,14 +1,3 @@
-RonaldChallengeCup2Missed2Text:
-	text "The Challenge Cup is over already! "
-	line "Too bad you couldn't enter!"
-	line "The prize belongs to me! <Lv>8 Mew!"
-	line "You really should enter the next"
-	line "Challenge Cup! But then again, "
-	line "why bother, since I'll also win "
-	line "that one, too! See ya!"
-	line "Ha ha ha ha ha ha!"
-	done
-
 Clerk13Text:
 	text "We do not accept entrants at"
 	line "this reception area."
@@ -52,17 +41,17 @@ Clerk12ChallengeCupLostText:
 	done
 
 Clerk12ChallengeCup1ActiveText:
-	text "The first Challenge Cup is"
-	line "now underway!"
-	line "Defeat 3 opponents to win the"
-	line "wonderful prize of <Lv>60 Mewtwo!"
+	text "The first Challenge Cup is now"
+	line "underway! Defeat 3 opponents to"
+	line "win the wonderful prize of Mewtwo"
+	line "ex!"
 	done
 
 Clerk12ChallengeCup2ActiveText:
-	text "The second Challenge Cup is"
-	line "now under way!"
-	line "Defeat 3 opponents to win the"
-	line "wonderful prize of <Lv>8 Mew!"
+	text "The second Challenge Cup is now"
+	line "under way! Defeat 3 opponents to"
+	line "win the wonderful prize of"
+	line "Aerodactyl ex!"
 	done
 
 Clerk12ChallengeCup3ActiveText:
@@ -147,10 +136,9 @@ RonaldChallengeCup2Or3PlayerLostText:
 	done
 
 RonaldChallengeCup1PlayerLostText:
-	text "Ha ha ha! How about that!?!"
-	line "I win!!"
-	line "2 more opponents to go and"
-	line "the <Lv>8 Mew belongs to me!"
+	text "Ha ha ha! How about that!?! I"
+	line "win!! 2 more opponents to go and"
+	line "the Aerodactyl ex belongs to me!"
 	done
 
 Clerk12ChallengeCupRound1PlayerWonText:
@@ -190,17 +178,14 @@ Clerk12ChallengeCupRound3ChallengerText:
 	done
 
 RonaldChallengeCup2BeforeDuelText:
-	text "Hey, <RAMNAME>!"
-	line "I'm not gonna lose to you!"
-	line ""
-	text "<Lv>60 Mewtwo belongs to me!!!"
+	text "Hey, <RAMNAME>! I'm not gonna lose"
+	line "to you! Mewtwo ex belongs to me!!!"
 	done
 
 RonaldChallengeCup1BeforeDuelText:
-	text "<RAMNAME>!"
-	line "I'm going to defeat you!"
-	line ""
-	text "<Lv>8 Mew belongs to me!!!"
+	text "<RAMNAME>! I'm going to defeat"
+	line "you! Aerodactyl ex belongs to"
+	line "me!!!"
 	done
 
 Clerk12ChallengeCupRound3DuelReadyText:
@@ -336,15 +321,15 @@ Text055b:
 	done
 
 Text055c:
-	text "Congratulations! "
-	line "You're the Champ!"
-	line "My Zapdos card belongs to you!"
+	text "Congratulations! You're the Champ!"
+	line "My Gardevoir ex card belongs to"
+	line "you!"
 	done
 
 Text055d:
-	text "Congratulations!"
-	line "You're the Champ!"
-	line "Please treasure my Zapdos card!"
+	text "Congratulations! You're the Champ!"
+	line "Please treasure my Gardevoir ex"
+	line "card!"
 	done
 
 Text055e:
@@ -430,8 +415,8 @@ Text056b:
 	done
 
 Text056c:
-	text "Grand Master of Lightning,"
-	line "Thunder Steve!"
+	text "Grand Master of the mind, Mystic"
+	line "Steve!"
 	done
 
 Text056d:
@@ -535,10 +520,10 @@ Text057c:
 	done
 
 Text057d:
-	text "I, Thunder Steve, am your next "
+	text "I, Mystic Steve, am your next"
 	line "opponent. Hey! Do you want the"
-	line "Legendary Pokémon Cards!?!"
-	line "Then you must defeat me first!"
+	line "Legendary Pokémon Cards!?! Then"
+	line "you must defeat me first!"
 	done
 
 Text057e:

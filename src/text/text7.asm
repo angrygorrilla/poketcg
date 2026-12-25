@@ -381,22 +381,16 @@ Text060e:
 	done
 
 Text060f:
-	text "Hey! Kid!"
-	line "I've got a <Lv>20 Electabuzz,"
-	line "but what I really want is"
-	line "a <Lv>35 Electabuzz!"
-	line "Hey! Kid! Do you have a"
-	line ""
-	text "<Lv>35 Electabuzz?"
+	text "Hey! Kid! I've got an Electabuzz"
+	line "ex, but what I really want is a"
+	line "<Lv>35 Electabuzz! Hey! Kid! Do"
+	line "you have a <Lv>35 Electabuzz?"
 	done
 
 Text0610:
-	text "Hey! Kid!"
-	line "We meet again!"
-	line "Do you have a <Lv>35 Electabuzz?"
-	line "Come on! Trade it for my"
-	line ""
-	text "<Lv>20 Electabuzz!"
+	text "Hey! Kid! We meet again! Do you"
+	line "have a <Lv>35 Electabuzz? Come on!"
+	line "Trade it for my Electabuzz ex!"
 	done
 
 Text0611:
@@ -430,12 +424,10 @@ Text0614:
 	done
 
 Text0615:
-	text "You're gonna trade me your"
-	line ""
-	text "<Lv>35 Electabuzz? Way cool, kid!"
-	line "OK, I'll trade you my"
-	line ""
-	text "<Lv>20 Electabuzz for it!"
+	text "You're gonna trade me your <Lv>35"
+	line "Electabuzz? Way cool, kid! OK,"
+	line "I'll trade you my Electabuzz ex"
+	line "for it!"
 	done
 
 Text0616:
@@ -444,10 +436,10 @@ Text0616:
 	done
 
 Text0617:
-	text "Whoa! Cool, kid! Thanks for "
-	line "that <Lv>35 Electabuzz! "
-	line "My <Lv>20 Electabuzz is a cool card!"
-	line "Charge it up with Electabuzz!"
+	text "Whoa! Cool, kid! Thanks for that"
+	line "<Lv>35 Electabuzz! My Electabuzz"
+	line "ex is a cool card! Charge it up"
+	line "with Electabuzz!"
 	done
 
 Text0618:
@@ -910,21 +902,19 @@ Text065f:
 Text0660:
 	text "I'm not very fond of people who"
 	line "think too highly of themselves."
-	line "That's why I don't like the "
+	line "That's why I don't like the"
 	line "members of the Psychic Club."
 	line "Hey!?! Is that the Psychic Medal?"
-	line "Did you defeat Murray!?!"
-	line "I feel so much better!"
-	line "Here, let me give you this"
-	line "Mewtwo card!"
+	line "Did you defeat Murray!?! I feel so"
+	line "much better! Here, let me give you"
+	line "this Mewtwo ex card!"
 	done
 
 Text0661:
 	text "What? Is that the Psychic Medal?"
-	line "Did you defeat Murray!?!"
-	line "I feel so much better!"
-	line "Here, let me give you this"
-	line "Mewtwo card."
+	line "Did you defeat Murray!?! I feel so"
+	line "much better! Here, let me give you"
+	line "this Mewtwo ex card."
 	done
 
 Text0662:

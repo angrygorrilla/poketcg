@@ -241,14 +241,18 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Team Magma Ball: on heads, searches for any Team Magma Pokémon; on tails, for a Basic one.
   - Team Magma Conspirator: searches for up to 2 cards, Basic Team Magma Pokémon or basic Energy.
 
-- **New decks:** every opponent, Ronald, Imakuni? and the three starters now play cards from this era. The deck names,
-  in-game text and Auto Deck Machines still describe the old ones.
+- **New decks:** every opponent, Ronald, Imakuni? and the three starters now play cards from this era, with new deck
+  names. The 50 Auto Deck Machine decks, Dr. Mason's mail and the books are updated to match.
   - Three Grand Masters copy a 60-card list from the 2003–04 season: Courtney has Blaziken, Jack has Swampert and Steve has
     Gardevoir. Rod has the Team Magma list, with this game's Baltoy.
   - Club Masters: Typhlosion ex and Camerupt, Wailord ex and Ludicolo, Sceptile and Shiftry, Manectric and Raichu ex,
     Mewtwo ex and Dusclops, Fossil Pokémon, Hariyama and Hitmonchan ex, and Dustox and Weezing.
   - Ronald starts with Linoone and Mightyena, then plays Slaking and Delcatty, then Aggron ex and Steelix, then
     Rayquaza ex and Blaziken ex.
+
+- **New prizes:** the four Legendary Cards are Rayquaza ex, Suicune ex, Gardevoir ex and Team Magma's Groudon. The
+  Challenge Cups give Mewtwo ex, Aerodactyl ex and other ex cards, and Mr. Ishihara trades Swampert ex, Sceptile ex and
+  Blaziken ex for Linoone, Kecleon and Wobbuffet.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

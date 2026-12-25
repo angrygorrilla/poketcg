@@ -1285,51 +1285,51 @@ TreeckoExtraDeckName:
 	done
 
 FirstStrikeDeckName:
-	text "First-Strike"
+	text "Sky Uppercut"
 	done
 
 RockCrusherDeckName:
-	text "Rock Crusher"
+	text "Fossil Dig"
 	done
 
 GoGoRainDanceDeckName:
-	text "Go Go Rain Dance"
+	text "Deep Dive"
 	done
 
 ZappingSelfdestructDeckName:
-	text "Zapping Selfdestruct"
+	text "High Voltage"
 	done
 
 FlowerPowerDeckName:
-	text "Flower Power"
+	text "Energy Trans"
 	done
 
 StrangePsyshockDeckName:
-	text "Strange Psyshock"
+	text "Mind Games"
 	done
 
 WondersofScienceDeckName:
-	text "Wonders of Science"
+	text "Toxic Lab"
 	done
 
 FireChargeDeckName:
-	text "Fire Charge"
+	text "Ring of Fire"
 	done
 
 LegendaryMoltresDeckName:
-	text "Legendary Moltres"
+	text "Blaziken"
 	done
 
 LegendaryZapdosDeckName:
-	text "Legendary Zapdos"
+	text "Gardevoir"
 	done
 
 LegendaryArticunoDeckName:
-	text "Legendary Articuno"
+	text "Swampert"
 	done
 
 LegendaryDragoniteDeckName:
-	text "Legendary Dragonite"
+	text "Team Magma"
 	done
 
 ImRonaldDeckName:
@@ -1353,7 +1353,7 @@ WaterfrontPokemonDeckName:
 	done
 
 LonelyFriendsDeckName:
-	text "Lonely Friends"
+	text "Rough Skin"
 	done
 
 SoundoftheWavesDeckName:
@@ -1361,7 +1361,7 @@ SoundoftheWavesDeckName:
 	done
 
 AngerDeckName:
-	text "Anger"
+	text "Fire Veil"
 	done
 
 FlamethrowerDeckName:
@@ -1369,7 +1369,7 @@ FlamethrowerDeckName:
 	done
 
 ReshuffleDeckName:
-	text "Reshuffle"
+	text "Eruption"
 	done
 
 ExcavationDeckName:
@@ -1385,15 +1385,15 @@ HardPokemonDeckName:
 	done
 
 EtceteraDeckName:
-	text "Etcetera"
+	text "Cocoon"
 	done
 
 FlowerGardenDeckName:
-	text "Flower Garden"
+	text "Forest Wind"
 	done
 
 KaleidoscopeDeckName:
-	text "Kaleidoscope"
+	text "Firefly Dance"
 	done
 
 MusclesforBrainsDeckName:
@@ -1413,7 +1413,7 @@ PikachuDeckName:
 	done
 
 BoomBoomSelfdestructDeckName:
-	text "Boom Boom Selfdestruct"
+	text "Static Field"
 	done
 
 PowerGeneratorDeckName:
@@ -1425,7 +1425,7 @@ GhostDeckName:
 	done
 
 NapTimeDeckName:
-	text "Nap Time"
+	text "Healing Wind"
 	done
 
 StrangePowerDeckName:
@@ -1433,11 +1433,11 @@ StrangePowerDeckName:
 	done
 
 FlyinPokemonDeckName:
-	text "Flyin' Pokémon"
+	text "Eevee's Friends"
 	done
 
 LovelyNidoranDeckName:
-	text "Lovely Nidoran"
+	text "Poison Gas"
 	done
 
 PoisonDeckName:
