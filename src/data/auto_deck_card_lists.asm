@@ -43,13 +43,13 @@ BenchAttackCardList:
 	card_item PROFESSOR_OAK,     1
 	card_item BILL,              2
 	card_item MR_FUJI,           1
-	card_item ENERGY_RETRIEVAL,  2
+	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            2
-	card_item SCOOP_UP,          1
-	card_item PLUSPOWER,         2
+	card_item SUPER_SCOOP_UP,          1
+	card_item STRENGTH_CHARM,         2
 	card_item DEFENDER,          2
 	card_item ITEM_FINDER,       1
-	card_item GUST_OF_WIND,      1
+	card_item POKEMON_REVERSAL,      1
 	card_item MAINTENANCE,       1
 	deck_list_end
 
@@ -68,7 +68,7 @@ BattleContestCardList:
 	card_item DRAGONAIR,                2
 	card_item DRAGONITE_LV45,           1
 	card_item PROFESSOR_OAK,            1
-	card_item PLUSPOWER,                3
+	card_item STRENGTH_CHARM,                3
 	card_item DEFENDER,                 3
 	card_item POTION,                   2
 	deck_list_end
@@ -86,11 +86,11 @@ HeatedBattleCardList:
 	card_item HITMONCHAN,        3
 	card_item KANGASKHAN,        2
 	card_item ENERGY_SEARCH,     2
-	card_item SCOOP_UP,          2
-	card_item PLUSPOWER,         3
+	card_item SUPER_SCOOP_UP,          2
+	card_item STRENGTH_CHARM,         3
 	card_item DEFENDER,          2
 	card_item POTION,            3
-	card_item FULL_HEAL,         2
+	card_item DOUBLE_FULL_HEAL,         2
 	deck_list_end
 
 FirstStrikeCardList:
@@ -105,9 +105,9 @@ FirstStrikeCardList:
 	card_item HARIYAMA,         1
 	card_item POTION,           2
 	card_item DEFENDER,         2
-	card_item PLUSPOWER,        2
+	card_item STRENGTH_CHARM,        2
 	card_item SWITCH,           2
-	card_item GUST_OF_WIND,     3
+	card_item POKEMON_REVERSAL,     3
 	card_item BILL,             4
 	deck_list_end
 
@@ -126,10 +126,10 @@ SqueakingMouseCardList:
 	card_item RATICATE,                 3
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     2
-	card_item POKEMON_TRADER,           1
-	card_item ENERGY_RETRIEVAL,         2
+	card_item ELMS_TRAINING_METHOD,           1
+	card_item ENERGY_RESTORE,         2
 	card_item COMPUTER_SEARCH,          1
-	card_item PLUSPOWER,                3
+	card_item STRENGTH_CHARM,                3
 	card_item DEFENDER,                 2
 	card_item POTION,                   2
 	card_item SUPER_POTION,             1
@@ -148,7 +148,7 @@ GreatQuakeCardList:
 	card_item SNORLAX,          1
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             2
-	card_item POKEMON_TRADER,   2
+	card_item ELMS_TRAINING_METHOD,   2
 	card_item SWITCH,           3
 	card_item DEFENDER,         4
 	card_item POTION,           3
@@ -195,7 +195,7 @@ ExcavationCardList:
 	card_item AERODACTYL,         2
 	card_item PROFESSOR_OAK,      2
 	card_item BILL,               2
-	card_item POKEMON_BREEDER,    2
+	card_item RARE_CANDY,    2
 	card_item MYSTERIOUS_FOSSIL,  4
 	deck_list_end
 
@@ -212,8 +212,8 @@ RockCrusherCardList:
 	card_item ONIX,                     3
 	card_item RHYHORN,                  3
 	card_item PROFESSOR_OAK,            2
-	card_item POKEMON_BREEDER,          1
-	card_item ENERGY_REMOVAL,           2
+	card_item RARE_CANDY,          1
+	card_item ENERGY_REMOVAL_2,           2
 	card_item SWITCH,                   2
 	card_item COMPUTER_SEARCH,          1
 	card_item DEFENDER,                 2
@@ -245,7 +245,7 @@ BlueWaterCardList:
 	card_item ARTICUNO_LV35,      1
 	card_item PROFESSOR_OAK,      1
 	card_item BILL,               2
-	card_item POKEMON_TRADER,     1
+	card_item ELMS_TRAINING_METHOD,     1
 	card_item MYSTERIOUS_FOSSIL,  2
 	card_item ENERGY_SEARCH,      1
 	card_item POKE_BALL,          1
@@ -268,9 +268,9 @@ OnTheBeachCardList:
 	card_item PHANPY,         3
 	card_item DONPHAN,         2
 	card_item BILL,              2
-	card_item ENERGY_RETRIEVAL,  2
-	card_item ENERGY_REMOVAL,    2
-	card_item GUST_OF_WIND,      2
+	card_item ENERGY_RESTORE,  2
+	card_item ENERGY_REMOVAL_2,    2
+	card_item POKEMON_REVERSAL,      2
 	card_item POTION,            3
 	deck_list_end
 
@@ -289,7 +289,7 @@ ParalyzeCardList:
 	card_item STARMIE,                  3
 	card_item PROFESSOR_OAK,            2
 	card_item BILL,                     2
-	card_item PLUSPOWER,                2
+	card_item STRENGTH_CHARM,                2
 	card_item DEFENDER,                 2
 	card_item POTION,                   4
 	deck_list_end
@@ -310,9 +310,9 @@ EnergyRemovalCardList:
 	card_item DRAGONAIR,                2
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     1
-	card_item LASS,                     1
+	card_item DESERT_SHAMAN,                     1
 	card_item ENERGY_SEARCH,            2
-	card_item ENERGY_REMOVAL,           2
+	card_item ENERGY_REMOVAL_2,           2
 	card_item SUPER_ENERGY_REMOVAL,     1
 	deck_list_end
 
@@ -328,10 +328,10 @@ RainDancerCardList:
 	card_item WAILORD,                  2
 	card_item LAPRAS,                  2
 	card_item PROFESSOR_OAK,           2
-	card_item POKEMON_BREEDER,         1
-	card_item ENERGY_RETRIEVAL,        1
+	card_item RARE_CANDY,         1
+	card_item ENERGY_RESTORE,        1
 	card_item SUPER_ENERGY_RETRIEVAL,  1
-	card_item ENERGY_REMOVAL,          2
+	card_item ENERGY_REMOVAL_2,          2
 	card_item SUPER_ENERGY_REMOVAL,    1
 	card_item SWITCH,                  2
 	card_item POTION,                  2
@@ -366,9 +366,9 @@ CutePokemonCardList:
 	card_item PROFESSOR_OAK,            2
 	card_item BILL,                     3
 	card_item CLEFAIRY_DOLL,            2
-	card_item SCOOP_UP,                 2
+	card_item SUPER_SCOOP_UP,                 2
 	card_item COMPUTER_SEARCH,          1
-	card_item PLUSPOWER,                1
+	card_item STRENGTH_CHARM,                1
 	card_item DEFENDER,                 1
 	card_item POTION,                   3
 	deck_list_end
@@ -387,11 +387,11 @@ PokemonFluteCardList:
 	card_item RATICATE,          1
 	card_item PROFESSOR_OAK,     2
 	card_item BILL,              4
-	card_item ENERGY_REMOVAL,    3
+	card_item ENERGY_REMOVAL_2,    3
 	card_item COMPUTER_SEARCH,   1
-	card_item PLUSPOWER,         3
+	card_item STRENGTH_CHARM,         3
 	card_item ITEM_FINDER,       2
-	card_item GUST_OF_WIND,      4
+	card_item POKEMON_REVERSAL,      4
 	card_item POKEMON_FLUTE,     4
 	deck_list_end
 
@@ -416,12 +416,12 @@ YellowFlashCardList:
 	card_item ZAPDOS_LV40,       1
 	card_item ZAPDOS_LV64,       1
 	card_item EEVEE,             3
-	card_item ENERGY_RETRIEVAL,  1
-	card_item ENERGY_REMOVAL,    2
+	card_item ENERGY_RESTORE,  1
+	card_item ENERGY_REMOVAL_2,    2
 	card_item POKE_BALL,         2
-	card_item PLUSPOWER,         2
+	card_item STRENGTH_CHARM,         2
 	card_item DEFENDER,          2
-	card_item GUST_OF_WIND,      1
+	card_item POKEMON_REVERSAL,      1
 	deck_list_end
 
 ElectricShockCardList:
@@ -439,11 +439,11 @@ ElectricShockCardList:
 	card_item ELECTRODE_LV42,           3
 	card_item ZAPDOS_LV64,              1
 	card_item PORYGON,                  3
-	card_item ENERGY_RETRIEVAL,         2
-	card_item PLUSPOWER,                2
+	card_item ENERGY_RESTORE,         2
+	card_item STRENGTH_CHARM,                2
 	card_item DEFENDER,                 3
 	card_item ITEM_FINDER,              2
-	card_item GUST_OF_WIND,             3
+	card_item POKEMON_REVERSAL,             3
 	deck_list_end
 
 ZappingSelfdestructCardList:
@@ -461,7 +461,7 @@ ZappingSelfdestructCardList:
 	card_item BILL,                     2
 	card_item SWITCH,                   2
 	card_item DEFENDER,                 4
-	card_item GUST_OF_WIND,             1
+	card_item POKEMON_REVERSAL,             1
 	card_item POTION,                   4
 	deck_list_end
 
@@ -481,7 +481,7 @@ InsectCollectionCardList:
 	card_item SCYTHER,          1
 	card_item SEVIPER,           1
 	card_item BILL,             2
-	card_item POKEMON_BREEDER,  2
+	card_item RARE_CANDY,  2
 	card_item SWITCH,           2
 	card_item POKE_BALL,        2
 	card_item POKEDEX,          2
@@ -512,10 +512,10 @@ JungleCardList:
 	card_item BILL,                     2
 	card_item SWITCH,                   1
 	card_item POKE_BALL,                1
-	card_item PLUSPOWER,                2
+	card_item STRENGTH_CHARM,                2
 	card_item DEFENDER,                 2
 	card_item POTION,                   2
-	card_item FULL_HEAL,                1
+	card_item DOUBLE_FULL_HEAL,                1
 	deck_list_end
 
 FlowerGardenCardList:
@@ -534,12 +534,12 @@ FlowerGardenCardList:
 	card_item VOLBEAT,              2
 	card_item ILLUMISE,             1
 	card_item LICKITUNG,                2
-	card_item POKEMON_TRADER,           2
-	card_item POKEMON_BREEDER,          3
+	card_item ELMS_TRAINING_METHOD,           2
+	card_item RARE_CANDY,          3
 	card_item ENERGY_SEARCH,            1
 	card_item SWITCH,                   2
 	card_item POTION,                   2
-	card_item FULL_HEAL,                1
+	card_item DOUBLE_FULL_HEAL,                1
 	deck_list_end
 
 KaleidoscopeCardList:
@@ -564,7 +564,7 @@ KaleidoscopeCardList:
 	card_item MR_FUJI,                  2
 	card_item ENERGY_SEARCH,            2
 	card_item SWITCH,                   4
-	card_item GUST_OF_WIND,             2
+	card_item POKEMON_REVERSAL,             2
 	deck_list_end
 
 FlowerPowerCardList:
@@ -581,8 +581,8 @@ FlowerPowerCardList:
 	card_item EXEGGUTOR,         3
 	card_item PROFESSOR_OAK,     2
 	card_item BILL,              3
-	card_item POKEMON_BREEDER,   2
-	card_item ENERGY_RETRIEVAL,  2
+	card_item RARE_CANDY,   2
+	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            2
 	card_item POTION,            2
 	deck_list_end
@@ -610,11 +610,11 @@ PsychicPowerCardList:
 	card_item LINOONE,          1
 	card_item SNORLAX,           1
 	card_item PROFESSOR_OAK,     2
-	card_item POKEMON_TRADER,    1
-	card_item POKEMON_BREEDER,   1
+	card_item ELMS_TRAINING_METHOD,    1
+	card_item RARE_CANDY,   1
 	card_item SWITCH,            2
-	card_item POKEMON_CENTER,    1
-	card_item PLUSPOWER,         2
+	card_item POKEMON_NURSE,    1
+	card_item STRENGTH_CHARM,         2
 	card_item DEVOLUTION_SPRAY,  1
 	deck_list_end
 
@@ -634,7 +634,7 @@ DreamEaterHaunterCardList:
 	card_item SKITTY_LV15,             2
 	card_item PROFESSOR_OAK,           2
 	card_item BILL,                    2
-	card_item ENERGY_RETRIEVAL,        2
+	card_item ENERGY_RESTORE,        2
 	card_item SUPER_ENERGY_RETRIEVAL,  1
 	card_item SWITCH,                  2
 	card_item COMPUTER_SEARCH,         1
@@ -652,9 +652,9 @@ ScavengingDusclopsCardList:
 	card_item JIGGLYPUFF_LV13,   2
 	card_item JIGGLYPUFF_LV14,   2
 	card_item EEVEE,             2
-	card_item ENERGY_RETRIEVAL,  2
-	card_item ENERGY_REMOVAL,    3
-	card_item PLUSPOWER,         2
+	card_item ENERGY_RESTORE,  2
+	card_item ENERGY_REMOVAL_2,    3
+	card_item STRENGTH_CHARM,         2
 	card_item DEFENDER,          3
 	card_item POTION,            3
 	card_item RECYCLE,           4
@@ -674,14 +674,14 @@ StrangePowerCardList:
 	card_item MEW_LV23,                 2
 	card_item LICKITUNG,                2
 	card_item SNORLAX,                  1
-	card_item POKEMON_TRADER,           2
-	card_item ENERGY_RETRIEVAL,         2
-	card_item ENERGY_REMOVAL,           2
+	card_item ELMS_TRAINING_METHOD,           2
+	card_item ENERGY_RESTORE,         2
+	card_item ENERGY_REMOVAL_2,           2
 	card_item SUPER_ENERGY_REMOVAL,     1
-	card_item PLUSPOWER,                2
+	card_item STRENGTH_CHARM,                2
 	card_item ITEM_FINDER,              1
-	card_item GUST_OF_WIND,             1
-	card_item FULL_HEAL,                1
+	card_item POKEMON_REVERSAL,             1
+	card_item DOUBLE_FULL_HEAL,                1
 	deck_list_end
 
 StrangePsyshockCardList:
@@ -695,10 +695,10 @@ StrangePsyshockCardList:
 	card_item KANGASKHAN,      3
 	card_item SNORLAX,         2
 	card_item PROFESSOR_OAK,   2
-	card_item POKEMON_CENTER,  2
-	card_item ENERGY_REMOVAL,  3
-	card_item GUST_OF_WIND,    3
-	card_item SCOOP_UP,        4
+	card_item POKEMON_NURSE,  2
+	card_item ENERGY_REMOVAL_2,  3
+	card_item POKEMON_REVERSAL,    3
+	card_item SUPER_SCOOP_UP,        4
 	card_item SWITCH,          4
 	card_item GAMBLER,         1
 	deck_list_end
@@ -714,9 +714,9 @@ LovelyNidoranCardList:
 	card_item NIDOKING,          4
 	card_item LICKITUNG,         3
 	card_item PROFESSOR_OAK,     2
-	card_item POKEMON_TRADER,    3
-	card_item POKEMON_BREEDER,   3
-	card_item ENERGY_RETRIEVAL,  2
+	card_item ELMS_TRAINING_METHOD,    3
+	card_item RARE_CANDY,   3
+	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            3
 	card_item COMPUTER_SEARCH,   1
 	card_item ITEM_FINDER,       2
@@ -743,10 +743,10 @@ ScienceCorpsCardList:
 	card_item DELCATTY,          1
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             1
-	card_item POKEMON_TRADER,   1
-	card_item POKEMON_BREEDER,  1
+	card_item ELMS_TRAINING_METHOD,   1
+	card_item RARE_CANDY,  1
 	card_item POTION,           1
-	card_item FULL_HEAL,        1
+	card_item DOUBLE_FULL_HEAL,        1
 	card_item MAINTENANCE,      1
 	card_item GAMBLER,          1
 	card_item RECYCLE,          1
@@ -766,8 +766,8 @@ FlyinPokemonCardList:
 	card_item SLAKING,             2
 	card_item POOCHYENA,                  4
 	card_item MIGHTYENA,                   3
-	card_item IMPOSTER_PROFESSOR_OAK,   2
-	card_item LASS,                     2
+	card_item COPYCAT,   2
+	card_item DESERT_SHAMAN,                     2
 	card_item BILL,                     2
 	card_item POTION,                   4
 	deck_list_end
@@ -786,10 +786,10 @@ PoisonCardList:
 	card_item KOFFING,                 3
 	card_item WEEZING,                 2
 	card_item PROFESSOR_OAK,           1
-	card_item IMPOSTER_PROFESSOR_OAK,  2
-	card_item POKEMON_BREEDER,         1
+	card_item COPYCAT,  2
+	card_item RARE_CANDY,         1
 	card_item POTION,                  2
-	card_item FULL_HEAL,               2
+	card_item DOUBLE_FULL_HEAL,               2
 	card_item GAMBLER,                 1
 	deck_list_end
 
@@ -805,7 +805,7 @@ WondersOfScienceCardList:
 	card_item MEWTWO_ALT_LV60,         1
 	card_item MEWTWO_LV60,             1
 	card_item PORYGON,                 2
-	card_item IMPOSTER_PROFESSOR_OAK,  1
+	card_item COPYCAT,  1
 	card_item PROFESSOR_OAK,           2
 	card_item BILL,                    2
 	card_item ENERGY_SEARCH,           2
@@ -813,7 +813,7 @@ WondersOfScienceCardList:
 	card_item COMPUTER_SEARCH,         2
 	card_item POKEDEX,                 2
 	card_item MAINTENANCE,             2
-	card_item FULL_HEAL,               2
+	card_item DOUBLE_FULL_HEAL,               2
 	deck_list_end
 
 ReplaceEmAllCardList:
@@ -831,9 +831,9 @@ ReplaceEmAllCardList:
 	card_item TAILLOW,                   3
 	card_item SWELLOW,                  2
 	card_item PROFESSOR_OAK,           2
-	card_item IMPOSTER_PROFESSOR_OAK,  2
-	card_item LASS,                    2
-	card_item GUST_OF_WIND,            3
+	card_item COPYCAT,  2
+	card_item DESERT_SHAMAN,                    2
+	card_item POKEMON_REVERSAL,            3
 	deck_list_end
 
 ChariSaurCardList:
@@ -849,10 +849,10 @@ ChariSaurCardList:
 	card_item FLAREON_LV22,      3
 	card_item EEVEE,             4
 	card_item BILL,              2
-	card_item POKEMON_TRADER,    3
-	card_item POKEMON_BREEDER,   3
-	card_item ENERGY_RETRIEVAL,  2
-	card_item ENERGY_REMOVAL,    1
+	card_item ELMS_TRAINING_METHOD,    3
+	card_item RARE_CANDY,   3
+	card_item ENERGY_RESTORE,  2
+	card_item ENERGY_REMOVAL_2,    1
 	card_item POTION,            2
 	deck_list_end
 
@@ -874,7 +874,7 @@ TrafficLightCardList:
 	card_item EEVEE,             4
 	card_item ENERGY_SEARCH,     2
 	card_item SWITCH,            2
-	card_item PLUSPOWER,         3
+	card_item STRENGTH_CHARM,         3
 	deck_list_end
 
 FirePokemonCardList:
@@ -899,12 +899,12 @@ FirePokemonCardList:
 	card_item EEVEE,                    3
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     2
-	card_item POKEMON_TRADER,           1
-	card_item POKEMON_BREEDER,          1
-	card_item ENERGY_RETRIEVAL,         1
+	card_item ELMS_TRAINING_METHOD,           1
+	card_item RARE_CANDY,          1
+	card_item ENERGY_RESTORE,         1
 	card_item SUPER_ENERGY_RETRIEVAL,   1
 	card_item SWITCH,                   1
-	card_item GUST_OF_WIND,             1
+	card_item POKEMON_REVERSAL,             1
 	deck_list_end
 
 FireChargeCardList:
@@ -921,12 +921,12 @@ FireChargeCardList:
 	card_item ZANGOOSE,                   2
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     2
-	card_item ENERGY_RETRIEVAL,         2
+	card_item ENERGY_RESTORE,         2
 	card_item POKE_BALL,                1
 	card_item COMPUTER_SEARCH,          1
 	card_item DEFENDER,                 2
 	card_item POTION,                   3
-	card_item FULL_HEAL,                1
+	card_item DOUBLE_FULL_HEAL,                1
 	card_item RECYCLE,                  3
 	card_item GAMBLER,                  1
 	deck_list_end
@@ -959,9 +959,9 @@ TorchicAndFriendsCardList:
 	card_item BILL,             2
 	card_item SWITCH,           1
 	card_item COMPUTER_SEARCH,  1
-	card_item PLUSPOWER,        1
+	card_item STRENGTH_CHARM,        1
 	card_item POTION,           2
-	card_item FULL_HEAL,        2
+	card_item DOUBLE_FULL_HEAL,        2
 	; this list has an extra card
 	;deck_list_end
 	db 0 ; end of list
@@ -997,10 +997,10 @@ MudkipAndFriendsCardList:
 	card_item BILL,              1
 	card_item SWITCH,            1
 	card_item POKE_BALL,         1
-	card_item SCOOP_UP,          1
+	card_item SUPER_SCOOP_UP,          1
 	card_item ITEM_FINDER,       1
 	card_item POTION,            1
-	card_item FULL_HEAL,         1
+	card_item DOUBLE_FULL_HEAL,         1
 	deck_list_end
 
 TreeckoAndFriendsCardList:
@@ -1031,11 +1031,11 @@ TreeckoAndFriendsCardList:
 	card_item BILL,             1
 	card_item SWITCH,           1
 	card_item POKE_BALL,        1
-	card_item PLUSPOWER,        2
+	card_item STRENGTH_CHARM,        2
 	card_item DEFENDER,         1
-	card_item GUST_OF_WIND,     1
+	card_item POKEMON_REVERSAL,     1
 	card_item POTION,           2
-	card_item FULL_HEAL,        2
+	card_item DOUBLE_FULL_HEAL,        2
 	deck_list_end
 
 PsychicMachampCardList:
@@ -1067,9 +1067,9 @@ PsychicMachampCardList:
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             2
 	card_item SWITCH,           1
-	card_item GUST_OF_WIND,     1
+	card_item POKEMON_REVERSAL,     1
 	card_item POTION,           2
-	card_item FULL_HEAL,        1
+	card_item DOUBLE_FULL_HEAL,        1
 	deck_list_end
 
 WaterBeetleCardList:
@@ -1100,11 +1100,11 @@ WaterBeetleCardList:
 	card_item ZANGOOSE,            1
 	card_item PROFESSOR_OAK,     1
 	card_item BILL,              2
-	card_item ENERGY_RETRIEVAL,  1
+	card_item ENERGY_RESTORE,  1
 	card_item ENERGY_SEARCH,     1
 	card_item SWITCH,            1
-	card_item PLUSPOWER,         1
-	card_item FULL_HEAL,         1
+	card_item STRENGTH_CHARM,         1
+	card_item DOUBLE_FULL_HEAL,         1
 	deck_list_end
 
 LegendaryMoltresCardList:
@@ -1119,11 +1119,11 @@ LegendaryMoltresCardList:
 	card_item MOLTRES_LV35,            2
 	card_item MOLTRES_LV37,            2
 	card_item BILL,                    3
-	card_item LASS,                    2
-	card_item POKEMON_TRADER,          1
-	card_item ENERGY_RETRIEVAL,        1
+	card_item DESERT_SHAMAN,                    2
+	card_item ELMS_TRAINING_METHOD,          1
+	card_item ENERGY_RESTORE,        1
 	card_item SUPER_ENERGY_RETRIEVAL,  1
-	card_item ENERGY_REMOVAL,          2
+	card_item ENERGY_REMOVAL_2,          2
 	card_item SWITCH,                  2
 	card_item POTION,                  1
 	card_item SUPER_POTION,            1
@@ -1141,9 +1141,9 @@ LegendaryZapdosCardList:
 	card_item ZAPDOS_LV68,       2
 	card_item EEVEE,             3
 	card_item BILL,              4
-	card_item ENERGY_RETRIEVAL,  2
+	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            2
-	card_item PLUSPOWER,         3
+	card_item STRENGTH_CHARM,         3
 	card_item POTION,            3
 	card_item GAMBLER,           1
 	deck_list_end
@@ -1159,10 +1159,10 @@ LegendaryArticunoCardList:
 	card_item CHANSEY,           3
 	card_item DITTO,             2
 	card_item PROFESSOR_OAK,     2
-	card_item POKEMON_TRADER,    2
-	card_item ENERGY_RETRIEVAL,  3
+	card_item ELMS_TRAINING_METHOD,    2
+	card_item ENERGY_RESTORE,  3
 	card_item SWITCH,            3
-	card_item SCOOP_UP,          4
+	card_item SUPER_SCOOP_UP,          4
 	card_item GAMBLER,           1
 	deck_list_end
 
@@ -1181,9 +1181,9 @@ LegendaryDragoniteCardList:
 	card_item DRAGONAIR,                3
 	card_item DRAGONITE_LV41,           2
 	card_item PROFESSOR_OAK,            2
-	card_item POKEMON_TRADER,           2
-	card_item POKEMON_BREEDER,          2
-	card_item ENERGY_RETRIEVAL,         1
+	card_item ELMS_TRAINING_METHOD,           2
+	card_item RARE_CANDY,          2
+	card_item ENERGY_RESTORE,         1
 	card_item SUPER_ENERGY_RETRIEVAL,   1
 	card_item SWITCH,                   2
 	card_item GAMBLER,                  1
@@ -1205,8 +1205,8 @@ MysteriousPokemonCardList:
 	card_item MEW_LV15,         2
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             2
-	card_item POKEMON_BREEDER,  2
-	card_item ENERGY_REMOVAL,   1
+	card_item RARE_CANDY,  2
+	card_item ENERGY_REMOVAL_2,   1
 	card_item SWITCH,           2
-	card_item POKEMON_CENTER,   1
+	card_item POKEMON_NURSE,   1
 	deck_list_end

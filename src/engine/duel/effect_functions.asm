@@ -7561,7 +7561,10 @@ EnergyRemoval_AISelection:
 	call AIPickEnergyCardToDiscardFromDefendingPokemon
 	ret
 
-EnergyRemoval_DiscardEffect:
+EnergyRemoval2_DiscardEffect:
+	ldtx de, TrainerCardSuccessCheckText
+	call TossCoin_BankB
+	ret nc ; tails
 	call SwapTurn
 	ldh a, [hTempPlayAreaLocation_ffa1]
 	call PutCardInDiscardPile
@@ -7578,85 +7581,6 @@ EnergyRemoval_DiscardEffect:
 
 ; return carry if no other card in hand to discard
 ; or if there are no Basic Energy cards in Discard Pile.
-EnergyRetrieval_HandEnergyCheck:
-	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
-	call GetTurnDuelistVariable
-	cp 2
-	ldtx hl, NotEnoughCardsInHandText
-	ret c ; return if doesn't have another card to discard
-	call CreateEnergyCardListFromDiscardPile_OnlyBasic
-	ldtx hl, ThereAreNoBasicEnergyCardsInDiscardPileText
-	ret
-
-EnergyRetrieval_PlayerHandSelection:
-	ldtx hl, ChooseCardToDiscardFromHandText
-	call DrawWideTextBox_WaitForInput
-	call CreateHandCardList
-	ldh a, [hTempCardIndex_ff9f]
-	call RemoveCardFromDuelTempList
-	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
-	bank1call DisplayCardList
-	ldh a, [hTempCardIndex_ff98]
-	ldh [hTempList], a
-	ret
-
-EnergyRetrieval_PlayerDiscardPileSelection:
-	ld a, 1 ; start at 1 due to card selected from hand
-	ldh [hCurSelectionItem], a
-	ldtx hl, Choose2BasicEnergyCardsFromDiscardPileText
-	call DrawWideTextBox_WaitForInput
-	call CreateEnergyCardListFromDiscardPile_OnlyBasic
-
-.select_card
-	bank1call InitAndDrawCardListScreenLayout
-	ldtx hl, PleaseSelectCardText
-	ldtx de, PlayerDiscardPileText
-	bank1call SetCardListHeaderText
-	bank1call DisplayCardList
-	jr nc, .selected
-	; B was pressed
-	ld a, 2 + 1 ; includes the card selected from hand
-	call AskWhetherToQuitSelectingCards
-	jr c, .select_card ; player selected No
-	jr .done
-
-.selected
-	call GetNextPositionInTempList_TrainerEffects
-	ldh a, [hTempCardIndex_ff98]
-	ld [hl], a
-	call RemoveCardFromDuelTempList
-	jr c, .done
-	ldh a, [hCurSelectionItem]
-	cp 2 + 1 ; includes the card selected from hand
-	jr c, .select_card
-
-.done
-	call GetNextPositionInTempList_TrainerEffects
-	ld [hl], $ff ; terminating byte
-	or a
-	ret
-
-EnergyRetrieval_DiscardAndAddToHandEffect:
-	ld hl, hTempList
-	ld a, [hli]
-	call RemoveCardFromHand
-	call PutCardInDiscardPile
-	ld de, wDuelTempList
-.loop
-	ld a, [hli]
-	ld [de], a
-	inc de
-	cp $ff
-	jr z, .done
-	call MoveDiscardPileCardToHand
-	call AddCardToHand
-	jr .loop
-.done
-	call IsPlayerTurn
-	ret c
-	bank1call DisplayCardListDetails
-	ret
-
 ; return carry if no cards left in Deck.
 EnergySearch_DeckCheck:
 	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
@@ -7835,6 +7759,9 @@ ProfessorOaksResearchEffect:
 ; shared by Gambler and Professor Oak's Research
 DiscardPlayedCardAndShuffleHandIntoDeck:
 	bank1call PutPlayedTrainerAway
+;	fallthrough
+
+ShuffleHandIntoDeck:
 	call CreateHandCardList
 	call SortCardsInDuelTempListByID
 	ld hl, wDuelTempList
@@ -7953,37 +7880,6 @@ FullHeal_ClearStatusEffect:
 	call GetTurnDuelistVariable
 	ld [hl], NO_STATUS
 	bank1call DrawDuelHUDs
-	ret
-
-ImposterProfessorOakEffect:
-	call SwapTurn
-	call CreateHandCardList
-	call SortCardsInDuelTempListByID
-
-; first return all cards in hand to the deck.
-	ld hl, wDuelTempList
-.loop_return_deck
-	ld a, [hli]
-	cp $ff
-	jr z, .done_return
-	call RemoveCardFromHand
-	call ReturnCardToDeck
-	jr .loop_return_deck
-
-; then draw 7 cards from the deck.
-.done_return
-	call ShuffleCardsInDeck
-	ld a, 7
-	bank1call DisplayDrawNCardsScreen
-	ld c, 7
-.loop_draw
-	call DrawCardFromDeck
-	jr c, .done
-	call AddCardToHand
-	dec c
-	jr nz, .loop_draw
-.done
-	call SwapTurn
 	ret
 
 ; return carry if not enough cards in hand to discard
@@ -8122,18 +8018,6 @@ MrFuji_ReturnToDeckEffect:
 	call ShuffleCardsInDeck
 	ret
 
-PlusPowerEffect:
-; attach Trainer card to Arena Pokemon
-	ld e, PLAY_AREA_ARENA
-	ldh a, [hTempCardIndex_ff9f]
-	call PutHandCardInPlayArea
-
-; increase number of Defender cards of this location by 1
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
-	call GetTurnDuelistVariable
-	inc [hl]
-	ret
-
 ; return carry if no Pokemon in the Bench.
 Switch_BenchCheck:
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
@@ -8155,65 +8039,6 @@ Switch_SwitchEffect:
 	ldh a, [hTemp_ffa0]
 	ld e, a
 	call SwapArenaWithBenchPokemon
-	ret
-
-PokemonCenter_DamageCheck:
-	call CheckIfPlayAreaHasAnyDamage
-	ldtx hl, NoPokemonWithDamageCountersText
-	ret
-
-PokemonCenter_HealDiscardEnergyEffect:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld d, a
-	ld e, PLAY_AREA_ARENA
-
-; go through every Pokemon in the Play Area
-; and heal all damage & discard their Energy cards.
-.loop_play_area
-; check its damage
-	ld a, e
-	ldh [hTempPlayAreaLocation_ff9d], a
-	call GetCardDamageAndMaxHP
-	or a
-	jr z, .next_pkmn ; if no damage, skip Pokemon
-
-; heal all its damage
-	push de
-	ld e, a
-	ld d, $00
-	call HealPlayAreaCardHP
-
-; loop all cards in deck and for all the Energy cards
-; that are attached to this Play Area location Pokemon,
-; place them in the Discard Pile.
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	or CARD_LOCATION_PLAY_AREA
-	ld e, a
-	ld a, DUELVARS_CARD_LOCATIONS
-	call GetTurnDuelistVariable
-.loop_deck
-	ld a, [hl]
-	cp e
-	jr nz, .next_card_deck ; not attached to card, skip
-	ld a, l
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Type]
-	and TYPE_ENERGY
-	jr z, .next_card_deck ; not Energy, skip
-	ld a, l
-	call PutCardInDiscardPile
-.next_card_deck
-	inc l
-	ld a, l
-	cp DECK_SIZE
-	jr c, .loop_deck
-
-	pop de
-.next_pkmn
-	inc e
-	dec d
-	jr nz, .loop_play_area
 	ret
 
 ; return carry if non-Turn Duelist has full Bench
@@ -8268,22 +8093,17 @@ PokemonFlute_PlaceInPlayAreaText:
 	call SwapTurn
 	ret
 
-PokemonBreeder_HandPlayAreaCheck:
-	call CreatePlayableStage2PokemonCardListFromHand
-	jr c, .cannot_evolve
-	bank1call IsPrehistoricPowerActive
-	ret
-.cannot_evolve
-	ldtx hl, ConditionsForEvolvingToStage2NotFulfilledText
-	scf
+RareCandy_HandPlayAreaCheck:
+	call CreateRareCandyCardListFromHand
+	ldtx hl, NoPokemonForRareCandyText
 	ret
 
-PokemonBreeder_PlayerSelection:
-; create hand list of playable Stage2 cards
-	call CreatePlayableStage2PokemonCardListFromHand
+RareCandy_PlayerSelection:
+; create hand list of cards that can evolve a Basic Pokemon
+	call CreateRareCandyCardListFromHand
 	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
 
-; handle Player selection of Stage2 card
+; handle Player selection of the evolution card
 	ldtx hl, PleaseSelectCardText
 	ldtx de, DuelistHandText
 	bank1call SetCardListHeaderText
@@ -8305,12 +8125,12 @@ PokemonBreeder_PlayerSelection:
 	ld e, a
 	ldh a, [hTemp_ffa0]
 	ld d, a
-	call CheckIfCanEvolveInto_BasicToStage2
+	call CheckIfCanEvolveInto_RareCandy
 	jr c, .read_input ; loop back if cannot evolve this card
 	or a
 	ret
 
-PokemonBreeder_EvolveEffect:
+RareCandy_EvolveEffect:
 	ldh a, [hTempCardIndex_ff9f]
 	push af
 	ld hl, hTemp_ffa0
@@ -8329,12 +8149,16 @@ PokemonBreeder_EvolveEffect:
 	ld l, a
 	call LoadTxRam2
 
-; evolve card and overwrite its stage as STAGE2_WITHOUT_STAGE1
+; evolve card, and if it's a Stage 2 overwrite its stage as STAGE2_WITHOUT_STAGE1
 	ldh a, [hTempCardIndex_ff98]
 	call EvolvePokemonCard
+	ld a, [hl]
+	cp STAGE2
+	jr nz, .stage1
 	ld [hl], STAGE2_WITHOUT_STAGE1
+.stage1
 
-; load Stage2 Pokemon card name to RAM
+; load the evolution card's name to RAM
 	ldh a, [hTempCardIndex_ff98]
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, 18
@@ -8357,15 +8181,15 @@ PokemonBreeder_EvolveEffect:
 	ldh [hTempCardIndex_ff9f], a
 	ret
 
-; creates list in wDuelTempList of all Stage2 Pokemon cards
+; creates list in wDuelTempList of all Stage1 and Stage2 Pokemon cards
 ; in the hand that can evolve a Basic Pokemon card in Play Area
-; through use of Pokemon Breeder.
+; through use of Rare Candy.
 ; returns carry if that list is empty.
-CreatePlayableStage2PokemonCardListFromHand:
+CreateRareCandyCardListFromHand:
 	call CreateHandCardList
 	ret c ; return if no hand cards
 
-; check if hand Stage2 Pokemon cards can be made
+; check if hand evolution cards can be made
 ; to evolve a Basic Pokemon in the Play Area and, if so,
 ; add it to the wDuelTempList.
 	ld hl, wDuelTempList
@@ -8395,8 +8219,8 @@ CreatePlayableStage2PokemonCardListFromHand:
 	or a
 	ret
 
-; return carry if Stage2 card in a cannot evolve any
-; of the Basic Pokemon in Play Area through Pokemon Breeder.
+; return carry if card in a cannot evolve any
+; of the Basic Pokemon in Play Area through Rare Candy.
 .CheckIfCanEvolveAnyPlayAreaBasicCard:
 	push de
 	ld d, a
@@ -8405,8 +8229,8 @@ CreatePlayableStage2PokemonCardListFromHand:
 	cp TYPE_ENERGY
 	jr nc, .set_carry ; skip if not Pokemon card
 	ld a, [wLoadedCard2Stage]
-	cp STAGE2
-	jr nz, .set_carry ; skip if not Stage2
+	or a
+	jr z, .set_carry ; skip if Basic
 
 ; check if can evolve any Play Area cards
 	push hl
@@ -8418,7 +8242,7 @@ CreatePlayableStage2PokemonCardListFromHand:
 .loop_play_area
 	push bc
 	push de
-	call CheckIfCanEvolveInto_BasicToStage2
+	call CheckIfCanEvolveInto_RareCandy
 	pop de
 	pop bc
 	jr nc, .done_play_area
@@ -8468,46 +8292,30 @@ ScoopUp_PlayerSelection:
 	ldh [hTempPlayAreaLocation_ffa1], a
 	ret
 
-ScoopUp_ReturnToHandEffect:
-; store chosen card location to Scoop Up
+SuperScoopUp_ReturnToHandEffect:
+	ldtx de, TrainerCardSuccessCheckText
+	call TossCoin_BankB
+	ret nc ; tails
 	ldh a, [hTemp_ffa0]
-	or CARD_LOCATION_PLAY_AREA
 	ld e, a
-
-; find Basic Pokemon card that is in the selected Play Area location
-; and add it to the hand, discarding all cards attached.
-	ld a, DUELVARS_CARD_LOCATIONS
+	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
-.loop
-	ld a, [hl]
-	cp e
-	jr nz, .next_card ; skip if not in selected location
-	ld a, l
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Type]
-	cp TYPE_ENERGY
-	jr nc, .next_card ; skip if not Pokemon card
-	ld a, [wLoadedCard2Stage]
-	or a
-	jr nz, .next_card  ; skip if not Basic stage
-; found
-	ld a, l
 	ldh [hTempCardIndex_ff98], a
-	call AddCardToHand
-	; optimization: break loop here, since
-	; no two Basic Pokemon cards may occupy
-	; the same Play Area location.
-.next_card
+
+; return the Pokemon and all cards attached to it to the hand
+	ld l, DUELVARS_CARD_LOCATIONS
+.loop
+	ld a, e
+	or CARD_LOCATION_PLAY_AREA
+	cp [hl]
+	ld a, l
+	call z, AddCardToHand
 	inc l
 	ld a, l
 	cp DECK_SIZE
 	jr c, .loop
 
-; since the card has been moved to hand,
-; MovePlayAreaCardToDiscardPile will take care
-; of discarding every higher stage cards and other cards attached.
-	ldh a, [hTemp_ffa0]
-	ld e, a
+; there's nothing left to discard, so this only empties the slot
 	call MovePlayAreaCardToDiscardPile
 
 ; if the Pokemon was in the Arena, clear status
@@ -8545,127 +8353,6 @@ ScoopUp_ReturnToHandEffect:
 	ld e, PLAY_AREA_ARENA
 	call SwapPlayAreaPokemon
 	call ShiftAllPokemonToFirstPlayAreaSlots
-	ret
-
-; return carry if no other cards in hand,
-; or if there are no Pokemon cards in hand.
-PokemonTrader_HandDeckCheck:
-	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
-	call GetTurnDuelistVariable
-	ldtx hl, ThereAreNoCardsInHandThatYouCanChangeText
-	cp 2
-	ret c ; return if no other cards in hand
-	call CreatePokemonCardListFromHand
-	ldtx hl, ThereAreNoCardsInHandThatYouCanChangeText
-	ret
-
-PokemonTrader_PlayerHandSelection:
-; print text box
-	ldtx hl, ChooseCardFromYourHandToSwitchText
-	call DrawWideTextBox_WaitForInput
-
-; create list with all Pokemon cards in hand
-	call CreatePokemonCardListFromHand
-	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
-
-; handle Player selection
-	ldtx hl, ChooseCardToSwitchText
-	ldtx de, DuelistHandText
-	bank1call SetCardListHeaderText
-	bank1call DisplayCardList
-	ldh [hTemp_ffa0], a
-	ret
-
-PokemonTrader_PlayerDeckSelection:
-; temporarily place chosen hand card in deck
-; so it can be potentially chosen to be traded.
-	ldh a, [hTemp_ffa0]
-	call RemoveCardFromHand
-	call ReturnCardToDeck
-
-; display deck card list screen
-	ldtx hl, ChooseBasicOrEvolutionPokemonCardFromDeckText
-	call DrawWideTextBox_WaitForInput
-	call CreateDeckCardList
-	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
-	ldtx hl, ChoosePokemonCardText
-	ldtx de, DuelistDeckText
-	bank1call SetCardListHeaderText
-
-; handle Player selection
-.read_input
-	bank1call DisplayCardList
-	jr c, .read_input ; pressing B loops back to selection
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Type]
-	cp TYPE_ENERGY
-	jr nc, .read_input ; can't select non-Pokemon cards
-
-; a valid card was selected, store its card index and
-; place the selected hand card back to the hand.
-	ldh a, [hTempCardIndex_ff98]
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ldh a, [hTemp_ffa0]
-	call SearchCardInDeckAndAddToHand
-	call AddCardToHand
-	or a
-	ret
-
-PokemonTrader_TradeCardsEffect:
-; place hand card in deck
-	ldh a, [hTemp_ffa0]
-	call RemoveCardFromHand
-	call ReturnCardToDeck
-
-; place deck card in hand
-	ldh a, [hTempPlayAreaLocation_ffa1]
-	call SearchCardInDeckAndAddToHand
-	call AddCardToHand
-
-; display cards if the Pokemon Trader wasn't played by Player
-	call IsPlayerTurn
-	jr c, .done
-	ldh a, [hTemp_ffa0]
-	ldtx hl, PokemonWasReturnedToDeckText
-	bank1call DisplayCardDetailScreen
-	ldh a, [hTempPlayAreaLocation_ffa1]
-	ldtx hl, WasPlacedInTheHandText
-	bank1call DisplayCardDetailScreen
-.done
-	call ShuffleCardsInDeck
-	ret
-
-; makes list in wDuelTempList with all Pokemon cards
-; that are in Turn Duelist's hand.
-; if list turns out empty, return carry.
-CreatePokemonCardListFromHand:
-	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
-	call GetTurnDuelistVariable
-	ld c, a
-	ld l, DUELVARS_HAND
-	ld de, wDuelTempList
-.loop
-	ld a, [hl]
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Type]
-	cp TYPE_ENERGY
-	jr nc, .next_hand_card
-	ld a, [hl]
-	ld [de], a
-	inc de
-.next_hand_card
-	inc l
-	dec c
-	jr nz, .loop
-	ld a, $ff ; terminating byte
-	ld [de], a
-	ld a, [wDuelTempList]
-	cp $ff
-	jr z, .set_carry
-	or a
-	ret
-.set_carry
-	scf
 	ret
 
 ; return carry if no cards in deck
@@ -8914,93 +8601,6 @@ DrawNCardsEffect:
 	dec c
 	jr nz, .loop_draw
 .done
-	ret
-
-LassEffect:
-; first discard Lass card that was used
-	ldh a, [hTempCardIndex_ff9f]
-	call RemoveCardFromHand
-	call PutCardInDiscardPile
-
-	ldtx hl, PleaseCheckTheOpponentsHandText
-	call DrawWideTextBox_WaitForInput
-
-	call .DisplayLinkOrCPUHand
-	; do for non-Turn Duelist
-	call SwapTurn
-	call .ShuffleDuelistHandTrainerCardsInDeck
-	call SwapTurn
-	; do for Turn Duelist
-;	fallthrough
-
-.ShuffleDuelistHandTrainerCardsInDeck:
-	call CreateHandCardList
-	call SortCardsInDuelTempListByID
-	xor a
-	ldh [hCurSelectionItem], a
-
-; go through all cards in hand
-; and any Trainer card is returned to deck.
-	ld hl, wDuelTempList
-.loop_hand
-	ld a, [hli]
-	ldh [hTempCardIndex_ff98], a
-	cp $ff
-	jr z, .done
-	call GetCardIDFromDeckIndex
-	call GetCardType
-	cp TYPE_TRAINER
-	jr nz, .loop_hand
-	ldh a, [hTempCardIndex_ff98]
-	call RemoveCardFromHand
-	call ReturnCardToDeck
-	push hl
-	ld hl, hCurSelectionItem
-	inc [hl]
-	pop hl
-	jr .loop_hand
-.done
-; show card list
-	ldh a, [hCurSelectionItem]
-	or a
-	call nz, ShuffleCardsInDeck ; only show list if there were any Trainer cards
-	ret
-
-.DisplayLinkOrCPUHand:
-	ld a, [wDuelType]
-	or a
-	jr z, .cpu_opp
-
-; link duel
-	ldh a, [hWhoseTurn]
-	push af
-	ld a, OPPONENT_TURN
-	ldh [hWhoseTurn], a
-	call .DisplayOppHand
-	pop af
-	ldh [hWhoseTurn], a
-	ret
-
-.cpu_opp
-	call SwapTurn
-	call .DisplayOppHand
-	call SwapTurn
-	ret
-
-.DisplayOppHand:
-	call CreateHandCardList
-	jr c, .no_cards
-	bank1call InitAndDrawCardListScreenLayout
-	ldtx hl, ChooseTheCardYouWishToExamineText
-	ldtx de, DuelistHandText
-	bank1call SetCardListHeaderText
-	ld a, PAD_A | PAD_START
-	ld [wNoItemSelectionMenuKeys], a
-	bank1call DisplayCardList
-	ret
-.no_cards
-	ldtx hl, DuelistHasNoCardsInHandText
-	call DrawWideTextBox_WaitForInput
 	ret
 
 ; return carry if not enough cards in hand for effect
@@ -9726,6 +9326,12 @@ GustOfWind_PlayerSelection:
 	ldh [hTemp_ffa0], a
 	call SwapTurn
 	ret
+
+PokemonReversal_SwitchEffect:
+	ldtx de, TrainerCardSuccessCheckText
+	call TossCoin_BankB
+	ret nc ; tails
+;	fallthrough
 
 GustOfWind_SwitchEffect:
 ; play whirlwind animation

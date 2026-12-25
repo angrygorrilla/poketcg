@@ -165,7 +165,7 @@ CalculateDamage_VersusDefendingPokemon:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add CARD_LOCATION_ARENA
 	ld b, a
-	call ApplyAttachedPlusPower
+	bank1call ApplyStrengthCharm
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedDefender
@@ -400,7 +400,7 @@ CalculateDamage_FromDefendingPokemon:
 	; apply pluspower and defender boosts
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedPlusPower
+	bank1call ApplyStrengthCharm
 	call SwapTurn
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add CARD_LOCATION_ARENA

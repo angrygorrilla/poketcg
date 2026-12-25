@@ -1,8 +1,7 @@
-ScoopUpDescription:
-	text "Choose 1 of your Pokémon in play"
-	line "and return its Basic Pokémon card to"
-	line "your hand. (Discard all cards"
-	line "attached to that card.)"
+SuperScoopUpDescription:
+	text "Flip a coin. If heads, return 1 of"
+	line "your Pokémon and all cards attached"
+	line "to it to your hand."
 	done
 
 ComputerSearchName:
@@ -27,18 +26,18 @@ PokedexDescription:
 	line "you like."
 	done
 
-PlusPowerName:
-	text "PlusPower"
+StrengthCharmName:
+	text "Strength Charm"
 	done
 
-PlusPowerDescription:
-	text "Attach PlusPower to your Active"
-	line "Pokémon. At the end of your turn,"
-	line "discard PlusPower. If this Pokémon's"
-	line "attack does damage to any Active"
-	line "Pokémon (after applying Weakness and"
-	line "Resistance), the attack does 10 more"
-	line "damage to that Active Pokémon."
+StrengthCharmDescription:
+	text "Attach it to 1 of your Pokémon that"
+	line "doesn't have a Pokémon Tool. When"
+	line "that Pokémon's attack does damage"
+	line "to the Active Pokémon (after"
+	line "Weakness and Resistance), it does"
+	line "10 more. At the end of that turn,"
+	line "discard Strength Charm."
 	done
 
 DefenderName:
@@ -66,14 +65,15 @@ ItemFinderDescription:
 	line "your hand."
 	done
 
-GustOfWindName:
-	text "Gust of Wind"
+PokemonReversalName:
+	text "Pokémon Reversal"
 	done
 
-GustOfWindDescription:
+PokemonReversalDescription:
 	text "Choose 1 of your opponent's Benched"
-	line "Pokémon and switch it with his or"
-	line "her Active Pokémon."
+	line "Pokémon. Flip a coin. If heads,"
+	line "switch that Pokémon with the"
+	line "Defending Pokémon."
 	done
 
 DevolutionSprayName:
@@ -119,14 +119,13 @@ SuperPotionDescription:
 	line "all of them."
 	done
 
-FullHealName:
-	text "Full Heal"
+DoubleFullHealName:
+	text "Double Full Heal"
 	done
 
-FullHealDescription:
-	text "Your Active Pokémon is no longer"
-	line "Asleep, Burned, Confused, Paralyzed,"
-	line "or Poisoned."
+DoubleFullHealDescription:
+	text "Remove all Special Conditions from"
+	line "your Active Pokémon."
 	done
 
 ReviveName:

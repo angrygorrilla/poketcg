@@ -851,7 +851,14 @@ AIDecide_Defender_Phase14:
 	or a
 	ret
 
-AIPlay_PlusPower:
+; return carry if the turn holder's arena Pokemon has no Pokemon Tool
+CheckArenaPokemonHasNoTool:
+	ld e, PLAY_AREA_ARENA
+	bank1call GetAttachedTool
+	ccf
+	ret
+
+AIPlay_StrengthCharm:
 	ld a, [wCurrentAIFlags]
 	or AI_FLAG_USED_PLUSPOWER
 	ld [wCurrentAIFlags], a
@@ -859,6 +866,8 @@ AIPlay_PlusPower:
 	ld [wAIPlusPowerAttack], a
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTemp_ffa0], a
 	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
 	bank1call AIMakeDecision
 	ret
@@ -866,10 +875,9 @@ AIPlay_PlusPower:
 ; returns carry if using a PlusPower can KO defending Pokémon
 ; if active card cannot KO without the boost.
 ; outputs in a the attack to use.
-AIDecide_PlusPower_Phase13:
-; this is mistakenly duplicated
-	xor a ; PLAY_AREA_ARENA
-	ldh [hTempPlayAreaLocation_ff9d], a
+AIDecide_StrengthCharm_Phase13:
+	call CheckArenaPokemonHasNoTool
+	ret nc
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 
@@ -985,7 +993,9 @@ AIDecide_PlusPower_Phase13:
 ; - can damage Mr. Mime even with PlusPower boost
 ; - has a minimum damage > 0.
 ; outputs in a the attack to use.
-AIDecide_PlusPower_Phase14:
+AIDecide_StrengthCharm_Phase14:
+	call CheckArenaPokemonHasNoTool
+	ret nc
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	call .CheckAttackDoesntKO
@@ -1117,7 +1127,7 @@ AIDecide_Switch:
 	ccf
 	ret
 
-AIPlay_GustOfWind:
+AIPlay_PokemonReversal:
 	ld a, [wCurrentAIFlags]
 	or AI_FLAG_USED_GUST_OF_WIND
 	ld [wCurrentAIFlags], a
@@ -1129,7 +1139,7 @@ AIPlay_GustOfWind:
 	bank1call AIMakeDecision
 	ret
 
-AIDecide_GustOfWind:
+AIDecide_PokemonReversal:
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetNonTurnDuelistVariable
 	dec a
@@ -1527,7 +1537,7 @@ AIDecide_ProfessorOaksResearch:
 	ret nc
 	jr AIDecide_Bill
 
-AIPlay_EnergyRemoval:
+AIPlay_EnergyRemoval2:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
 	ld a, [wAITrainerCardParameter]
@@ -1539,7 +1549,7 @@ AIPlay_EnergyRemoval:
 	ret
 
 ; picks an energy card in the player's Play Area to remove
-AIDecide_EnergyRemoval:
+AIDecide_EnergyRemoval2:
 ; check if the current active card can KO player's card
 ; if it's possible to KO, then do not consider the player's
 ; active card to remove its attached energy
@@ -2015,7 +2025,7 @@ AIDecide_SuperEnergyRemoval:
 	pop de
 	ret
 
-AIPlay_PokemonBreeder:
+AIPlay_RareCandy:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
 	ld a, [wAITrainerCardParameter]
@@ -2026,346 +2036,84 @@ AIPlay_PokemonBreeder:
 	bank1call AIMakeDecision
 	ret
 
-AIDecide_PokemonBreeder:
-	call IsPrehistoricPowerActive
-	jp c, .dont_use
-
-	ld a, 7
-	ld hl, wce08
-	call ClearMemory_Bank8
-
+AIDecide_RareCandy:
 	xor a
-	ld [wce06], a
+	ld [wce06], a ; best score
 	call CreateHandCardList
+	ccf
+	ret nc ; no cards in hand
 	ld hl, wDuelTempList
-
-.loop_hand_1
+.loop_hand
 	ld a, [hli]
 	cp $ff
-	jp z, .not_found_in_hand
-
-; check if card in hand is any of the following
-; stage 2 Pokemon cards
+	jr z, .done
 	ld d, a
-	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, SCEPTILE_LV64
-	jr z, .found
-	cp16_var wLoadedCard1ID, SCEPTILE_LV67
-	jr z, .found
-	cp16_var wLoadedCard1ID, SWAMPERT
-	jr z, .found
-	cp16_var wLoadedCard1ID, VILEPLUME
-	jr z, .found
-	cp16_var wLoadedCard1ID, GARDEVOIR
-	jr z, .found
-	cp16_var wLoadedCard1ID, GENGAR
-	jr nz, .loop_hand_1
-
-.found
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	push hl
+	call LoadCardDataToBuffer1_FromDeckIndex
+	ld a, [wLoadedCard1Type]
+	cp TYPE_ENERGY
+	jr nc, .next_hand_card
+	; only for Stage 2 cards: a Stage 1 can be played without it
+	ld a, [wLoadedCard1Stage]
+	cp STAGE2
+	jr nz, .next_hand_card
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
-	pop hl
 	ld c, a
 	ld e, PLAY_AREA_ARENA
-
-; check Play Area for card that can evolve into
-; the picked stage 2 Pokemon
-.loop_play_area_1
-	push hl
+.loop_play_area
 	push bc
 	push de
-	call CheckIfCanEvolveInto_BasicToStage2
+	call CheckIfCanEvolveInto_RareCandy
 	pop de
-	call nc, .CalculateFitness
+	call nc, .Score
 	pop bc
-	pop hl
 	inc e
 	dec c
-	jr nz, .loop_play_area_1
-	jr .loop_hand_1
+	jr nz, .loop_play_area
+.next_hand_card
+	pop hl
+	jr .loop_hand
+.done
+	ld a, [wce06]
+	or a
+	ret z
+	ld a, [wce07]
+	scf
+	ret
 
-.CalculateFitness:
+; keep the Pokemon with the most Energy attached, and then with the most HP left.
+; [wce07] = its PLAY_AREA_*, [wce1a] = deck index of the card to evolve it into
+.Score:
+	push de
+	call GetPlayAreaCardAttachedEnergies
+	pop de
+	ld a, [wTotalAttachedEnergies]
+	cp 7
+	jr c, .got_energy
+	ld a, 7
+.got_energy
+	swap a
+	ld b, a
 	ld a, DUELVARS_ARENA_CARD_HP
 	add e
 	call GetTurnDuelistVariable
+	or a
+	ret z
 	call ConvertHPToDamageCounters_Bank8
-	swap a
-	ld b, a
-
-; count number of energy cards attached and keep
-; the lowest 4 bits (capped at 15)
-	call GetPlayAreaCardAttachedEnergies
-	ld a, [wTotalAttachedEnergies]
 	cp 16
-	jr c, .not_maxed_out
+	jr c, .got_hp
 	ld a, 15
-.not_maxed_out
+.got_hp
 	or b
-
-; 4 high bits of a = HP counters Pokemon still has
-; 4 low  bits of a = number of energy cards attached
-
-; store this score in wce08 + PLAY_AREA*
-	ld hl, wce08
-	ld c, e
-	ld b, $00
-	add hl, bc
-	ld [hl], a
-
-; store the deck index of stage 2 Pokemon in wce0f + PLAY_AREA*
-	ld hl, wce0f
-	add hl, bc
-	ld [hl], d
-
-; increase wce06 by one
 	ld hl, wce06
-	inc [hl]
-	ret
-
-.not_found_in_hand
-	ld a, [wce06]
-	or a
-	jr z, .check_evolution_and_dragonite
-
-; an evolution has been found before
-	xor a
-	ld [wce06], a
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld c, a
-	ld e, PLAY_AREA_ARENA
-	ld d, $00
-
-; find highest score in wce08
-.loop_score_1
-	ld hl, wce08
-	add hl, de
-	ld a, [wce06]
 	cp [hl]
-	jr nc, .not_higher
-
-; store this score to wce06
-	ld a, [hl]
-	ld [wce06], a
-; store this Play Area location to wce07
+	ret c
+	ld [hl], a
 	ld a, e
 	ld [wce07], a
-
-.not_higher
-	inc e
-	dec c
-	jr nz, .loop_score_1
-
-; store the deck index of the stage 2 card
-; that has been decided in wce1a,
-; return the Play Area location of card
-; to evolve in a and return carry
-	ld a, [wce07]
-	ld e, a
-	ld hl, wce0f
-	add hl, de
-	ld a, [hl]
-	ld [wce1a], a
-	ld a, [wce07]
-	scf
-	ret
-
-.check_evolution_and_dragonite
-	ld a, 7
-	ld hl, wce08
-	call ClearMemory_Bank8
-
-	xor a
-	ld [wce06], a
-	call CreateHandCardList
-	ld hl, wDuelTempList
-	push hl
-
-.loop_hand_2
-	pop hl
-	ld a, [hli]
-	cp $ff
-	jr z, .check_evolution_found
-
-	push hl
-	ld d, a
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld c, a
-	ld e, PLAY_AREA_ARENA
-
-.loop_play_area_2
-; check if evolution is possible
-	push bc
-	push de
-	call CheckIfCanEvolveInto_BasicToStage2
-	pop de
-	call nc, .HandleDragoniteLv41Evolution
-	call nc, .CalculateFitness
-
-; not possible to evolve or returned carry
-; when handling DragoniteLv41 evolution
-	pop bc
-	inc e
-	dec c
-	jr nz, .loop_play_area_2
-	jr .loop_hand_2
-
-.check_evolution_found
-	ld a, [wce06]
-	or a
-	jr nz, .evolution_was_found
-; no evolution was found before
-	or a
-	ret
-
-.evolution_was_found
-	xor a
-	ld [wce06], a
-	ld a, $ff
-	ld [wce07], a
-
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld c, a
-	ld e, PLAY_AREA_ARENA
-	ld d, $00
-
-; find highest score in wce08 with at least
-; 2 energy cards attached
-.loop_score_2
-	ld hl, wce08
-	add hl, de
-	ld a, [wce06]
-	cp [hl]
-	jr nc, .next_score
-
-; take the lower 4 bits (total energy cards)
-; and skip if less than 2
-	ld a, [hl]
-	ld b, a
-	and %00001111
-	cp 2
-	jr c, .next_score
-
-; has at least 2 energy cards
-; store the score in wce06
-	ld a, b
-	ld [wce06], a
-; store this Play Area location to wce07
-	ld a, e
-	ld [wce07], a
-
-.next_score
-	inc e
-	dec c
-	jr nz, .loop_score_2
-
-	ld a, [wce07]
-	cp $ff
-	jr z, .dont_use
-
-; a card to evolve was found
-; store the deck index of the stage 2 card
-; that has been decided in wce1a,
-; return the Play Area location of card
-; to evolve in a and return carry
-	ld e, a
-	ld hl, wce0f
-	add hl, de
-	ld a, [hl]
-	ld [wce1a], a
-	ld a, [wce07]
-	scf
-	ret
-
-.dont_use
-	or a
-	ret
-
-; return carry if card is evolving to DragoniteLv41 and if
-; - the card that is evolving is not Arena card and
-;   number of damage counters in Play Area is under 8;
-; - the card that is evolving is Arena card and has under 5
-;   damage counters or has less than 3 energy cards attached.
-.HandleDragoniteLv41Evolution:
-	push af
-	push bc
-	push de
-	push hl
-	push de
-
-; check card ID
 	ld a, d
-	call GetCardIDFromDeckIndex
-	cp16 DRAGONITE_LV41
-	pop de
-	jr nz, .no_carry
-
-; check card Play Area location
-	ld a, e
-	or a
-	jr z, .active_card_dragonite
-
-; the card that is evolving is not active card
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld b, a
-	ld c, 0
-
-; count damage counters in Play Area
-.loop_play_area_damage
-	dec b
-	ld e, b
-	push bc
-	call GetCardDamageAndMaxHP
-	pop bc
-	call ConvertHPToDamageCounters_Bank8
-	add c
-	ld c, a
-
-	ld a, b
-	or a
-	jr nz, .loop_play_area_damage
-
-; compare number of total damage counters
-; with 7, if less or equal to that, set carry
-	ld a, 7
-	cp c
-	jr c, .no_carry
-	jr .set_carry
-
-.active_card_dragonite
-; the card that is evolving is active card
-; compare number of this card's damage counters
-; with 5, if less than that, set carry
-	ld e, PLAY_AREA_ARENA
-	call GetCardDamageAndMaxHP
-	cp 5
-	jr c, .set_carry
-
-; compare number of this card's attached energy cards
-; with 3, if less than that, set carry
-	ld e, PLAY_AREA_ARENA
-	farcall CountNumberOfEnergyCardsAttached
-	cp 3
-	jr c, .set_carry
-	jr .no_carry
-
-.no_carry
-	pop hl
-	pop de
-	pop bc
-	pop af
-	ret
-
-.set_carry
-	pop hl
-	pop de
-	pop bc
-	pop af
-	scf
+	ld [wce1a], a
 	ret
 
 AIPlay_ProfessorOak:
@@ -2679,159 +2427,93 @@ AIDecide_ProfessorOak:
 	or a
 	ret
 
-AIPlay_EnergyRetrieval:
+AIPlay_EnergyRestore:
 	ld a, [wCurrentAIFlags]
 	or AI_FLAG_MODIFIED_HAND
 	ld [wCurrentAIFlags], a
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
-	ld a, [wAITrainerCardParameter]
-	ldh [hTemp_ffa0], a
-	ld a, [wce1a]
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ld a, [wce1b]
-	ldh [hTempRetreatCostCards], a
-	cp $ff
-	jr z, .asm_20e68
+	ldtx de, EnergyRestoreCoinText
+	ld a, 3
+	bank1call TossCoinATimes
+	ld c, a ; number of heads
+
+; the type of Energy that the Active Pokemon uses comes first
+	push bc
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempCardID
+	call GetCardType
+	or TYPE_ENERGY
+	ld [wTempCardType], a
+	ld a, CARD_LOCATION_DISCARD_PILE
+	call FindBasicEnergyCardsInLocation
+	pop bc
+	ld de, hTempList
+	ld b, TRUE ; only useful ones
+	call .choose
+	ld b, FALSE
+	call .choose
 	ld a, $ff
-	ldh [hTempRetreatCostCards + 1], a
-.asm_20e68
+	ld [de], a
 	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
 	bank1call AIMakeDecision
 	ret
 
+; move cards from wDuelTempList to the list at de, until c is 0
+.choose
+	ld hl, wDuelTempList
+.loop
+	ld a, c
+	or a
+	ret z
+	ld a, [hl]
+	cp $ff
+	ret z
+	cp $fe ; already chosen
+	jr z, .next
+	bit 0, b
+	jr z, .take
+	push hl
+	push de
+	push bc
+	farcall CheckIfEnergyIsUseful
+	pop bc
+	pop de
+	pop hl
+	jr nc, .next
+.take
+	ld a, [hl]
+	ld [de], a
+	inc de
+	ld [hl], $fe
+	dec c
+.next
+	inc hl
+	jr .loop
+
 ; checks whether AI can play Energy Retrieval and
 ; picks the energy cards from the discard pile,
 ; and duplicate cards in hand to discard.
-AIDecide_EnergyRetrieval:
-; return no carry if no cards in hand
-	farcall CreateEnergyCardListFromHand
-	jp nc, .no_carry
-
-; handle Go Go Rain Dance deck
-; return no carry if there's no Muk card in play and
-; if there's no Swampert card in Play Area
-; if there's a Muk in play, continue as normal
-	ld a, [wOpponentDeckID]
-	cp GO_GO_RAIN_DANCE_DECK_ID
-	jr nz, .start
-	call IsToxicGasActive
-	jr c, .start
-	ld de, SWAMPERT
-	call CountTurnDuelistPokemonWithActivePkmnPower
-	jp nc, .no_carry
-
-.start
-; find duplicate cards in hand
-	call CreateHandCardList
-	ld hl, wDuelTempList
-	call FindDuplicateCards
-	jp c, .no_carry
-
-	ld [wce06], a
+AIDecide_EnergyRestore:
 	ld a, CARD_LOCATION_DISCARD_PILE
 	call FindBasicEnergyCardsInLocation
-	jp c, .no_carry
-
-; some basic energy cards were found in Discard Pile
-	ld a, $ff
-	ld [wce1a], a
-	ld [wce1b], a
-	ld [wce1c], a
-
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld d, a
-	ld e, PLAY_AREA_ARENA
-
-; first check if there are useful energy cards in the list
-; and choose them for retrieval first
-.loop_play_area
-	ld a, DUELVARS_ARENA_CARD
-	add e
-	push de
-
-; load this card's ID in wTempCardID
-; and this card's Type in wTempCardType
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	ld_var_de wTempCardID
-	call LoadCardDataToBuffer1_FromCardID
-	pop de
-	ld a, [wLoadedCard1Type]
-	or TYPE_ENERGY
-	ld [wTempCardType], a
-
-; loop the energy cards in the Discard Pile
-; and check if they are useful for this Pokemon
-	ld hl, wDuelTempList
-.loop_energy_cards_1
-	ld a, [hli]
+	ccf
+	ret nc ; no basic Energy in the discard pile
+	ld hl, wDuelTempList + 2
+	ld a, [wDuelTempList + 1]
 	cp $ff
-	jr z, .next_play_area
-
-	ld b, a
-	push hl
-	farcall CheckIfEnergyIsUseful
-	pop hl
-	jr nc, .loop_energy_cards_1
-
-	ld a, [wce1a]
+	jr z, .few_cards
+	ld a, [hl]
 	cp $ff
-	jr nz, .second_energy_1
-
-; check if there were already chosen cards,
-; if this is the second chosen card, return carry
-
-; first energy card found
-	ld a, b
-	ld [wce1a], a
-	call RemoveCardFromList
-	jr .next_play_area
-.second_energy_1
-	ld a, b
-	ld [wce1b], a
-	jr .set_carry
-
-.next_play_area
-	inc e
-	dec d
-	jr nz, .loop_play_area
-
-; next, if there are still energy cards left to choose,
-; loop through the energy cards again and select
-; them in order.
-	ld hl, wDuelTempList
-.loop_energy_cards_2
-	ld a, [hli]
-	cp $ff
-	jr z, .check_chosen
-	ld b, a
-	ld a, [wce1a]
-	cp $ff
-	jr nz, .second_energy_2
-	ld a, b
-	ld [wce1a], a
-	call RemoveCardFromList
-	jr .loop_energy_cards_2
-
-.second_energy_2
-	ld a, b
-	ld [wce1b], a
-	jr .set_carry
-
-; will set carry if at least one has been chosen
-.check_chosen
-	ld a, [wce1a]
-	cp $ff
-	jr nz, .set_carry
-.no_carry
-	or a
-	ret
-
-.set_carry
-	ld a, [wce06]
+	jr z, .few_cards
+	; at least 3 of them
 	scf
+	ret
+; less than 3 are only worth it without any Energy in hand
+.few_cards
+	farcall CreateEnergyCardListFromHand
 	ret
 
 ; remove an element from the list
@@ -3157,140 +2839,72 @@ FindAndRemoveCardFromList:
 	pop hl
 	ret
 
-AIPlay_PokemonCenter:
-	ld a, [wAITrainerCardToPlay]
-	ldh [hTempCardIndex_ff9f], a
-	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
-	bank1call AIMakeDecision
-	ret
+AIPlay_PokemonNurse:
+	jp AIPlay_Tool ; the parameter is also a PLAY_AREA_*
 
-AIDecide_PokemonCenter:
-	xor a ; PLAY_AREA_ARENA
-	ldh [hTempPlayAreaLocation_ff9d], a
-
-; return if active Pokemon can KO player's card.
-	farcall CheckIfAnyAttackKnocksOutDefendingCard
-	jr nc, .start
-	farcall CheckIfSelectedAttackIsUnusable
-	jr nc, .no_carry
-	farcall LookForEnergyNeededForAttackInHand
-	jr c, .no_carry
-
-.start
-	xor a
-	ld [wce06], a
-	ld [wce08], a
-	ld [wce0f], a
-
+AIDecide_PokemonNurse:
+	ld d, 0 ; most damage found
+	ld e, PLAY_AREA_ARENA
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
-	ld d, a
-	ld e, PLAY_AREA_ARENA
-
-.loop_play_area
-	ld a, DUELVARS_ARENA_CARD
-	add e
-	push de
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer1_FromDeckIndex
-	ld a, e ; useless instruction
-	pop de
-
-; get this Pokemon's current HP in number of counters
-; and add it to the total.
-	ld a, [wLoadedCard1HP]
-	call ConvertHPToDamageCounters_Bank8
 	ld b, a
-	ld a, [wce06]
-	add b
-	ld [wce06], a
-
-; get this Pokemon's current damage counters
-; and add it to the total.
+.loop
+	push bc
 	call GetCardDamageAndMaxHP
-	call ConvertHPToDamageCounters_Bank8
-	ld b, a
-	ld a, [wce08]
-	add b
-	ld [wce08], a
-
-; get this Pokemon's number of attached energy cards
-; and add it to the total.
-; if there's overflow, return no carry.
-	call GetPlayAreaCardAttachedEnergies
-	ld a, [wTotalAttachedEnergies]
-	ld b, a
-	ld a, [wce0f]
-	add b
-	jr c, .no_carry
-	ld [wce0f], a
-
+	pop bc
+	cp 40
+	jr c, .next
+	cp d
+	jr c, .next
+	jr z, .next
+	ld c, a
+	; at most 1 Energy card would be lost for every 40 damage
+	push bc
+	push de
+	farcall CountNumberOfEnergyCardsAttached
+	pop de
+	pop bc
+	ld h, c
+	or a
+	jr z, .found
+	cp 3
+	jr nc, .next
+	dec a
+	ld a, h
+	jr z, .found ; 1 card
+	cp 80
+	jr c, .next
+.found
+	ld d, h
+	ld a, e
+	ld [wce06], a
+.next
 	inc e
-	dec d
-	jr nz, .loop_play_area
-
-; if (number of damage counters / 2) < (total energy cards attached)
-; return no carry.
-	ld a, [wce08]
-	srl a
-	ld hl, wce0f
-	cp [hl]
-	jr c, .no_carry
-
-; if (number of HP counters * 6 / 10) >= (number of damage counters)
-; return no carry.
+	dec b
+	jr nz, .loop
+	ld a, d
+	or a
+	ret z
 	ld a, [wce06]
-	ld l, a
-	ld h, 6
-	call HtimesL
-	call CalculateWordTensDigit
-	ld a, l
-	ld hl, wce08
-	cp [hl]
-	jr nc, .no_carry
-
 	scf
 	ret
 
-.no_carry
-	or a
-	ret
-
-AIPlay_ImposterProfessorOak:
-	ld a, [wAITrainerCardToPlay]
-	ldh [hTempCardIndex_ff9f], a
-	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
-	bank1call AIMakeDecision
-	ret
+AIPlay_Copycat:
+	jp AIPlay_ProfessorOak
 
 ; sets carry depending on player's number of cards
 ; in deck in in hand.
-AIDecide_ImposterProfessorOak:
-	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
-	call GetNonTurnDuelistVariable
-	cp DECK_SIZE - 14
-	jr c, .more_than_14_cards
-
-; if player has less than 14 cards in deck, only
-; set carry if number of cards in their hands < 6
+AIDecide_Copycat:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	add 2 ; the other cards in hand + 3
+	ld b, a
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
 	call GetNonTurnDuelistVariable
-	cp 6
-	jr c, .set_carry
-.no_carry
-	or a
-	ret
-
-; if player has more than 14 cards in deck, only
-; set carry if number of cards in their hands >= 9
-.more_than_14_cards
-	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
-	call GetNonTurnDuelistVariable
-	cp 9
-	jr c, .no_carry
-.set_carry
-	scf
-	ret
+	cp b
+	ccf
+	ret nc
+	jp AIDecide_Bill
 
 AIPlay_EnergySearch:
 	ld a, [wAITrainerCardToPlay]
@@ -3842,14 +3456,14 @@ PickPokedexCards:
 	pop bc
 	ret
 
-AIPlay_FullHeal:
+AIPlay_DoubleFullHeal:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
 	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
 	bank1call AIMakeDecision
 	ret
 
-AIDecide_FullHeal:
+AIDecide_DoubleFullHeal:
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
 
@@ -3891,10 +3505,10 @@ AIDecide_FullHeal:
 
 .paralyzed
 ; if Scoop Up is in hand and decided to be played, skip.
-	ld de, SCOOP_UP
+	ld de, SUPER_SCOOP_UP
 	call LookForCardIDInHandList_Bank8
 	jr nc, .no_scoop_up_prz
-	call AIDecide_ScoopUp
+	call AIDecide_SuperScoopUp
 	jr c, .no_carry
 
 .no_scoop_up_prz
@@ -3923,10 +3537,10 @@ AIDecide_FullHeal:
 
 .confused
 ; if Scoop Up is in hand and decided to be played, skip.
-	ld de, SCOOP_UP
+	ld de, SUPER_SCOOP_UP
 	call LookForCardIDInHandList_Bank8
 	jr nc, .no_scoop_up_cnf
-	call AIDecide_ScoopUp
+	call AIDecide_SuperScoopUp
 	jr c, .no_carry
 
 .no_scoop_up_cnf
@@ -4013,7 +3627,7 @@ AIDecide_MrFuji:
 	scf
 	ret
 
-AIPlay_ScoopUp:
+AIPlay_SuperScoopUp:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
 	ld a, [wAITrainerCardParameter]
@@ -4024,7 +3638,7 @@ AIPlay_ScoopUp:
 	bank1call AIMakeDecision
 	ret
 
-AIDecide_ScoopUp:
+AIDecide_SuperScoopUp:
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 
@@ -4458,45 +4072,25 @@ AIDecide_Recycle:
 	ld [wce08 + 4], a
 	jr .loop_2
 
-AIPlay_Lass:
-	ld a, [wCurrentAIFlags]
-	or AI_FLAG_MODIFIED_HAND
-	ld [wCurrentAIFlags], a
-	ld a, [wAITrainerCardToPlay]
-	ldh [hTempCardIndex_ff9f], a
-	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
-	bank1call AIMakeDecision
-	ret
+AIPlay_DesertShaman:
+	jp AIPlay_ProfessorOak
 
-AIDecide_Lass:
-; skip if player has less than 7 cards in hand
+AIDecide_DesertShaman:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 2 + 1
+	jp c, AIDecide_Bill ; at most 1 other card
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
 	call GetNonTurnDuelistVariable
-	cp 7
-	jr c, .no_carry
-
-; look for Trainer cards in hand (except for Lass)
-; if any is found, return no carry.
-; otherwise, return carry.
-	call CreateHandCardList
-	ld hl, wDuelTempList
-.loop
-	ld a, [hli]
-	cp $ff
-	jr z, .set_carry
-	ld b, a
-	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, LASS
-	jr z, .loop
-	ld a, [wLoadedCard1Type]
-	cp TYPE_TRAINER
-	jr nz, .loop
-.no_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
+	cp 8
+	ccf
+	ret nc
+	; the opponent has 8 cards or more, and the computer at most 4 others
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 4 + 2
+	ret nc
+	jp AIDecide_Bill
 
 AIPlay_ItemFinder:
 	ld a, [wCurrentAIFlags]
@@ -4531,7 +4125,7 @@ AIDecide_ItemFinder:
 	jr z, .no_carry
 	ld b, a
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, ENERGY_REMOVAL
+	cp16_var wLoadedCard1ID, ENERGY_REMOVAL_2
 	jr nz, .loop_discard_pile
 ; found, store this deck index
 	ld a, b
@@ -4553,7 +4147,7 @@ AIDecide_ItemFinder:
 	call RemoveCardFromList
 	jr .loop_hand
 .pkmn_trader
-	cp16_var wLoadedCard1ID, POKEMON_TRADER
+	cp16_var wLoadedCard1ID, ELMS_TRAINING_METHOD
 	jr nz, .loop_hand
 	call RemoveCardFromList
 	jr .loop_hand
@@ -5516,630 +5110,80 @@ AIDecide_ComputerSearch_Anger:
 	scf
 	ret
 
-AIPlay_PokemonTrader:
-	ld a, [wAITrainerCardToPlay]
-	ldh [hTempCardIndex_ff9f], a
-	ld a, [wAITrainerCardParameter]
-	ldh [hTemp_ffa0], a
-	ld a, [wce1a]
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
-	bank1call AIMakeDecision
-	ret
+AIPlay_ElmsTrainingMethod:
+	ld a, [wCurrentAIFlags]
+	or AI_FLAG_MODIFIED_HAND
+	ld [wCurrentAIFlags], a
+	jp AIPlay_Tool ; it also takes one parameter
 
-AIDecide_PokemonTrader:
-; each deck has their own routine for picking
-; what Pokemon to look for.
-	ld a, [wOpponentDeckID]
-	cp LEGENDARY_MOLTRES_DECK_ID
-	jr z, AIDecide_PokemonTrader_LegendaryMoltres
-	cp LEGENDARY_ARTICUNO_DECK_ID
-	jr z, AIDecide_PokemonTrader_LegendaryArticuno
-	cp LEGENDARY_DRAGONITE_DECK_ID
-	jp z, AIDecide_PokemonTrader_LegendaryDragonite
-	cp LEGENDARY_RONALD_DECK_ID
-	jp z, AIDecide_PokemonTrader_LegendaryRonald
-	cp BLISTERING_POKEMON_DECK_ID
-	jp z, AIDecide_PokemonTrader_BlisteringPokemon
-	cp SOUND_OF_THE_WAVES_DECK_ID
-	jp z, AIDecide_PokemonTrader_SoundOfTheWaves
-	cp POWER_GENERATOR_DECK_ID
-	jp z, AIDecide_PokemonTrader_PowerGenerator
-	cp FLOWER_GARDEN_DECK_ID
-	jp z, AIDecide_PokemonTrader_FlowerGarden
-	cp STRANGE_POWER_DECK_ID
-	jp z, AIDecide_PokemonTrader_StrangePower
-	cp FLAMETHROWER_DECK_ID
-	jp z, AIDecide_PokemonTrader_Flamethrower
+; look for a card in the deck that evolves one of the computer's Pokemon, unless
+; there's already one in hand. return carry with its deck index in a
+AIDecide_ElmsTrainingMethod:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	ld c, CARD_LOCATION_HAND
+	call .FindEvolution
+	jr c, .next
+	ld c, CARD_LOCATION_DECK
+	call .FindEvolution
+	ret c
+.next
+	inc e
+	dec b
+	jr nz, .loop_play_area
 	or a
 	ret
 
-AIDecide_PokemonTrader_LegendaryMoltres:
-; look for MoltresLv37 card in deck to trade with a
-; card in hand different from MoltresLv35.
-	ld de, MOLTRES_LV37
-	ld bc, MOLTRES_LV35
-	call LookForCardIDToTradeWithDifferentHandCard
-	jr nc, .no_carry
-; success
-	ld [wce1a], a
-	ld a, e
-	scf
-	ret
-.no_carry
+; look for a card at location c that evolves the Pokemon at e
+.FindEvolution
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	call GetTurnDuelistVariable
+	push de
+	push bc
+	call LoadCardDataToBuffer2_FromDeckIndex
+	pop bc
+	ld l, DUELVARS_CARD_LOCATIONS
+.loop_cards
+	ld a, [hl]
+	cp c
+	jr nz, .next_card
+	push hl
+	push bc
+	ld a, l
+	call LoadCardDataToBuffer1_FromDeckIndex
+	pop bc
+	pop hl
+	ld a, [wLoadedCard1Type]
+	cp TYPE_ENERGY
+	jr nc, .next_card
+	ld a, [wLoadedCard1Stage]
 	or a
-	ret
-
-AIDecide_PokemonTrader_LegendaryArticuno:
-; if has none of these cards in Hand or Play Area, proceed
-	ld de, ARTICUNO_LV35
-	call LookForCardIDInHandAndPlayArea
-	jr c, .no_carry
-	ld de, LAPRAS
-	call LookForCardIDInHandAndPlayArea
-	jr c, .no_carry
-
-; if doesn't have Wingull in Hand or Play Area,
-; look for it in the deck.
-; otherwise, look for Pelipper instead.
-	ld de, WINGULL
-	call LookForCardIDInHandAndPlayArea
-	jr c, .pelipper
-
-	ld de, WINGULL
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	jr nc, .pelipper
-	ld [wce1a], a
-	jr .check_hand
-
-.pelipper
-	ld de, PELIPPER
-	call LookForCardIDInHandAndPlayArea
-	jr c, .no_carry
-	ld de, PELIPPER
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	jr nc, .no_carry
-	ld [wce1a], a
-
-; a Wingull or Pelipper was found in deck,
-; check hand for card to trade for
-.check_hand
-	ld de, CHANSEY
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, DITTO
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, ARTICUNO_LV37
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	; doesn't have any of the cards in hand
-
-.no_carry
-	or a
-	ret
-
-.set_carry
-	scf
-	ret
-
-AIDecide_PokemonTrader_LegendaryDragonite:
-; if has less than 5 cards of energy
-; and of Pokemon in hand/Play Area,
-; target a Kangaskhan in deck.
-	farcall CountOppEnergyCardsInHandAndAttached
-	cp 5
-	jr c, .kangaskhan
-	call CountPokemonCardsInHandAndInPlayArea
-	cp 5
-	jr c, .kangaskhan
-	; total number of energy cards >= 5
-	; total number of Pokemon cards >= 5
-
-; for each of the following cards,
-; first run a check if there's a pre-evolution in
-; Play Area or in the hand. If there is, choose it as target.
-; otherwise, check if the evolution card is in
-; hand and if so, choose it as target instead.
-	ld bc, MAGIKARP
-	ld de, GYARADOS
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, MAGIKARP
-	ld bc, GYARADOS
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld bc, DRATINI
-	ld de, DRAGONAIR
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld bc, DRAGONAIR
-	ld de, DRAGONITE_LV41
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, DRATINI
-	ld bc, DRAGONAIR
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld de, DRAGONAIR
-	ld bc, DRAGONITE_LV41
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld bc, TORCHIC
-	ld de, COMBUSKEN
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld bc, COMBUSKEN
-	ld de, BLAZIKEN
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, TORCHIC
-	ld bc, COMBUSKEN
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld de, COMBUSKEN
-	ld bc, BLAZIKEN
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	jr .no_carry
-
-.kangaskhan
-	ld de, KANGASKHAN
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	jr nc, .no_carry
-
-; card was found as target in deck,
-; look for card in hand to trade with
-.choose_hand
-	ld [wce1a], a
-	ld de, DRAGONAIR
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, COMBUSKEN
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, GYARADOS
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, MAGIKARP
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, TORCHIC
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, DRATINI
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	; non found
-
-.no_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
-
-AIDecide_PokemonTrader_LegendaryRonald:
-; for each of the following cards,
-; first run a check if there's a pre-evolution in
-; Play Area or in the hand. If there is, choose it as target.
-; otherwise, check if the evolution card is in
-; hand and if so, choose it as target instead.
-	ld bc, EEVEE
-	ld de, FLAREON_LV22
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld bc, EEVEE
-	ld de, VAPOREON_LV29
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld bc, EEVEE
-	ld de, JOLTEON_LV24
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, EEVEE
-	ld bc, FLAREON_LV22
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld de, EEVEE
-	ld bc, VAPOREON_LV29
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld de, EEVEE
-	ld bc, JOLTEON_LV24
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld bc, DRATINI
-	ld de, DRAGONAIR
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld bc, DRAGONAIR
-	ld de, DRAGONITE_LV41
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, DRATINI
-	ld bc, DRAGONAIR
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld de, DRAGONAIR
-	ld bc, DRAGONITE_LV41
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	jr .no_carry
-
-; card was found as target in deck,
-; look for card in hand to trade with
-.choose_hand
-	ld [wce1a], a
-	ld de, ZAPDOS_LV68
-	call LookForCardIDInHandList_Bank8
-	jr c, .set_carry
-	ld de, ARTICUNO_LV37
-	call LookForCardIDInHandList_Bank8
-	jr c, .set_carry
-	ld de, MOLTRES_LV37
-	call LookForCardIDInHandList_Bank8
-	jr c, .set_carry
-	; none found
-
-.no_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
-
-AIDecide_PokemonTrader_BlisteringPokemon:
-; for each of the following cards,
-; first run a check if there's a pre-evolution in
-; Play Area or in the hand. If there is, choose it as target.
-; otherwise, check if the evolution card is in
-; hand and if so, choose it as target instead.
-	ld bc, RHYHORN
-	ld de, RHYDON
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, RHYHORN
-	ld bc, RHYDON
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, CUBONE
-	ld de, MAROWAK_LV26
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, CUBONE
-	ld bc, MAROWAK_LV26
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, NUMEL
-	ld de, CAMERUPT
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, NUMEL
-	ld bc, CAMERUPT
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	jr .no_carry
-
-; a card in deck was found to look for,
-; check if there are duplicates in hand to trade with.
-.find_duplicates
-	ld [wce1a], a
-	call FindDuplicatePokemonCards
-	jr c, .set_carry
-.no_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
-
-AIDecide_PokemonTrader_SoundOfTheWaves:
-; for each of the following cards,
-; first run a check if there's a pre-evolution in
-; Play Area or in the hand. If there is, choose it as target.
-; otherwise, check if the evolution card is in
-; hand and if so, choose it as target instead.
-	ld bc, WINGULL
-	ld de, PELIPPER
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, WINGULL
-	ld bc, PELIPPER
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld bc, KRABBY
-	ld de, KINGLER
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, KRABBY
-	ld bc, KINGLER
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld bc, SHELLDER
-	ld de, CLOYSTER
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, SHELLDER
-	ld bc, CLOYSTER
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld bc, WAILMER
-	ld de, WAILORD
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, WAILMER
-	ld bc, WAILORD
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	ld bc, TENTACOOL
-	ld de, TENTACRUEL
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .choose_hand
-	ld de, TENTACOOL
-	ld bc, TENTACRUEL
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .choose_hand
-	jr .no_carry
-
-; card was found as target in deck,
-; look for card in hand to trade with
-.choose_hand
-	ld [wce1a], a
-	ld de, WINGULL
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, KRABBY
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, WAILMER
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, SHELLDER
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	ld de, TENTACOOL
-	call CheckIfHasCardIDInHand
-	jr c, .set_carry
-	; none found
-
-.no_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
-
-AIDecide_PokemonTrader_PowerGenerator:
-; for each of the following cards,
-; first run a check if there's a pre-evolution in
-; Play Area or in the hand. If there is, choose it as target.
-; otherwise, check if the evolution card is in
-; hand and if so, choose it as target instead.
-	ld bc, PIKACHU_LV14
-	ld de, RAICHU_LV40
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jp c, .find_duplicates
-	ld bc, PIKACHU_LV12
-	ld de, RAICHU_LV40
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jp c, .find_duplicates
-	ld de, PIKACHU_LV14
-	ld bc, RAICHU_LV40
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jp c, .find_duplicates
-	ld de, PIKACHU_LV12
-	ld bc, RAICHU_LV40
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jp c, .find_duplicates
-	ld bc, VOLTORB
-	ld de, ELECTRODE_LV42
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, VOLTORB
-	ld de, ELECTRODE_LV35
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, VOLTORB
-	ld bc, ELECTRODE_LV42
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, VOLTORB
-	ld bc, ELECTRODE_LV35
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, ELECTRIKE_LV13
-	ld de, MANECTRIC_LV35
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, ELECTRIKE_LV15
-	ld de, MANECTRIC_LV35
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, ELECTRIKE_LV13
-	ld de, MANECTRIC_LV28
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, ELECTRIKE_LV15
-	ld de, MANECTRIC_LV28
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, ELECTRIKE_LV15
-	ld bc, MANECTRIC_LV35
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, ELECTRIKE_LV13
-	ld bc, MANECTRIC_LV35
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, ELECTRIKE_LV15
-	ld bc, MANECTRIC_LV28
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, ELECTRIKE_LV13
-	ld bc, MANECTRIC_LV28
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	; bug, missing jr .no_carry
-
-; a card in deck was found to look for,
-; check if there are duplicates in hand to trade with.
-.find_duplicates
-	ld [wce1a], a
-	call FindDuplicatePokemonCards
-	jr c, .set_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
-
-AIDecide_PokemonTrader_FlowerGarden:
-; for each of the following cards,
-; first run a check if there's a pre-evolution in
-; Play Area or in the hand. If there is, choose it as target.
-; otherwise, check if the evolution card is in
-; hand and if so, choose it as target instead.
-	ld bc, TREECKO
-	ld de, GROVYLE
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, GROVYLE
-	ld de, SCEPTILE_LV67
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, TREECKO
-	ld bc, GROVYLE
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, GROVYLE
-	ld bc, SCEPTILE_LV67
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, BELLSPROUT
-	ld de, WEEPINBELL
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, WEEPINBELL
-	ld de, VICTREEBEL
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, BELLSPROUT
-	ld bc, WEEPINBELL
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, WEEPINBELL
-	ld bc, VICTREEBEL
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, ODDISH
-	ld de, GLOOM
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, GLOOM
-	ld de, VILEPLUME
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, ODDISH
-	ld bc, GLOOM
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, GLOOM
-	ld bc, VILEPLUME
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	jr .no_carry
-
-; a card in deck was found to look for,
-; check if there are duplicates in hand to trade with.
-.find_duplicates
-	ld [wce1a], a
-	call FindDuplicatePokemonCards
-	jr c, .found
-.no_carry
+	jr z, .next_card
+	ld a, [wLoadedCard1PreEvoName]
+	ld d, a
+	ld a, [wLoadedCard2Name]
+	cp d
+	jr nz, .next_card
+	ld a, [wLoadedCard1PreEvoName + 1]
+	ld d, a
+	ld a, [wLoadedCard2Name + 1]
+	cp d
+	jr z, .found
+.next_card
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop_cards
+	pop de
 	or a
 	ret
 .found
+	ld a, l
+	pop de
 	scf
 	ret
 
-AIDecide_PokemonTrader_StrangePower:
-; looks for a Pokemon in hand to trade with Mr Mime in deck.
-; inputting Mr Mime in register e for the function is redundant
-; since it already checks whether a Mr Mime exists in the hand.
-	ld de, MR_MIME
-	ld bc, MR_MIME
-	call LookForCardIDToTradeWithDifferentHandCard
-	jr nc, .no_carry
-; found
-	ld [wce1a], a
-	ld a, e
-	scf
-	ret
-.no_carry
-	or a
-	ret
-
-AIDecide_PokemonTrader_Flamethrower:
-; for each of the following cards,
-; first run a check if there's a pre-evolution in
-; Play Area or in the hand. If there is, choose it as target.
-; otherwise, check if the evolution card is in
-; hand and if so, choose it as target instead.
-	ld bc, TORCHIC
-	ld de, COMBUSKEN
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld bc, COMBUSKEN
-	ld de, BLAZIKEN
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, TORCHIC
-	ld bc, COMBUSKEN
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld de, COMBUSKEN
-	ld bc, BLAZIKEN
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, VULPIX
-	ld de, NINETALES_LV32
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, VULPIX
-	ld bc, NINETALES_LV32
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, GROWLITHE
-	ld de, ARCANINE_LV45
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, GROWLITHE
-	ld bc, ARCANINE_LV45
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	ld bc, EEVEE
-	ld de, FLAREON_LV28
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	jr c, .find_duplicates
-	ld de, EEVEE
-	ld bc, FLAREON_LV28
-	call LookForCardIDInDeck_GivenCardIDInHand
-	jr c, .find_duplicates
-	jr .no_carry
-
-; a card in deck was found to look for,
-; check if there are duplicates in hand to trade with.
-.find_duplicates
-	ld [wce1a], a
-	call FindDuplicatePokemonCards
-	jr c, .set_carry
-.no_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret

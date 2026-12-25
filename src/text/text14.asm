@@ -1672,3 +1672,32 @@ HavePokeBodyText:
 	text "<RAMTEXT> has a"
 	line "Poké-Body."
 	done
+
+NoPokemonForRareCandyText:
+	text "No card in hand can evolve"
+	line "your Basic Pokémon."
+	done
+
+EnergyRestoreCoinText:
+	text "Get 1 basic Energy card"
+	line "for each heads."
+	done
+
+ChooseEvolutionCardFromDeckText:
+	text "Choose an Evolution card"
+	line "from your deck."
+	done
+
+ChooseEvolutionCardText:
+	text "Choose an"
+	line "Evolution card."
+	done
+
+ChoosePokemonToHealText:
+	text "Choose a Pokémon to heal."
+	done
+
+ChooseABasicEnergyCardText:
+	text "Choose a basic"
+	line "Energy card."
+	done

@@ -1019,18 +1019,17 @@ ImakuniEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ImakuniEffect
 	db  $00
 
-EnergyRemovalEffectCommands:
+EnergyRemoval2EffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRemoval_EnergyCheck
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyRemoval_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRemoval_DiscardEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRemoval2_DiscardEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, EnergyRemoval_AISelection
 	db  $00
 
-EnergyRetrievalEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRetrieval_HandEnergyCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyRetrieval_PlayerHandSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRetrieval_DiscardAndAddToHandEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRetrieval_PlayerDiscardPileSelection
+EnergyRestoreEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRestore_PlayerSelection
 	db  $00
 
 EnergySearchEffectCommands:
@@ -1069,13 +1068,13 @@ MysteriousFossilEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MysteriousFossil_PlaceInPlayAreaEffect
 	db  $00
 
-FullHealEffectCommands:
+DoubleFullHealEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, FullHeal_StatusCheck
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FullHeal_ClearStatusEffect
 	db  $00
 
-ImposterProfessorOakEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ImposterProfessorOakEffect
+CopycatEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CopycatEffect
 	db  $00
 
 ComputerSearchEffectCommands:
@@ -1096,8 +1095,10 @@ MrFujiEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MrFuji_ReturnToDeckEffect
 	db  $00
 
-PlusPowerEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PlusPowerEffect
+StrengthCharmEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
 
 SwitchEffectCommands:
@@ -1106,9 +1107,10 @@ SwitchEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Switch_SwitchEffect
 	db  $00
 
-PokemonCenterEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonCenter_DamageCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonCenter_HealDiscardEnergyEffect
+PokemonNurseEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonNurse_DamageCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, PokemonNurse_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonNurse_HealDiscardEnergyEffect
 	db  $00
 
 PokemonFluteEffectCommands:
@@ -1117,23 +1119,22 @@ PokemonFluteEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonFlute_PlaceInPlayAreaText
 	db  $00
 
-PokemonBreederEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonBreeder_HandPlayAreaCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, PokemonBreeder_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonBreeder_EvolveEffect
+RareCandyEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, RareCandy_HandPlayAreaCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, RareCandy_PlayerSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, RareCandy_EvolveEffect
 	db  $00
 
-ScoopUpEffectCommands:
+SuperScoopUpEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ScoopUp_BenchCheck
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, ScoopUp_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ScoopUp_ReturnToHandEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SuperScoopUp_ReturnToHandEffect
 	db  $00
 
-PokemonTraderEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonTrader_HandDeckCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, PokemonTrader_PlayerHandSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonTrader_TradeCardsEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, PokemonTrader_PlayerDeckSelection
+ElmsTrainingMethodEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergySearch_AddToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, ElmsTrainingMethod_PlayerSelection
 	db  $00
 
 PokedexEffectCommands:
@@ -1146,8 +1147,8 @@ BillEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, BillEffect
 	db  $00
 
-LassEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LassEffect
+DesertShamanEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DesertShamanEffect
 	db  $00
 
 MaintenanceEffectCommands:
@@ -1193,10 +1194,10 @@ SuperEnergyRetrievalEffectCommands:
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, SuperEnergyRetrieval_PlayerDiscardPileSelection
 	db  $00
 
-GustOfWindEffectCommands:
+PokemonReversalEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, GustOfWind_BenchCheck
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, GustOfWind_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, GustOfWind_SwitchEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonReversal_SwitchEffect
 	db  $00
 
 ; ---- effects for cards added by this hack ----

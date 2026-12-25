@@ -126,7 +126,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
 - **Supporters:** one per turn, and none on the first turn of the duel. A Supporter stays in play until the turn
   ends, then goes to the discard pile. Professor Birch and Professor Oak's Research are the first two; they
-  replace Care Package and Fresh Start. Computer opponents can play them, but none has one in their deck yet.
+  replace Care Package and Fresh Start.
 - **Pokémon Tools:** one per Pokémon. A Tool moves with its Pokémon and is discarded with it. The play area list
   shows a symbol beside the level of a Pokémon that has one. Oran Berry is the first, in place of Field Medic.
 - **Stadiums:** one per turn. A Stadium stays in play for both players until another one replaces it, then goes to
@@ -139,6 +139,23 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Special Energy:** Rainbow Energy is a new card. It counts as every type, but only 1 Energy at a time, and puts
   1 damage counter on the Pokémon when it's attached from the hand. It can turn up wherever a pack gives a random
   Energy, and a deck can have 4. Computer opponents can use it, but none has one in their deck yet.
+
+- **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
+  know how to play them.
+
+| Trainer | Kind | Effect | Replaces |
+|---|---|---|---|
+| Rare Candy | Item | Evolves a Basic Pokémon into its Stage 1 or Stage 2, even on the turn it was played | Pokémon Breeder |
+| Pokémon Reversal | Item | On heads, switches the Defending Pokémon with a Benched one you choose | Gust of Wind |
+| Energy Removal 2 | Item | On heads, discards 1 Energy from an opponent's Pokémon | Energy Removal |
+| Energy Restore | Item | 3 coins: 1 basic Energy from the discard pile for each heads | Energy Retrieval |
+| Super Scoop Up | Item | On heads, returns a Pokémon and all cards attached to it to your hand | Scoop Up |
+| Double Full Heal | Item | Removes all Special Conditions | Full Heal |
+| Strength Charm | Tool | +10 damage to the Active Pokémon, then discarded at the end of the turn | PlusPower |
+| Pokémon Nurse | Supporter | Heals 1 Pokémon fully and discards its Energy | Pokémon Center |
+| Copycat | Supporter | New hand, as big as the opponent's | Imposter Professor Oak |
+| Desert Shaman | Supporter | Both players get a new hand of up to 4 cards | Lass |
+| Prof. Elm's Training Method | Supporter | Searches the deck for an Evolution card | Pokémon Trader |
 
 The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
 and in link duels the extra cards for redraws are always drawn, without asking.

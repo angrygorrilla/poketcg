@@ -2923,55 +2923,55 @@ TextOffsets::
 	textpointer DragoniteDescription                               ; 0x0b67
 	textpointer ProfessorOakName                                   ; 0x0b68
 	textpointer ProfessorOakDescription                            ; 0x0b69
-	textpointer ImposterProfessorOakName                           ; 0x0b6a
-	textpointer ImposterProfessorOakDescription                    ; 0x0b6b
+	textpointer CopycatName                           ; 0x0b6a
+	textpointer CopycatDescription                    ; 0x0b6b
 	textpointer BillName                                           ; 0x0b6c
 	textpointer BillDescription                                    ; 0x0b6d
 	textpointer MrFujiName                                         ; 0x0b6e
 	textpointer MrFujiDescription                                  ; 0x0b6f
-	textpointer LassName                                           ; 0x0b70
-	textpointer LassDescription                                    ; 0x0b71
+	textpointer DesertShamanName                                           ; 0x0b70
+	textpointer DesertShamanDescription                                    ; 0x0b71
 	textpointer ImakuniName                                        ; 0x0b72
 	textpointer ImakuniDescription                                 ; 0x0b73
-	textpointer PokemonTraderName                                  ; 0x0b74
-	textpointer PokemonTraderDescription                           ; 0x0b75
-	textpointer PokemonBreederName                                 ; 0x0b76
-	textpointer PokemonBreederDescription                          ; 0x0b77
+	textpointer ElmsTrainingMethodName                                  ; 0x0b74
+	textpointer ElmsTrainingMethodDescription                           ; 0x0b75
+	textpointer RareCandyName                                 ; 0x0b76
+	textpointer RareCandyDescription                          ; 0x0b77
 	textpointer ClefairyDollName                                   ; 0x0b78
 	textpointer ClefairyDollDescription                            ; 0x0b79
 	textpointer ClefairyDollDescriptionCont                        ; 0x0b7a
 	textpointer MysteriousFossilDescription                        ; 0x0b7b
 	textpointer MysteriousFossilDescriptionCont                    ; 0x0b7c
-	textpointer EnergyRetrievalName                                ; 0x0b7d
-	textpointer EnergyRetrievalDescription                         ; 0x0b7e
+	textpointer EnergyRestoreName                                ; 0x0b7d
+	textpointer EnergyRestoreDescription                         ; 0x0b7e
 	textpointer SuperEnergyRetrievalName                           ; 0x0b7f
 	textpointer SuperEnergyRetrievalDescription                    ; 0x0b80
 	textpointer EnergySearchName                                   ; 0x0b81
 	textpointer EnergySearchDescription                            ; 0x0b82
-	textpointer EnergyRemovalName                                  ; 0x0b83
-	textpointer EnergyRemovalDescription                           ; 0x0b84
+	textpointer EnergyRemoval2Name                                  ; 0x0b83
+	textpointer EnergyRemoval2Description                           ; 0x0b84
 	textpointer SuperEnergyRemovalName                             ; 0x0b85
 	textpointer SuperEnergyRemovalDescription                      ; 0x0b86
 	textpointer SwitchName                                         ; 0x0b87
 	textpointer SwitchDescription                                  ; 0x0b88
-	textpointer PokemonCenterName                                  ; 0x0b89
-	textpointer PokemonCenterDescription                           ; 0x0b8a
+	textpointer PokemonNurseName                                  ; 0x0b89
+	textpointer PokemonNurseDescription                           ; 0x0b8a
 	textpointer PokeBallName                                       ; 0x0b8b
 	textpointer PokeBallDescription                                ; 0x0b8c
-	textpointer ScoopUpName                                        ; 0x0b8d
-	textpointer ScoopUpDescription                                 ; 0x0b8e
+	textpointer SuperScoopUpName                                        ; 0x0b8d
+	textpointer SuperScoopUpDescription                                 ; 0x0b8e
 	textpointer ComputerSearchName                                 ; 0x0b8f
 	textpointer ComputerSearchDescription                          ; 0x0b90
 	textpointer PokedexName                                        ; 0x0b91
 	textpointer PokedexDescription                                 ; 0x0b92
-	textpointer PlusPowerName                                      ; 0x0b93
-	textpointer PlusPowerDescription                               ; 0x0b94
+	textpointer StrengthCharmName                                      ; 0x0b93
+	textpointer StrengthCharmDescription                               ; 0x0b94
 	textpointer DefenderName                                       ; 0x0b95
 	textpointer DefenderDescription                                ; 0x0b96
 	textpointer ItemFinderName                                     ; 0x0b97
 	textpointer ItemFinderDescription                              ; 0x0b98
-	textpointer GustOfWindName                                     ; 0x0b99
-	textpointer GustOfWindDescription                              ; 0x0b9a
+	textpointer PokemonReversalName                                     ; 0x0b99
+	textpointer PokemonReversalDescription                              ; 0x0b9a
 	textpointer DevolutionSprayName                                ; 0x0b9b
 	textpointer DevolutionSprayDescription                         ; 0x0b9c
 	textpointer DevolutionSprayDescriptionCont                     ; 0x0b9d
@@ -2979,8 +2979,8 @@ TextOffsets::
 	textpointer PotionDescription                                  ; 0x0b9f
 	textpointer SuperPotionName                                    ; 0x0ba0
 	textpointer SuperPotionDescription                             ; 0x0ba1
-	textpointer FullHealName                                       ; 0x0ba2
-	textpointer FullHealDescription                                ; 0x0ba3
+	textpointer DoubleFullHealName                                       ; 0x0ba2
+	textpointer DoubleFullHealDescription                                ; 0x0ba3
 	textpointer ReviveName                                         ; 0x0ba4
 	textpointer ReviveDescription                                  ; 0x0ba5
 	textpointer MaintenanceName                                    ; 0x0ba6
@@ -3175,3 +3175,9 @@ TextOffsets::
 	textpointer RainbowEnergyDamageText                            ; 0x0c61
 	textpointer PokeBodyText                                       ; 0x0c62
 	textpointer HavePokeBodyText                                   ; 0x0c63
+	textpointer NoPokemonForRareCandyText                          ; 0x0c64
+	textpointer EnergyRestoreCoinText                              ; 0x0c65
+	textpointer ChooseEvolutionCardFromDeckText                    ; 0x0c66
+	textpointer ChooseEvolutionCardText                            ; 0x0c67
+	textpointer ChoosePokemonToHealText                            ; 0x0c68
+	textpointer ChooseABasicEnergyCardText                         ; 0x0c69

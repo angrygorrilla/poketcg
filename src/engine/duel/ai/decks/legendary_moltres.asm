@@ -74,7 +74,7 @@ AIActionTable_LegendaryMoltres:
 	dw NULL
 
 .list_prize
-	dw ENERGY_REMOVAL
+	dw ENERGY_REMOVAL_2
 	dw MOLTRES_LV37
 	dw NULL
 

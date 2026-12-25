@@ -396,7 +396,7 @@ FirstStrikeDescriptionText:
 
 SqueakingMouseDescriptionText:
 	text "A Deck made of Mouse Pokémon."
-	line "Uses PlusPower to Power up!"
+	line "Uses Strength Charm to Power up!"
 	done
 
 GreatQuakeDescriptionText:

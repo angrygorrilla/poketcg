@@ -2244,9 +2244,9 @@ ProfessorOakCardGfx::
 	INCBIN "gfx/cards/professoroak.2bpp"
 	INCBIN "gfx/cards/professoroak.pal"
 
-ImposterProfessorOakCardGfx::
-	INCBIN "gfx/cards/imposterprofessoroak.2bpp"
-	INCBIN "gfx/cards/imposterprofessoroak.pal"
+CopycatCardGfx::
+	INCBIN "gfx/cards/copycat.2bpp"
+	INCBIN "gfx/cards/copycat.pal"
 
 BillCardGfx::
 	INCBIN "gfx/cards/bill.2bpp"
@@ -2256,21 +2256,21 @@ MrFujiCardGfx::
 	INCBIN "gfx/cards/mrfuji.2bpp"
 	INCBIN "gfx/cards/mrfuji.pal"
 
-LassCardGfx::
-	INCBIN "gfx/cards/lass.2bpp"
-	INCBIN "gfx/cards/lass.pal"
+DesertShamanCardGfx::
+	INCBIN "gfx/cards/desertshaman.2bpp"
+	INCBIN "gfx/cards/desertshaman.pal"
 
 ImakuniCardGfx::
 	INCBIN "gfx/cards/imakuni.2bpp"
 	INCBIN "gfx/cards/imakuni.pal"
 
-PokemonTraderCardGfx::
-	INCBIN "gfx/cards/pokemontrader.2bpp"
-	INCBIN "gfx/cards/pokemontrader.pal"
+ElmsTrainingMethodCardGfx::
+	INCBIN "gfx/cards/elmstraining.2bpp"
+	INCBIN "gfx/cards/elmstraining.pal"
 
-PokemonBreederCardGfx::
-	INCBIN "gfx/cards/pokemonbreeder.2bpp"
-	INCBIN "gfx/cards/pokemonbreeder.pal"
+RareCandyCardGfx::
+	INCBIN "gfx/cards/rarecandy.2bpp"
+	INCBIN "gfx/cards/rarecandy.pal"
 
 ClefairyDollCardGfx::
 	INCBIN "gfx/cards/clefairydoll.2bpp"
@@ -2280,9 +2280,9 @@ MysteriousFossilCardGfx::
 	INCBIN "gfx/cards/mysteriousfossil.2bpp"
 	INCBIN "gfx/cards/mysteriousfossil.pal"
 
-EnergyRetrievalCardGfx::
-	INCBIN "gfx/cards/energyretrieval.2bpp"
-	INCBIN "gfx/cards/energyretrieval.pal"
+EnergyRestoreCardGfx::
+	INCBIN "gfx/cards/energyrestore.2bpp"
+	INCBIN "gfx/cards/energyrestore.pal"
 
 SuperEnergyRetrievalCardGfx::
 	INCBIN "gfx/cards/superenergyretrieval.2bpp"
@@ -2292,9 +2292,9 @@ EnergySearchCardGfx::
 	INCBIN "gfx/cards/energysearch.2bpp"
 	INCBIN "gfx/cards/energysearch.pal"
 
-EnergyRemovalCardGfx::
-	INCBIN "gfx/cards/energyremoval.2bpp"
-	INCBIN "gfx/cards/energyremoval.pal"
+EnergyRemoval2CardGfx::
+	INCBIN "gfx/cards/energyremoval2.2bpp"
+	INCBIN "gfx/cards/energyremoval2.pal"
 
 SuperEnergyRemovalCardGfx::
 	INCBIN "gfx/cards/superenergyremoval.2bpp"
@@ -2308,17 +2308,17 @@ SwitchCardGfx::
 
 SECTION "Card Gfx 11", ROMX
 
-PokemonCenterCardGfx::
-	INCBIN "gfx/cards/pokemoncenter.2bpp"
-	INCBIN "gfx/cards/pokemoncenter.pal"
+PokemonNurseCardGfx::
+	INCBIN "gfx/cards/pokemonnurse.2bpp"
+	INCBIN "gfx/cards/pokemonnurse.pal"
 
 PokeBallCardGfx::
 	INCBIN "gfx/cards/pokeball.2bpp"
 	INCBIN "gfx/cards/pokeball.pal"
 
-ScoopUpCardGfx::
-	INCBIN "gfx/cards/scoopup.2bpp"
-	INCBIN "gfx/cards/scoopup.pal"
+SuperScoopUpCardGfx::
+	INCBIN "gfx/cards/superscoopup.2bpp"
+	INCBIN "gfx/cards/superscoopup.pal"
 
 ComputerSearchCardGfx::
 	INCBIN "gfx/cards/computersearch.2bpp"
@@ -2328,9 +2328,9 @@ PokedexCardGfx::
 	INCBIN "gfx/cards/pokedex.2bpp"
 	INCBIN "gfx/cards/pokedex.pal"
 
-PlusPowerCardGfx::
-	INCBIN "gfx/cards/pluspower.2bpp"
-	INCBIN "gfx/cards/pluspower.pal"
+StrengthCharmCardGfx::
+	INCBIN "gfx/cards/strengthcharm.2bpp"
+	INCBIN "gfx/cards/strengthcharm.pal"
 
 DefenderCardGfx::
 	INCBIN "gfx/cards/defender.2bpp"
@@ -2340,9 +2340,9 @@ ItemFinderCardGfx::
 	INCBIN "gfx/cards/itemfinder.2bpp"
 	INCBIN "gfx/cards/itemfinder.pal"
 
-GustOfWindCardGfx::
-	INCBIN "gfx/cards/gustofwind.2bpp"
-	INCBIN "gfx/cards/gustofwind.pal"
+PokemonReversalCardGfx::
+	INCBIN "gfx/cards/pokemonreversal.2bpp"
+	INCBIN "gfx/cards/pokemonreversal.pal"
 
 DevolutionSprayCardGfx::
 	INCBIN "gfx/cards/devolutionspray.2bpp"
@@ -2356,9 +2356,9 @@ SuperPotionCardGfx::
 	INCBIN "gfx/cards/superpotion.2bpp"
 	INCBIN "gfx/cards/superpotion.pal"
 
-FullHealCardGfx::
-	INCBIN "gfx/cards/fullheal.2bpp"
-	INCBIN "gfx/cards/fullheal.pal"
+DoubleFullHealCardGfx::
+	INCBIN "gfx/cards/doublefullheal.2bpp"
+	INCBIN "gfx/cards/doublefullheal.pal"
 
 ReviveCardGfx::
 	INCBIN "gfx/cards/revive.2bpp"

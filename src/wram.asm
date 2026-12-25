@@ -752,6 +752,10 @@ wStadiumOwner::
 wAlreadyPlayedStadium::
 	ds $1
 
+; the Strength Charm the turn holder's attack used this turn (its deck index + 1), or 0 if none
+wUsedStrengthCharm::
+	ds $1
+
 wDuelStatesEnd::
 
 ; number of times one player had to redraw their hand during the duel setup

@@ -930,14 +930,15 @@ ProfessorOakDescription:
 	line "cards."
 	done
 
-ImposterProfessorOakName:
-	text "Imposter Professor Oak"
+CopycatName:
+	text "Copycat"
 	done
 
-ImposterProfessorOakDescription:
-	text "Your opponent shuffles his or her"
-	line "hand into his or her deck, then"
-	line "draws 7 cards."
+CopycatDescription:
+	text "Shuffle your hand into your deck."
+	line "Then count the cards in your"
+	line "opponent's hand and draw that many"
+	line "cards."
 	done
 
 BillName:
@@ -958,15 +959,14 @@ MrFujiDescription:
 	line "to it into your deck."
 	done
 
-LassName:
-	text "Lass"
+DesertShamanName:
+	text "Desert Shaman"
 	done
 
-LassDescription:
-	text "You and your opponent show each"
-	line "other your hands, then shuffle all"
-	line "the Trainer cards from your hands"
-	line "into your decks."
+DesertShamanDescription:
+	text "Shuffle your hand into your deck"
+	line "and draw up to 4 cards. Your"
+	line "opponent does the same."
 	done
 
 ImakuniName:
@@ -982,29 +982,28 @@ ImakuniDescription:
 	line "world,”Who is cuter-Pikachu or me?”"
 	done
 
-PokemonTraderName:
-	text "Pokémon Trader"
+ElmsTrainingMethodName:
+	text "Prof. Elm's Training Method"
 	done
 
-PokemonTraderDescription:
-	text "Trade 1 of the Basic Pokémon or"
-	line "Evolution cards in your hand for 1"
-	line "of the Basic Pokémon or Evolution"
-	line "cards from your deck. Show both"
-	line "cards to your opponent."
-	line "Shuffle your deck afterward."
+ElmsTrainingMethodDescription:
+	text "Search your deck for an Evolution"
+	line "card, show it to your opponent, and"
+	line "put it into your hand. Shuffle your"
+	line "deck afterward."
 	done
 
-PokemonBreederName:
-	text "Pokémon Breeder"
+RareCandyName:
+	text "Rare Candy"
 	done
 
-PokemonBreederDescription:
-	text "Put a Stage 2 Evolution card from"
-	line "your hand on the matching Basic"
-	line "Pokémon. You can only play this card"
-	line "when you would be allowed to evolve"
-	line "that Pokémon anyway."
+RareCandyDescription:
+	text "Choose 1 of your Basic Pokémon in"
+	line "play. If you have a Stage 1 or"
+	line "Stage 2 card that evolves from that"
+	line "Pokémon in your hand, put that card"
+	line "on the Basic Pokémon. (This counts"
+	line "as evolving that Pokémon.)"
 	done
 
 ClefairyDollName:
@@ -1051,14 +1050,16 @@ MysteriousFossilDescriptionCont:
 	line "mon Power menu option to do this.)"
 	done
 
-EnergyRetrievalName:
-	text "Energy Retrieval"
+EnergyRestoreName:
+	text "Energy Restore"
 	done
 
-EnergyRetrievalDescription:
-	text "Trade 1 of the other cards in your"
-	line "hand for up to 2 basic Energy cards"
-	line "from your discard pile."
+EnergyRestoreDescription:
+	text "Flip 3 coins. For each heads, put a"
+	line "basic Energy card from your discard"
+	line "pile into your hand. If you don't"
+	line "have that many, put all of them"
+	line "into your hand."
 	done
 
 SuperEnergyRetrievalName:
@@ -1081,14 +1082,14 @@ EnergySearchDescription:
 	line "Shuffle your deck afterward."
 	done
 
-EnergyRemovalName:
-	text "Energy Removal"
+EnergyRemoval2Name:
+	text "Energy Removal 2"
 	done
 
-EnergyRemovalDescription:
-	text "Choose 1 Energy card attached to 1"
-	line "of your opponent's Pokémon and"
-	line "discard it."
+EnergyRemoval2Description:
+	text "Flip a coin. If heads, choose 1"
+	line "Energy card attached to 1 of your"
+	line "opponent's Pokémon and discard it."
 	done
 
 SuperEnergyRemovalName:
@@ -1112,16 +1113,14 @@ SwitchDescription:
 	line "with your Active Pokémon."
 	done
 
-PokemonCenterName:
-	text "Pokémon Center"
+PokemonNurseName:
+	text "Pokémon Nurse"
 	done
 
-PokemonCenterDescription:
-	text "Remove all damage counters from all"
-	line "of your own Pokémon with damage"
-	line "counters on them, then discard all"
-	line "Energy cards attached to those"
-	line "Pokémon."
+PokemonNurseDescription:
+	text "Remove all damage counters from 1"
+	line "of your Pokémon. Then discard all"
+	line "Energy cards attached to it."
 	done
 
 PokeBallName:
@@ -1137,8 +1136,8 @@ PokeBallDescription:
 	line "afterward."
 	done
 
-ScoopUpName:
-	text "Scoop Up"
+SuperScoopUpName:
+	text "Super Scoop Up"
 	done
 
 	ds $9

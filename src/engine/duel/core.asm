@@ -2802,25 +2802,13 @@ DrawDuelHUD:
 	ld b, HP_BAR_LENGTH / 2 ; second row of the HP bar
 	call SafeCopyDataHLtoDE
 
-	; print number of attached PlusPower and Defender with respective icon, if any
+	; print number of attached Defender with its icon, if any
 	ld hl, wHUDEnergyAndHPBarsX
 	ld a, [hli]
 	add 6
 	ld b, a
 	ld c, [hl] ; wHUDEnergyAndHPBarsY
 	inc c
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
-	call GetTurnDuelistVariable
-	or a
-	jr z, .check_defender
-	ld a, SYM_PLUSPOWER
-	call WriteByteToBGMap0
-	inc b
-	ld a, [hl] ; number of attached PlusPower
-	add SYM_0
-	call WriteByteToBGMap0
-	dec b
-.check_defender
 	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
 	call GetTurnDuelistVariable
 	or a
@@ -5779,23 +5767,7 @@ PrintPlayAreaCardHeader:
 	call CheckPrintDoublePoisoned
 
 .skip_status
-	; finally check whether to print the PlusPower and/or Defender symbols
-	ld a, [wCurPlayAreaSlot]
-	add DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
-	call GetTurnDuelistVariable
-	or a
-	jr z, .not_pluspower
-	ld a, [wCurPlayAreaY]
-	inc a
-	ld c, a
-	ld b, 15
-	ld a, SYM_PLUSPOWER
-	call WriteByteToBGMap0
-	inc b
-	ld a, [hl]
-	add SYM_0
-	call WriteByteToBGMap0
-.not_pluspower
+	; finally check whether to print the Defender symbol
 	ld a, [wCurPlayAreaSlot]
 	add DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
 	call GetTurnDuelistVariable
@@ -7299,7 +7271,7 @@ HandleBetweenTurnsEvents:
 	call IsArenaPokemonAsleepOrPoisoned
 	call SwapTurn
 	jr c, .something_to_handle
-	call DiscardAttachedPlusPowers
+	call DiscardUsedStrengthCharm
 	call SwapTurn
 	call DiscardAttachedDefenders
 	call SwapTurn
@@ -7347,7 +7319,7 @@ HandleBetweenTurnsEvents:
 	call WaitForWideTextBoxInput
 
 .discard_pluspower
-	call DiscardAttachedPlusPowers
+	call DiscardUsedStrengthCharm
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -7368,18 +7340,78 @@ HandleBetweenTurnsEvents:
 	call HandleBetweenTurnKnockOuts
 	ret
 
-; discard any PLUSPOWER attached to the turn holder's arena and/or bench Pokemon
-DiscardAttachedPlusPowers:
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
-	call GetTurnDuelistVariable
-	ld e, MAX_PLAY_AREA_POKEMON
-	xor a
-.unattach_pluspower_loop
-	ld [hli], a
-	dec e
-	jr nz, .unattach_pluspower_loop
-	ld de, PLUSPOWER
-	jp MoveCardToDiscardPileIfInPlayArea
+; if the turn holder's Strength Charm was used this turn, discard it
+DiscardUsedStrengthCharm:
+	ld hl, wUsedStrengthCharm
+	ld a, [hl]
+	ld [hl], 0
+	or a
+	ret z
+	dec a
+	ld l, a ; DUELVARS_CARD_LOCATIONS
+	ldh a, [hWhoseTurn]
+	ld h, a
+	bit CARD_LOCATION_PLAY_AREA_F, [hl]
+	ret z ; it already left play
+	ld a, l
+	jp PutCardInDiscardPile
+
+; return in a the deck index of the Strength Charm attached to the turn holder's
+; Pokemon at location b (CARD_LOCATION_*), and carry. return no carry if there's none
+GetStrengthCharm:
+	push de
+	ld a, b
+	and $ff ^ CARD_LOCATION_PLAY_AREA
+	ld e, a
+	call GetAttachedTool
+	jr nc, .done
+	push af
+	call GetCardIDFromDeckIndex
+	cp16 STRENGTH_CHARM
+	jr z, .found
+	pop af
+	or a
+	jr .done
+.found
+	pop af
+	scf
+.done
+	pop de
+	ret
+
+; add 10 to the damage at de that the turn holder's Pokemon at location b does to
+; the opponent's arena Pokemon, if it's not 0 and it has a Strength Charm.
+; also used by the computer to estimate damage
+ApplyStrengthCharm::
+	bit 7, d
+	ret nz
+	ld a, e
+	or d
+	ret z
+	call GetStrengthCharm
+	ret nc
+	ld hl, 10
+	add hl, de
+	ld e, l
+	ld d, h
+	ret
+
+ApplyAndUseStrengthCharm::
+	ld b, CARD_LOCATION_ARENA
+	call ApplyStrengthCharm
+;	fallthrough
+
+; if damage at de isn't 0, the turn holder's Strength Charm is discarded at the end of the turn
+UseStrengthCharm::
+	ld a, e
+	or d
+	ret z
+	ld b, CARD_LOCATION_ARENA
+	call GetStrengthCharm
+	ret nc
+	inc a
+	ld [wUsedStrengthCharm], a
+	ret
 
 ; discard any DEFENDER attached to the turn holder's arena and/or bench Pokemon
 DiscardAttachedDefenders:
@@ -8150,6 +8182,7 @@ InitVariablesToBeginDuel:
 	ld [wDuelFinished], a
 	ld [wDuelTurns], a
 	ld [wPlayedSupporter], a
+	ld [wUsedStrengthCharm], a
 	ld [wStadium], a
 	ld a, $ff
 	ld [wPlayerAttackingCardIndex], a
@@ -9032,7 +9065,7 @@ PlayAttackAnimation_DealAttackDamageSimple::
 
 ; put 3 damage counters on the turn holder's arena Pokemon due to Confusion (EX-era rule).
 ; these are damage counters, not damage, so nothing modifies them: not Weakness,
-; Resistance, PlusPower, Defender or Metal Energy.
+; Resistance, Defender or Metal Energy.
 ; display animation at wLoadedAttackAnimation
 PutConfusionDamageCountersOnSelf::
 	ld a, [wNoDamageOrEffect]

@@ -478,7 +478,7 @@ ParalyzeBookText:
 	line "Paralysis lasts until the end of "
 	line "the paralyzed player's turn. "
 	line "Paralysis can be healed with"
-	line "Full Heal and Evolution cards."
+	line "Double Full Heal and Evolution."
 	done
 
 LightningPokemonBookName:
@@ -548,20 +548,20 @@ PoisonBookText:
 	line "10 HP at the end of each player's "
 	line "turn. To heal a Poisoned Pokémon,"
 	line "you may retreat it to the Bench"
-	line "or use the Trainer Card, Full Heal."
+	line "or use Double Full Heal."
 	line "Evolving or Devolving the Pokémon "
 	line "are other ways of healing it."
 	done
 
 GrassPokemonPokemonBreederBookName:
-	text "Grass Pokémon & Pokémon Breeder"
+	text "Grass Pokémon & Rare Candy"
 	done
 
 GrassPokemonPokemonBreederBookText:
 	text "Many Grass Pokémon are capable of"
 	line "evolving to Stage 2 Pokémon."
-	line "Use the Trainer Card, Pokémon"
-	line "Breeder, to evolve Pokémon quickly."
+	line "Use Rare Candy to evolve a Basic"
+	line "Pokémon straight to Stage 2."
 	line "You'll be able to use powerful"
 	line "attacks early in the game."
 	done
@@ -591,7 +591,7 @@ SleepBookText:
 	line "turn. If the coin comes up heads, "
 	line "the Pokémon will wake up. If it's"
 	line "tails, the Pokémon remains asleep."
-	line "Use Full Heal to wake it up!"
+	line "Use Double Full Heal to wake it!"
 	done
 
 PokemonPowerBookName:
@@ -680,7 +680,7 @@ FirePokemonAttacksBookText:
 	line "Be sure to include many Energy"
 	line "cards in decks with Fire Pokémon."
 	line "It might be wise to also include"
-	line "Energy Retrieval in your deck."
+	line "Energy Restore in your deck."
 	done
 
 OriginalGameBoyCardsBookName:

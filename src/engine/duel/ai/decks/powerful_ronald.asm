@@ -79,7 +79,7 @@ AIActionTable_PowerfulRonald:
 
 .list_prize
 	dw GAMBLER
-	dw ENERGY_REMOVAL
+	dw ENERGY_REMOVAL_2
 	dw NULL
 
 .store_list_pointers

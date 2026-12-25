@@ -60,7 +60,7 @@ AIActionTable_RockCrusher:
 	dw NULL
 
 .list_prize
-	dw ENERGY_REMOVAL
+	dw ENERGY_REMOVAL_2
 	dw RHYHORN
 	dw NULL
 

@@ -916,19 +916,18 @@ CheckIfCanEvolveInto::
 	scf
 	ret
 
-; check if the turn holder's Pokemon card at e can evolve this turn, and is a basic
-; Pokemon card that whose second stage evolution is the turn holder's Pokemon card d.
+; check if the turn holder's Pokemon card at e can evolve into the turn holder's Pokemon card d
+; with Rare Candy: e must be a Basic Pokemon, and d either its Stage 1 or its Stage 2.
+; it doesn't matter if e was played this turn.
 ; e is the play area location offset (PLAY_AREA_*) of the Pokemon trying to evolve.
 ; d is the deck index (0-59) of the Pokemon card that was selected to be the evolution target.
-; return carry if not basic to stage 2 evolution, or if evolution not possible this turn.
-CheckIfCanEvolveInto_BasicToStage2::
+; return carry if it can't.
+CheckIfCanEvolveInto_RareCandy::
 	ld a, e
-	add DUELVARS_ARENA_CARD_FLAGS
+	add DUELVARS_ARENA_CARD_STAGE
 	call GetTurnDuelistVariable
-	and CAN_EVOLVE_THIS_TURN
-	jr nz, .can_evolve
-	jr .cant_evolve
-.can_evolve
+	or a ; cp BASIC
+	jr nz, .cant_evolve
 	ld a, e
 	add DUELVARS_ARENA_CARD
 	ld l, a
@@ -936,11 +935,20 @@ CheckIfCanEvolveInto_BasicToStage2::
 	call LoadCardDataToBuffer2_FromDeckIndex
 	ld a, d
 	call LoadCardDataToBuffer1_FromDeckIndex
+	ld a, [wLoadedCard1Type]
+	cp TYPE_ENERGY
+	jr nc, .cant_evolve
+	ld a, [wLoadedCard1Stage]
+	or a
+	jr z, .cant_evolve
+	dec a ; cp STAGE1
+	jr z, .check_name
 	ld hl, wLoadedCard1PreEvoName
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
 	call LoadCardDataToBuffer1_FromName
+.check_name
 	ld hl, wLoadedCard2Name
 	ld de, wLoadedCard1PreEvoName
 	ld a, [de]
@@ -950,11 +958,8 @@ CheckIfCanEvolveInto_BasicToStage2::
 	inc hl
 	ld a, [de]
 	cp [hl]
-	jr nz, .cant_evolve
-	or a
-	ret
+	ret z ; nc
 .cant_evolve
-	xor a
 	scf
 	ret
 
@@ -1579,6 +1584,7 @@ PlayAttackAnimation_DealAttackDamage::
 	call TryExecuteEffectCommandFunction
 	call ApplyDamageModifiers_DamageToTarget
 	call ApplyTransparencyIfApplicable
+	bank1call UseStrengthCharm
 	bank1call ApplyHardCocoon
 	ld hl, wDealtDamage
 	ld [hl], e
@@ -1916,7 +1922,7 @@ ApplyDamageModifiers_DamageToTarget::
 	set RESISTANCE, [hl]
 .check_pluspower_and_defender
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedPlusPower
+	bank1call ApplyStrengthCharm
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedDefender
@@ -1981,28 +1987,11 @@ ApplyDamageModifiers_DamageToSelf::
 	set RESISTANCE, [hl]
 .not_resistant
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedPlusPower
-	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedDefender
 	bit 7, d ; test for underflow
 	ret z
 .no_damage
 	ld de, 0
-	ret
-
-; increases de by 10 points for each PlusPower found in location b
-ApplyAttachedPlusPower::
-	push de
-	call GetTurnDuelistVariable
-	ld de, PLUSPOWER
-	call CountCardIDInLocation
-	ld l, a
-	ld h, 10
-	call HtimesL
-	pop de
-	add hl, de
-	ld e, l
-	ld d, h
 	ret
 
 ; reduces de by 20 points for each Defender found in location b
@@ -2139,14 +2128,9 @@ DealDamageToPlayAreaPokemon::
 	jr nz, .next
 	ld a, [wIsDamageToSelf]
 	or a
-	jr z, .turn_swapped
-	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedPlusPower
-	jr .next
-.turn_swapped
+	jr nz, .next
 	call SwapTurn
-	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedPlusPower
+	bank1call ApplyAndUseStrengthCharm
 	call SwapTurn
 .next
 	ld a, [wLoadedAttackCategory]
