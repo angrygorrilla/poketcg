@@ -304,6 +304,15 @@ CardPointers::
 	card_pointer SentretCard
 	card_pointer FurretCard
 	card_pointer DittoCard
+	card_pointer TeamAquaConspiratorCard
+	card_pointer DoubleRainbowEnergyCard
+	card_pointer IslandCaveCard
+	card_pointer JugglerCard
+	card_pointer MasterBallCard
+	card_pointer FastBallCard
+	card_pointer RelicHunterCard
+	card_pointer ApricornMakerCard
+	card_pointer TravelingSalesmanCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

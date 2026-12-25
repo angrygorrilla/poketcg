@@ -6931,3 +6931,110 @@ DittoCard:
 	dw 9 * 10 ; weight
 	tx DittoDescription ; description
 	db 0 ; AI info
+
+TeamAquaConspiratorCard:
+	db TYPE_TRAINER ; type
+	gfx TeamAquaConspiratorCardGfx ; gfx
+	tx TeamAquaConspiratorName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUA_CONSPIRATOR
+	dw TeamAquaConspiratorEffectCommands ; effect commands
+	tx TeamAquaConspiratorDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
+
+DoubleRainbowEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type (what it provides is in SpecialEnergyTable)
+	gfx DoubleRainbowEnergyCardGfx ; gfx
+	tx DoubleRainbowEnergyName ; name
+	db STAR ; rarity
+	db ENERGY | NONE ; sets
+	dw DOUBLE_RAINBOW_ENERGY
+	dw DoubleColorlessEnergyEffectCommands ; effect commands
+	tx DoubleRainbowEnergyDescription ; description
+	dw NONE ; description (cont)
+
+IslandCaveCard:
+	db TYPE_TRAINER ; type
+	gfx IslandCaveCardGfx ; gfx
+	tx IslandCaveName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw ISLAND_CAVE
+	dw IslandCaveEffectCommands ; effect commands
+	tx IslandCaveDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_STADIUM ; Trainer kind
+
+JugglerCard:
+	db TYPE_TRAINER ; type
+	gfx JugglerCardGfx ; gfx
+	tx JugglerName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw JUGGLER
+	dw JugglerEffectCommands ; effect commands
+	tx JugglerDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
+
+MasterBallCard:
+	db TYPE_TRAINER ; type
+	gfx MasterBallCardGfx ; gfx
+	tx MasterBallName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw MASTER_BALL
+	dw MasterBallEffectCommands ; effect commands
+	tx MasterBallDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
+
+FastBallCard:
+	db TYPE_TRAINER ; type
+	gfx FastBallCardGfx ; gfx
+	tx FastBallName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw FAST_BALL
+	dw FastBallEffectCommands ; effect commands
+	tx FastBallDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
+
+RelicHunterCard:
+	db TYPE_TRAINER ; type
+	gfx RelicHunterCardGfx ; gfx
+	tx RelicHunterName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw RELIC_HUNTER
+	dw RelicHunterEffectCommands ; effect commands
+	tx RelicHunterDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
+
+ApricornMakerCard:
+	db TYPE_TRAINER ; type
+	gfx ApricornMakerCardGfx ; gfx
+	tx ApricornMakerName ; name
+	db DIAMOND ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw APRICORN_MAKER
+	dw ApricornMakerEffectCommands ; effect commands
+	tx ApricornMakerDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
+
+TravelingSalesmanCard:
+	db TYPE_TRAINER ; type
+	gfx TravelingSalesmanCardGfx ; gfx
+	tx TravelingSalesmanName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw TRAVELING_SALESMAN
+	dw TravelingSalesmanEffectCommands ; effect commands
+	tx TravelingSalesmanDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind

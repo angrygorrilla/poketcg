@@ -1481,6 +1481,8 @@ CheckEnergyFlagsNeededInList:
 	jr z, .any_type
 	cp16 MULTI_ENERGY
 	jr z, .any_type
+	cp16 DOUBLE_RAINBOW_ENERGY
+	jr z, .any_type
 	; there's no Colorless bit: a Colorless cost sets them all
 	cp16 WARP_ENERGY
 	pop de

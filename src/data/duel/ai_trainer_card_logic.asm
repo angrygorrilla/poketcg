@@ -53,4 +53,12 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, TEAM_MAGMA_BALL,        AIDecide_DualBall,                       AIPlay_WithSelection
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, MAXIE,                  AIDecide_FriendBall,                     AIPlay_WithSelection
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_12, TEAM_MAGMA_CONSPIRATOR, AIDecide_TeamMagmaConspirator,           AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, MASTER_BALL,            AIDecide_FriendBall,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, FAST_BALL,              AIDecide_FriendBall,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_12, TEAM_AQUA_CONSPIRATOR,  AIDecide_TeamMagmaConspirator,           AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, ISLAND_CAVE,            AIDecide_IslandCave,                     AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, JUGGLER,                AIDecide_Juggler,                        AIPlay_DrawWithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, RELIC_HUNTER,           AIDecide_FriendBall,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, APRICORN_MAKER,         AIDecide_FriendBall,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, TRAVELING_SALESMAN,     AIDecide_FriendBall,                     AIPlay_WithSelection
 	db $ff

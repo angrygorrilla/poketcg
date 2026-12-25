@@ -314,3 +314,98 @@ Copy_AILoadAttack::
 	call Copy_LoadBestAttack
 	pop de
 	jr Copy_RestoreAttacker
+
+; ---- Double Rainbow Energy
+
+; the damage done to the opponent's Pokemon (de) is 10 less for each Double Rainbow Energy
+; attached to the turn holder's Pokemon at b (CARD_LOCATION_*). preserves bc
+ApplyDoubleRainbowPenalty::
+	push bc
+	push hl
+	push de
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld de, DOUBLE_RAINBOW_ENERGY
+	call CountCardIDInLocation
+	pop de
+	call ATimes10
+	ld c, a
+	ld a, e
+	sub c
+	ld e, a
+	ld a, d
+	sbc 0
+	ld d, a
+	bit 7, d
+	jr z, .done
+	ld de, 0
+.done
+	pop hl
+	pop bc
+	ret
+
+; discard the turn holder's Double Rainbow Energy if it's on a Pokemon that it can't be attached to.
+; preserves bc, de and hl
+DiscardDoubleRainbowEnergy::
+	push bc
+	push de
+	push hl
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	bit CARD_LOCATION_PLAY_AREA_F, [hl]
+	jr z, .next
+	ld a, l
+	call GetCardIDFromDeckIndex
+	cp16 DOUBLE_RAINBOW_ENERGY
+	jr nz, .next
+	ld a, [hl]
+	and CARD_LOCATION_PLAY_AREA - 1
+	ld b, a
+	ld a, l
+	push hl
+	farcall CheckEnergyCantBeAttachedTo
+	pop hl
+	jr nc, .next
+	ld a, l
+	push hl
+	call PutCardInDiscardPile
+	pop hl
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	pop hl
+	pop de
+	pop bc
+	ret
+
+; ---- Island Cave: an Energy card was attached from the hand to the Pokemon at
+; [hTempPlayAreaLocation_ff9d]. preserves af, the deck index of the Energy card
+HandleIslandCave::
+	push af
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .done ; no Special Conditions on the Bench
+	bank1call GetStadiumCardID
+	cp16 ISLAND_CAVE
+	jr nz, .done
+	xor a ; PLAY_AREA_ARENA
+	call GetPlayAreaCardColor
+	call TranslateColorToWR
+	and WR_WATER | WR_FIGHTING | WR_METAL
+	jr z, .done
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	or a
+	jr z, .done
+	ld [hl], NO_STATUS
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ldtx hl, IslandCaveText
+	call DrawWideTextBox_WaitForInput
+.done
+	pop af
+	ret

@@ -3263,3 +3263,32 @@ TextOffsets::
 	textpointer DittoName                                          ; 0x0cb9
 	textpointer CantCopyAttackText                                 ; 0x0cba
 	textpointer ChooseAttackToCopyText                             ; 0x0cbb
+	textpointer TeamAquaConspiratorName                            ; 0x0cbc
+	textpointer TeamAquaConspiratorDescription                     ; 0x0cbd
+	textpointer DoubleRainbowEnergyName                            ; 0x0cbe
+	textpointer DoubleRainbowEnergyDescription                     ; 0x0cbf
+	textpointer IslandCaveName                                     ; 0x0cc0
+	textpointer IslandCaveDescription                              ; 0x0cc1
+	textpointer JugglerName                                        ; 0x0cc2
+	textpointer JugglerDescription                                 ; 0x0cc3
+	textpointer MasterBallName                                     ; 0x0cc4
+	textpointer MasterBallDescription                              ; 0x0cc5
+	textpointer FastBallName                                       ; 0x0cc6
+	textpointer FastBallDescription                                ; 0x0cc7
+	textpointer RelicHunterName                                    ; 0x0cc8
+	textpointer RelicHunterDescription                             ; 0x0cc9
+	textpointer ApricornMakerName                                  ; 0x0cca
+	textpointer ApricornMakerDescription                           ; 0x0ccb
+	textpointer TravelingSalesmanName                              ; 0x0ccc
+	textpointer TravelingSalesmanDescription                       ; 0x0ccd
+	textpointer ChooseBasicAquaOrEnergyText                        ; 0x0cce
+	textpointer ChooseEnergyToThrowText                            ; 0x0ccf
+	textpointer ChooseAPokemonShortText                            ; 0x0cd0
+	textpointer ChooseSupporterOrStadiumText                       ; 0x0cd1
+	textpointer ChooseBallText                                     ; 0x0cd2
+	textpointer ChooseToolCardText                                 ; 0x0cd3
+	textpointer FastBallFoundText                                  ; 0x0cd4
+	textpointer FastBallNothingText                                ; 0x0cd5
+	textpointer IslandCaveText                                     ; 0x0cd6
+	textpointer OnlyToEvolvedNotExText                             ; 0x0cd7
+	textpointer Top7CardsText                                      ; 0x0cd8

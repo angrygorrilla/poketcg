@@ -293,6 +293,15 @@
 	const SENTRET                       ; $124
 	const FURRET                        ; $125
 	const DITTO                         ; $126
+	const TEAM_AQUA_CONSPIRATOR         ; $127
+	const DOUBLE_RAINBOW_ENERGY         ; $128
+	const ISLAND_CAVE                   ; $129
+	const JUGGLER                       ; $12a
+	const MASTER_BALL                   ; $12b
+	const FAST_BALL                     ; $12c
+	const RELIC_HUNTER                  ; $12d
+	const APRICORN_MAKER                ; $12e
+	const TRAVELING_SALESMAN            ; $12f
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

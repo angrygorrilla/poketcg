@@ -1215,3 +1215,168 @@ CantCopyAttackText:
 ChooseAttackToCopyText:
 	text "Choose an attack to copy."
 	done
+
+TeamAquaConspiratorName:
+	text "Team Aqua Conspirator"
+	done
+
+TeamAquaConspiratorDescription:
+	text "Search your deck for up to 2 cards,"
+	line "which can be Basic Pokémon with"
+	line "Team Aqua in their names or basic"
+	line "Energy. Show them to your opponent"
+	line "and put them into your hand."
+	line "Shuffle your deck afterward."
+	done
+
+DoubleRainbowEnergyName:
+	text "Double Rainbow Energy"
+	done
+
+DoubleRainbowEnergyDescription:
+	text "Provides 2 Energy of any type."
+	line "Attach it only to an Evolved"
+	line "Pokémon that isn't an ex. That"
+	line "Pokémon's attacks do 10 less damage"
+	line "to your opponent's Pokémon. Discard"
+	line "it when the Pokémon isn't an"
+	line "Evolved Pokémon anymore."
+	done
+
+IslandCaveName:
+	text "Island Cave"
+	done
+
+IslandCaveDescription:
+	text "Whenever any player attaches an"
+	line "Energy card from his or her hand to"
+	line "a Water, Fighting or Metal Pokémon,"
+	line "remove any Special Conditions from"
+	line "that Pokémon."
+	done
+
+JugglerName:
+	text "Juggler"
+	done
+
+JugglerDescription:
+	text "Discard up to 2 basic Energy cards"
+	line "from your hand. If you discarded 1"
+	line "basic Energy card, draw 3 cards. If"
+	line "you discarded 2 basic Energy cards,"
+	line "draw 5 cards."
+	done
+
+MasterBallName:
+	text "Master Ball"
+	done
+
+MasterBallDescription:
+	text "Look at 7 cards from the top of"
+	line "your deck. You may choose a Basic"
+	line "Pokémon or Evolution card from"
+	line "them, show it to your opponent, and"
+	line "put it into your hand. Shuffle the"
+	line "rest into your deck."
+	done
+
+FastBallName:
+	text "Fast Ball"
+	done
+
+FastBallDescription:
+	text "Show cards from your deck until you"
+	line "find an Evolution card, and put it"
+	line "into your hand. Shuffle the other"
+	line "cards into your deck, or all of"
+	line "them if you don't find an Evolution"
+	line "card."
+	done
+
+RelicHunterName:
+	text "Relic Hunter"
+	done
+
+RelicHunterDescription:
+	text "Search your deck for up to 2"
+	line "Supporter and/or Stadium cards,"
+	line "show them to your opponent, and put"
+	line "them into your hand. Shuffle your"
+	line "deck afterward."
+	done
+
+ApricornMakerName:
+	text "Apricorn Maker"
+	done
+
+ApricornMakerDescription:
+	text "Search your deck for up to 2"
+	line "Trainer cards with Ball in their"
+	line "names, show them to your opponent,"
+	line "and put them into your hand."
+	line "Shuffle your deck afterward."
+	done
+
+TravelingSalesmanName:
+	text "Traveling Salesman"
+	done
+
+TravelingSalesmanDescription:
+	text "Search your deck for up to 2"
+	line "Technical Machine and/or Pokémon"
+	line "Tool cards, show them to your"
+	line "opponent, and put them into your"
+	line "hand. Shuffle your deck afterward."
+	done
+
+ChooseBasicAquaOrEnergyText:
+	text "Choose a Basic Team"
+	line "Aqua or Energy."
+	done
+
+ChooseEnergyToThrowText:
+	text "Choose up to 2"
+	line "Energy to discard."
+	done
+
+ChooseAPokemonShortText:
+	text "Choose a Pokémon."
+	done
+
+ChooseSupporterOrStadiumText:
+	text "Choose a Supporter"
+	line "or Stadium."
+	done
+
+ChooseBallText:
+	text "Choose a card with"
+	line "Ball in its name."
+	done
+
+ChooseToolCardText:
+	text "Choose a Pokémon"
+	line "Tool."
+	done
+
+FastBallFoundText:
+	text "Fast Ball found"
+	line "<RAMTEXT>."
+	done
+
+FastBallNothingText:
+	text "There was no Evolution card."
+	done
+
+IslandCaveText:
+	text "Island Cave removed all Special"
+	line "Conditions."
+	done
+
+OnlyToEvolvedNotExText:
+	text "It can only be attached to an Evolved"
+	line "Pokémon that isn't an ex."
+	done
+
+Top7CardsText:
+	text "Top 7 cards"
+	done

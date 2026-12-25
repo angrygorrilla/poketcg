@@ -872,6 +872,19 @@ AITryToPlayEnergyCard:
 	call LookForCardIDInHand
 	ldh [hTemp_ffa0], a
 	jp nc, .play_energy_card
+; or Double Rainbow Energy, on an Evolved Pokemon
+	ld de, DOUBLE_RAINBOW_ENERGY
+	call LookForCardIDInHand
+	jr c, .colorless_energy
+	ldh [hTemp_ffa0], a
+	push bc
+	ld c, a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ld a, c
+	farcall CheckEnergyCantBeAttachedTo
+	pop bc
+	jp nc, .play_energy_card
 
 ; in this case Pokémon just needs colorless (any basic energy card).
 ; if active card, check if it needs 2 colorless.
@@ -910,6 +923,20 @@ AITryToPlayEnergyCard:
 	jr z, .skip_card
 	cp16 MAGMA_ENERGY
 	jr z, .skip_card
+	cp16 DOUBLE_RAINBOW_ENERGY
+	jr nz, .not_double_rainbow
+	pop af
+	push af
+	push hl
+	ld c, a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ld a, c
+	farcall CheckEnergyCantBeAttachedTo
+	pop hl
+	jr c, .skip_card
+	jr .can_play_card
+.not_double_rainbow
 	cp16 WARP_ENERGY
 	jr nz, .can_play_card
 	ldh a, [hTempPlayAreaLocation_ff9d]

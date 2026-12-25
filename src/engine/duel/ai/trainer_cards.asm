@@ -2139,6 +2139,19 @@ AIDecide_UndergroundExpedition:
 	ret nc
 	jp AIDecide_Bill
 
+; with a basic Energy card in a small hand
+AIDecide_Juggler:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 5 + 1
+	ret nc
+	call AIDecide_Bill
+	ret nc
+	farcall Juggler_CountEnergyInHand
+	cp 1
+	ccf
+	ret
+
 AIDecide_StevensAdvice:
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetNonTurnDuelistVariable
@@ -2307,6 +2320,11 @@ AIDecide_CrystalShard:
 AIDecide_MagneticStorm:
 	ld de, MAGNETIC_STORM
 	lb bc, PSYCHIC, FIGHTING
+	jr AIDecideStadiumForTypes
+
+AIDecide_IslandCave:
+	ld de, ISLAND_CAVE
+	lb bc, WATER, FIGHTING
 	jr AIDecideStadiumForTypes
 
 AIDecide_HighPressureSystem:

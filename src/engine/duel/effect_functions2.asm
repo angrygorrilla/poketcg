@@ -1321,6 +1321,9 @@ UpdateHPBonuses::
 	call GetTurnDuelistVariable
 	or a
 	ret z ; no Pokemon yet, during the duel setup
+	push af
+	farcall DiscardDoubleRainbowEnergy
+	pop af
 	ld d, a
 	ld e, PLAY_AREA_ARENA
 .loop
@@ -1477,6 +1480,8 @@ CheckEnergyCantBeAttachedTo:
 	call GetCardIDFromDeckIndex
 	cp16 MAGMA_ENERGY
 	jr z, .magma_energy
+	cp16 DOUBLE_RAINBOW_ENERGY
+	jr z, .double_rainbow
 	cp16 BOOST_ENERGY
 	jr nz, .can_attach
 	ld a, b
@@ -1486,6 +1491,25 @@ CheckEnergyCantBeAttachedTo:
 	jr nz, .can_attach
 	ldtx hl, OnlyToEvolvedPokemonText
 	scf
+	ret
+.double_rainbow
+	ldtx hl, OnlyToEvolvedNotExText
+	push hl
+	ld a, b
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	scf
+	jr z, .got_result
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	push bc
+	call CheckPokemonExCardID
+	pop bc
+.got_result
+	pop hl
 	ret
 .magma_energy
 	ld a, b
@@ -2539,6 +2563,7 @@ PlusEnergy_AttachEffect:
 ; input: a = deck index of the Energy, [hTempPlayAreaLocation_ff9d] = the Pokemon
 HandleNaturalCureAndRemedy::
 	call UpdateHPBonuses ; Kecleon's type may be different
+	farcall HandleIslandCave
 	call GetCardIDFromDeckIndex
 	ld b, d
 	ld c, e ; bc = ID of the Energy
@@ -7616,3 +7641,221 @@ ScavengerHuntEffect:
 	card_choice EnergyFilter, ChooseEnergyFromDeckText, DuelistDeckText, TRUE
 	ld c, 1
 	ret
+
+; ---- wave 1: Trainers
+
+TeamAquaConspirator_PlayerSelection:
+	call TeamAquaConspirator_SetUp
+	jp ChooseCards
+
+TeamAquaConspirator_AISelection:
+	call TeamAquaConspirator_SetUp
+	jp AIChooseCards
+
+TeamAquaConspirator_SetUp:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseBasicAquaOrEnergyText, DuelistDeckText, TRUE
+	ld c, 2
+	ret
+.Filter
+	push af
+	call BasicEnergyFilter
+	pop bc
+	ret c
+	ld a, b
+	call BasicPokemonFilter
+	ret nc
+	ld hl, TeamAquaIDs
+	jp LoadedCard2IDFilter
+
+RelicHunter_PlayerSelection:
+	call RelicHunter_SetUp
+	jp ChooseCards
+
+RelicHunter_AISelection:
+	call RelicHunter_SetUp
+	jp AIChooseCards
+
+RelicHunter_SetUp:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseSupporterOrStadiumText, DuelistDeckText, TRUE
+	ld c, 2
+	ret
+.Filter
+	call SupporterFilter
+	ret c
+	bank1call GetLoadedCard1TrainerKind
+	cp TRAINER_STADIUM
+	scf
+	ret z
+	or a
+	ret
+
+ApricornMaker_PlayerSelection:
+	call ApricornMaker_SetUp
+	jp ChooseCards
+
+ApricornMaker_AISelection:
+	call ApricornMaker_SetUp
+	jp AIChooseCards
+
+ApricornMaker_SetUp:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseBallText, DuelistDeckText, TRUE
+	ld c, 2
+	ret
+.Filter
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, .IDs
+	jp LoadedCard2IDFilter
+.IDs
+	dw POKE_BALL
+	dw DUAL_BALL
+	dw FRIEND_BALL
+	dw TEAM_MAGMA_BALL
+	dw MASTER_BALL
+	dw FAST_BALL
+	dw 0 ; end
+
+TravelingSalesman_PlayerSelection:
+	call TravelingSalesman_SetUp
+	jp ChooseCards
+
+TravelingSalesman_AISelection:
+	call TravelingSalesman_SetUp
+	jp AIChooseCards
+
+TravelingSalesman_SetUp:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseToolCardText, DuelistDeckText, TRUE
+	ld c, 2
+	ret
+.Filter
+	call LoadCardDataToBuffer1_FromDeckIndex
+	bank1call GetLoadedCard1TrainerKind
+	cp TRAINER_TOOL
+	scf
+	ret z
+	or a
+	ret
+
+MasterBall_PlayerSelection:
+	call MasterBall_SetUp
+	jp ChooseCards
+
+MasterBall_AISelection:
+	call MasterBall_SetUp
+	jp AIChooseCards
+
+MasterBall_SetUp:
+	ld c, 7
+	call GetCardsAtTopOfDeck
+	ld de, wDuelTempList
+	call CopyCardsToList
+	card_choice PokemonFilter, ChooseAPokemonShortText, Top7CardsText, TRUE
+	ld c, 1
+	ret
+
+Juggler_SetUp:
+	call CreateHandCardList
+	card_choice BasicEnergyFilter, ChooseEnergyToThrowText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+; at least 1 card
+Juggler_PlayerSelection:
+	call Juggler_SetUp
+	call ChooseCards
+	ld a, TRUE
+	ld [wCardChoiceOptional], a
+	ld c, 1
+	jp ChooseCards
+
+Juggler_AISelection:
+	call Juggler_SetUp
+	inc c ; 2 cards
+	jp AIChooseCards
+
+; output: a = basic Energy cards in the turn holder's hand
+Juggler_CountEnergyInHand::
+	call Juggler_SetUp
+	ld hl, wDuelTempList
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	ld a, c
+	ret z
+	dec hl
+	ld a, [hli]
+	push hl
+	push bc
+	call BasicEnergyFilter
+	pop bc
+	pop hl
+	jr nc, .loop
+	inc c
+	jr .loop
+
+JugglerEffect:
+	ld hl, hTempList
+	ld c, 1
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .draw
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	inc c
+	inc c
+	jr .loop
+.draw
+	ld a, c
+	cp 1
+	ret z
+	farcall DrawNCardsEffect
+	ret
+
+; [hTempList] = the first Evolution card from the top of the deck, or $ff
+FastBall_FindCard:
+	ld c, DECK_SIZE
+	call GetCardsAtTopOfDeck
+	inc c
+.loop
+	dec c
+	ld a, $ff
+	jr z, .got_card
+	ld a, [hli]
+	push af
+	push hl
+	push bc
+	call EvolutionCardFilter
+	pop bc
+	pop hl
+	jr c, .found
+	pop af
+	jr .loop
+.found
+	pop af
+.got_card
+	ldh [hTempList], a
+	ld a, $ff
+	ldh [hTempList + 1], a
+	or a
+	ret
+
+FastBallEffect:
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .nothing
+	call IsPlayerTurn2
+	jr nc, .add_to_hand ; it's shown when it's added to the hand
+	ldh a, [hTempList]
+	ldtx hl, FastBallFoundText
+	bank1call DisplayCardDetailScreen
+	jr .add_to_hand
+.nothing
+	ldtx hl, FastBallNothingText
+	call DrawWideTextBox_WaitForInput
+.add_to_hand
+	jp AddChosenDeckCardsToHandEffect

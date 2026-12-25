@@ -1800,3 +1800,55 @@ DittoCopyEffectCommands:
 	far_effect3 EFFECTCMDTYPE_AI_SELECTION, Copy_AISelection
 	far_effect3 EFFECTCMDTYPE_AI, Copy_AIEffect
 	db  $00
+
+TeamAquaConspiratorEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamAquaConspirator_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamAquaConspirator_AISelection
+	db  $00
+
+MasterBallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, MasterBall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, MasterBall_AISelection
+	db  $00
+
+RelicHunterEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, RelicHunter_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, RelicHunter_AISelection
+	db  $00
+
+ApricornMakerEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, ApricornMaker_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, ApricornMaker_AISelection
+	db  $00
+
+TravelingSalesmanEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TravelingSalesman_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TravelingSalesman_AISelection
+	db  $00
+
+JugglerEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, PlusEnergy_CheckHand
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, JugglerEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Juggler_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Juggler_AISelection
+	db  $00
+
+FastBallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FastBallEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, FastBall_FindCard
+	far_effect EFFECTCMDTYPE_AI_SELECTION, FastBall_FindCard
+	db  $00
+
+IslandCaveEffectCommands:
+	db  $00

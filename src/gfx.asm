@@ -2667,3 +2667,39 @@ FurretCardGfx::
 DittoCardGfx::
 	INCBIN "gfx/cards/ditto.2bpp"
 	INCBIN "gfx/cards/ditto.pal"
+
+TeamAquaConspiratorCardGfx::
+	INCBIN "gfx/cards/teamaquaconspirator.2bpp"
+	INCBIN "gfx/cards/teamaquaconspirator.pal"
+
+DoubleRainbowEnergyCardGfx::
+	INCBIN "gfx/cards/doublerainbowenergy.2bpp"
+	INCBIN "gfx/cards/doublerainbowenergy.pal"
+
+IslandCaveCardGfx::
+	INCBIN "gfx/cards/islandcave.2bpp"
+	INCBIN "gfx/cards/islandcave.pal"
+
+JugglerCardGfx::
+	INCBIN "gfx/cards/juggler.2bpp"
+	INCBIN "gfx/cards/juggler.pal"
+
+MasterBallCardGfx::
+	INCBIN "gfx/cards/masterball.2bpp"
+	INCBIN "gfx/cards/masterball.pal"
+
+FastBallCardGfx::
+	INCBIN "gfx/cards/fastball.2bpp"
+	INCBIN "gfx/cards/fastball.pal"
+
+RelicHunterCardGfx::
+	INCBIN "gfx/cards/relichunter.2bpp"
+	INCBIN "gfx/cards/relichunter.pal"
+
+ApricornMakerCardGfx::
+	INCBIN "gfx/cards/apricornmaker.2bpp"
+	INCBIN "gfx/cards/apricornmaker.pal"
+
+TravelingSalesmanCardGfx::
+	INCBIN "gfx/cards/travelingsalesman.2bpp"
+	INCBIN "gfx/cards/travelingsalesman.pal"

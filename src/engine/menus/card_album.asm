@@ -55,6 +55,14 @@ CreateCardSetList:
 	inc de
 	dec c
 	jr nz, .loop_energy_cards
+	; the newest ones have other numbers
+	ld a, b
+	cp CARD_SET_MYSTERY
+	jr nz, .skip_energy_cards
+	ld de, DOUBLE_RAINBOW_ENERGY
+	push bc
+	call .AddCardToList
+	pop bc
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
@@ -371,6 +379,9 @@ PrintCardSetListEntries:
 	jp z, .phantom_card
 	cp16 SNEASEL_EX
 	jp z, .phantom_card
+	cp16 DOUBLE_RAINBOW_ENERGY
+	ld a, NUM_COLOSSEUM_ENERGY_CARDS + NUM_MYSTERY_ENERGY_CARDS + 1
+	jp z, .energy_card
 	cp16 MAGMA_ENERGY + 1
 	ld a, e
 	jp c, .energy_card

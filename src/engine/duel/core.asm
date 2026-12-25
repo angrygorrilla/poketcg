@@ -1334,6 +1334,7 @@ MACRO? special_energy
 ENDM
 	special_energy RAINBOW_ENERGY,          1, 0
 	special_energy MULTI_ENERGY,            1, 0 ; see AddAnyTypeEnergies
+	special_energy DOUBLE_RAINBOW_ENERGY,   2, 0
 	special_energy BOOST_ENERGY,            0, 3
 	special_energy WARP_ENERGY,             0, 1
 	special_energy MAGMA_ENERGY,            0, 2 ; see CountMagmaEnergies
@@ -7185,6 +7186,7 @@ ApplyStrengthCharm::
 	ld a, e
 	or d
 	ret z
+	farcall ApplyDoubleRainbowPenalty
 	call GetStrengthCharm
 	ret nc
 	ld hl, 10
@@ -9458,6 +9460,20 @@ ApplyIntimidatingFang:
 
 ; damage done to a Pokemon chosen by an attack (see DealDamageToPlayAreaPokemon)
 ApplyPlayAreaDamageReduction::
+	; for the Defending Pokemon this was done with Strength Charm
+	ld a, [wTempPlayAreaLocation_cceb]
+	or a ; cp PLAY_AREA_ARENA
+	jr z, .got_damage
+	ld a, [wIsDamageToSelf]
+	or a
+	jr nz, .got_damage
+	push bc
+	ld b, CARD_LOCATION_ARENA
+	call SwapTurn
+	farcall ApplyDoubleRainbowPenalty
+	call SwapTurn
+	pop bc
+.got_damage
 	ld a, [wIsDamageToSelf]
 	or a
 	call z, ApplyIntimidatingFang
