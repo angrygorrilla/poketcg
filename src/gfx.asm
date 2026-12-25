@@ -2709,3 +2709,81 @@ TrapinchCardGfx::
 WingullLv10CardGfx::
 	INCBIN "gfx/cards/wingulllv10.2bpp"
 	INCBIN "gfx/cards/wingulllv10.pal"
+
+EspeonCardGfx::
+	INCBIN "gfx/cards/espeon.2bpp"
+	INCBIN "gfx/cards/espeon.pal"
+
+SECTION "Card Gfx 16", ROMX
+
+UmbreonCardGfx::
+	INCBIN "gfx/cards/umbreon.2bpp"
+	INCBIN "gfx/cards/umbreon.pal"
+
+SteelixCardGfx::
+	INCBIN "gfx/cards/steelix.2bpp"
+	INCBIN "gfx/cards/steelix.pal"
+
+DelcattyLv34CardGfx::
+	INCBIN "gfx/cards/delcattylv34.2bpp"
+	INCBIN "gfx/cards/delcattylv34.pal"
+
+KirliaLv30CardGfx::
+	INCBIN "gfx/cards/kirlialv30.2bpp"
+	INCBIN "gfx/cards/kirlialv30.pal"
+
+LaironLv32CardGfx::
+	INCBIN "gfx/cards/laironlv32.2bpp"
+	INCBIN "gfx/cards/laironlv32.pal"
+
+LinooneLv26CardGfx::
+	INCBIN "gfx/cards/linoonelv26.2bpp"
+	INCBIN "gfx/cards/linoonelv26.pal"
+
+MurkrowCardGfx::
+	INCBIN "gfx/cards/murkrow.2bpp"
+	INCBIN "gfx/cards/murkrow.pal"
+
+VigorothLv30CardGfx::
+	INCBIN "gfx/cards/vigorothlv30.2bpp"
+	INCBIN "gfx/cards/vigorothlv30.pal"
+
+AronLv12CardGfx::
+	INCBIN "gfx/cards/aronlv12.2bpp"
+	INCBIN "gfx/cards/aronlv12.pal"
+
+DunsparceCardGfx::
+	INCBIN "gfx/cards/dunsparce.2bpp"
+	INCBIN "gfx/cards/dunsparce.pal"
+
+MarillCardGfx::
+	INCBIN "gfx/cards/marill.2bpp"
+	INCBIN "gfx/cards/marill.pal"
+
+AzumarillCardGfx::
+	INCBIN "gfx/cards/azumarill.2bpp"
+	INCBIN "gfx/cards/azumarill.pal"
+
+RaltsLv12CardGfx::
+	INCBIN "gfx/cards/raltslv12.2bpp"
+	INCBIN "gfx/cards/raltslv12.pal"
+
+SkittyLv16CardGfx::
+	INCBIN "gfx/cards/skittylv16.2bpp"
+	INCBIN "gfx/cards/skittylv16.pal"
+
+SlakothLv12CardGfx::
+	INCBIN "gfx/cards/slakothlv12.2bpp"
+	INCBIN "gfx/cards/slakothlv12.pal"
+
+WailmerLv22CardGfx::
+	INCBIN "gfx/cards/wailmerlv22.2bpp"
+	INCBIN "gfx/cards/wailmerlv22.pal"
+
+ZigzagoonLv11CardGfx::
+	INCBIN "gfx/cards/zigzagoonlv11.2bpp"
+	INCBIN "gfx/cards/zigzagoonlv11.pal"
+
+WailordExCardGfx::
+	INCBIN "gfx/cards/wailordex.2bpp"
+	INCBIN "gfx/cards/wailordex.pal"

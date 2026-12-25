@@ -76,13 +76,13 @@ Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless i
 mark is now only loaded during duels, like Poisoned.
 
 **Pokémon-ex:** when a Pokémon-ex is Knocked Out, the opponent takes 2 Prize cards (1 if only 1 is
-left). Fourteen ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
+left). Fifteen ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
 Hitmonchan ex, Lapras ex, Magmar ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
-Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossil), and Aggron ex, Gardevoir ex
-and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). Their card text shows the ex
+Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossil), Wailord ex
+(evolves from Wailmer), and Aggron ex, Gardevoir ex and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). Their card text shows the ex
 rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
 and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
-- ex cards had no level printed; here the level is half their HP.
+- ex cards had no level printed; here the level is half their HP (99 for Wailord ex).
 - They use the art of the regular card with the badge added (Sneasel ex has a placeholder).
 - Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
 - Gardevoir ex's Feedback puts damage counters, but Metal Energy still reduce them.
@@ -193,6 +193,15 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Healing Wind (Xatu): once per turn, removes 1 damage counter from your Active Pokémon.
   - Rapid Spin (Baltoy): after the damage, both players switch their Active Pokémon.
   - Split Blast (Typhlosion ex): the part about two Defending Pokémon is left out, since there are only single duels.
+
+- **EX Sandstorm Pokémon, part 2:** 19 extra cards: Espeon, Umbreon, Steelix, Murkrow, Dunsparce, Marill, Azumarill,
+  Wailord ex, and new versions of Delcatty, Kirlia, Lairon, Linoone, Vigoroth, Aron, Ralts, Skitty, Slakoth, Wailmer
+  and Zigzagoon. Nobody has them in a deck yet, and they have placeholder art.
+  - Strike and Run (Dunsparce): puts up to 3 Basic Pokémon from the deck onto the Bench, then Dunsparce may switch out.
+  - Focus Energy (Vigoroth): its Slash does 90 instead of 40 on the next turn.
+  - Drizzle (Azumarill): attaches as many Water Energy as you like from your hand, up to 7 at a time. Max Bubbles then
+    flips a coin for each Energy.
+  - Super Deep Dive (Wailord ex): removes 3 damage counters and switches out. Without a Bench it can't be used.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

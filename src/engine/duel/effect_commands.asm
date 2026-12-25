@@ -2080,3 +2080,92 @@ FearowRendEffectCommands:
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FearowRend_DamageBoostEffect
 	far_effect EFFECTCMDTYPE_AI, FearowRend_AIEffect
 	db  $00
+
+EspeonEnergyCrushEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyCrush_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, EnergyCrush_AIEffect
+	db  $00
+
+DelcattyUltraEnergySourceEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, UltraEnergySource_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, UltraEnergySource_AIEffect
+	db  $00
+
+KirliaLinkBlastEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LinkBlast30_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, LinkBlast30_AIEffect
+	db  $00
+
+VigorothFocusedSlashEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FocusedSlash_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, FocusedSlash_AIEffect
+	db  $00
+
+AronSteelHeadbuttEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SteelHeadbutt_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, SteelHeadbutt_AIEffect
+	db  $00
+
+MarillDoubleBubbleEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleBubble_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, DoubleBubble_AIEffect
+	db  $00
+
+AzumarillMaxBubblesEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MaxBubbles_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, MaxBubbles_AIEffect
+	db  $00
+
+RaltsPsychicBoomEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PsychicBoom_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, PsychicBoom_AIEffect
+	db  $00
+
+WailordExDwindlingWaveEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DwindlingWave_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, DwindlingWave_AIEffect
+	db  $00
+
+SteelixSpinningTailEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Damage20Effect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MetalSurge_BenchDamageEffect
+	dbw EFFECTCMDTYPE_AI, Damage20_AIEffect
+	db  $00
+
+SlakothLazyPunchEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, LoafAroundEffect
+	db  $00
+
+LinooneSniffOutEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, SniffOut_CheckDiscardPile
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, SniffOut_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, SniffOut_AISelection
+	db  $00
+
+SkittyEnergyCatchEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyCatch_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergyCatch_AISelection
+	db  $00
+
+DunsparceStrikeAndRunEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, StrikeAndRunEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, StrikeAndRun_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, StrikeAndRun_AISelection
+	db  $00
+
+AzumarillDrizzleEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Drizzle_CheckHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Drizzle_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Drizzle_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Drizzle_AISelection
+	db  $00
+
+WailordExSuperDeepDiveEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Teleport_CheckBench
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SuperDeepDiveEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Teleport_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, RapidSpin_AISelection
+	db  $00

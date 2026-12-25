@@ -1671,6 +1671,7 @@ PokemonExCardIDs:
 	dw KABUTOPS_EX
 	dw AERODACTYL_EX
 	dw TYPHLOSION_EX
+	dw WAILORD_EX
 	dw 0 ; end
 
 ; ---- Team Assembly and Influence: put Pokemon from the deck onto the Bench
@@ -2361,8 +2362,22 @@ LinkBlast_AIEffect:
 	farcall SetDefiniteAIDamage
 	ret
 
-; 10 damage if the amounts of Energy of the two Active Pokemon are different
+; 10 damage (30 for Kirlia) if the amounts of Energy of the two Active Pokemon are different
 LinkBlast_DamageEffect:
+	ld a, 10
+	jr LinkBlast_Damage
+
+LinkBlast30_AIEffect:
+	call LinkBlast30_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+LinkBlast30_DamageEffect:
+	ld a, 30
+;	fallthrough
+
+LinkBlast_Damage:
+	push af
 	ld e, PLAY_AREA_ARENA
 	call GetPlayAreaCardAttachedEnergies
 	ld a, [wTotalAttachedEnergies]
@@ -2374,9 +2389,12 @@ LinkBlast_DamageEffect:
 	pop af
 	ld hl, wTotalAttachedEnergies
 	cp [hl]
-	ret z
-	ld a, 10
+	jr z, .same_amount
+	pop af
 	farcall SetDefiniteDamage
+	ret
+.same_amount
+	pop af
 	ret
 
 ; ---- Skitty's Plus Energy
@@ -3015,3 +3033,408 @@ HandlePoisonPayback:
 	ld [hl], a
 	ldtx hl, PoisonPaybackText
 	jp DrawWideTextBox_WaitForInput
+
+; ---- EX Sandstorm, part 2
+
+EnergyCrush_AIEffect:
+	call EnergyCrush_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +10 for each Energy attached to all of the opponent's Pokemon
+EnergyCrush_DamageEffect:
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	lb bc, 0, PLAY_AREA_ARENA ; b = total
+.loop
+	push bc
+	push de
+	ld e, c
+	call GetPlayAreaCardAttachedEnergies
+	pop de
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	add b
+	ld b, a
+	inc c
+	dec d
+	jr nz, .loop
+	call SwapTurn
+	ld a, b
+	cp 23
+	jr c, .got_energy
+	ld a, 23 ; the most that fits in a byte
+.got_energy
+	or a
+	ret z
+	call ATimes10
+	jp AddToDamage
+
+UltraEnergySource_AIEffect:
+	call UltraEnergySource_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; 10 times the basic Energy cards attached to both Active Pokemon
+UltraEnergySource_DamageEffect:
+	ld c, 0
+	call .Count
+	call SwapTurn
+	call .Count
+	call SwapTurn
+	ld a, c
+	jr SetDamageToTensOfA
+
+.Count
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp CARD_LOCATION_ARENA
+	jr nz, .next
+	ld a, l
+	push hl
+	push bc
+	call BasicEnergyFilter
+	pop bc
+	pop hl
+	jr nc, .next
+	inc c
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ret
+
+PsychicBoom_AIEffect:
+	call PsychicBoom_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; 10 times the Energy attached to the Defending Pokemon
+PsychicBoom_DamageEffect:
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	call SwapTurn
+	ld a, [wTotalAttachedEnergies]
+;	fallthrough
+
+; a * 10, up to 250
+SetDamageToTensOfA:
+	cp 25
+	jr c, .got_number
+	ld a, 25
+.got_number
+	call ATimes10
+	farcall SetDefiniteDamage
+	ret
+
+FocusedSlash_AIEffect:
+	call FocusedSlash_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +50 if Vigoroth used Focus Energy last turn (it uses the same flag as Stockpile)
+FocusedSlash_DamageEffect:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	ret z
+	ld a, 50
+	jp AddToDamage
+
+SteelHeadbutt_AIEffect:
+	ld a, 30
+	lb de, 20, 40
+	farcall SetExpectedAIDamage
+	ret
+
+SteelHeadbutt_DamageEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsPlusDamageText
+	call TossCoin
+	ret nc
+	ld a, 20
+	jp AddToDamage
+
+DoubleBubble_AIEffect:
+	ld a, 10
+	lb de, 0, 20
+	farcall SetExpectedAIDamage
+	ret
+
+; if either coin is heads, the Defending Pokemon is also Paralyzed
+DoubleBubble_DamageEffect:
+	ld hl, 10
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 2
+	call TossCoinATimes
+	push af
+	call SetDamageToTensOfA
+	pop af
+	or a
+	ret z
+	farcall ParalysisEffect
+	ret
+
+MaxBubbles_AIEffect:
+	call MaxBubbles_CountEnergy
+	; a coin is worth 15 on average
+	cp 8 + 1
+	jr c, .got_energy
+	ld a, 8
+.got_energy
+	ld b, a
+	call ATimes10
+	ld c, a
+	add c
+	add c
+	ld e, a ; maximum, 30 for each
+	srl a
+	ld d, 0
+	farcall SetExpectedAIDamage
+	ret
+
+MaxBubbles_CountEnergy:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	ret
+
+; 30 times the number of heads, with a coin for each Energy
+MaxBubbles_DamageEffect:
+	ld hl, 30
+	call LoadTxRam3
+	call MaxBubbles_CountEnergy
+	ldtx de, DamageCheckIfHeadsXDamageText
+	call TossCoinATimes
+	ld l, a
+	ld h, 30
+	call HtimesL
+	ld a, l
+	ld [wDamage + 0], a
+	ld a, h
+	ld [wDamage + 1], a
+	ret
+
+DwindlingWave_AIEffect:
+	call DwindlingWave_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; 100 minus 10 for each damage counter on Wailord ex
+DwindlingWave_DamageEffect:
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	ld b, a
+	ld a, 100
+	sub b
+	jr nc, .got_damage
+	xor a
+.got_damage
+	farcall SetDefiniteDamage
+	ret
+
+; ---- cards from the discard pile
+
+SniffOut_CheckDiscardPile::
+	call CreateDiscardPileCardList
+	ldtx hl, ThereAreNoCardsInTheDiscardPileText
+	ret
+
+SniffOut_SetUp:
+	call CreateDiscardPileCardList
+	card_choice AnyCardFilter, ChooseCardForHandText, DuelistDiscardPileText, FALSE
+	ld c, 1
+	ret
+
+SniffOut_PlayerSelection:
+	call SniffOut_SetUp
+	jp ChooseCards
+
+SniffOut_AISelection:
+	call SniffOut_SetUp
+	; a Trainer card if there's one
+	ld a, LOW(.TrainerFilter)
+	ld [wCardFilter + 0], a
+	ld a, HIGH(.TrainerFilter)
+	ld [wCardFilter + 1], a
+	call AIChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret nz
+	call SniffOut_SetUp
+	jp AIChooseCards
+
+.TrainerFilter
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2Type]
+	cp TYPE_TRAINER
+	ccf
+	ret
+
+EnergyCatch_SetUp:
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	card_choice AnyCardFilter, ChooseBasicEnergyText, DuelistDiscardPileText, FALSE
+	ld c, 1
+	ret
+
+EnergyCatch_PlayerSelection:
+	call EnergyCatch_SetUp
+	jp ChooseCards
+
+EnergyCatch_AISelection:
+	call EnergyCatch_SetUp
+	jp AIChooseCards
+
+; ---- Dunsparce's Strike and Run
+
+StrikeAndRun_SetUp:
+	call CreateDeckCardList
+	card_choice BasicPokemonFilter, ChooseUpTo3BasicText, DuelistDeckText, TRUE
+	call GetBenchSpace
+	ld a, c
+	cp 3
+	ret c
+	ld c, 3
+	ret
+
+StrikeAndRun_PlayerSelection:
+	call StrikeAndRun_SetUp
+	ld a, c
+	or a
+	ret z ; the Bench is full
+	jp ChooseCards
+
+; the computer keeps one space free
+StrikeAndRun_AISelection:
+	call StrikeAndRun_SetUp
+	call GetBenchSpace
+	dec c
+	jr z, .none
+	bit 7, c
+	jr nz, .none
+	ld a, c
+	cp 3
+	jr c, .got_number
+	ld c, 3
+.got_number
+	jp AIChooseCards
+.none
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+StrikeAndRunEffect:
+	call PutChosenCardsOnBenchEffect
+; choose whether to switch. [hTemp_ffa0] = the Benched Pokemon, or $ff
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	ret c ; no Bench
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_LINK_OPP
+	jr z, .link_opp
+	and DUELIST_TYPE_AI_OPP
+	jr nz, .ai
+; player
+	bank1call DrawDuelMainScene
+	ldtx hl, SwitchDunsparceText
+	call YesOrNoMenuWithText
+	jr c, .send ; No
+	farcall Teleport_PlayerSelectEffect
+.send
+	ldh a, [hTemp_ffa0]
+	call SerialSend8Bytes
+	jr .switch
+.link_opp
+	call SerialRecv8Bytes
+	ldh [hTemp_ffa0], a
+	jr .switch
+.ai
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	farcall CheckIfDefendingPokemonCanKnockOut
+	call c, RapidSpin_AISelection
+.switch
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	farcall Teleport_SwitchEffect
+	ret
+
+; ---- Azumarill's Drizzle
+
+WaterEnergyFilter:
+	call GetCardIDFromDeckIndex
+	cp16 WATER_ENERGY
+	jr z, .yes
+	or a
+	ret
+.yes
+	scf
+	ret
+
+Drizzle_SetUp:
+	call CreateHandCardList
+	card_choice WaterEnergyFilter, ChooseWaterEnergyToAttachText, DuelistHandText, TRUE
+	ld c, 7 ; as many as fit in hTempList
+	ret
+
+; return carry if there's no Water Energy card in hand
+Drizzle_CheckHand::
+	call CreateHandCardList
+	jr c, .none
+	call Drizzle_SetUp
+	call AnyCardPassesFilter
+	ccf
+.none
+	ldtx hl, NoWaterEnergyInHandText
+	ret
+
+Drizzle_PlayerSelection:
+	call Drizzle_SetUp
+	jp ChooseCards
+
+Drizzle_AISelection:
+	call Drizzle_SetUp
+	jp AIChooseCards
+
+Drizzle_AttachEffect:
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z
+	push hl
+	push af
+	ld e, PLAY_AREA_ARENA
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	pop hl
+	jr .loop
+
+; ---- Wailord ex's Super Deep Dive
+
+SuperDeepDiveEffect:
+	ldh a, [hTemp_ffa0]
+	push af
+	ld de, 30
+	farcall ApplyAndAnimateHPRecovery
+	pop af
+	ldh [hTemp_ffa0], a
+	cp $ff
+	ret z
+	farcall Teleport_SwitchEffect
+	ret

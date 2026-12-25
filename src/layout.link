@@ -197,6 +197,10 @@ ROMX $46
 	"Card Gfx 14"
 ROMX $47
 	"Card Gfx 15"
+ROMX $48
+	"Card Gfx 16"
+ROMX $51
+	"Text 16"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

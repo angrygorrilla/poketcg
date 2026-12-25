@@ -66,6 +66,18 @@ HandleSpecialAIAttacks:
 	jp z, .PlusEnergy
 	cp16 SHROOMISH_LV12
 	jp z, .GrowthSpurt
+	cp16 VIGOROTH_LV30
+	jp z, .FocusEnergy
+	cp16 LINOONE_LV26
+	jp z, .SniffOut
+	cp16 SKITTY_LV16
+	jp z, .EnergyCatch
+	cp16 DUNSPARCE
+	jp z, .StrikeAndRun
+	cp16 AZUMARILL
+	jp z, .Drizzle
+	cp16 WAILORD_EX
+	jp z, .SuperDeepDive
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -417,6 +429,70 @@ HandleSpecialAIAttacks:
 	cp 30 + 1
 	jp c, .zero_score
 	ld a, $82
+	ret
+
+; the same as Stockpile, but compare with Slash
+.FocusEnergy:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	jp nz, .zero_score
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 40 + 1
+	jp c, .zero_score
+	ld a, $82
+	ret
+
+.SniffOut:
+	farcall SniffOut_CheckDiscardPile
+	jp c, .zero_score
+	ld a, $81
+	ret
+
+; only without Energy in hand
+.EnergyCatch:
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	jp c, .zero_score
+	farcall ListEnergyCardsInHand
+	jp nc, .zero_score
+	ld a, $83
+	ret
+
+.StrikeAndRun:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp MAX_PLAY_AREA_POKEMON - 1
+	jp nc, .zero_score
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE
+	jp nc, .zero_score
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	dec a
+	ld a, $84
+	ret nz
+	ld a, $8c ; no Bench: a Knock Out would lose the duel
+	ret
+
+.Drizzle:
+	farcall Drizzle_CheckHand
+	jp c, .zero_score
+	ld a, $83
+	ret
+
+; when Dwindling Wave is weak
+.SuperDeepDive:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	jp c, .zero_score
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	cp 60
+	jp c, .zero_score
+	ld a, $84
 	ret
 
 .GrowthSpurt:

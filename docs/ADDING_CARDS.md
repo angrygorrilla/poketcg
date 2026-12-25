@@ -8,7 +8,7 @@ save data refers to cards by ID.
 2. **Data:** in `src/data/cards.asm`, add a `card_pointer` before the final `NULL` in `CardPointers`
    (same order as the IDs), then the card itself. It can be in any ROM bank. Copying a similar card is easiest.
    Cards that share a `Name` text count together towards the 4-per-deck limit.
-3. **Text:** add names and descriptions to `src/text/text14.asm`, and a `textpointer` for each
+3. **Text:** add names and descriptions to `src/text/text16.asm` (14 and 15 are full), and a `textpointer` for each
    at the end of `src/text/text_offsets.asm`. Keep lines to about 36 characters.
 4. **Effect:** add a command list to `src/engine/duel/effect_commands.asm`. Reuse functions from
    `effect_functions.asm` where you can: its ROM bank is nearly full.

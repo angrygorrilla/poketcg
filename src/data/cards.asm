@@ -326,6 +326,25 @@ CardPointers::
 	card_pointer FearowCard
 	card_pointer TrapinchCard
 	card_pointer WingullLv10Card
+	card_pointer EspeonCard
+	card_pointer UmbreonCard
+	card_pointer SteelixCard
+	card_pointer DelcattyLv34Card
+	card_pointer KirliaLv30Card
+	card_pointer LaironLv32Card
+	card_pointer LinooneLv26Card
+	card_pointer MurkrowCard
+	card_pointer VigorothLv30Card
+	card_pointer AronLv12Card
+	card_pointer DunsparceCard
+	card_pointer MarillCard
+	card_pointer AzumarillCard
+	card_pointer RaltsLv12Card
+	card_pointer SkittyLv16Card
+	card_pointer SlakothLv12Card
+	card_pointer WailmerLv22Card
+	card_pointer ZigzagoonLv11Card
+	card_pointer WailordExCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

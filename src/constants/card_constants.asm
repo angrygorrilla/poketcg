@@ -317,6 +317,25 @@
 	const FEAROW                        ; $13a
 	const TRAPINCH                      ; $13b
 	const WINGULL_LV10                  ; $13c
+	const ESPEON                        ; $13d
+	const UMBREON                       ; $13e
+	const STEELIX                       ; $13f
+	const DELCATTY_LV34                 ; $140
+	const KIRLIA_LV30                   ; $141
+	const LAIRON_LV32                   ; $142
+	const LINOONE_LV26                  ; $143
+	const MURKROW                       ; $144
+	const VIGOROTH_LV30                 ; $145
+	const ARON_LV12                     ; $146
+	const DUNSPARCE                     ; $147
+	const MARILL                        ; $148
+	const AZUMARILL                     ; $149
+	const RALTS_LV12                    ; $14a
+	const SKITTY_LV16                   ; $14b
+	const SLAKOTH_LV12                  ; $14c
+	const WAILMER_LV22                  ; $14d
+	const ZIGZAGOON_LV11                ; $14e
+	const WAILORD_EX                    ; $14f
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)
