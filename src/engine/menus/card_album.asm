@@ -65,6 +65,12 @@ CreateCardSetList:
 	call .AddCardToList
 	ld de, RAINBOW_ENERGY
 	call .AddCardToList
+	ld de, MULTI_ENERGY
+	call .AddCardToList
+	ld de, BOOST_ENERGY
+	call .AddCardToList
+	ld de, WARP_ENERGY
+	call .AddCardToList
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
@@ -354,18 +360,24 @@ PrintCardSetListEntries:
 	ld d, a
 	ld e, [hl]
 	cp16 METAL_ENERGY
-	jr z, .metal_energy_card
+	jp z, .metal_energy_card
 	cp16 DARKNESS_ENERGY
-	jr z, .darkness_energy_card
+	jp z, .darkness_energy_card
 	cp16 RAINBOW_ENERGY
-	jr z, .rainbow_energy_card
+	jp z, .rainbow_energy_card
+	cp16 MULTI_ENERGY
+	jp z, .multi_energy_card
+	cp16 BOOST_ENERGY
+	jp z, .boost_energy_card
+	cp16 WARP_ENERGY
+	jp z, .warp_energy_card
 	cp16 SCEPTILE_LV64
 	jp z, .phantom_card
 	cp16 MEW_LV15
 	jp z, .phantom_card
 	cp16 DOUBLE_COLORLESS_ENERGY + 1
 	ld a, e
-	jr c, .energy_card
+	jp c, .energy_card
 
 	ld a, [wNumVisibleCardListEntries]
 	sub b
@@ -399,6 +411,15 @@ PrintCardSetListEntries:
 	pop bc
 	ret
 
+.warp_energy_card
+	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 6) ; show it as E13
+	jr .energy_card
+.boost_energy_card
+	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 5) ; show it as E12
+	jr .energy_card
+.multi_energy_card
+	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 4) ; show it as E11
+	jr .energy_card
 .rainbow_energy_card
 	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 3) ; show it as E10
 	jr .energy_card

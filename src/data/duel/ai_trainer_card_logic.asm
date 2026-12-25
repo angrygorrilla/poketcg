@@ -8,8 +8,6 @@ ENDM
 AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, POTION,                 AIDecide_Potion_Phase07,                 AIPlay_Potion
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_10, POTION,                 AIDecide_Potion_Phase10,                 AIPlay_Potion
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, DEFENDER,               AIDecide_Defender_Phase13,               AIPlay_Defender
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_14, DEFENDER,               AIDecide_Defender_Phase14,               AIPlay_Defender
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, STRENGTH_CHARM,              AIDecide_StrengthCharm_Phase13,              AIPlay_StrengthCharm
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_14, STRENGTH_CHARM,              AIDecide_StrengthCharm_Phase14,              AIPlay_StrengthCharm
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_09, SWITCH,                 AIDecide_Switch,                         AIPlay_Switch
@@ -24,8 +22,6 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, DOUBLE_FULL_HEAL,              AIDecide_DoubleFullHeal,                       AIPlay_DoubleFullHeal
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_10, SUPER_SCOOP_UP,               AIDecide_SuperScoopUp,                        AIPlay_SuperScoopUp
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, DESERT_SHAMAN,                   AIDecide_DesertShaman,                           AIPlay_DesertShaman
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_01, IMAKUNI_CARD,           AIDecide_Imakuni,                        AIPlay_Imakuni
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, REVIVE,                 AIDecide_Revive,                         AIPlay_Revive
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, CLEFAIRY_DOLL,          AIDecide_ClefairyDollOrMysteriousFossil, AIPlay_ClefairyDollOrMysteriousFossil
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, MYSTERIOUS_FOSSIL,      AIDecide_ClefairyDollOrMysteriousFossil, AIPlay_ClefairyDollOrMysteriousFossil
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, POKE_BALL,              AIDecide_Pokeball,                       AIPlay_Pokeball
@@ -48,4 +44,9 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, FRIEND_BALL,            AIDecide_FriendBall,                     AIPlay_WithSelection
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_11, ENERGY_SWITCH,          AIDecide_EnergySwitch,                   AIPlay_WithSelection_SameHand
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, ORACLE,                 AIDecide_ElmsTrainingMethod,             AIPlay_WithSelection_SameHand
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, LUM_BERRY,              AIDecide_OranBerry,                      AIPlay_Tool
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, CRYSTAL_SHARD,          AIDecide_CrystalShard,                   AIPlay_Tool
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, MAGNETIC_STORM,         AIDecide_MagneticStorm,                  AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, HIGH_PRESSURE_SYSTEM,   AIDecide_HighPressureSystem,             AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, LOW_PRESSURE_SYSTEM,    AIDecide_LowPressureSystem,              AIPlay_Bill
 	db $ff

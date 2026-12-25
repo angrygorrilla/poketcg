@@ -67,7 +67,7 @@ UnnamedDeck:
 	card_item SLAKING,            2
 	card_item VIGOROTH,               2
 	card_item SLAKOTH,                  4
-	card_item IMAKUNI_CARD,            2
+	card_item MAGNETIC_STORM,            2
 	card_item LANETTES_NET_SEARCH,                 2
 	card_item STEVENS_ADVICE,           2
 	card_item ENERGY_REMOVAL_2,          2
@@ -243,7 +243,7 @@ UnnamedDeck:
 	card_item HAUNTER_LV17,     4
 	card_item RATTATA,          4
 	card_item RARE_CANDY,  4
-	card_item DEFENDER,         2
+	card_item LUM_BERRY,         2
 	card_item POKEMON_REVERSAL,     2
 	card_item SUPER_SCOOP_UP,         2
 	card_item POTION,           1
@@ -276,7 +276,7 @@ UnnamedDeck:
 	card_item TAILLOW,            4
 	card_item POKENAV,          2
 	card_item STRENGTH_CHARM,        2
-	card_item DEFENDER,         2
+	card_item LUM_BERRY,         2
 	card_item POKEMON_REVERSAL,     2
 	card_item SUPER_SCOOP_UP,         2
 	card_item POTION,           1
@@ -767,9 +767,9 @@ TreeckoAndFriendsDeck:
 	card_item SWITCH,           1
 	card_item POKE_BALL,        1
 	card_item STRENGTH_CHARM,        2
-	card_item DEFENDER,         1
+	card_item LUM_BERRY,         1
 	card_item DOUBLE_FULL_HEAL,        2
-	card_item REVIVE,           1
+	card_item CRYSTAL_SHARD,           1
 	deck_list_end
 	tx TreeckoAndFriendsDeckName
 
@@ -826,7 +826,7 @@ LightningAndFireDeck:
 	card_item ENERGY_SEARCH,            2
 	card_item SWITCH,                   2
 	card_item STRENGTH_CHARM,                2
-	card_item DEFENDER,                 2
+	card_item LUM_BERRY,                 2
 	card_item POTION,                   1
 	deck_list_end
 	tx LightningAndFireDeckName
@@ -992,7 +992,7 @@ FirstStrikeDeck:
 	card_item MAKUHITA,           4
 	card_item HARIYAMA,         1
 	card_item POTION,           2
-	card_item DEFENDER,         2
+	card_item LUM_BERRY,         2
 	card_item STRENGTH_CHARM,        2
 	card_item SWITCH,           2
 	card_item POKEMON_REVERSAL,     3
@@ -1018,7 +1018,7 @@ RockCrusherDeck:
 	card_item ENERGY_REMOVAL_2,           2
 	card_item SWITCH,                   2
 	card_item ORACLE,          1
-	card_item DEFENDER,                 2
+	card_item LUM_BERRY,                 2
 	card_item ENERGY_SWITCH,             1
 	card_item POTION,                   2
 	deck_list_end
@@ -1061,7 +1061,7 @@ ZappingSelfdestructDeck:
 	card_item STEVENS_ADVICE,            1
 	card_item TV_REPORTER,                     2
 	card_item SWITCH,                   2
-	card_item DEFENDER,                 4
+	card_item LUM_BERRY,                 4
 	card_item POKEMON_REVERSAL,             1
 	card_item POTION,                   4
 	deck_list_end
@@ -1150,7 +1150,7 @@ FireChargeDeck:
 	card_item ENERGY_RESTORE,         2
 	card_item POKE_BALL,                1
 	card_item ORACLE,          1
-	card_item DEFENDER,                 2
+	card_item LUM_BERRY,                 2
 	card_item POTION,                   3
 	card_item DOUBLE_FULL_HEAL,                1
 	card_item TOWN_VOLUNTEERS,                  3
@@ -1179,7 +1179,7 @@ ImRonaldDeck:
 	card_item ENERGY_SEARCH,     2
 	card_item SWITCH,            1
 	card_item STRENGTH_CHARM,         1
-	card_item DEFENDER,          1
+	card_item LUM_BERRY,          1
 	card_item POKEMON_REVERSAL,      2
 	deck_list_end
 	tx ImRonaldDeckName
@@ -1287,7 +1287,7 @@ MusclesforBrainsDeck:
 	card_item POTION,                   1
 	card_item ENERGY_SWITCH,             1
 	card_item DOUBLE_FULL_HEAL,                1
-	card_item REVIVE,                   1
+	card_item CRYSTAL_SHARD,                   1
 	deck_list_end
 	tx MusclesforBrainsDeckName
 
@@ -1306,7 +1306,7 @@ HeatedBattleDeck:
 	card_item ENERGY_SEARCH,     2
 	card_item SUPER_SCOOP_UP,          2
 	card_item STRENGTH_CHARM,         3
-	card_item DEFENDER,          2
+	card_item LUM_BERRY,          2
 	card_item POTION,            3
 	card_item DOUBLE_FULL_HEAL,         2
 	deck_list_end
@@ -1326,7 +1326,7 @@ LovetoBattleDeck:
 	card_item SWELLOW,           1
 	card_item ZANGOOSE,           1
 	card_item STRENGTH_CHARM,        4
-	card_item DEFENDER,         4
+	card_item LUM_BERRY,         4
 	card_item POTION,           3
 	card_item DOUBLE_FULL_HEAL,        2
 	deck_list_end
@@ -1375,7 +1375,7 @@ BlisteringPokemonDeck:
 	card_item ENERGY_RESTORE,        1
 	card_item MR_BRINEYS_COMPASSION,                 2
 	card_item SWITCH,                  3
-	card_item DEFENDER,                3
+	card_item LUM_BERRY,                3
 	card_item POKEMON_REVERSAL,            2
 	deck_list_end
 	tx BlisteringPokemonDeckName
@@ -1395,7 +1395,7 @@ HardPokemonDeck:
 	card_item SNORLAX,          1
 	card_item TV_REPORTER,             3
 	card_item POKE_BALL,        2
-	card_item DEFENDER,         4
+	card_item LUM_BERRY,         4
 	card_item POKEMON_REVERSAL,     3
 	card_item POTION,           2
 	deck_list_end
@@ -1515,7 +1515,7 @@ BoomBoomSelfdestructDeck:
 	card_item AGGRON,             2
 	card_item STEVENS_ADVICE,     2
 	card_item ENERGY_SEARCH,     2
-	card_item DEFENDER,          2
+	card_item LUM_BERRY,          2
 	deck_list_end
 	tx BoomBoomSelfdestructDeckName
 
@@ -1540,7 +1540,7 @@ PowerGeneratorDeck:
 	card_item TV_REPORTER,              2
 	card_item ELMS_TRAINING_METHOD,    2
 	card_item SWITCH,            2
-	card_item DEFENDER,          4
+	card_item LUM_BERRY,          4
 	deck_list_end
 	tx PowerGeneratorDeckName
 
@@ -1569,7 +1569,7 @@ EtceteraDeck:
 	card_item ENERGY_SEARCH,    3
 	card_item POKE_BALL,        3
 	card_item STRENGTH_CHARM,        3
-	card_item DEFENDER,         2
+	card_item LUM_BERRY,         2
 	deck_list_end
 	tx EtceteraDeckName
 
@@ -1780,7 +1780,7 @@ AngerDeck:
 	card_item ENERGY_RESTORE,         2
 	card_item ORACLE,          2
 	card_item STRENGTH_CHARM,                4
-	card_item DEFENDER,                 2
+	card_item LUM_BERRY,                 2
 	card_item POKEMON_REVERSAL,             2
 	deck_list_end
 	tx AngerDeckName
@@ -1850,7 +1850,7 @@ ImakuniDeck:
 	card_item DROWZEE,         4
 	card_item HYPNO,           3
 	card_item FARFETCHD,       4
-	card_item IMAKUNI_CARD,    4
+	card_item MAGNETIC_STORM,    4
 	card_item UNDERGROUND_EXPEDITION,     2
 	card_item FRIEND_BALL,   2
 	card_item LANETTES_NET_SEARCH,         1

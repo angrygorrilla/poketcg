@@ -180,7 +180,7 @@ AITryUseAttack:
 	ret
 
 ; return carry if any of the following is satisfied:
-;	- deck index in a corresponds to a double colorless energy card;
+;	- deck index in a corresponds to a Special Energy card;
 ;	- card type in wTempCardType is colorless;
 ;	- card ID in wTempCardID is a Pokémon card that has
 ;	  attacks that require energy other than its color and
@@ -197,9 +197,8 @@ AITryUseAttack:
 CheckIfEnergyIsUseful:
 	push de
 	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	jp z, .set_carry
-	cp16 RAINBOW_ENERGY
+	call GetCardType
+	cp TYPE_ENERGY_DOUBLE_COLORLESS
 	jp z, .set_carry
 	ld a, [wTempCardType]
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
@@ -1649,40 +1648,45 @@ CheckEnergyFlagsNeededInList:
 	call GetCardIDFromDeckIndex
 	ld b, FIRE_F
 	cp16 FIRE_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	ld b, GRASS_F
 	cp16 GRASS_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	ld b, LIGHTNING_F
 	cp16 LIGHTNING_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	ld b, WATER_F
 	cp16 WATER_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	ld b, FIGHTING_F
 	cp16 FIGHTING_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	ld b, PSYCHIC_F
 	cp16 PSYCHIC_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	ld b, METAL_F
 	cp16 METAL_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	ld b, DARKNESS_F
 	cp16 DARKNESS_ENERGY
-	jr z, .check_energy
+	jp z, .check_energy
 	cp16 RAINBOW_ENERGY
-	jr nz, .not_rainbow
-	pop de
-	jr .set_carry
-.not_rainbow
+	jr z, .any_type
+	cp16 MULTI_ENERGY
+	jr z, .any_type
 	; there's no Colorless bit: a Colorless cost sets them all
 	cp16 DOUBLE_COLORLESS_ENERGY
+	jr z, .colorless
+	cp16 WARP_ENERGY
+.colorless
 	pop de
 	jp nz, .loop_cards
 	ld a, e
 	inc a
 	jp nz, .loop_cards
+	jr .set_carry
+.any_type
+	pop de
 .set_carry
 	pop bc
 	scf

@@ -867,7 +867,8 @@ ImakuniPlayerWonSixWinsText:
 
 ImakuniGivesImakuniText:
 	text "I don't really want to give you "
-	line "this, but here. Take care of it."
+	line "this, but here. It's a storm. It"
+	line "makes my head spin!"
 	done
 
 ImakuniPlayerWonEndText:

@@ -84,7 +84,7 @@ and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' 
 - ex cards had no level printed; here the level is half their HP.
 - They use the art of the regular card with the badge added (Sneasel ex has a placeholder).
 - Aerodactyl ex, Kabutops ex, Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
-- Gardevoir ex's Feedback puts damage counters, but Defender and Metal Energy still reduce them.
+- Gardevoir ex's Feedback puts damage counters, but Metal Energy still reduce them.
 - The computer doesn't yet value Knocking Out a Pokémon-ex more than another Pokémon.
 
 **Burned:** a new Special Condition, as in the EX era. Between turns, the owner of a Burned Pokémon
@@ -122,7 +122,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   after the Prizes are placed. You're asked first; computer opponents always draw.
 - **Retreating:** once per turn. Switch and similar cards don't count.
 - **Confusion:** a Confused Pokémon retreats normally. When it attacks, tails puts 3 damage counters on it,
-  which Weakness, Resistance, PlusPower, Defender and Metal Energy don't change.
+  which Weakness, Resistance, Strength Charm and Metal Energy don't change.
 
 - **Supporters:** one per turn, and none on the first turn of the duel. A Supporter stays in play until the turn
   ends, then goes to the discard pile. Professor Birch and Professor Oak's Research are the first two; they
@@ -136,9 +136,15 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   used with any Special Condition, now including Poisoned and Burned. A Poké-Body is always on, even when its Pokémon
   is Asleep, Confused or Paralyzed, and isn't in the Poké-Power menu. Toxic Gas stops both; Slaking's Lazy stops
   all of the opponent's Poké-Powers, including those used when a Pokémon is played.
-- **Special Energy:** Rainbow Energy is a new card. It counts as every type, but only 1 Energy at a time, and puts
-  1 damage counter on the Pokémon when it's attached from the hand. It can turn up wherever a pack gives a random
-  Energy, and a deck can have 4. Computer opponents can use it, but none has one in their deck yet.
+- **Special Energy:** four new cards, up to 4 of each per deck. They can turn up wherever a pack gives a random
+  Energy. Computer opponents can use them, but none has one in their deck yet.
+  - Rainbow Energy counts as every type, 1 Energy at a time, and puts 1 damage counter on the Pokémon when it's
+    attached from the hand.
+  - Multi Energy counts as every type, 1 Energy at a time, but only as Colorless if the Pokémon has any other
+    Special Energy.
+  - Boost Energy gives 3 Colorless Energy to an Evolved Pokémon, which can't retreat while it has it. It's discarded
+    at the end of the turn.
+  - Warp Energy gives 1 Colorless Energy. Attached to the Active Pokémon, it switches it with a Benched one.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
@@ -170,6 +176,13 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 | Friend Ball | Item | Searches for a Pokémon with the type of one of the opponent's | Pokémon Flute |
 | Warp Point | Item | Both players switch their Active Pokémon | Super Energy Removal |
 | Energy Switch | Item | Moves a basic Energy to another of your Pokémon | Super Potion |
+| Lum Berry | Tool | Between turns, removes all Special Conditions, then is discarded | Defender |
+| Crystal Shard | Tool | Makes the Pokémon Colorless; discarded at the end of a turn it attacked | Revive |
+| Magnetic Storm | Stadium | Resistance doesn't reduce attacks from Psychic and Fighting Pokémon | Imakuni? |
+| High Pressure System | Stadium | Fire and Water Pokémon pay 1 less Energy to retreat | new (Laboratory) |
+| Low Pressure System | Stadium | Grass and Lightning Pokémon get 10 more HP | new (Evolution) |
+
+  When Low Pressure System leaves play, a Pokémon that only had the extra 10 HP left is Knocked Out.
 
 The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
 and in link duels the extra cards for redraws are always drawn, without asking.

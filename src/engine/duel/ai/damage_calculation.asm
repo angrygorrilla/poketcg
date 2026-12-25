@@ -161,14 +161,14 @@ CalculateDamage_VersusDefendingPokemon:
 	ld d, h
 
 .not_resistant
-	; apply pluspower and defender boosts
+	; apply Strength Charm and Metal Energy
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add CARD_LOCATION_ARENA
 	ld b, a
 	bank1call ApplyStrengthCharm
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedDefender
+	bank1call ApplyMetalEnergy
 	call HandleDamageReduction
 	; test if de underflowed
 	bit 7, d
@@ -397,7 +397,7 @@ CalculateDamage_FromDefendingPokemon:
 	ld d, h
 
 .not_resistant
-	; apply pluspower and defender boosts
+	; apply Strength Charm and Metal Energy
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
 	bank1call ApplyStrengthCharm
@@ -405,7 +405,7 @@ CalculateDamage_FromDefendingPokemon:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add CARD_LOCATION_ARENA
 	ld b, a
-	call ApplyAttachedDefender
+	bank1call ApplyMetalEnergy
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
 	call z, HandleDamageReduction

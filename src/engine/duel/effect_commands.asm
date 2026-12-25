@@ -1016,8 +1016,7 @@ EnergySwitchEffectCommands:
 	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergySwitch_AISelection
 	db  $00
 
-ImakuniEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ImakuniEffect
+MagneticStormEffectCommands:
 	db  $00
 
 EnergyRemoval2EffectCommands:
@@ -1064,9 +1063,10 @@ DualBallEffectCommands:
 	far_effect EFFECTCMDTYPE_AI_SELECTION, DualBall_AISelection
 	db  $00
 
-DefenderEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Defender_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Defender_AttachDefenderEffect
+LumBerryEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
 
 MysteriousFossilEffectCommands:
@@ -1182,10 +1182,10 @@ TownVolunteersEffectCommands:
 	far_effect EFFECTCMDTYPE_AI_SELECTION, TownVolunteers_AISelection
 	db  $00
 
-ReviveEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Revive_BenchCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Revive_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Revive_PlaceInPlayAreaEffect
+CrystalShardEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
 
 WallysTrainingEffectCommands:

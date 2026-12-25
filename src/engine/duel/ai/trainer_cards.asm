@@ -430,175 +430,6 @@ AIDecide_DesertRuins:
 	jr nz, .loop
 	ret
 
-AIPlay_Defender:
-	ld a, [wAITrainerCardToPlay]
-	ldh [hTempCardIndex_ff9f], a
-	; AI always attaches a Defender card to the Active Pokémon.
-	xor a ; PLAY_AREA_ARENA
-	ldh [hTemp_ffa0], a
-	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
-	bank1call AIMakeDecision
-	ret
-
-; returns carry if using Defender can prevent a KO
-; by the defending Pokémon.
-; this takes into account both attacks and whether they're useable.
-AIDecide_Defender_Phase13:
-	xor a ; PLAY_AREA_ARENA
-	ldh [hTempPlayAreaLocation_ff9d], a
-	farcall CheckIfAnyAttackKnocksOutDefendingCard
-	jr nc, .cannot_ko
-	farcall CheckIfSelectedAttackIsUnusable
-	jr nc, .no_carry
-	farcall LookForEnergyNeededForAttackInHand
-	jr c, .no_carry
-
-.cannot_ko
-; check if any of the defending Pokémon's attacks deal
-; damage exactly equal to current HP, and if so,
-; only continue if that attack is useable.
-	farcall CheckIfAnyDefendingPokemonAttackDealsSameDamageAsHP
-	jr nc, .no_carry
-	call SwapTurn
-	farcall CheckIfSelectedAttackIsUnusable
-	call SwapTurn
-	jr c, .no_carry
-
-	ld a, [wSelectedAttack]
-	farcall EstimateDamage_FromDefendingPokemon
-	ld a, [wDamage]
-	ld [wce06], a
-	ld d, a
-
-; load in a the attack that was not selected,
-; and check if it is useable.
-	ld a, [wSelectedAttack]
-	ld b, a
-	ld a, SECOND_ATTACK
-	sub b
-	ld [wSelectedAttack], a
-	push de
-	call SwapTurn
-	farcall CheckIfSelectedAttackIsUnusable
-	call SwapTurn
-	pop de
-	jr c, .switch_back
-
-; the other attack is useable.
-; compare its damage to the selected attack.
-	ld a, [wSelectedAttack]
-	push de
-	farcall EstimateDamage_FromDefendingPokemon
-	pop de
-	ld a, [wDamage]
-	cp d
-	jr nc, .subtract
-
-; in case the non-selected attack is useable
-; and deals less damage than the selected attack,
-; switch back to the other attack.
-.switch_back
-	ld a, [wSelectedAttack]
-	ld b, a
-	ld a, SECOND_ATTACK
-	sub b
-	ld [wSelectedAttack], a
-	ld a, [wce06]
-	ld [wDamage], a
-
-; now the selected attack is the one that deals
-; the most damage of the two (and is useable).
-; if subtracting damage by using Defender
-; still prevents a KO, return carry.
-.subtract
-	ld a, [wDamage]
-	sub 20
-	ld d, a
-	ld a, DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	sub d
-	jr c, .no_carry
-	jr z, .no_carry
-	scf
-	ret
-.no_carry
-	or a
-	ret
-
-; return carry if using Defender prevents Pokémon
-; from being knocked out by an attack with recoil.
-AIDecide_Defender_Phase14:
-	ld a, ATTACK_FLAG1_ADDRESS | HIGH_RECOIL_F
-	call CheckLoadedAttackFlag
-	jr c, .recoil
-	ld a, ATTACK_FLAG1_ADDRESS | LOW_RECOIL_F
-	call CheckLoadedAttackFlag
-	jr c, .recoil
-	or a
-	ret
-
-.recoil
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wSelectedAttack]
-	or a
-	jr nz, .second_attack
-; first attack
-	ld a, [wLoadedCard2Atk1EffectParam]
-	jr .check_weak
-.second_attack
-	ld a, [wLoadedCard2Atk2EffectParam]
-
-; double recoil damage if card is weak to its own color.
-.check_weak
-	ld d, a
-	push de
-	call GetArenaCardColor
-	call TranslateColorToWR
-	ld b, a
-	call GetArenaCardWeakness
-	and b
-	pop de
-	jr z, .check_resist
-	sla d
-
-; subtract 30 from recoil damage if card resists its own color.
-; if this yields a negative number, return no carry.
-.check_resist
-	push de
-	call GetArenaCardColor
-	call TranslateColorToWR
-	ld b, a
-	call GetArenaCardResistance
-	and b
-	pop de
-	jr z, .subtract
-	ld a, d
-	sub 30
-	jr c, .no_carry
-	ld d, a
-
-; subtract damage prevented by Defender.
-; if damage still knocks out card, return no carry.
-; if damage does not knock out, return carry.
-.subtract
-	ld a, d
-	or a
-	jr z, .no_carry
-	sub 20
-	ld d, a
-	ld a, DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	sub d
-	jr c, .no_carry
-	jr z, .no_carry
-	scf
-	ret
-.no_carry
-	or a
-	ret
-
 ; return carry if the turn holder's arena Pokemon has no Pokemon Tool
 CheckArenaPokemonHasNoTool:
 	ld e, PLAY_AREA_ARENA
@@ -2434,73 +2265,6 @@ AIDecide_DesertShaman:
 	ret nc
 	jp AIDecide_Bill
 
-AIPlay_Imakuni:
-	ld a, [wAITrainerCardToPlay]
-	ldh [hTempCardIndex_ff9f], a
-	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
-	bank1call AIMakeDecision
-	ret
-
-; only sets carry if Active card is not confused.
-AIDecide_Imakuni:
-	ld a, DUELVARS_ARENA_CARD_STATUS
-	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
-	cp CONFUSED
-	jr z, .confused
-	scf
-	ret
-.confused
-	or a
-	ret
-
-AIPlay_Revive:
-	ld a, [wAITrainerCardToPlay]
-	ldh [hTempCardIndex_ff9f], a
-	ld a, [wAITrainerCardParameter]
-	ldh [hTemp_ffa0], a
-	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
-	bank1call AIMakeDecision
-	ret
-
-; checks certain cards in Discard Pile to use Revive on.
-; suitable for Muscle For Brains deck only.
-AIDecide_Revive:
-; skip if no cards in Discard Pile
-	call CreateDiscardPileCardList
-	jr c, .no_carry
-
-; skip if number of Pokemon cards in Play Area >= 4
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	cp 4
-	jr nc, .no_carry
-
-; look in Discard Pile for specific cards.
-	ld hl, wDuelTempList
-.loop_discard_pile
-	ld a, [hli]
-	cp $ff
-	jr z, .no_carry
-	ld b, a
-	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, HITMONCHAN
-	jr z, .set_carry
-	cp16_var wLoadedCard1ID, HITMONLEE
-	jr z, .set_carry
-	cp16_var wLoadedCard1ID, ZANGOOSE
-	jr nz, .loop_discard_pile ; bug, these two lines should be swapped
-	cp16_var wLoadedCard1ID, KANGASKHAN
-	jr z, .set_carry ; bug, these two lines should be swapped
-
-.set_carry
-	ld a, b
-	scf
-	ret
-.no_carry
-	or a
-	ret
-
 AIPlay_ClefairyDollOrMysteriousFossil:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
@@ -3017,4 +2781,80 @@ AIDecide_EnergySwitch:
 .found
 	ld a, l
 	scf
+	ret
+
+; attach it to the arena Pokemon if the Defending Pokemon resists its type
+AIDecide_CrystalShard:
+	call CheckArenaPokemonHasNoTool
+	ret nc
+	call GetArenaCardColor
+	call TranslateColorToWR
+	ld b, a
+	call SwapTurn
+	call GetArenaCardResistance
+	call SwapTurn
+	and b
+	ret z
+	xor a ; PLAY_AREA_ARENA
+	scf
+	ret
+
+AIDecide_MagneticStorm:
+	ld de, MAGNETIC_STORM
+	lb bc, PSYCHIC, FIGHTING
+	jr AIDecideStadiumForTypes
+
+AIDecide_HighPressureSystem:
+	ld de, HIGH_PRESSURE_SYSTEM
+	lb bc, FIRE, WATER
+	jr AIDecideStadiumForTypes
+
+AIDecide_LowPressureSystem:
+	ld de, LOW_PRESSURE_SYSTEM
+	lb bc, GRASS, LIGHTNING
+;	fallthrough
+
+; return carry if the computer has more Pokemon in play of types b and c than the
+; player does, and the Stadium with ID de isn't in play
+AIDecideStadiumForTypes:
+	push bc
+	ld c, e
+	ld b, d
+	bank1call GetStadiumCardID
+	call CompareDEtoBC
+	pop bc
+	ret z ; nc
+	call .Count
+	ld d, a
+	push de
+	call SwapTurn
+	call .Count
+	call SwapTurn
+	pop de
+	cp d ; carry if the player has fewer
+	ret
+
+.Count
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld h, a
+	lb de, 0, PLAY_AREA_ARENA
+.loop
+	ld a, e
+	push hl
+	push de
+	call GetPlayAreaCardColor
+	pop de
+	pop hl
+	cp b
+	jr z, .match
+	cp c
+	jr nz, .next
+.match
+	inc d
+.next
+	inc e
+	dec h
+	jr nz, .loop
+	ld a, d
 	ret

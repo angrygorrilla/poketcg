@@ -853,7 +853,9 @@ EvolvePokemonCard::
 	ld a, e
 	add DUELVARS_ARENA_CARD_FLAGS
 	ld l, a
-	ld [hl], $00
+	ld a, [hl]
+	and 1 << HP_BONUS_F
+	ld [hl], a
 	ld a, e
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
 	ld l, a
@@ -867,11 +869,8 @@ EvolvePokemonCard::
 	call GetTurnDuelistVariable
 	ld a, [wLoadedCard1Stage]
 	ld [hl], a
+	farcall UpdateHPBonuses ; its type may be different
 	or a
-	ret
-
-; never executed
-	scf
 	ret
 
 ; check if the turn holder's Pokemon card at e can evolve into the turn holder's Pokemon card d.
@@ -1046,6 +1045,7 @@ PutHandPokemonCardInPlayArea::
 	ld a, e
 	or a
 	call z, ClearAllStatusConditions ; only call if Pokemon is being placed in the arena
+	farcall UpdateHPBonuses
 	ld a, e
 	or a
 	ret
@@ -1536,6 +1536,7 @@ UseAttackOrPokemonPower::
 	cp POKEMON_POWER
 	jp z, UsePokemonPower
 	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
+	bank1call UseCrystalShard
 	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
 	call TryExecuteEffectCommandFunction
 	jp c, DrawWideTextBox_WaitForInput_ReturnCarry
@@ -1811,7 +1812,7 @@ PlayTrainerCard::
 	call SetOppAction_SerialSendDuelData
 	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
 	call TryExecuteEffectCommandFunction
-	bank1call PutPlayedTrainerAway
+	bank1call FinishPlayedTrainer
 	call ExchangeRNG
 .done
 	or a
@@ -1925,7 +1926,7 @@ ApplyDamageModifiers_DamageToTarget::
 	bank1call ApplyStrengthCharm
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedDefender
+	bank1call ApplyMetalEnergy
 	call HandleDamageReduction
 	bit 7, d
 	jr z, .no_underflow
@@ -1987,31 +1988,11 @@ ApplyDamageModifiers_DamageToSelf::
 	set RESISTANCE, [hl]
 .not_resistant
 	ld b, CARD_LOCATION_ARENA
-	call ApplyAttachedDefender
+	bank1call ApplyMetalEnergy
 	bit 7, d ; test for underflow
 	ret z
 .no_damage
 	ld de, 0
-	ret
-
-; reduces de by 20 points for each Defender found in location b
-; (and by 10 for each Metal Energy, if that Pokemon is Metal)
-ApplyAttachedDefender::
-	bank1call ApplyMetalEnergy
-	push de
-	call GetTurnDuelistVariable
-	ld de, DEFENDER
-	call CountCardIDInLocation
-	ld l, a
-	ld h, 20
-	call HtimesL
-	pop de
-	ld a, e
-	sub l
-	ld e, a
-	ld a, d
-	sbc h
-	ld d, a
 	ret
 
 ; hl: address to subtract HP from
@@ -2139,7 +2120,7 @@ DealDamageToPlayAreaPokemon::
 	ld a, [wTempPlayAreaLocation_cceb]
 	or CARD_LOCATION_PLAY_AREA
 	ld b, a
-	call ApplyAttachedDefender
+	bank1call ApplyMetalEnergy
 .skip_defender
 	ld a, [wTempPlayAreaLocation_cceb]
 	or a ; cp PLAY_AREA_ARENA
@@ -2269,6 +2250,7 @@ GetPlayAreaCardRetreatCost::
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
 	call GetLoadedCard1RetreatCost
+	farcall ApplyHighPressureSystem
 	ret
 
 ; move all turn holder's card with ID at de to the discard pile
@@ -2319,7 +2301,16 @@ GetCardDamageAndMaxHP::
 	ld a, DUELVARS_ARENA_CARD_HP
 	add e
 	call GetTurnDuelistVariable
+	push hl
+	ld a, DUELVARS_ARENA_CARD_FLAGS
+	add e
+	ld l, a
 	ld a, [wLoadedCard2HP]
+	bit HP_BONUS_F, [hl]
+	jr z, .got_max_hp
+	add 10
+.got_max_hp
+	pop hl
 	ld c, a
 	sub [hl]
 	pop de

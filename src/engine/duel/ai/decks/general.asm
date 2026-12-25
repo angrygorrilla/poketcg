@@ -145,6 +145,8 @@ AIProcessRetreat:
 	ld a, [wAIRetreatedThisTurn]
 	or a
 	ret nz ; return, already retreated this turn
+	bank1call HasBoostEnergy
+	ret c ; can't retreat
 
 	call AIDecideWhetherToRetreat
 	ret nc ; return if not retreating
@@ -164,6 +166,9 @@ AIProcessRetreat:
 	ld a, [wPreviousAIFlags]
 	and AI_FLAG_USED_SWITCH
 	jr nz, .used_switch
+; ... or Warp Energy...
+	call AITryToPlayWarpEnergy
+	ret c
 ; ... else try retreating normally.
 	ld a, [wAIPlayAreaCardToSwitch]
 	call AITryToRetreat

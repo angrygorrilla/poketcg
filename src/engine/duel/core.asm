@@ -594,6 +594,9 @@ OpenPlayerHandScreen:
 .trainer_card
 	call PlayTrainerCard
 	jr c, ReloadCardListScreen ; jump if card not played
+	ld a, [wDuelFinished] ; in case a Stadium leaving play Knocked Out the last Pokemon
+	or a
+	ret nz
 	jp DuelMainInterface
 
 ; play the energy card with deck index at hTempCardIndex_ff98
@@ -605,6 +608,8 @@ PlayEnergyCard:
 	call HasAlivePokemonInPlayArea
 	call OpenPlayAreaScreenForSelection ; choose card to play energy card on
 	jp c, DuelMainInterface ; exit if no card was chosen
+	farcall CheckCantAttachEnergy
+	jr c, .cant_attach
 	ld a, TRUE
 	ld [wAlreadyPlayedEnergy], a
 	ldh a, [hTempPlayAreaLocation_ff9d]
@@ -614,6 +619,7 @@ PlayEnergyCard:
 	ldh [hTemp_ffa0], a
 	call PutHandCardInPlayArea
 	call PrintPlayAreaCardList_EnableLCD
+	farcall WarpEnergy_PlayerSelection
 	ld a, OPPACTION_PLAY_ENERGY
 	call SetOppAction_SerialSendDuelData
 	call PrintAttachedEnergyToPokemon
@@ -626,6 +632,7 @@ PlayEnergyCard:
 
 .already_played_energy
 	ldtx hl, MayOnlyAttachOneEnergyCardText
+.cant_attach
 	call DrawWideTextBox_WaitForInput
 ;	fallthrough
 
@@ -783,6 +790,9 @@ CheckAbleToRetreat:
 	or a
 	jr nz, .done
 	call CheckUnableToRetreatDueToEffect
+	ret c
+	call HasBoostEnergy
+	ldtx hl, CantRetreatDueToBoostEnergyText
 	ret c
 	call CheckIfActiveCardParalyzedOrAsleep
 	ret c
@@ -1369,6 +1379,9 @@ MACRO? special_energy
 ENDM
 	special_energy DOUBLE_COLORLESS_ENERGY, 0, 2
 	special_energy RAINBOW_ENERGY,          1, 0
+	special_energy MULTI_ENERGY,            1, 0 ; see AddAnyTypeEnergies
+	special_energy BOOST_ENERGY,            0, 3
+	special_energy WARP_ENERGY,             0, 1
 	dw 0 ; end
 
 ; input: de = ID of a card of type TYPE_ENERGY_DOUBLE_COLORLESS
@@ -1404,12 +1417,36 @@ GetSpecialEnergyAmounts::
 	ret
 
 ; the last step of GetPlayAreaCardAttachedEnergies: count wAttachedAnyTypeEnergies
-; once in the total, and also as every colored type
+; once in the total, and also as every colored type.
+; Multi Energy only provides Colorless if the Pokemon has any other Special Energy.
+; input: e = CARD_LOCATION_* of the Pokemon
 AddAnyTypeEnergies::
 	ld a, [wAttachedAnyTypeEnergies]
 	ld [wAnyTypeEnergiesLeft], a
 	or a
 	ret z
+	call CountSpecialEnergy
+	ld a, b
+	cp 2
+	jr c, .got_any_type
+	ld a, c ; number of Multi Energy
+	or a
+	jr z, .got_any_type
+	ld hl, wTotalAttachedEnergies
+	add [hl]
+	ld [hl], a
+	ld hl, wAttachedEnergies + COLORLESS
+	ld a, [hl]
+	add c
+	ld [hl], a
+	ld hl, wAttachedAnyTypeEnergies
+	ld a, [hl]
+	sub c
+	ld [hl], a
+	ld [wAnyTypeEnergiesLeft], a
+	ret z
+.got_any_type
+	ld a, [wAttachedAnyTypeEnergies]
 	ld b, a
 	ld hl, wTotalAttachedEnergies
 	add [hl]
@@ -1422,6 +1459,44 @@ AddAnyTypeEnergies::
 	ld [hli], a
 	dec c
 	jr nz, .loop
+	ret
+
+; input: e = CARD_LOCATION_* of a Pokemon of the turn holder
+; output: b = number of Special Energy cards attached to it, c = how many are Multi Energy
+CountSpecialEnergy:
+	push hl
+	push de
+	lb bc, 0, 0
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld l, DUELVARS_CARD_LOCATIONS
+.loop
+	ld a, [hl]
+	cp e
+	jr nz, .next
+	push de
+	push hl
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr c, .pop_next
+	cp TYPE_TRAINER
+	jr nc, .pop_next
+	inc b
+	cp16 MULTI_ENERGY
+	jr nz, .pop_next
+	inc c
+.pop_next
+	pop hl
+	pop de
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	pop de
+	pop hl
 	ret
 
 ; pay for some Energy of one colored type, first with Energy of that type, then
@@ -1469,12 +1544,24 @@ IsCardEnergyOfType::
 	push hl
 	push de
 	push bc
+	ld c, a
 	call GetCardIDFromDeckIndex
 	call GetCardType
 	cp b
 	jr z, .yes
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
 	jr nz, .no
+	cp16 MULTI_ENERGY
+	jr nz, .check_table
+	ld a, c
+	call GetTurnDuelistVariable
+	ld e, a ; its location
+	call CountSpecialEnergy
+	ld a, b
+	cp 2
+	jr nc, .no
+	jr .yes
+.check_table
 	call GetSpecialEnergyAmounts
 	ld a, b
 	or a
@@ -1491,12 +1578,15 @@ IsCardEnergyOfType::
 	ret
 
 ; called after an Energy card is attached from the hand.
-; Rainbow Energy puts 1 damage counter on the Pokemon.
+; Rainbow Energy puts 1 damage counter on the Pokemon, and Warp Energy switches
+; the arena Pokemon with the one at [hWarpEnergyTarget].
 ; input:
 ;	a = deck index of the Energy card
 ;	[hTempPlayAreaLocation_ff9d] = PLAY_AREA_* of the Pokemon
 HandleEnergyAttachedFromHand:
 	call GetCardIDFromDeckIndex
+	cp16 WARP_ENERGY
+	jr z, .warp_energy
 	cp16 RAINBOW_ENERGY
 	ret nz
 	ldh a, [hTempPlayAreaLocation_ff9d]
@@ -1517,6 +1607,23 @@ HandleEnergyAttachedFromHand:
 	; Knocked Out: the opponent takes a Prize and the Pokemon is replaced
 	call HandleDestinyBondAndBetweenTurnKnockOuts
 	ret
+
+.warp_energy
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ldh a, [hWarpEnergyTarget]
+	or a
+	ret z
+	cp [hl]
+	ret nc ; no Benched Pokemon
+	ld e, a
+	call SwapArenaWithBenchPokemon
+	xor a
+	ld [wDuelDisplayedScreen], a
+	jp DrawDuelMainScene
 
 ; given the amount of energies of a specific type required for an attack in the
 ; lower nybble of register a, test if the pokemon card has enough energies of that type
@@ -2777,7 +2884,8 @@ DrawDuelHUD:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld a, [wLoadedCard1HP]
+	ld e, PLAY_AREA_ARENA
+	call GetLoadedCard1MaxHP
 	ld d, a ; max HP
 	ld a, DUELVARS_ARENA_CARD_HP
 	call GetTurnDuelistVariable
@@ -2802,25 +2910,6 @@ DrawDuelHUD:
 	ld b, HP_BAR_LENGTH / 2 ; second row of the HP bar
 	call SafeCopyDataHLtoDE
 
-	; print number of attached Defender with its icon, if any
-	ld hl, wHUDEnergyAndHPBarsX
-	ld a, [hli]
-	add 6
-	ld b, a
-	ld c, [hl] ; wHUDEnergyAndHPBarsY
-	inc c
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
-	call GetTurnDuelistVariable
-	or a
-	jr z, .done
-	inc c
-	ld a, SYM_DEFENDER
-	call WriteByteToBGMap0
-	inc b
-	ld a, [hl] ; number of attached Defender
-	add SYM_0
-	call WriteByteToBGMap0
-.done
 	ret
 
 ; draws an horizontal line that separates the arena side of each duelist
@@ -5647,9 +5736,13 @@ PrintPlayAreaCardInformation:
 	call GetTurnDuelistVariable
 	or a
 	jr z, .zero_hp
+	push af
+	ld a, [wCurPlayAreaSlot]
 	ld e, a
-	ld a, [wLoadedCard1HP]
+	call GetLoadedCard1MaxHP
 	ld d, a
+	pop af
+	ld e, a
 	call DrawHPBar
 	ld a, [wCurPlayAreaY]
 	inc a
@@ -5767,24 +5860,7 @@ PrintPlayAreaCardHeader:
 	call CheckPrintDoublePoisoned
 
 .skip_status
-	; finally check whether to print the Defender symbol
-	ld a, [wCurPlayAreaSlot]
-	add DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
-	call GetTurnDuelistVariable
-	or a
-	jr z, .not_defender
-	ld a, [wCurPlayAreaY]
-	inc a
-	ld c, a
-	ld b, 17
-	ld a, SYM_DEFENDER
-	call WriteByteToBGMap0
-	inc b
-	ld a, [hl]
-	add SYM_0
-	call WriteByteToBGMap0
-.not_defender
-	; and a symbol for an attached Pokemon Tool
+	; finally print a symbol if it has a Pokemon Tool
 	ld a, [wCurPlayAreaSlot]
 	ld e, a
 	call GetAttachedTool
@@ -6649,6 +6725,9 @@ CheckSkipDelayAllowed:
 ; each call results in the execution of an OppActionTable function
 AIMakeDecision:
 	ldh [hOppActionTableIndex], a
+	ld a, [wDuelFinished]
+	or a
+	jr nz, .turn_ended ; one of its own cards just ended the duel
 	ld hl, wSkipDuelistIsThinkingDelay
 	ld a, [hl]
 	ld [hl], $0
@@ -7034,7 +7113,7 @@ OppAction_ExecuteTrainerCardEffectCommands:
 	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
 	call TryExecuteEffectCommandFunction
 	call DrawDuelMainScene
-	call PutPlayedTrainerAway
+	call FinishPlayedTrainer
 	call ExchangeRNG
 	call DrawDuelMainScene
 	ret
@@ -7048,6 +7127,7 @@ OppAction_BeginUseAttack:
 	ld e, a
 	call CopyAttackDataAndDamage_FromDeckIndex
 	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
+	call UseCrystalShard
 	ld a, $01
 	ld [wSkipDuelistIsThinkingDelay], a
 	call CheckSandAttackOrSmokescreenSubstatus
@@ -7252,6 +7332,7 @@ Func_6ba2:
 
 ; apply and/or refresh status conditions and other events that trigger between turns
 HandleBetweenTurnsEvents:
+	farcall UpdateHPBonuses ; in case a Poke-Power changed a type
 	call .handle_events
 	call IsAnyArenaPokemonKnockedOut
 	ret c
@@ -7271,10 +7352,7 @@ HandleBetweenTurnsEvents:
 	call IsArenaPokemonAsleepOrPoisoned
 	call SwapTurn
 	jr c, .something_to_handle
-	call DiscardUsedStrengthCharm
-	call SwapTurn
-	call DiscardAttachedDefenders
-	call SwapTurn
+	call DiscardCardsUsedThisTurn
 	ret
 
 .something_to_handle
@@ -7319,7 +7397,7 @@ HandleBetweenTurnsEvents:
 	call WaitForWideTextBoxInput
 
 .discard_pluspower
-	call DiscardUsedStrengthCharm
+	call DiscardCardsUsedThisTurn
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -7335,14 +7413,18 @@ HandleBetweenTurnsEvents:
 	jr c, .asm_6c3a
 	call HandleSleepCheck
 .asm_6c3a
-	call DiscardAttachedDefenders
 	call SwapTurn
 	call HandleBetweenTurnKnockOuts
 	ret
 
-; if the turn holder's Strength Charm was used this turn, discard it
-DiscardUsedStrengthCharm:
-	ld hl, wUsedStrengthCharm
+; discard the turn holder's Boost Energy, and the Strength Charm or Crystal Shard
+; of the Pokemon that attacked this turn
+DiscardCardsUsedThisTurn:
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld de, BOOST_ENERGY
+	call MoveCardToDiscardPileIfInPlayArea
+	ld hl, wUsedTool
 	ld a, [hl]
 	ld [hl], 0
 	or a
@@ -7354,7 +7436,91 @@ DiscardUsedStrengthCharm:
 	bit CARD_LOCATION_PLAY_AREA_F, [hl]
 	ret z ; it already left play
 	ld a, l
-	jp PutCardInDiscardPile
+	call PutCardInDiscardPile
+	farcall UpdateHPBonuses ; its type may be different without Crystal Shard
+	ret
+
+; look for a card with ID de attached to the turn holder's Pokemon at b (PLAY_AREA_*).
+; return carry if there is one, with its deck index in a. preserves bc, de and hl,
+; and the loaded card buffers
+HasCardAttached::
+	push hl
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld l, DUELVARS_CARD_LOCATIONS
+.loop
+	ld a, b
+	or CARD_LOCATION_PLAY_AREA
+	cp [hl]
+	jr nz, .next
+	push bc
+	ld a, l
+	call GetCardIDFromDeckIndex_bc
+	call CompareDEtoBC
+	pop bc
+	jr z, .found
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	pop hl
+	or a
+	ret
+.found
+	ld a, l
+	pop hl
+	scf
+	ret
+
+; return carry if the turn holder's Pokemon at e (PLAY_AREA_*) has a Crystal Shard,
+; which makes it Colorless. a = its deck index
+HasCrystalShard::
+	push bc
+	push de
+	ld b, e
+	ld de, CRYSTAL_SHARD
+	call HasCardAttached
+	pop de
+	pop bc
+	ret
+
+; return carry if the turn holder's arena Pokemon has Boost Energy, so it can't retreat
+HasBoostEnergy::
+	push bc
+	push de
+	ld b, PLAY_AREA_ARENA
+	ld de, BOOST_ENERGY
+	call HasCardAttached
+	pop de
+	pop bc
+	ret
+
+; the turn holder's arena Pokemon attacks: its Crystal Shard is discarded at the end of the turn
+UseCrystalShard::
+	push de
+	ld e, PLAY_AREA_ARENA
+	call HasCrystalShard
+	pop de
+	ret nc
+	inc a
+	ld [wUsedTool], a
+	ret
+
+; return in a the maximum HP of the card in wLoadedCard1, which is the turn
+; holder's Pokemon at e (PLAY_AREA_*)
+GetLoadedCard1MaxHP:
+	push hl
+	ld a, DUELVARS_ARENA_CARD_FLAGS
+	add e
+	call GetTurnDuelistVariable
+	ld a, [wLoadedCard1HP]
+	bit HP_BONUS_F, [hl]
+	jr z, .done
+	add 10
+.done
+	pop hl
+	ret
 
 ; return in a the deck index of the Strength Charm attached to the turn holder's
 ; Pokemon at location b (CARD_LOCATION_*), and carry. return no carry if there's none
@@ -7410,21 +7576,8 @@ UseStrengthCharm::
 	call GetStrengthCharm
 	ret nc
 	inc a
-	ld [wUsedStrengthCharm], a
+	ld [wUsedTool], a
 	ret
-
-; discard any DEFENDER attached to the turn holder's arena and/or bench Pokemon
-DiscardAttachedDefenders:
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
-	call GetTurnDuelistVariable
-	ld e, MAX_PLAY_AREA_POKEMON
-	xor a
-.unattach_defender_loop
-	ld [hli], a
-	dec e
-	jr nz, .unattach_defender_loop
-	ld de, DEFENDER
-	jp MoveCardToDiscardPileIfInPlayArea
 
 ; return carry if the turn holder's arena Pokemon card is asleep, poisoned, or double poisoned.
 ; also, if confused, paralyzed, or asleep, return the status condition in a.
@@ -8182,7 +8335,7 @@ InitVariablesToBeginDuel:
 	ld [wDuelFinished], a
 	ld [wDuelTurns], a
 	ld [wPlayedSupporter], a
-	ld [wUsedStrengthCharm], a
+	ld [wUsedTool], a
 	ld [wStadium], a
 	ld a, $ff
 	ld [wPlayerAttackingCardIndex], a
@@ -8294,6 +8447,37 @@ PutPlayedTrainerAway::
 	ld [wStadiumOwner], a
 	ld a, TRUE
 	ld [wAlreadyPlayedStadium], a
+	ret
+
+; the last step of playing a Trainer card. if a Stadium left play or a type changed,
+; the HP of some Pokemon may change too, and that can Knock them Out
+FinishPlayedTrainer::
+	call PutPlayedTrainerAway
+	farcall UpdateHPBonuses
+	call .IsAnyPokemonKnockedOut
+	jr c, .knocked_out
+	call SwapTurn
+	call .IsAnyPokemonKnockedOut
+	call SwapTurn
+	ret nc
+.knocked_out
+	xor a
+	ld [wDuelDisplayedScreen], a
+	call DrawDuelMainScene
+	jp HandleDestinyBondAndBetweenTurnKnockOuts
+
+.IsAnyPokemonKnockedOut
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld l, DUELVARS_ARENA_CARD_HP
+.loop
+	ld a, [hli]
+	cp 1
+	ret c
+	dec c
+	jr nz, .loop
+	or a
 	ret
 
 ; put the Stadium in play, if any, in its owner's discard pile
@@ -9376,6 +9560,8 @@ GetAttachedTool::
 
 ; Oran Berry: between turns, if the Pokemon it's attached to has at least 2 damage counters,
 ; remove 2 of them and discard the berry.
+; Lum Berry: between turns, if the Pokemon it's attached to has any Special Condition,
+; remove them all and discard the berry.
 HandleBerries:
 	call .handle
 	call SwapTurn
@@ -9393,6 +9579,8 @@ HandleBerries:
 	push de
 	push af
 	call GetCardIDFromDeckIndex
+	cp16 LUM_BERRY
+	jr z, .lum_berry
 	cp16 ORAN_BERRY
 	pop bc ; b = deck index
 	pop de
@@ -9424,6 +9612,30 @@ HandleBerries:
 	dec d
 	jr nz, .loop
 	ret
+
+.lum_berry
+	pop bc ; b = deck index
+	pop de
+	ld a, e
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .next
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	jr z, .next ; Knocked Out
+	ld l, DUELVARS_ARENA_CARD_STATUS
+	ld a, [hl]
+	or a
+	jr z, .next
+	ld [hl], NO_STATUS
+	ld a, b
+	call PutCardInDiscardPile
+	push de
+	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	ldtx hl, LumBerryHealText
+	call DrawWideTextBox_WaitForInput
+	pop de
+	jr .next
 
 ; remove 1 damage counter from every Ludicolo in play
 HandleRainDish:

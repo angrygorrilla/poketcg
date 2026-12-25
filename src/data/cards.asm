@@ -209,7 +209,7 @@ CardPointers::
 	card_pointer TvReporterCard
 	card_pointer MrBrineysCompassionCard
 	card_pointer DesertShamanCard
-	card_pointer ImakuniCard
+	card_pointer MagneticStormCard
 	card_pointer ElmsTrainingMethodCard
 	card_pointer RareCandyCard
 	card_pointer ClefairyDollCard
@@ -226,14 +226,14 @@ CardPointers::
 	card_pointer OracleCard
 	card_pointer PokenavCard
 	card_pointer StrengthCharmCard
-	card_pointer DefenderCard
+	card_pointer LumBerryCard
 	card_pointer DualBallCard
 	card_pointer PokemonReversalCard
 	card_pointer WallysTrainingCard
 	card_pointer PotionCard
 	card_pointer EnergySwitchCard
 	card_pointer DoubleFullHealCard
-	card_pointer ReviveCard
+	card_pointer CrystalShardCard
 	card_pointer UndergroundExpeditionCard
 	card_pointer FriendBallCard
 	card_pointer LanettesNetSearchCard
@@ -264,6 +264,11 @@ CardPointers::
 	card_pointer RaichuExCard
 	card_pointer MagmarExCard
 	card_pointer RainbowEnergyCard
+	card_pointer MultiEnergyCard
+	card_pointer BoostEnergyCard
+	card_pointer WarpEnergyCard
+	card_pointer HighPressureSystemCard
+	card_pointer LowPressureSystemCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
@@ -9941,17 +9946,17 @@ DesertShamanCard:
 	dw NONE ; description (cont)
 	db TRAINER_SUPPORTER ; Trainer kind
 
-ImakuniCard:
+MagneticStormCard:
 	db TYPE_TRAINER ; type
-	gfx ImakuniCardGfx ; gfx
-	tx ImakuniName ; name
+	gfx MagneticStormCardGfx ; gfx
+	tx MagneticStormName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	dw IMAKUNI_CARD
-	dw ImakuniEffectCommands ; effect commands
-	tx ImakuniDescription ; description
+	dw MAGNETIC_STORM
+	dw MagneticStormEffectCommands ; effect commands
+	tx MagneticStormDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_STADIUM ; Trainer kind
 
 ElmsTrainingMethodCard:
 	db TYPE_TRAINER ; type
@@ -10145,17 +10150,17 @@ StrengthCharmCard:
 	dw NONE ; description (cont)
 	db TRAINER_TOOL ; Trainer kind
 
-DefenderCard:
+LumBerryCard:
 	db TYPE_TRAINER ; type
-	gfx DefenderCardGfx ; gfx
-	tx DefenderName ; name
+	gfx LumBerryCardGfx ; gfx
+	tx LumBerryName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	dw DEFENDER
-	dw DefenderEffectCommands ; effect commands
-	tx DefenderDescription ; description
+	dw LUM_BERRY
+	dw LumBerryEffectCommands ; effect commands
+	tx LumBerryDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_TOOL ; Trainer kind
 
 DualBallCard:
 	db TYPE_TRAINER ; type
@@ -10229,17 +10234,17 @@ DoubleFullHealCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-ReviveCard:
+CrystalShardCard:
 	db TYPE_TRAINER ; type
-	gfx ReviveCardGfx ; gfx
-	tx ReviveName ; name
+	gfx CrystalShardCardGfx ; gfx
+	tx CrystalShardName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	dw REVIVE
-	dw ReviveEffectCommands ; effect commands
-	tx ReviveDescription ; description
+	dw CRYSTAL_SHARD
+	dw CrystalShardEffectCommands ; effect commands
+	tx CrystalShardDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_TOOL ; Trainer kind
 
 UndergroundExpeditionCard:
 	db TYPE_TRAINER ; type
@@ -11348,3 +11353,60 @@ RainbowEnergyCard:
 	dw DoubleColorlessEnergyEffectCommands ; effect commands
 	tx RainbowEnergyDescription ; description
 	dw NONE ; description (cont)
+
+MultiEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type (what it provides is in SpecialEnergyTable)
+	gfx MultiEnergyCardGfx ; gfx
+	tx MultiEnergyName ; name
+	db STAR ; rarity
+	db ENERGY | NONE ; sets
+	dw MULTI_ENERGY
+	dw DoubleColorlessEnergyEffectCommands ; effect commands
+	tx MultiEnergyDescription ; description
+	dw NONE ; description (cont)
+
+BoostEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type (what it provides is in SpecialEnergyTable)
+	gfx BoostEnergyCardGfx ; gfx
+	tx BoostEnergyName ; name
+	db DIAMOND ; rarity
+	db ENERGY | NONE ; sets
+	dw BOOST_ENERGY
+	dw DoubleColorlessEnergyEffectCommands ; effect commands
+	tx BoostEnergyDescription ; description
+	dw NONE ; description (cont)
+
+WarpEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type (what it provides is in SpecialEnergyTable)
+	gfx WarpEnergyCardGfx ; gfx
+	tx WarpEnergyName ; name
+	db DIAMOND ; rarity
+	db ENERGY | NONE ; sets
+	dw WARP_ENERGY
+	dw DoubleColorlessEnergyEffectCommands ; effect commands
+	tx WarpEnergyDescription ; description
+	dw NONE ; description (cont)
+
+HighPressureSystemCard:
+	db TYPE_TRAINER ; type
+	gfx HighPressureSystemCardGfx ; gfx
+	tx HighPressureSystemName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw HIGH_PRESSURE_SYSTEM
+	dw DesertRuinsEffectCommands ; effect commands
+	tx HighPressureSystemDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_STADIUM ; Trainer kind
+
+LowPressureSystemCard:
+	db TYPE_TRAINER ; type
+	gfx LowPressureSystemCardGfx ; gfx
+	tx LowPressureSystemName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw LOW_PRESSURE_SYSTEM
+	dw DesertRuinsEffectCommands ; effect commands
+	tx LowPressureSystemDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_STADIUM ; Trainer kind

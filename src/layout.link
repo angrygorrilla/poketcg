@@ -187,6 +187,10 @@ ROMX $42
 	"Auto Deck Machines"
 ROMX $43
 	"Text 1 Continued"
+ROMX $44
+	"Text 15"
+ROMX $45
+	"Card Gfx 13"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

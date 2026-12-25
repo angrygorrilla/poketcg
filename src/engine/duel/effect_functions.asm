@@ -7431,45 +7431,6 @@ HandlePokemonAndEnergySelectionScreen:
 	ldh [hTempPlayAreaLocation_ffa1], a
 	ret
 
-ImakuniEffect:
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call LoadCardDataToBuffer1_FromDeckIndex
-	ld_de_var_hl wLoadedCard1ID
-
-; cannot confuse Clefairy Doll and Mysterious Fossil
-	cp16_small CLEFAIRY_DOLL
-	jr z, .failed
-	cp16_small MYSTERIOUS_FOSSIL
-	jr z, .failed
-
-; cannot confuse Snorlax if its Pkmn Power is active
-	cp16_small SNORLAX
-	jr nz, .success
-	call IsToxicGasActive
-	jr c, .success
-	; fallthrough if Thick Skinned is active
-
-.failed
-; play confusion animation and print failure text
-	ld a, ATK_ANIM_OWN_CONFUSION
-	call PlayTrainerEffectAnimation
-	ldtx hl, ThereWasNoEffectText
-	call DrawWideTextBox_WaitForInput
-	ret
-
-.success
-; play confusion animation and confuse card
-	ld a, ATK_ANIM_OWN_CONFUSION
-	call PlayTrainerEffectAnimation
-	ld a, DUELVARS_ARENA_CARD_STATUS
-	call GetTurnDuelistVariable
-	and PSN_DBLPSN
-	or CONFUSED
-	ld [hl], a
-	bank1call DrawDuelHUDs
-	ret
-
 ; returns carry if opponent has no energy cards attached
 EnergyRemoval_EnergyCheck:
 	call SwapTurn
@@ -7662,34 +7623,6 @@ ShuffleHandIntoDeck:
 	call RemoveCardFromHand
 	call ReturnCardToDeck
 	jr .loop_return_deck
-
-Defender_PlayerSelection:
-	ldtx hl, ChoosePokemonToAttachDefenderToText
-	call DrawWideTextBox_WaitForInput
-	bank1call HasAlivePokemonInPlayArea
-	bank1call OpenPlayAreaScreenForSelection
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	ldh [hTemp_ffa0], a
-	ret
-
-Defender_AttachDefenderEffect:
-; attach Trainer card to Play Area Pokemon
-	ldh a, [hTemp_ffa0]
-	ld e, a
-	ldh a, [hTempCardIndex_ff9f]
-	call PutHandCardInPlayArea
-
-; increase number of Defender cards of this location by 1
-	ldh a, [hTemp_ffa0]
-	add DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
-	call GetTurnDuelistVariable
-	inc [hl]
-	call IsPlayerTurn
-	ret c
-
-	ldh a, [hTemp_ffa0]
-	call DrawPlayAreaScreenToShowChanges
-	ret
 
 ; return carry if Bench is full.
 MysteriousFossil_BenchCheck:
@@ -8176,62 +8109,6 @@ PokeBall_AddToHandEffect:
 	bank1call DisplayCardDetailScreen
 .done
 	call ShuffleCardsInDeck
-	ret
-
-; return carry if Bench is full or
-; if no Basic Pokemon cards in Discard Pile.
-Revive_BenchCheck:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ldtx hl, NoSpaceOnTheBenchText
-	cp MAX_PLAY_AREA_POKEMON
-	ccf
-	ret c
-	call CreateBasicPokemonCardListFromDiscardPile
-	ldtx hl, ThereAreNoPokemonInDiscardPileText
-	ret
-
-Revive_PlayerSelection:
-; create Basic Pokemon card list from Discard Pile
-	ldtx hl, ChooseBasicPokemonToPlaceOnBenchText
-	call DrawWideTextBox_WaitForInput
-	call CreateBasicPokemonCardListFromDiscardPile
-	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
-
-; display screen to select Pokemon
-	ldtx hl, PleaseSelectCardText
-	ldtx de, PlayerDiscardPileText
-	bank1call SetCardListHeaderText
-	bank1call DisplayCardList
-
-; store selection
-	ldh a, [hTempCardIndex_ff98]
-	ldh [hTemp_ffa0], a
-	ret
-
-Revive_PlaceInPlayAreaEffect:
-; place selected Pokemon in the Bench
-	ldh a, [hTemp_ffa0]
-	call MoveDiscardPileCardToHand
-	call AddCardToHand
-	call PutHandPokemonCardInPlayArea
-
-; set HP to half, rounded up
-	add DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	srl a
-	bit 0, a
-	jr z, .rounded
-	add 5 ; round up HP to nearest 10
-.rounded
-	ld [hl], a
-	call IsPlayerTurn
-	ret c ; done if Player played Revive
-
-; display card
-	ldh a, [hTemp_ffa0]
-	ldtx hl, PlacedOnTheBenchText
-	bank1call DisplayCardDetailScreen
 	ret
 
 ; makes list in wDuelTempList with all Basic Pokemon cards

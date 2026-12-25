@@ -2260,9 +2260,9 @@ DesertShamanCardGfx::
 	INCBIN "gfx/cards/desertshaman.2bpp"
 	INCBIN "gfx/cards/desertshaman.pal"
 
-ImakuniCardGfx::
-	INCBIN "gfx/cards/imakuni.2bpp"
-	INCBIN "gfx/cards/imakuni.pal"
+MagneticStormCardGfx::
+	INCBIN "gfx/cards/magneticstorm.2bpp"
+	INCBIN "gfx/cards/magneticstorm.pal"
 
 ElmsTrainingMethodCardGfx::
 	INCBIN "gfx/cards/elmstraining.2bpp"
@@ -2332,9 +2332,9 @@ StrengthCharmCardGfx::
 	INCBIN "gfx/cards/strengthcharm.2bpp"
 	INCBIN "gfx/cards/strengthcharm.pal"
 
-DefenderCardGfx::
-	INCBIN "gfx/cards/defender.2bpp"
-	INCBIN "gfx/cards/defender.pal"
+LumBerryCardGfx::
+	INCBIN "gfx/cards/lumberry.2bpp"
+	INCBIN "gfx/cards/lumberry.pal"
 
 DualBallCardGfx::
 	INCBIN "gfx/cards/dualball.2bpp"
@@ -2360,9 +2360,9 @@ DoubleFullHealCardGfx::
 	INCBIN "gfx/cards/doublefullheal.2bpp"
 	INCBIN "gfx/cards/doublefullheal.pal"
 
-ReviveCardGfx::
-	INCBIN "gfx/cards/revive.2bpp"
-	INCBIN "gfx/cards/revive.pal"
+CrystalShardCardGfx::
+	INCBIN "gfx/cards/crystalshard.2bpp"
+	INCBIN "gfx/cards/crystalshard.pal"
 
 UndergroundExpeditionCardGfx::
 	INCBIN "gfx/cards/undergroundexp.2bpp"
@@ -2454,3 +2454,26 @@ MagmarExCardGfx::
 RainbowEnergyCardGfx::
 	INCBIN "gfx/cards/rainbowenergy.2bpp"
 	INCBIN "gfx/cards/rainbowenergy.pal"
+
+; pictures can go in banks $31 to $50
+SECTION "Card Gfx 13", ROMX
+
+HighPressureSystemCardGfx::
+	INCBIN "gfx/cards/highpressure.2bpp"
+	INCBIN "gfx/cards/highpressure.pal"
+
+LowPressureSystemCardGfx::
+	INCBIN "gfx/cards/lowpressure.2bpp"
+	INCBIN "gfx/cards/lowpressure.pal"
+
+MultiEnergyCardGfx::
+	INCBIN "gfx/cards/multienergy.2bpp"
+	INCBIN "gfx/cards/multienergy.pal"
+
+BoostEnergyCardGfx::
+	INCBIN "gfx/cards/boostenergy.2bpp"
+	INCBIN "gfx/cards/boostenergy.pal"
+
+WarpEnergyCardGfx::
+	INCBIN "gfx/cards/warpenergy.2bpp"
+	INCBIN "gfx/cards/warpenergy.pal"

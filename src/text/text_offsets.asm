@@ -2931,8 +2931,8 @@ TextOffsets::
 	textpointer MrBrineysCompassionDescription                                  ; 0x0b6f
 	textpointer DesertShamanName                                           ; 0x0b70
 	textpointer DesertShamanDescription                                    ; 0x0b71
-	textpointer ImakuniName                                        ; 0x0b72
-	textpointer ImakuniDescription                                 ; 0x0b73
+	textpointer MagneticStormName                                        ; 0x0b72
+	textpointer MagneticStormDescription                                 ; 0x0b73
 	textpointer ElmsTrainingMethodName                                  ; 0x0b74
 	textpointer ElmsTrainingMethodDescription                           ; 0x0b75
 	textpointer RareCandyName                                 ; 0x0b76
@@ -2966,8 +2966,8 @@ TextOffsets::
 	textpointer PokenavDescription                                 ; 0x0b92
 	textpointer StrengthCharmName                                      ; 0x0b93
 	textpointer StrengthCharmDescription                               ; 0x0b94
-	textpointer DefenderName                                       ; 0x0b95
-	textpointer DefenderDescription                                ; 0x0b96
+	textpointer LumBerryName                                       ; 0x0b95
+	textpointer LumBerryDescription                                ; 0x0b96
 	textpointer DualBallName                                     ; 0x0b97
 	textpointer DualBallDescription                              ; 0x0b98
 	textpointer PokemonReversalName                                     ; 0x0b99
@@ -2981,8 +2981,8 @@ TextOffsets::
 	textpointer EnergySwitchDescription                             ; 0x0ba1
 	textpointer DoubleFullHealName                                       ; 0x0ba2
 	textpointer DoubleFullHealDescription                                ; 0x0ba3
-	textpointer ReviveName                                         ; 0x0ba4
-	textpointer ReviveDescription                                  ; 0x0ba5
+	textpointer CrystalShardName                                         ; 0x0ba4
+	textpointer CrystalShardDescription                                  ; 0x0ba5
 	textpointer UndergroundExpeditionName                                    ; 0x0ba6
 	textpointer UndergroundExpeditionDescription                             ; 0x0ba7
 	textpointer FriendBallName                                   ; 0x0ba8
@@ -3200,3 +3200,16 @@ TextOffsets::
 	textpointer ChooseEnergyToMoveText                             ; 0x0c7a
 	textpointer OnlyBasicEnergyText                                ; 0x0c7b
 	textpointer ChoosePokemonToMoveEnergyToText                    ; 0x0c7c
+	textpointer MultiEnergyName                                    ; 0x0c7d
+	textpointer MultiEnergyDescription                             ; 0x0c7e
+	textpointer BoostEnergyName                                    ; 0x0c7f
+	textpointer BoostEnergyDescription                             ; 0x0c80
+	textpointer WarpEnergyName                                     ; 0x0c81
+	textpointer WarpEnergyDescription                              ; 0x0c82
+	textpointer HighPressureSystemName                             ; 0x0c83
+	textpointer HighPressureSystemDescription                      ; 0x0c84
+	textpointer LowPressureSystemName                              ; 0x0c85
+	textpointer LowPressureSystemDescription                       ; 0x0c86
+	textpointer OnlyToEvolvedPokemonText                           ; 0x0c87
+	textpointer CantRetreatDueToBoostEnergyText                    ; 0x0c88
+	textpointer LumBerryHealText                                   ; 0x0c89

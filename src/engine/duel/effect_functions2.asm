@@ -1275,3 +1275,186 @@ EnergySwitch_MoveEnergyEffect:
 	ldh a, [hPlayAreaEffectTarget]
 	farcall DrawPlayAreaScreenToShowChanges
 	ret
+
+; ---- Stadiums and Special Energy that change the rules of the duel
+
+; Low Pressure System: Grass and Lightning Pokemon have 10 more HP. each Pokemon that has them
+; is marked with HP_BONUS_F in its flags, so that its HP only changes when that changes.
+; called whenever a card that matters enters or leaves play. preserves all registers.
+UpdateHPBonuses::
+	push af
+	push bc
+	push de
+	push hl
+	bank1call GetStadiumCardID
+	cp16 LOW_PRESSURE_SYSTEM
+	ld b, 0
+	jr nz, .got_stadium
+	inc b
+.got_stadium
+	call .UpdateTurnHolder
+	call SwapTurn
+	call .UpdateTurnHolder
+	call SwapTurn
+	pop hl
+	pop de
+	pop bc
+	pop af
+	ret
+
+; b = 1 if Low Pressure System is in play
+.UpdateTurnHolder
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	or a
+	ret z ; no Pokemon yet, during the duel setup
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	ld c, 0 ; 1 if it should have the bonus
+	ld a, b
+	or a
+	jr z, .got_bonus
+	ld a, e
+	call GetPlayAreaCardColor
+	cp GRASS
+	jr z, .has_bonus
+	cp LIGHTNING
+	jr nz, .got_bonus
+.has_bonus
+	inc c
+.got_bonus
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	or a
+	jr z, .next ; Knocked Out
+	push de
+	ld d, a ; HP
+	push hl
+	ld a, DUELVARS_ARENA_CARD_FLAGS
+	add e
+	ld l, a
+	ld a, c
+	or a
+	jr z, .no_bonus
+	bit HP_BONUS_F, [hl]
+	set HP_BONUS_F, [hl]
+	ld a, d
+	jr nz, .set_hp
+	add 10
+	jr .set_hp
+.no_bonus
+	bit HP_BONUS_F, [hl]
+	res HP_BONUS_F, [hl]
+	ld a, d
+	jr z, .set_hp
+	sub 10
+.set_hp
+	pop hl
+	ld [hl], a
+	pop de
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ret
+
+; High Pressure System: Fire and Water Pokemon pay 1 less to retreat.
+; a = Retreat Cost of the turn holder's Pokemon at [hTempPlayAreaLocation_ff9d]
+ApplyHighPressureSystem::
+	or a
+	ret z
+	push hl
+	push de
+	push bc
+	ld c, a
+	bank1call GetStadiumCardID
+	cp16 HIGH_PRESSURE_SYSTEM
+	jr nz, .done
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call GetPlayAreaCardColor
+	cp FIRE
+	jr z, .reduce
+	cp WATER
+	jr nz, .done
+.reduce
+	dec c
+.done
+	ld a, c
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; Magnetic Storm: return carry if the attacker (the opponent of the turn holder) is
+; Psychic or Fighting, so that the turn holder's Resistance doesn't matter
+IsResistanceIgnored::
+	push de
+	bank1call GetStadiumCardID
+	cp16 MAGNETIC_STORM
+	pop de
+	jr nz, .no
+	call SwapTurn
+	call GetArenaCardColor
+	call SwapTurn
+	cp PSYCHIC
+	scf
+	ret z
+	cp FIGHTING
+	scf
+	ret z
+.no
+	or a
+	ret
+
+; return carry, with a message in hl, if the Energy card [hTempCardIndex_ff98] can't
+; be attached to the Pokemon at [hTempPlayAreaLocation_ff9d]
+CheckCantAttachEnergy::
+	ldh a, [hTempCardIndex_ff98]
+	call GetCardIDFromDeckIndex
+	cp16 BOOST_ENERGY
+	jr nz, .can_attach
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	jr nz, .can_attach
+	ldtx hl, OnlyToEvolvedPokemonText
+	scf
+	ret
+.can_attach
+	or a
+	ret
+
+; Warp Energy: when the player attaches it from the hand to the arena Pokemon, choose the
+; Benched Pokemon that replaces it.
+; input: [hTemp_ffa0] = the Energy card, [hTempPlayAreaLocation_ffa1] = where it was attached
+; output: [hWarpEnergyTarget] = PLAY_AREA_*, or $ff if there's no switch
+WarpEnergy_PlayerSelection::
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ldh a, [hTemp_ffa0]
+	call GetCardIDFromDeckIndex
+	cp16 WARP_ENERGY
+	ret nz
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	ret c
+	ldtx hl, SelectPkmnOnBenchToSwitchWithActiveText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInBench
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hWarpEnergyTarget], a
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ldh a, [hTemp_ffa0]
+	ldh [hTempCardIndex_ff98], a
+	ret

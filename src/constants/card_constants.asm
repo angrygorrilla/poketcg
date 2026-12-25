@@ -198,7 +198,7 @@
 	const TV_REPORTER                        ; $c5
 	const MR_BRINEYS_COMPASSION                     ; $c6
 	const DESERT_SHAMAN                        ; $c7
-	const IMAKUNI_CARD                ; $c8
+	const MAGNETIC_STORM                ; $c8
 	const ELMS_TRAINING_METHOD              ; $c9
 	const RARE_CANDY             ; $ca
 	const CLEFAIRY_DOLL               ; $cb
@@ -215,14 +215,14 @@
 	const ORACLE             ; $d6
 	const POKENAV                     ; $d7
 	const STRENGTH_CHARM                   ; $d8
-	const DEFENDER                    ; $d9
+	const LUM_BERRY                    ; $d9
 	const DUAL_BALL                 ; $da
 	const POKEMON_REVERSAL                ; $db
 	const WALLYS_TRAINING            ; $dc
 	const POTION                      ; $dd
 	const ENERGY_SWITCH                ; $de
 	const DOUBLE_FULL_HEAL                   ; $df
-	const REVIVE                      ; $e0
+	const CRYSTAL_SHARD                      ; $e0
 	const UNDERGROUND_EXPEDITION                 ; $e1
 	const FRIEND_BALL               ; $e2
 	const LANETTES_NET_SEARCH                     ; $e3
@@ -257,6 +257,11 @@ DEF FIRST_POKEMON_EX EQU const_value
 	const MAGMAR_EX                     ; $fd
 DEF LAST_POKEMON_EX EQU const_value - 1
 	const RAINBOW_ENERGY                ; $fe
+	const MULTI_ENERGY                  ; $ff
+	const BOOST_ENERGY                  ; $100
+	const WARP_ENERGY                   ; $101
+	const HIGH_PRESSURE_SYSTEM          ; $102
+	const LOW_PRESSURE_SYSTEM           ; $103
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

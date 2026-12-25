@@ -80,7 +80,10 @@ for a card limited to one per turn, `TRAINER_TOOL` for a card attached to a Pok�
 handle the rule. An effect that moves the played card itself should call `PutPlayedTrainerAway`.
 
 Tools use the `Tool_*` functions to be attached. `GetAttachedTool` finds the Tool of a Pokémon by its card location.
-A Stadium's card has no effect commands: the code it changes checks `GetStadiumCardID`.
+A Stadium's card has no effect commands: the code it changes checks `GetStadiumCardID`. If it changes HP, see
+`UpdateHPBonuses` in `src/engine/duel/effect_functions2.asm`: a flag on each Pokémon marks that it has the bonus, and
+`GetLoadedCard1MaxHP` gives the maximum HP with it. `FinishPlayedTrainer` handles any Knock Outs this causes.
+For the computer to play a Stadium that helps some types, use `AIDecideStadiumForTypes`.
 
 ## Poké-Powers and Poké-Bodies
 

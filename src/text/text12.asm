@@ -974,17 +974,15 @@ DesertShamanDescription:
 	line "opponent does the same."
 	done
 
-ImakuniName:
-	text "Imakuni?"
+MagneticStormName:
+	text "Magnetic Storm"
 	done
 
-ImakuniDescription:
-	text "Your Active Pokémon is now Confused."
-	line "Imakuni wants you to play him as a"
-	line "Basic Pokémon, but you can't."
-	line "A mysterious creature not listed in"
-	line "the Pokédex. He asks kids around the"
-	line "world,”Who is cuter-Pikachu or me?”"
+MagneticStormDescription:
+	text "Damage done by attacks from <PSYCHIC> and"
+	line "<FIGHTING> Pokémon (both yours and your"
+	line "opponent's) is not affected by"
+	line "Resistance."
 	done
 
 ElmsTrainingMethodName:

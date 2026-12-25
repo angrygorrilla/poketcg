@@ -42,18 +42,17 @@ StrengthCharmDescription:
 	line "discard Strength Charm."
 	done
 
-DefenderName:
-	text "Defender"
+LumBerryName:
+	text "Lum Berry"
 	done
 
-DefenderDescription:
-	text "Attach Defender to 1 of your"
-	line "Pokémon. At the end of your"
-	line "opponent's next turn, discard"
-	line "Defender. Damage done to that"
-	line "Pokémon by attacks is reduced by 20"
-	line "(after applying Weakness and"
-	line "Resistance)."
+LumBerryDescription:
+	text "Attach it to 1 of your Pokémon that"
+	line "doesn't have a Pokémon Tool. At any"
+	line "time between turns, if that Pokémon"
+	line "is affected by any Special"
+	line "Conditions, remove all of them."
+	line "Then discard Lum Berry."
 	done
 
 DualBallName:
@@ -130,17 +129,17 @@ DoubleFullHealDescription:
 	line "your Active Pokémon."
 	done
 
-ReviveName:
-	text "Revive"
+CrystalShardName:
+	text "Crystal Shard"
 	done
 
-ReviveDescription:
-	text "Put 1 Basic Pokémon card from your"
-	line "discard pile onto your Bench."
-	line "Put damage counters on that Pokémon"
-	line "equal to half its HP (rounded down"
-	line "to the nearest 10). (You can't play"
-	line "Revive if your Bench is full.)"
+CrystalShardDescription:
+	text "Attach it to 1 of your Pokémon that"
+	line "doesn't have a Pokémon Tool. As"
+	line "long as it is attached, that"
+	line "Pokémon's type is Colorless. If"
+	line "that Pokémon attacks, discard this"
+	line "card at the end of the turn."
 	done
 
 UndergroundExpeditionName:

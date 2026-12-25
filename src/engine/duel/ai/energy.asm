@@ -87,6 +87,8 @@ RetrievePlayAreaAIScoreFromBackup1:
 ; have AI decide whether to play energy card from hand
 ; and determine which card is best to attach it.
 AIProcessAndTryToPlayEnergy:
+	call AITryToPlayBoostEnergy
+	ret c
 	xor a
 	ld [wAIEnergyAttachLogicFlags], a
 
@@ -879,7 +881,7 @@ AITryToPlayEnergyCard:
 ; in anticipation for evolution, so play card if that is the case.
 .check_deck
 	call CheckSpecificDecksToAttachDoubleColorless
-	jr c, .play_energy_card
+	jp c, .play_energy_card
 
 	ld a, b
 	or a
@@ -889,8 +891,13 @@ AITryToPlayEnergyCard:
 ; look for basic energy card needed in hand and play it.
 	call LookForCardIDInHand
 	ldh [hTemp_ffa0], a
-	jr nc, .play_energy_card
-; if there's none, Rainbow Energy will do, unless its damage counter would be a Knock Out
+	jp nc, .play_energy_card
+; if there's none, look for Multi Energy
+	ld de, MULTI_ENERGY
+	call LookForCardIDInHand
+	ldh [hTemp_ffa0], a
+	jp nc, .play_energy_card
+; Rainbow Energy will also do, unless its damage counter would be a Knock Out
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add DUELVARS_ARENA_CARD_HP
 	call GetTurnDuelistVariable
@@ -899,7 +906,7 @@ AITryToPlayEnergyCard:
 	ld de, RAINBOW_ENERGY
 	call LookForCardIDInHand
 	ldh [hTemp_ffa0], a
-	jr nc, .play_energy_card
+	jp nc, .play_energy_card
 
 ; in this case Pokémon just needs colorless (any basic energy card).
 ; if active card, check if it needs 2 colorless.
@@ -911,7 +918,7 @@ AITryToPlayEnergyCard:
 	jr nz, .look_for_any_energy
 	ld a, c
 	or a
-	jr z, .check_if_done
+	jp z, .check_if_done
 	cp 2
 	jr nz, .look_for_any_energy
 
@@ -925,7 +932,7 @@ AITryToPlayEnergyCard:
 	call GetCardIDFromDeckIndex
 	cp16 DOUBLE_COLORLESS_ENERGY
 	jr nz, .loop_1
-	jr .play_energy_card
+	jp .play_energy_card
 
 ; otherwise, look for any card and play it.
 ; if it's a boss deck, don't play double colorless in this situation.
@@ -936,17 +943,28 @@ AITryToPlayEnergyCard:
 .loop_2
 	ld a, [hli]
 	cp $ff
-	jr z, .check_if_done
+	jp z, .check_if_done
 	push af
 	push hl
 	call GetCardIDFromDeckIndex
-	cp16 RAINBOW_ENERGY
 	pop hl
-	jr nz, .not_rainbow
-	; don't use Rainbow Energy only for its Colorless Energy
+	; don't use Rainbow or Multi Energy only for their Colorless Energy.
+	; Boost Energy has its own logic, and so does Warp Energy on the arena Pokemon
+	cp16 RAINBOW_ENERGY
+	jr z, .skip_card
+	cp16 MULTI_ENERGY
+	jr z, .skip_card
+	cp16 BOOST_ENERGY
+	jr z, .skip_card
+	cp16 WARP_ENERGY
+	jr nz, .can_play_card
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .can_play_card
+.skip_card
 	pop af
 	jr .loop_2
-.not_rainbow
+.can_play_card
 	pop af
 	call CheckIfOpponentHasBossDeckID
 	jr nc, .load_card
@@ -963,6 +981,8 @@ AITryToPlayEnergyCard:
 .play_energy_card
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
 	ld a, OPPACTION_PLAY_ENERGY
 	bank1call AIMakeDecision
 	scf
@@ -1067,3 +1087,71 @@ CheckSpecificDecksToAttachDoubleColorless:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	ret
+
+; attach Boost Energy to the arena Pokemon if it's an Evolved Pokemon that can use
+; one of its attacks this turn only because of it. return carry if it was played
+AITryToPlayBoostEnergy:
+	ld de, BOOST_ENERGY
+	call LookForCardIDInHand
+	jr c, .no_carry
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	ret z
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp ASLEEP
+	jr nc, .no_carry ; asleep or paralyzed
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ld a, NUM_ATTACK_SLOTS - 1
+.loop_attacks
+	ld [wSelectedAttack], a
+	call CheckEnergyNeededForAttack
+	ret nc ; it can already use this attack
+	ld a, b
+	or a
+	jr nz, .next_attack
+	ld a, c
+	cp 2
+	jr c, .next_attack ; no attack here, or another Energy card is enough
+	cp 3 + 1
+	jr c, .play
+.next_attack
+	ld a, [wSelectedAttack]
+	sub 1
+	jr nc, .loop_attacks
+.no_carry
+	or a
+	ret
+.play
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
+;	fallthrough
+
+; attach the Energy card [hTemp_ffa0] to the arena Pokemon
+AIAttachEnergyToArenaPokemon:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, OPPACTION_PLAY_ENERGY
+	bank1call AIMakeDecision
+	scf
+	ret
+
+; if there's a Warp Energy in hand and no Energy was attached yet this turn, attach it to
+; the arena Pokemon to switch it with [wAIPlayAreaCardToSwitch], instead of retreating.
+; return carry if it was played
+AITryToPlayWarpEnergy:
+	ld a, [wAlreadyPlayedEnergy]
+	or a
+	ret nz
+	ld de, WARP_ENERGY
+	call LookForCardIDInHand
+	ccf
+	ret nc
+	ldh [hTemp_ffa0], a
+	ld a, [wAIPlayAreaCardToSwitch]
+	ldh [hWarpEnergyTarget], a
+	jr AIAttachEnergyToArenaPokemon

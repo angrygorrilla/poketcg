@@ -752,8 +752,8 @@ wStadiumOwner::
 wAlreadyPlayedStadium::
 	ds $1
 
-; the Strength Charm the turn holder's attack used this turn (its deck index + 1), or 0 if none
-wUsedStrengthCharm::
+; the Strength Charm or Crystal Shard to discard at the end of this turn (its deck index + 1), or 0
+wUsedTool::
 	ds $1
 
 wDuelStatesEnd::

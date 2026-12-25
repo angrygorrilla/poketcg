@@ -9,6 +9,10 @@ GetPlayAreaCardColor::
 	push hl
 	push de
 	ld e, a
+	bank1call HasCrystalShard
+	ld a, COLORLESS
+	jr c, .got_type
+	ld a, e
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
 	call GetTurnDuelistVariable
 	bit HAS_CHANGED_COLOR_F, a
@@ -85,6 +89,11 @@ GetArenaCardResistance::
 	xor a
 	ret
 .no_withering_dust
+	farcall IsResistanceIgnored
+	jr nc, .not_ignored
+	xor a
+	ret
+.not_ignored
 	ld a, DUELVARS_ARENA_CARD_CHANGED_RESISTANCE
 	call GetTurnDuelistVariable
 	or a
