@@ -5155,6 +5155,9 @@ TravelingSalesman_SetUp:
 	cp TRAINER_TOOL
 	scf
 	ret z
+	cp TRAINER_TECHNICAL_MACHINE
+	scf
+	ret z
 	or a
 	ret
 
@@ -5250,3 +5253,64 @@ FastBallEffect:
 	call DrawWideTextBox_WaitForInput
 .add_to_hand
 	jp AddChosenDeckCardsToHandEffect
+
+; ---- Mystery Zone
+
+; carry if there's no Evolution card in the hand
+MysteryZone_Check::
+	call .SetUpHand
+	call AnyCardPassesFilter
+	ccf
+	ret
+
+.SetUpHand
+	call CreateHandCardList
+	card_choice EvolutionCardFilter, ChooseEvolutionToReturnText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+MysteryZoneEffect::
+	ld de, .PlayerDeck
+	ld hl, .ComputerDeck
+	call ChooseForPower
+	call AddChosenDeckCardsToHandEffect
+	ld de, .PlayerHand
+	ld hl, .ComputerHand
+	call ChooseForPower
+	ldh a, [hTempList]
+	call RemoveCardFromHand
+	call ReturnCardToDeck
+	call IsPlayerTurn2
+	jr c, .shuffle
+	ldh a, [hTempList]
+	ldtx hl, WasShuffledIntoTheDeckText
+	bank1call DisplayCardDetailScreen
+.shuffle
+	call ShuffleDeckAfterSearch
+	jp FinishPower
+
+.PlayerDeck
+	call .SetUpDeck
+	jp ChooseCards
+.ComputerDeck
+	call .SetUpDeck
+	jp AIChooseCards
+.SetUpDeck
+	call CreateDeckCardList
+	card_choice BasicEnergyFilter, ChooseBasicEnergyText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+.PlayerHand
+	call MysteryZone_Check.SetUpHand
+	jp ChooseCards
+.ComputerHand
+	farcall MysteryZone_AIFindCard
+	jr nc, .any
+	ldh [hTempList], a
+	ld a, $ff
+	ldh [hTempList + 1], a
+	ret
+.any
+	call MysteryZone_Check.SetUpHand
+	jp AIChooseCards

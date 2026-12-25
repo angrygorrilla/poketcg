@@ -2703,3 +2703,15 @@ ApricornMakerCardGfx::
 TravelingSalesmanCardGfx::
 	INCBIN "gfx/cards/travelingsalesman.2bpp"
 	INCBIN "gfx/cards/travelingsalesman.pal"
+
+MysteryZoneCardGfx::
+	INCBIN "gfx/cards/mysteryzone.2bpp"
+	INCBIN "gfx/cards/mysteryzone.pal"
+
+AncientRuinsCardGfx::
+	INCBIN "gfx/cards/ancientruins.2bpp"
+	INCBIN "gfx/cards/ancientruins.pal"
+
+AncientTechnicalMachineRockCardGfx::
+	INCBIN "gfx/cards/ancienttechnicalmachinerock.2bpp"
+	INCBIN "gfx/cards/ancienttechnicalmachinerock.pal"

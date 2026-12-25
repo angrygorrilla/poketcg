@@ -302,6 +302,9 @@
 	const RELIC_HUNTER                  ; $12d
 	const APRICORN_MAKER                ; $12e
 	const TRAVELING_SALESMAN            ; $12f
+	const MYSTERY_ZONE                  ; $130
+	const ANCIENT_RUINS                 ; $131
+	const ANCIENT_TECHNICAL_MACHINE_ROCK; $132
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

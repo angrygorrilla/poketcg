@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**303 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**306 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -264,6 +264,11 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Items: Master Ball (choose a Pokémon from the top 7 cards) and Fast Ball (the first Evolution card from the top).
   - Island Cave (Stadium): attaching Energy from the hand to a Water, Fighting or Metal Pokémon cures it.
   - Double Rainbow Energy: 2 Energy of any type, only on Evolved Pokémon that aren't an ex. Their attacks do 10 less damage.
+  - Mystery Zone and Ancient Ruins (Stadiums that both players can use once per turn): hold B and press Select to read the
+    card, then close it to be asked. Mystery Zone trades an Evolution card in your hand for a basic Energy from the deck.
+    Ancient Ruins draws a card if you have no Supporter in hand and haven't played one.
+  - Ancient Technical Machine [Rock]: attach it to an Evolved Pokémon (not an ex, and not one with an owner) to add Stone
+    Generator to its attacks for the turn, which devolves each of the opponent's Evolved Pokémon.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

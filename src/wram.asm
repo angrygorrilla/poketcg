@@ -752,6 +752,14 @@ wStadiumOwner::
 wAlreadyPlayedStadium::
 	ds $1
 
+; TRUE once the turn holder used a Stadium like Mystery Zone this turn
+wUsedStadium::
+	ds $1
+
+; attack data of an attached Technical Machine. see LoadTechnicalMachineAttack
+wTechnicalMachineAttack::
+	ds ATTACK_DATA_LENGTH
+
 ; the Strength Charm or Crystal Shard to discard at the end of this turn (its deck index + 1), or 0
 wUsedTool::
 	ds $1

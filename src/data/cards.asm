@@ -313,6 +313,9 @@ CardPointers::
 	card_pointer RelicHunterCard
 	card_pointer ApricornMakerCard
 	card_pointer TravelingSalesmanCard
+	card_pointer MysteryZoneCard
+	card_pointer AncientRuinsCard
+	card_pointer AncientTechnicalMachineRockCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

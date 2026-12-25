@@ -710,12 +710,37 @@ AITryToRetreat:
 	jr nz, .check_id
 	call CreateEnergyCardListFromHand
 	jr c, .check_id
-	ld a, [wDuelTempList]
+	ld hl, wDuelTempList
+.loop_energy
+	ld a, [hli]
+	cp $ff
+	jr z, .check_id
 	ldh [hTemp_ffa0], a
+	push hl
+	ld b, PLAY_AREA_ARENA
+	farcall CheckEnergyCantBeAttachedTo
+	pop hl
+	jr c, .loop_energy
+	ldh a, [hTemp_ffa0]
+	call GetCardIDFromDeckIndex
+	cp16 WARP_ENERGY
+	jr z, .warp_energy
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ffa1], a
 	ld a, OPPACTION_PLAY_ENERGY
 	bank1call AIMakeDecision
+	jr .check_id
+
+.warp_energy
+; it switches the Pokemon by itself, so there's no need to retreat
+	pop af
+	ldh [hWarpEnergyTarget], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, OPPACTION_PLAY_ENERGY
+	bank1call AIMakeDecision
+	or a
+	ret
 
 .check_id
 	ld a, DUELVARS_ARENA_CARD

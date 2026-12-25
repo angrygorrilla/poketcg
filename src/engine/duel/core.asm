@@ -451,6 +451,7 @@ DuelMenuShortcut_Stadium:
 	jp z, PrintDuelMenuAndHandleInput
 	call LoadCardDataToBuffer1_FromCardID
 	call OpenCardPage_FromHand
+	farcall TryToUseStadium
 	jp DuelMainInterface
 
 DuelMenuShortcut_PlayerActivePokemon:
@@ -1036,6 +1037,24 @@ DuelMenu_Attack:
 	jp .try_open_attack_menu
 
 .display_selected_attack_info
+	ldh a, [hCurMenuItem]
+	add a
+	inc a
+	ld e, a
+	ld d, 0
+	ld hl, wDuelTempList
+	add hl, de
+	ld a, [hl]
+	cp FIRST_TECHNICAL_MACHINE_SLOT
+	jr c, .not_technical_machine
+	ldh a, [hCurMenuItem]
+	ld [wSelectedDuelSubMenuItem], a
+	ld a, [hl]
+	farcall LoadTechnicalMachineCard
+	call OpenCardPage_FromHand
+	call DrawDuelMainScene
+	jp .try_open_attack_menu
+.not_technical_machine
 	call OpenAttackPage
 	call DrawDuelMainScene
 	jp .try_open_attack_menu
@@ -1135,6 +1154,15 @@ PrintAndLoadAttacksToDuelTempList::
 	ld a, b
 	cp NUM_ATTACK_SLOTS
 	jr c, .count_loop
+.count_technical_machines
+	call .CheckTechnicalMachineSlot
+	jr nc, .count_next_technical_machine
+	inc c
+.count_next_technical_machine
+	inc b
+	ld a, b
+	cp FIRST_TECHNICAL_MACHINE_SLOT + NUM_TECHNICAL_MACHINES
+	jr c, .count_technical_machines
 	ld a, 2
 	ld [wAttackMenuSpacing], a
 	; draw a box tall enough for all the attacks (two rows each)
@@ -1155,7 +1183,34 @@ PrintAndLoadAttacksToDuelTempList::
 .loop
 	call .GetSlotName
 	call .CheckAttackSlotEmptyOrPokemonPower
-	jr c, .next
+	call nc, .AddAttack
+	inc b
+	ld a, b
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+.loop_technical_machines
+	call .CheckTechnicalMachineSlot
+	call c, .AddAttack
+	inc b
+	ld a, b
+	cp FIRST_TECHNICAL_MACHINE_SLOT + NUM_TECHNICAL_MACHINES
+	jr c, .loop_technical_machines
+	ld [hl], $ff
+	ld a, c
+	ret
+
+; carry if attack slot b is a Technical Machine attached to the arena Pokemon, and there's
+; room in the menu after c attacks. preserves bc and hl
+.CheckTechnicalMachineSlot:
+	ld a, c
+	cp MAX_ATTACK_MENU_ITEMS
+	ret nc
+	ld a, b
+	farcall IsTechnicalMachineAttached
+	ret
+
+; add attack slot b to the list and to the menu
+.AddAttack:
 	ldh a, [hTempCardIndex_ff98]
 	ld [hli], a
 	ld a, b
@@ -1176,13 +1231,6 @@ PrintAndLoadAttacksToDuelTempList::
 	call PrintAttackOrPkmnPowerInformation
 	pop bc
 	pop hl
-.next
-	inc b
-	ld a, b
-	cp NUM_ATTACK_SLOTS
-	jr c, .loop
-	ld [hl], $ff
-	ld a, c
 	ret
 
 ; de = name of attack slot b of wLoadedCard1
@@ -6639,7 +6687,12 @@ OppActionTable:
 	dw OppAction_UseMetronomeAttack
 	dw OppAction_6b15
 	dw OppAction_DrawDuelMainScene
+	dw OppAction_UseStadium
 	assert_table_length NUM_OPP_ACTIONS
+
+OppAction_UseStadium:
+	farcall OpponentUsesStadium
+	ret
 
 OppAction_DrawCard:
 	call DrawCardFromDeck
@@ -7056,6 +7109,7 @@ DiscardCardsUsedThisTurn:
 	call MoveCardToDiscardPileIfInPlayArea
 	ld de, MAGMA_ENERGY
 	call MoveCardToDiscardPileIfInPlayArea
+	farcall DiscardTechnicalMachines
 	ld hl, wUsedTool
 	ld a, [hl]
 	ld [hl], 0
@@ -8026,6 +8080,7 @@ InitVariablesToBeginTurn:
 	ld [wAlreadyPlayedEnergy], a
 	ld [wAlreadyRetreated], a
 	ld [wAlreadyPlayedStadium], a
+	ld [wUsedStadium], a
 	ld [wGotHeadsFromSandAttackOrSmokescreenCheck], a
 	ldh a, [hWhoseTurn]
 	ld [wWhoseTurn], a

@@ -7038,3 +7038,39 @@ TravelingSalesmanCard:
 	tx TravelingSalesmanDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_SUPPORTER ; Trainer kind
+
+MysteryZoneCard:
+	db TYPE_TRAINER ; type
+	gfx MysteryZoneCardGfx ; gfx
+	tx MysteryZoneName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw MYSTERY_ZONE
+	dw MysteryZoneEffectCommands ; effect commands
+	tx MysteryZoneDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_STADIUM ; Trainer kind
+
+AncientRuinsCard:
+	db TYPE_TRAINER ; type
+	gfx AncientRuinsCardGfx ; gfx
+	tx AncientRuinsName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw ANCIENT_RUINS
+	dw AncientRuinsEffectCommands ; effect commands
+	tx AncientRuinsDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_STADIUM ; Trainer kind
+
+AncientTechnicalMachineRockCard:
+	db TYPE_TRAINER ; type
+	gfx AncientTechnicalMachineRockCardGfx ; gfx
+	tx AncientTechnicalMachineRockName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw ANCIENT_TECHNICAL_MACHINE_ROCK
+	dw AncientTechnicalMachineRockEffectCommands ; effect commands
+	tx AncientTechnicalMachineRockDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_TECHNICAL_MACHINE ; Trainer kind

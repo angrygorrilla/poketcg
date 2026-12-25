@@ -267,6 +267,7 @@ DEF NO_DAMAGE_OR_EFFECT_SAFEGUARD    EQU $07
 	const OPPACTION_USE_METRONOME_ATTACK      ; $14
 	const OPPACTION_6B15                      ; $15
 	const OPPACTION_DUEL_MAIN_SCENE           ; $16
+	const OPPACTION_USE_STADIUM               ; $17
 DEF NUM_OPP_ACTIONS EQU const_value
 
 ; constants for PracticeDuelActionTable entries

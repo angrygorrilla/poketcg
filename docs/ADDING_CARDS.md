@@ -90,7 +90,7 @@ add a `<Name>ExCardGfx` entry at the end of `src/gfx.asm`, and point the card's 
 ## Trainer kinds
 
 Every Trainer card ends with a `db TRAINER_*` byte after its descriptions: `TRAINER_ITEM`, `TRAINER_SUPPORTER`
-for a card limited to one per turn, `TRAINER_TOOL` for a card attached to a Pokémon, or `TRAINER_STADIUM`. `CheckCantPlaySupporter` and `PutPlayedTrainerAway` in `src/engine/duel/core.asm`
+for a card limited to one per turn, `TRAINER_TOOL` for a card attached to a Pokémon, `TRAINER_STADIUM`, or `TRAINER_TECHNICAL_MACHINE`. `CheckCantPlaySupporter` and `PutPlayedTrainerAway` in `src/engine/duel/core.asm`
 handle the rule. An effect that moves the played card itself should call `PutPlayedTrainerAway`.
 
 Tools use the `Tool_*` functions to be attached. `GetAttachedTool` finds the Tool of a Pokémon by its card location.
@@ -98,6 +98,11 @@ A Stadium's card has no effect commands: the code it changes checks `GetStadiumC
 `UpdateHPBonuses` in `src/engine/duel/effect_functions2.asm`: a flag on each Pokémon marks that it has the bonus, and
 `GetLoadedCard1MaxHP` gives the maximum HP with it. `FinishPlayedTrainer` handles any Knock Outs this causes.
 For the computer to play a Stadium that helps some types, use `AIDecideStadiumForTypes`.
+A Stadium that players use once per turn needs a case in `CheckCantUseStadium`, `UseStadium` and `AIUseStadium` in
+`src/engine/duel/effect_functions3.asm`.
+
+A Technical Machine's attack is in the `TechnicalMachines` table in the same file. In the attack menu, slots from
+`FIRST_TECHNICAL_MACHINE_SLOT` up are the attacks of the Technical Machines attached to the Active Pokémon.
 
 ## Fossils
 

@@ -1852,3 +1852,21 @@ FastBallEffectCommands:
 
 IslandCaveEffectCommands:
 	db  $00
+
+MysteryZoneEffectCommands:
+	db  $00
+
+AncientRuinsEffectCommands:
+	db  $00
+
+AncientTechnicalMachineRockEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, TechnicalMachine_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, TechnicalMachine_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, TechnicalMachine_AISelection
+	db  $00
+
+StoneGeneratorEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckOpponentHasEvolvedPokemon
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PullDown_DevolveEffect
+	db  $00

@@ -769,13 +769,12 @@ MetalEnergyName:
 	done
 
 MetalEnergyDescription:
-	text "Damage done by attacks to the"
-	line "Pokémon this card is attached to"
-	line "is reduced by 10 (after applying"
-	line "Weakness and Resistance), if it's"
-	line "a <METAL> Pokémon. Provides <METAL> Energy."
-	line "(Doesn't count as a basic Energy"
-	line "card.)"
+	text "Provides <METAL> Energy. Attacks do"
+	line "10 less damage to the Pokémon"
+	line "this card is attached to (after"
+	line "Weakness and Resistance)."
+	line "(Only works on <METAL> Pokémon.)"
+	line "(Not a basic Energy card.)"
 	done
 
 MetalPokemonText:
@@ -1184,13 +1183,13 @@ DarknessEnergyName:
 	done
 
 DarknessEnergyDescription:
-	text "If the <DARKNESS> Pokémon this card is"
-	line "attached to attacks, the attack"
-	line "does 10 more damage to the Active"
-	line "Pokémon (before applying Weakness"
-	line "and Resistance). Provides <DARKNESS>"
-	line "Energy. (Doesn't count as a basic"
-	line "Energy card.)"
+	text "Provides <DARKNESS> Energy. Attacks by"
+	line "the Pokémon this card is attached"
+	line "to do 10 more damage to the Active"
+	line "Pokémon (before Weakness and"
+	line "Resistance)."
+	line "(Only works on <DARKNESS> Pokémon.)"
+	line "(Not a basic Energy card.)"
 	done
 
 DarknessPokemonText:

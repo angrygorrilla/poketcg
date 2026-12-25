@@ -61,6 +61,8 @@ AIProcessAttacks:
 	jr .attack_chosen
 
 .no_pluspower
+	farcall AIChooseTechnicalMachineAttack
+	jp c, .attack_chosen
 ; determine the AI score of every attack slot and keep the best one.
 ; slots are scored from last to first, and a later attack wins ties.
 	ld a, NUM_ATTACK_SLOTS - 1

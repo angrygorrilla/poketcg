@@ -3292,3 +3292,22 @@ TextOffsets::
 	textpointer IslandCaveText                                     ; 0x0cd6
 	textpointer OnlyToEvolvedNotExText                             ; 0x0cd7
 	textpointer Top7CardsText                                      ; 0x0cd8
+	textpointer MysteryZoneName                                    ; 0x0cd9
+	textpointer MysteryZoneDescription                             ; 0x0cda
+	textpointer AncientRuinsName                                   ; 0x0cdb
+	textpointer AncientRuinsDescription                            ; 0x0cdc
+	textpointer AncientTechnicalMachineRockName                    ; 0x0cdd
+	textpointer AncientTechnicalMachineRockDescription             ; 0x0cde
+	textpointer StoneGeneratorDescription                          ; 0x0cdf
+	textpointer StoneGeneratorName                                 ; 0x0ce0
+	textpointer UseStadiumText                                     ; 0x0ce1
+	textpointer AlreadyUsedStadiumText                             ; 0x0ce2
+	textpointer NoEvolutionCardInHandText                          ; 0x0ce3
+	textpointer AlreadyPlayedSupporterText                         ; 0x0ce4
+	textpointer SupporterInHandText                                ; 0x0ce5
+	textpointer OpponentUsesStadiumText                            ; 0x0ce6
+	textpointer ChooseEvolutionToReturnText                        ; 0x0ce7
+	textpointer ChoosePokemonForTMText                             ; 0x0ce8
+	textpointer CantUseTMText                                      ; 0x0ce9
+	textpointer NoPokemonForTMText                                 ; 0x0cea
+	textpointer HandShownText                                      ; 0x0ceb

@@ -2322,6 +2322,43 @@ AIDecide_MagneticStorm:
 	lb bc, PSYCHIC, FIGHTING
 	jr AIDecideStadiumForTypes
 
+; if there's no Stadium in play
+AIDecide_UsableStadium:
+	bank1call GetStadiumCardID
+	ld a, d
+	or e
+	cp 1
+	ret
+
+; if it can use Stone Generator now, that would do something, and its own attacks
+; don't Knock Out the Defending Pokemon
+AIDecide_TechnicalMachineRock:
+	xor a ; PLAY_AREA_ARENA
+	farcall CheckCantAttachTechnicalMachine
+	ccf
+	ret nc
+	farcall CheckOpponentHasEvolvedPokemon
+	ccf
+	ret nc
+	call HandleCantAttackSubstatus
+	ccf
+	ret nc
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp ASLEEP
+	ret nc
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	or a
+	ret z
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	farcall CheckIfAnyAttackKnocksOutDefendingCard
+	ccf
+	ret
+
 AIDecide_IslandCave:
 	ld de, ISLAND_CAVE
 	lb bc, WATER, FIGHTING

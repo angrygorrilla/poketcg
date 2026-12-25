@@ -390,6 +390,7 @@ AIEnergyTransTransferEnergyToBench:
 ;	- Curse.
 ; returns carry if turn ended.
 HandleAIPkmnPowers:
+	farcall AIUseStadium
 	call CheckLazyPower
 	ccf
 	ret nc ; return no carry if Slaking prevents it

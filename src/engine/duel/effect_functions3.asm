@@ -843,7 +843,7 @@ CheckCantAttachEnergy::
 
 ; same, for the card with deck index a and the turn holder's Pokemon at b (PLAY_AREA_*).
 ; preserves bc
-CheckEnergyCantBeAttachedTo:
+CheckEnergyCantBeAttachedTo::
 	call GetCardIDFromDeckIndex
 	cp16 MAGMA_ENERGY
 	jr z, .magma_energy
@@ -2980,4 +2980,355 @@ FastBall_FindCard:
 	ld a, $ff
 	ldh [hTempList + 1], a
 	or a
+	ret
+
+; ---- Stadiums that each player can use once per turn: Mystery Zone and Ancient Ruins
+
+; carry if the turn holder can't use the Stadium in play. hl = the reason, or 0 if it's another
+; Stadium
+CheckCantUseStadium:
+	bank1call GetStadiumCardID
+	cp16 MYSTERY_ZONE
+	jr z, .mystery_zone
+	cp16 ANCIENT_RUINS
+	jr z, .ancient_ruins
+	ld hl, 0
+	scf
+	ret
+
+.mystery_zone
+	call .CheckUsedOrNoDeck
+	ret c
+	farcall MysteryZone_Check
+	ldtx hl, NoEvolutionCardInHandText
+	ret
+
+.ancient_ruins
+	call .CheckUsedOrNoDeck
+	ret c
+	ld a, [wPlayedSupporter]
+	or a
+	ldtx hl, AlreadyPlayedSupporterText
+	jr nz, .cant_use
+; any Supporters in the hand?
+	call CreateHandCardList
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z ; also nc
+	push hl
+	farcall SupporterFilter
+	pop hl
+	jr nc, .loop
+	ldtx hl, SupporterInHandText
+.cant_use
+	scf
+	ret
+
+.CheckUsedOrNoDeck
+	ld a, [wUsedStadium]
+	or a
+	ldtx hl, AlreadyUsedStadiumText
+	jr nz, .cant_use
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE
+	ccf
+	ldtx hl, NoCardsLeftInTheDeckText
+	ret
+
+; the player looked at the Stadium's card page: ask whether to use it
+TryToUseStadium::
+	call CheckCantUseStadium
+	jr nc, .ask
+	ld a, h
+	or l
+	ret z
+	push hl
+	bank1call DrawDuelMainScene
+	pop hl
+	jp DrawWideTextBox_WaitForInput
+.ask
+	bank1call DrawDuelMainScene
+	ldtx hl, UseStadiumText
+	call YesOrNoMenuWithText
+	ret c
+	ld a, OPPACTION_USE_STADIUM
+	call SetOppAction_SerialSendDuelData
+;	fallthrough
+
+UseStadium:
+	ld a, TRUE
+	ld [wUsedStadium], a
+	bank1call GetStadiumCardID
+	cp16 ANCIENT_RUINS
+	jr z, AncientRuinsEffect
+	farcall MysteryZoneEffect
+	ret
+
+; the computer or the other Game Boy uses it
+OpponentUsesStadium::
+	ldtx hl, OpponentUsesStadiumText
+	call DrawWideTextBox_WaitForInput
+	jr UseStadium
+
+; the turn holder has no Supporter in the hand: show it, unless it's this player's, and draw a card
+AncientRuinsEffect:
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr z, .draw
+	call CreateHandCardList
+	jr c, .draw ; no cards
+	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
+	ldtx hl, HandShownText
+	ldtx de, DuelistHandText
+	bank1call SetCardListHeaderText
+.wait
+	bank1call DisplayCardList
+	jr nc, .wait
+.draw
+	ld a, 1
+	farcall DrawNCardsEffect
+	farcall FinishPower
+	ret
+
+; use the Stadium if that helps: always for Ancient Ruins, and Mystery Zone if there's no
+; Energy in the hand, but an Evolution card that isn't needed now
+AIUseStadium::
+	call CheckCantUseStadium
+	ret c
+	bank1call GetStadiumCardID
+	cp16 ANCIENT_RUINS
+	jr z, .use
+	farcall ListEnergyCardsInHand
+	ret nc
+	call MysteryZone_AIFindCard
+	ret nc
+.use
+	ld a, OPPACTION_USE_STADIUM
+	bank1call AIMakeDecision
+	ret
+
+; output: a = Evolution card in the hand that none of the Pokemon in play evolves into, and carry
+MysteryZone_AIFindCard::
+	call CreateHandCardList
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z ; also nc
+	push hl
+	push af
+	farcall EvolutionCardFilter
+	jr nc, .next
+	pop af
+	push af
+	ld d, a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	push bc
+	push de
+	call CheckIfCanEvolveInto
+	pop de
+	pop bc
+	jr nc, .next ; it's needed
+	inc e
+	dec c
+	jr nz, .loop_play_area
+	pop af
+	pop hl
+	scf
+	ret
+.next
+	pop af
+	pop hl
+	jr .loop
+
+; ---- Technical Machines: Trainers attached to a Pokemon, which can use their attack until the
+; end of the turn. The attack is in attack slot FIRST_TECHNICAL_MACHINE_SLOT + its number here
+
+TechnicalMachines:
+	table_width 2 + ATTACK_DATA_LENGTH
+
+	dw ANCIENT_TECHNICAL_MACHINE_ROCK
+	energy COLORLESS, 1 ; energies
+	tx StoneGeneratorName ; name
+	tx StoneGeneratorDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw StoneGeneratorEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	assert_table_length NUM_TECHNICAL_MACHINES
+
+; input: a = attack slot
+; output: hl = its entry in TechnicalMachines, de = the ID of the card. preserves bc
+GetTechnicalMachine:
+	sub FIRST_TECHNICAL_MACHINE_SLOT
+	cp NUM_TECHNICAL_MACHINES
+	jr c, .got_number
+	xor a
+.got_number
+	push bc
+	ld hl, TechnicalMachines
+	ld bc, 2 + ATTACK_DATA_LENGTH
+	inc a
+.loop
+	dec a
+	jr z, .found
+	add hl, bc
+	jr .loop
+.found
+	pop bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	dec hl
+	ret
+
+; input: a = attack slot
+; output: hl = wTechnicalMachineAttack, with the data of that attack. preserves bc and de
+LoadTechnicalMachineAttack::
+	push bc
+	push de
+	call GetTechnicalMachine
+	inc hl
+	inc hl
+	ld de, wTechnicalMachineAttack
+	ld c, ATTACK_DATA_LENGTH
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .copy
+	pop de
+	pop bc
+	ld hl, wTechnicalMachineAttack
+	ret
+
+; load the card of the Technical Machine with attack slot a into wLoadedCard1
+LoadTechnicalMachineCard::
+	call GetTechnicalMachine
+	jp LoadCardDataToBuffer1_FromCardID
+
+; carry if the Technical Machine with attack slot a is attached to the turn holder's arena Pokemon.
+; preserves all registers but af
+IsTechnicalMachineAttached::
+	push hl
+	push de
+	push bc
+	call GetTechnicalMachine
+	ld b, PLAY_AREA_ARENA
+	bank1call HasCardAttached
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; at the end of the turn. h = the turn holder
+DiscardTechnicalMachines::
+	ld a, FIRST_TECHNICAL_MACHINE_SLOT
+.loop
+	push af
+	call GetTechnicalMachine
+	ldh a, [hWhoseTurn]
+	ld h, a
+	call MoveCardToDiscardPileIfInPlayArea
+	pop af
+	inc a
+	cp FIRST_TECHNICAL_MACHINE_SLOT + NUM_TECHNICAL_MACHINES
+	jr c, .loop
+	ret
+
+; carry if a Technical Machine can't be attached to the turn holder's Pokemon at a (PLAY_AREA_*):
+; it has to be Evolved, not an ex, and without an owner in its name. preserves bc
+CheckCantAttachTechnicalMachine::
+	push bc
+	ld b, a
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	scf
+	jr z, .done
+	ld a, b
+	farcall IsTeamMagmaPokemon
+	jr c, .done
+	ld a, b
+	farcall IsTeamAquaPokemon
+	jr c, .done
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	farcall CheckPokemonExCardID
+.done
+	pop bc
+	ret
+
+; carry if there's no Pokemon that can use it
+TechnicalMachine_PlayAreaCheck:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	dec b
+	ld a, b
+	call CheckCantAttachTechnicalMachine
+	ret nc
+	ld a, b
+	or a
+	jr nz, .loop
+	ldtx hl, NoPokemonForTMText
+	scf
+	ret
+
+TechnicalMachine_PlayerSelection:
+	ldtx hl, ChoosePokemonForTMText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	call CheckCantAttachTechnicalMachine
+	ret nc
+	ldtx hl, CantUseTMText
+	call DrawWideTextBox_WaitForInput
+	jr .select
+
+; the computer attaches it to its Active Pokemon, to use it this turn
+TechnicalMachine_AISelection:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTemp_ffa0], a
+	ret
+
+; if the computer played a Technical Machine, use it. output: [wSelectedAttack] = slot, and carry
+AIChooseTechnicalMachineAttack::
+	ld a, FIRST_TECHNICAL_MACHINE_SLOT
+.loop
+	push af
+	call IsTechnicalMachineAttached
+	jr c, .found
+	pop af
+	inc a
+	cp FIRST_TECHNICAL_MACHINE_SLOT + NUM_TECHNICAL_MACHINES
+	jr c, .loop
+	or a
+	ret
+.found
+	pop af
+	ld [wSelectedAttack], a
+	scf
 	ret

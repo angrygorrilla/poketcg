@@ -1380,3 +1380,107 @@ OnlyToEvolvedNotExText:
 Top7CardsText:
 	text "Top 7 cards"
 	done
+
+MysteryZoneName:
+	text "Mystery Zone"
+	done
+
+MysteryZoneDescription:
+	text "Once during each player's turn, if"
+	line "that player has an Evolution card"
+	line "in hand, he or she may put a basic"
+	line "Energy from the deck into the hand,"
+	line "then an Evolution card from the"
+	line "hand into the deck. Hold B and"
+	line "press Select to use it."
+	done
+
+AncientRuinsName:
+	text "Ancient Ruins"
+	done
+
+AncientRuinsDescription:
+	text "Once during each player's turn, if"
+	line "that player hasn't played a"
+	line "Supporter, he or she may show his"
+	line "or her hand. If there's no"
+	line "Supporter there, that player draws"
+	line "a card. Hold B and press Select to"
+	line "use it."
+	done
+
+AncientTechnicalMachineRockName:
+	text "Ancient Tech. Machine [Rock]"
+	done
+
+AncientTechnicalMachineRockDescription:
+	text "Attach it to 1 of your Evolved"
+	line "Pokémon, but not to an ex or one"
+	line "with an owner in its name. That"
+	line "Pokémon may use this card's attack,"
+	line "Stone Generator, instead of its"
+	line "own. Discard it at the end of your"
+	line "turn."
+	done
+
+StoneGeneratorDescription:
+	text "If your opponent has any Evolved"
+	line "Pokémon in play, remove the highest"
+	line "Stage Evolution card from each of"
+	line "them and put those cards back into"
+	line "his or her hand."
+	done
+
+StoneGeneratorName:
+	text "Stone Generator"
+	done
+
+UseStadiumText:
+	text "Use this Stadium?"
+	done
+
+AlreadyUsedStadiumText:
+	text "You already used it this turn."
+	done
+
+NoEvolutionCardInHandText:
+	text "There's no Evolution card in"
+	line "your hand."
+	done
+
+AlreadyPlayedSupporterText:
+	text "You already played a Supporter"
+	line "this turn."
+	done
+
+SupporterInHandText:
+	text "There's a Supporter in your hand."
+	done
+
+OpponentUsesStadiumText:
+	text "<RAMNAME> uses the Stadium."
+	done
+
+ChooseEvolutionToReturnText:
+	text "Choose an Evolution"
+	line "to return."
+	done
+
+ChoosePokemonForTMText:
+	text "Choose an Evolved Pokémon for"
+	line "the Technical Machine."
+	done
+
+CantUseTMText:
+	text "Only for Evolved Pokémon that aren't"
+	line "an ex and have no owner."
+	done
+
+NoPokemonForTMText:
+	text "No Pokémon can use it."
+	done
+
+HandShownText:
+	text "Press B when"
+	line "you're done."
+	done

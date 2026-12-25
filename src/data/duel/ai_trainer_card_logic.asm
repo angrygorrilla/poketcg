@@ -61,4 +61,7 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, RELIC_HUNTER,           AIDecide_FriendBall,                     AIPlay_WithSelection
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, APRICORN_MAKER,         AIDecide_FriendBall,                     AIPlay_WithSelection
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, TRAVELING_SALESMAN,     AIDecide_FriendBall,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, MYSTERY_ZONE,           AIDecide_UsableStadium,                  AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, ANCIENT_RUINS,          AIDecide_UsableStadium,                  AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_14, ANCIENT_TECHNICAL_MACHINE_ROCK, AIDecide_TechnicalMachineRock,   AIPlay_WithSelection
 	db $ff
