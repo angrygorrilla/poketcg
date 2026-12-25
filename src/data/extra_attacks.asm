@@ -28,6 +28,7 @@ ENDM
 	const EXTRA_ATTACKS_EXPLOUD
 	const EXTRA_ATTACKS_MILOTIC
 	const EXTRA_ATTACKS_TEAM_AQUAS_KYOGRE
+	const EXTRA_ATTACKS_SALAMENCE_LV60
 
 ExtraAttackPointers::
 	dw NULL
@@ -51,6 +52,7 @@ ExtraAttackPointers::
 	dw ExploudExtraAttacks
 	dw MiloticExtraAttacks
 	dw TeamAquasKyogreExtraAttacks
+	dw SalamenceLv60ExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -419,6 +421,24 @@ TeamAquasKyogreExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	; attack 4
+	no_attack
+
+SalamenceLv60ExtraAttacks:
+	; attack 3
+	energy FIRE, 1, WATER, 1, COLORLESS, 2 ; energies
+	tx DragonClawName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
 
 	; attack 4
 	no_attack

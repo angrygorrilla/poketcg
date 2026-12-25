@@ -5314,3 +5314,169 @@ MysteryZoneEffect::
 .any
 	call MysteryZone_Check.SetUpHand
 	jp AIChooseCards
+
+; ---- wave 2, part 1: EX Dragon
+
+EnergyShower_SetUp:
+	call CreateHandCardList
+	card_choice BasicEnergyFilter, ChooseEnergyToAttachShortText, DuelistHandText, TRUE
+	ld c, 1
+	ret
+
+EnergyShower_CheckHand:
+	call EnergyShower_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoBasicEnergyInHandText
+	ccf
+	ret
+
+; output: a = number of basic Energy cards in the turn holder's hand
+EnergyShower_CountEnergy::
+	call CreateHandCardList
+	ld hl, wDuelTempList
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	push hl
+	push bc
+	call BasicEnergyFilter
+	pop bc
+	pop hl
+	jr nc, .loop
+	inc c
+	jr .loop
+.done
+	ld a, c
+	ret
+
+EnergyShower_AttachEffect:
+	call EnergyShower_CheckHand
+	jp c, FinishPower
+	ld de, .Player
+	ld hl, .Computer
+	call ChooseForPower
+	ldh a, [hTempList]
+	cp $ff
+	jp z, FinishPower
+	ldh a, [hTempList + 1]
+	ld e, a
+	ldh a, [hTempList]
+	push af
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	call UpdateHPBonuses
+	jr EnergyShower_AttachEffect
+
+.Player
+	call EnergyShower_SetUp
+	call ChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	ldtx hl, ChoosePokemonToAttachEnergyCardText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .Player ; choose another card
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempList + 1], a
+	ret
+
+; up to 4 Energy on the Active Pokemon, then up to 3 on each Benched one
+.Computer
+	call EnergyShower_SetUp
+	call AIChooseCards
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld c, 4
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	push bc
+	push de
+	call GetPlayAreaCardAttachedEnergies
+	pop de
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	cp c
+	jr c, .got_pokemon
+	ld c, 3
+	inc e
+	dec b
+	jr nz, .loop_play_area
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+.got_pokemon
+	ld a, e
+	ldh [hTempList + 1], a
+	ret
+
+AirSlash_DiscardEffect:
+	ldtx de, AirSlashCoinText
+	call TossCoin
+	ret c ; heads
+	ld de, DiscardAnyEnergy_PlayerSelection
+	ld hl, DiscardAnyEnergy_AISelection
+	call ChooseForPower
+	ldh a, [hTempList]
+	cp $ff
+	call nz, PutCardInDiscardPile
+	jp FinishPower
+
+DragonFlame_PlayerSelection:
+	ldtx hl, DiscardFor20MoreText
+	call YesOrNoMenuWithText
+	jp nc, DiscardAnyEnergy_PlayerSelection ; Yes
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; only discard to Knock Out the Defending Pokemon
+DragonFlame_AISelection:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 40 + 1
+	ret c
+	cp 60 + 1
+	ret nc
+	jp DiscardAnyEnergy_AISelection
+
+DragonFlame_DamageBoostEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	ld a, 20
+	jp AddToDamage
+
+DragonWindEffect:
+	call SetPowerUsed
+	ld de, .Player
+	ld hl, LurePoison_AISelection
+	call ChooseForPower
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .done
+	farcall GustOfWind_SwitchEffect
+.done
+	jp FinishPower
+
+.Player
+	ldtx hl, ChooseAPokemonToSwitchWithActivePokemonText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+	bank1call HasAlivePokemonInBench
+.select
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	call SwapTurn
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempList], a
+	ret

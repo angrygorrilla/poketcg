@@ -64,10 +64,39 @@ HandleSpecialAIAttacks:
 	jp z, .PutPokemonOnBench
 	cp16 TEAM_MAGMAS_BALTOY
 	jp z, .Baltoy
+	cp16 ALTARIA
+	jp z, .Stockpile
+	cp16 VIBRAVA_LV38
+	jr z, .QuickCharge
+	cp16 FLYGON_LV57
+	jr z, .EnergyShower
+	cp16 DRATINI_LV15
+	jr z, .DragonDew
 
 ; return zero score.
 .zero_score
 	xor a
+	ret
+
+; with at least 2 basic Energy in hand
+.EnergyShower
+	farcall EnergyShower_CountEnergy
+	cp 2
+	jr c, .zero_score
+	ld a, $83
+	ret
+
+.QuickCharge
+	farcall EnergyShower_CountEnergy
+	cp 2
+	jr nc, .zero_score ; there's enough in the hand
+	jp .DeckSearch
+
+.DragonDew
+	farcall FindMostDamagedPokemon
+	cp 20
+	jr c, .zero_score
+	ld a, $82
 	ret
 
 .loop_chain_lightning_bench

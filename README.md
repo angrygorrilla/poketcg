@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**306 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**321 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -269,6 +269,14 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
     Ancient Ruins draws a card if you have no Supporter in hand and haven't played one.
   - Ancient Technical Machine [Rock]: attach it to an Evolved Pokémon (not an ex, and not one with an owner) to add Stone
     Generator to its attacks for the turn, which devolves each of the opponent's Evolved Pokémon.
+
+- **Wave 2, EX Dragon (part 1):** two versions each of Vibrava, Flygon, Bagon, Shelgon and Salamence, with Swablu, Altaria,
+  Dragonair, and new versions of Trapinch and Dratini.
+  - Dragon Wind (Salamence): once per turn, switch the Defending Pokémon with a Benched one that you choose.
+  - Energy Shower (Flygon): attach any number of basic Energy from your hand, in any way you like.
+  - Sand Guard (Flygon): when an attack would damage it, a coin flip may take 20 off.
+  - Dragon Dance (Altaria): its attack does 40 more damage on your next turn.
+  - Intimidating Fang (Salamence), Energy Guard (Shelgon) and Levitate (Vibrava) are always on.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

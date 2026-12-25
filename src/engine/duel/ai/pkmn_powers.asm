@@ -526,6 +526,18 @@ HandleAIPkmnPowers:
 	jp .next_slot
 
 .not_metagross
+	cp16 SALAMENCE_LV60
+	jr nz, .not_salamence
+	push bc
+	farcall LurePoison_AISelection
+	pop bc
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	jp z, .next_slot
+	call HandleAIEnergyPowers.use_power
+	jp .next_slot
+
+.not_salamence
 	cp16 MAGNETON
 	jp z, .magnetic_field
 	cp16 TEAM_MAGMAS_CLAYDOL

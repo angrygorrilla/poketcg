@@ -58,23 +58,25 @@ HandleDamageReductionExceptSubstatus2::
 	jr z, .not_affected_by_substatus1
 
 	cp SUBSTATUS1_NO_DAMAGE_STIFFEN
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_NO_DAMAGE_WITHDRAW
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_NO_DAMAGE_HIDE_IN_SHELL
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_NO_DAMAGE_SCRUNCH
-	jr z, .no_damage
+	jp z, .no_damage
 	cp SUBSTATUS1_REDUCE_BY_10
-	jr z, .reduce_damage_by_10
+	jp z, .reduce_damage_by_10
 	cp SUBSTATUS1_REDUCE_BY_20
-	jr z, .reduce_damage_by_20
+	jp z, .reduce_damage_by_20
 	cp SUBSTATUS1_PREVENT_LESS_THAN_40
-	jr z, .prevent_less_than_40_damage
+	jp z, .prevent_less_than_40_damage
 	cp SUBSTATUS1_HALVE_DAMAGE
-	jr z, .halve_damage
+	jp z, .halve_damage
 
 .not_affected_by_substatus1
+	xor a ; PLAY_AREA_ARENA
+	ld [wTempPlayAreaLocation_cceb], a
 	call IsToxicGasActive
 	ret c
 .pkmn_power
@@ -89,14 +91,24 @@ HandleDamageReductionExceptSubstatus2::
 	ld hl, .glowing_screen
 	cp16_small ILLUMISE
 	jr z, .got_power
-	ld hl, .reduce_damage_by_10
+	ld hl, .minus_10
 	cp16_small CLAMPERL ; Exoskeleton
+	jr z, .got_power
+	ld hl, .energy_guard
+	cp16 SHELGON_LV34
 	jr z, .got_power
 	pop de
 	ret
 .got_power
 	pop de
 	jp hl
+
+.energy_guard
+	farcall CheckEnergyGuard
+	ret nc
+.minus_10
+	ld hl, -10
+	jr .subtract_damage
 
 ; -20 after Weakness and Resistance
 .exoskeleton

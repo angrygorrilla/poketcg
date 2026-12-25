@@ -9492,6 +9492,8 @@ ApplyIntimidatingFang:
 	call GetCardIDFromDeckIndex
 	cp16 ARBOK
 	jr z, .intimidating_fang
+	cp16 SALAMENCE_LV54
+	jr z, .intimidating_fang
 	cp16 MIGHTYENA_LV32
 	jr nz, .done
 .intimidating_fang

@@ -750,7 +750,9 @@ ApplyHighPressureSystem::
 	push de
 	push bc
 	ld c, a
+	push bc
 	call .IsLevitating
+	pop bc
 	jr c, .free
 	bank1call GetStadiumCardID
 	cp16 HIGH_PRESSURE_SYSTEM
@@ -774,8 +776,13 @@ ApplyHighPressureSystem::
 
 ; Beldum's Levitate: carry if the Pokemon in wLoadedCard1 is that Beldum, with any Energy attached
 .IsLevitating
+	ld c, TYPE_ENERGY_FIRST_SPECIAL ; basic Energy
+	cp16_var wLoadedCard1ID, VIBRAVA_LV35
+	jr z, .levitate
+	ld c, TYPE_TRAINER ; any Energy
 	cp16_var wLoadedCard1ID, BELDUM_LV14
 	jr nz, .not_levitating
+.levitate
 	call IsToxicGasActive
 	ccf
 	ret nc
@@ -791,7 +798,7 @@ ApplyHighPressureSystem::
 	ld a, l
 	call GetCardIDFromDeckIndex
 	call GetCardType
-	cp TYPE_TRAINER
+	cp c
 	jr nc, .next_card
 	cp TYPE_ENERGY
 	ccf
@@ -3331,4 +3338,216 @@ AIChooseTechnicalMachineAttack::
 	pop af
 	ld [wSelectedAttack], a
 	scf
+	ret
+
+; ---- wave 2, part 1: EX Dragon
+
+; Dragon Dance: 40 more damage in the next turn (see SUBSTATUS3_STOCKPILE_F)
+DragonSongEffect:
+	farcall SleepEffect
+DragonSong_DamageEffect:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	ret z
+	ld a, 40
+	farcall AddToDamage
+	ret
+
+DragonSong_AIEffect:
+	call DragonSong_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; [hTemp_ffa0] = 0 if tails
+DragonSpark_DamageEffect:
+	ldtx de, DragonSparkCoinText
+	call TossCoin
+	ldh [hTemp_ffa0], a
+	jr c, .heads
+	xor a
+	farcall SetDefiniteDamage
+	farcall SetWasUnsuccessful
+	ret
+.heads
+	ld a, 20
+	farcall SetDefiniteDamage
+	ret
+
+DragonSpark_BenchDamageEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z ; tails
+	call SwapTurn
+	ld a, 20
+	farcall DealDamageToAllBenchedPokemon
+	jp SwapTurn
+
+RainbowBurn_AIEffect:
+	call RainbowBurn_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+RainbowBurn_DamageEffect:
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+	ld c, 0 ; a bit for each type
+.loop
+	ld a, [hl]
+	cp CARD_LOCATION_ARENA
+	jr nz, .next
+	ld a, l
+	push hl
+	push bc
+	farcall BasicEnergyFilter
+	pop bc
+	pop hl
+	jr nc, .next
+	ld a, [wLoadedCard2Type]
+	and TYPE_PKMN
+	ld b, a
+	inc b
+	ld a, $80
+.loop_bit
+	rlca
+	dec b
+	jr nz, .loop_bit
+	or c
+	ld c, a
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	xor a
+	ld b, 8
+.loop_count
+	rl c
+	jr nc, .next_bit
+	add 10
+.next_bit
+	dec b
+	jr nz, .loop_count
+	or a
+	ret z
+	farcall AddToDamage
+	ret
+
+ScrunchEffect:
+	ldtx de, ScrunchCoinText
+	call TossCoin
+	ret nc
+	ld a, SUBSTATUS1_NO_DAMAGE_SCRUNCH
+	farcall ApplySubstatus1ToAttackingCard
+	ret
+
+; output: e = PLAY_AREA_* of the turn holder's Pokemon with the most damage, a = that damage
+FindMostDamagedPokemon::
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+	lb bc, 0, PLAY_AREA_ARENA
+.loop
+	push de
+	push bc
+	call GetCardDamageAndMaxHP
+	pop bc
+	pop de
+	cp b
+	jr c, .next
+	jr z, .next
+	ld b, a
+	ld c, e
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ld e, c
+	ld a, b
+	ret
+
+DragonDew_AISelection:
+	call FindMostDamagedPokemon
+	cp 20
+	jr c, .got_amount
+	ld a, 20
+.got_amount
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, e
+	ldh [hTemp_ffa0], a
+	ret
+
+; Shelgon's Energy Guard: carry if the turn holder's Pokemon being attacked, at
+; [wTempPlayAreaLocation_cceb], has any basic Energy cards attached. preserves de
+CheckEnergyGuard::
+	ld a, [wIsDamageToSelf]
+	or a
+	ret nz
+	push de
+	ld a, [wTempPlayAreaLocation_cceb]
+	or CARD_LOCATION_PLAY_AREA
+	ld b, a
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp b
+	jr nz, .next
+	ld a, l
+	push hl
+	push bc
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop bc
+	pop hl
+	cp TYPE_ENERGY
+	jr c, .next
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr c, .done
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	or a
+.done
+	pop de
+	ret
+
+; Flygon's Sand Guard, for the turn holder's Pokemon damaged by an attack of the opponent.
+; input and output: de = damage
+HandleSandGuard::
+	ld a, e
+	or d
+	ret z
+	ld a, [wIsDamageToSelf]
+	or a
+	ret nz
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z
+	push de
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16 FLYGON_LV52
+	pop de
+	ret nz
+	call IsToxicGasActive
+	ret c
+	push hl
+	push bc
+	push de
+	ldtx de, SandGuardCoinText
+	call TossCoin
+	pop de
+	jr nc, .done ; tails
+	ld hl, -20
+	add hl, de
+	ld e, l
+	ld d, h
+	jr c, .done
+	ld de, 0
+.done
+	pop bc
+	pop hl
 	ret

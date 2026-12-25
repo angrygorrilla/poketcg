@@ -1942,6 +1942,7 @@ ApplyDamageModifiers_DamageToTarget::
 	jr z, .no_underflow
 	ld de, 0
 .no_underflow
+	farcall HandleSandGuard
 	call SwapTurn
 	ret
 
@@ -2158,6 +2159,7 @@ DealDamageToPlayAreaPokemon::
 	ld de, 0
 .no_underflow
 	call HandleDamageReductionOrNoDamageFromPkmnPowerEffects
+	farcall HandleSandGuard
 	ld a, [wTempPlayAreaLocation_cceb]
 	ld b, a
 	or a ; cp PLAY_AREA_ARENA

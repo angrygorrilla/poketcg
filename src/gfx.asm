@@ -2715,3 +2715,65 @@ AncientRuinsCardGfx::
 AncientTechnicalMachineRockCardGfx::
 	INCBIN "gfx/cards/ancienttechnicalmachinerock.2bpp"
 	INCBIN "gfx/cards/ancienttechnicalmachinerock.pal"
+
+SwabluCardGfx::
+	INCBIN "gfx/cards/swablu.2bpp"
+	INCBIN "gfx/cards/swablu.pal"
+
+AltariaCardGfx::
+	INCBIN "gfx/cards/altaria.2bpp"
+	INCBIN "gfx/cards/altaria.pal"
+
+TrapinchLv14CardGfx::
+	INCBIN "gfx/cards/trapinchlv14.2bpp"
+	INCBIN "gfx/cards/trapinchlv14.pal"
+
+VibravaLv38CardGfx::
+	INCBIN "gfx/cards/vibravalv38.2bpp"
+	INCBIN "gfx/cards/vibravalv38.pal"
+
+VibravaLv35CardGfx::
+	INCBIN "gfx/cards/vibravalv35.2bpp"
+	INCBIN "gfx/cards/vibravalv35.pal"
+
+SECTION "Card Gfx 21", ROMX
+
+FlygonLv57CardGfx::
+	INCBIN "gfx/cards/flygonlv57.2bpp"
+	INCBIN "gfx/cards/flygonlv57.pal"
+
+FlygonLv52CardGfx::
+	INCBIN "gfx/cards/flygonlv52.2bpp"
+	INCBIN "gfx/cards/flygonlv52.pal"
+
+BagonLv17CardGfx::
+	INCBIN "gfx/cards/bagonlv17.2bpp"
+	INCBIN "gfx/cards/bagonlv17.pal"
+
+BagonLv12CardGfx::
+	INCBIN "gfx/cards/bagonlv12.2bpp"
+	INCBIN "gfx/cards/bagonlv12.pal"
+
+ShelgonLv38CardGfx::
+	INCBIN "gfx/cards/shelgonlv38.2bpp"
+	INCBIN "gfx/cards/shelgonlv38.pal"
+
+ShelgonLv34CardGfx::
+	INCBIN "gfx/cards/shelgonlv34.2bpp"
+	INCBIN "gfx/cards/shelgonlv34.pal"
+
+SalamenceLv60CardGfx::
+	INCBIN "gfx/cards/salamencelv60.2bpp"
+	INCBIN "gfx/cards/salamencelv60.pal"
+
+SalamenceLv54CardGfx::
+	INCBIN "gfx/cards/salamencelv54.2bpp"
+	INCBIN "gfx/cards/salamencelv54.pal"
+
+DratiniLv15CardGfx::
+	INCBIN "gfx/cards/dratinilv15.2bpp"
+	INCBIN "gfx/cards/dratinilv15.pal"
+
+DragonairCardGfx::
+	INCBIN "gfx/cards/dragonair.2bpp"
+	INCBIN "gfx/cards/dragonair.pal"

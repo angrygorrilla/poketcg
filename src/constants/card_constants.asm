@@ -305,6 +305,21 @@
 	const MYSTERY_ZONE                  ; $130
 	const ANCIENT_RUINS                 ; $131
 	const ANCIENT_TECHNICAL_MACHINE_ROCK; $132
+	const SWABLU                        ; $133
+	const ALTARIA                       ; $134
+	const TRAPINCH_LV14                 ; $135
+	const VIBRAVA_LV38                  ; $136
+	const VIBRAVA_LV35                  ; $137
+	const FLYGON_LV57                   ; $138
+	const FLYGON_LV52                   ; $139
+	const BAGON_LV17                    ; $13a
+	const BAGON_LV12                    ; $13b
+	const SHELGON_LV38                  ; $13c
+	const SHELGON_LV34                  ; $13d
+	const SALAMENCE_LV60                ; $13e
+	const SALAMENCE_LV54                ; $13f
+	const DRATINI_LV15                  ; $140
+	const DRAGONAIR                     ; $141
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

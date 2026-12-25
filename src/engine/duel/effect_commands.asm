@@ -1870,3 +1870,66 @@ StoneGeneratorEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckOpponentHasEvolvedPokemon
 	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PullDown_DevolveEffect
 	db  $00
+
+AltariaDragonDanceEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, StockpileEffect
+	db  $00
+
+AltariaDragonSongEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DragonSongEffect
+	far_effect3 EFFECTCMDTYPE_AI, DragonSong_AIEffect
+	db  $00
+
+VibravaQuickChargeEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LadyOuting_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LadyOuting_AISelection
+	db  $00
+
+VibravaDragonSparkEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, DragonSpark_DamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, DragonSpark_BenchDamageEffect
+	dbw EFFECTCMDTYPE_AI, Expect0To20_AIEffect
+	db  $00
+
+FlygonEnergyShowerEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyShower_CheckHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyShower_AttachEffect
+	db  $00
+
+FlygonRainbowBurnEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, RainbowBurn_DamageEffect
+	far_effect3 EFFECTCMDTYPE_AI, RainbowBurn_AIEffect
+	db  $00
+
+FlygonAirSlashEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AirSlash_DiscardEffect
+	db  $00
+
+ShelgonScrunchEffectCommands:
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ScrunchEffect
+	db  $00
+
+SalamenceDragonWindEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DriveOff_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DragonWindEffect
+	db  $00
+
+SalamenceDragonFlameEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, DragonFlame_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DragonFlame_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DarkSlash_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DragonFlame_AISelection
+	db  $00
+
+DratiniDragonDewEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Potion_DamageCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Potion_PlayerSelection
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Potion_HealEffect
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, DragonDew_AISelection
+	db  $00
+
+DragonairHealingWaveEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Blot_HealEffect
+	db  $00

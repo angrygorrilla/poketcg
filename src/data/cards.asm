@@ -316,6 +316,21 @@ CardPointers::
 	card_pointer MysteryZoneCard
 	card_pointer AncientRuinsCard
 	card_pointer AncientTechnicalMachineRockCard
+	card_pointer SwabluCard
+	card_pointer AltariaCard
+	card_pointer TrapinchLv14Card
+	card_pointer VibravaLv38Card
+	card_pointer VibravaLv35Card
+	card_pointer FlygonLv57Card
+	card_pointer FlygonLv52Card
+	card_pointer BagonLv17Card
+	card_pointer BagonLv12Card
+	card_pointer ShelgonLv38Card
+	card_pointer ShelgonLv34Card
+	card_pointer SalamenceLv60Card
+	card_pointer SalamenceLv54Card
+	card_pointer DratiniLv15Card
+	card_pointer DragonairCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

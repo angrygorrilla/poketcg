@@ -207,10 +207,14 @@ ROMX $4b
 	"Card Gfx 19"
 ROMX $4c
 	"Card Gfx 20"
+ROMX $4d
+	"Card Gfx 21"
 ROMX $51
 	"Text 16"
 ROMX $52
 	"Text 17"
+ROMX $53
+	"Text 18"
 ROMX $60
 	"Effect Functions 3"
 WRAM0
