@@ -380,6 +380,7 @@ PrintCardSetListEntries:
 	ld hl, wCardListVisibleOffset
 	add [hl]
 	inc a
+	call GetHundredsDigit
 	call CalculateOnesAndTensDigits
 	ld hl, wDecimalDigitsSymbols
 	ld a, [hli]
@@ -390,6 +391,18 @@ PrintCardSetListEntries:
 	ld a, SYM_0
 .got_index
 	ld hl, wCurDeckName + 2 ; skip prefix
+	inc c
+	dec c
+	jr z, .no_hundreds
+	; there's only room for three characters: from 100, the hundreds digit takes the prefix's place
+	push af
+	ld [hl], TX_SYMBOL
+	inc hl
+	ld a, c
+	add SYM_0
+	ld [hli], a
+	pop af
+.no_hundreds
 	ld [hl], TX_SYMBOL
 	inc hl
 	ld [hli], a ; tens place
@@ -403,6 +416,12 @@ PrintCardSetListEntries:
 	ld [hli], a
 	ld [hl], a
 	ld hl, wCurDeckName
+	ld a, c
+	or a
+	jr z, .got_entry_name
+	inc hl
+	inc hl
+.got_entry_name
 	pop de
 	pop bc
 	ret
@@ -458,6 +477,16 @@ PrintCardSetListEntries:
 	pop de
 	pop bc
 	ret
+
+; output: a = a modulo 100, c = hundreds digit
+GetHundredsDigit:
+	ld c, 0
+.loop
+	cp 100
+	ret c
+	sub 100
+	inc c
+	jr .loop
 
 ; handles opening card page, and inputs when inside Card Album
 HandleCardAlbumCardPage:
@@ -826,13 +855,21 @@ CardAlbum:
 .has_card_set_count
 	push de
 	call .CountOwnedCardsInSet
+	pop de
+	push de
+	ld a, e
 	lb de, 14, 1
+	cp 100
+	jr c, .got_count_position
+	ld d, 12 ; both numbers have three digits
+.got_count_position
 	call InitTextPrinting
 
+	pop de
+	push de
 	ld a, [wNumOwnedCardsInSet]
 	ld hl, wDefaultText
-	call ConvertToNumericalDigits
-	call CalculateOnesAndTensDigits
+	call .ConvertCountToDigits
 	ld [hl], TX_SYMBOL
 	inc hl
 	ld [hl], SYM_SLASH
@@ -840,7 +877,7 @@ CardAlbum:
 	pop de
 
 	ld a, e
-	call ConvertToNumericalDigits
+	call .ConvertCountToDigits
 	ld [hl], TX_END
 	ld hl, wDefaultText
 	call ProcessText
@@ -849,6 +886,43 @@ CardAlbum:
 	call DrawRegularTextBox
 	call EnableLCD
 	ret
+
+; same as ConvertToNumericalDigits, but with three digits if e (the set's card count) is 100 or more
+.ConvertCountToDigits
+	push af
+	ld a, e
+	cp 100
+	jr nc, .three_digits
+	pop af
+	jp ConvertToNumericalDigits
+.three_digits
+	pop af
+	call GetHundredsDigit
+	ld [hl], TX_SYMBOL
+	inc hl
+	inc c
+	dec c
+	jr z, .no_hundreds_digit
+	push af
+	ld a, c
+	add SYM_0
+	ld [hli], a
+	pop af
+	push hl
+	call ConvertToNumericalDigits
+	; hl was at the tens digit's symbol: show 0 instead of a space there
+	pop de
+	inc de
+	ld a, [de]
+	or a
+	ret nz
+	ld a, SYM_0
+	ld [de], a
+	ret
+.no_hundreds_digit
+	ld [hl], SYM_SPACE
+	inc hl
+	jp ConvertToNumericalDigits
 
 ; counts number of cards in wOwnedCardsCountList
 ; that is not set as CARD_NOT_OWNED
