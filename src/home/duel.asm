@@ -1948,14 +1948,28 @@ ApplyDamageModifiers_DamageToTarget::
 	ret
 
 ; convert a color to its equivalent WR_* (weakness/resistance) value
+; for a color that doesn't come from GetPlayAreaCardColor or GetArenaCardColor
+TranslateColorToWR_Single::
+	push af
+	xor a
+	ld [wMultiTypeWR], a
+	pop af
+;	fallthrough
+
 TranslateColorToWR::
 	push hl
+	ld l, a
+	ld a, [wMultiTypeWR]
+	or a
+	jr nz, .got_wr
+	ld a, l
 	add LOW(InvertedPowersOf2)
 	ld l, a
 	ld a, HIGH(InvertedPowersOf2)
 	adc $0
 	ld h, a
 	ld a, [hl]
+.got_wr
 	pop hl
 	ret
 

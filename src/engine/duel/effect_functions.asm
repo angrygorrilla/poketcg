@@ -6856,7 +6856,7 @@ Conversion1_ChangeWeaknessEffect:
 	ld a, DUELVARS_ARENA_CARD_CHANGED_WEAKNESS
 	call GetNonTurnDuelistVariable
 	ldh a, [hTemp_ffa0]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	ld [hl], a
 	ld l, DUELVARS_ARENA_CARD_LAST_TURN_CHANGE_WEAK
 	ld [hl], a
@@ -6916,7 +6916,7 @@ Conversion2_ChangeResistanceEffect:
 	ld a, DUELVARS_ARENA_CARD_CHANGED_RESISTANCE
 	call GetTurnDuelistVariable
 	ldh a, [hTemp_ffa0]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	ld [hl], a
 	ldtx hl, ChangedTheResistanceOfPokemonToColorText
 ;	fallthrough
@@ -7970,8 +7970,7 @@ FieldMedicEffect:
 ; return carry if the deck is empty, or if there are already
 ; 5 cards in hand (not counting the Care Package being played)
 ProfessorBirch_HandDeckCheck:
-	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
-	call GetTurnDuelistVariable
+	farcall GetHandSizeWithSupporter
 	ldtx hl, TooManyCardsInHandText
 	cp 6 + 1
 	ccf
@@ -7979,8 +7978,7 @@ ProfessorBirch_HandDeckCheck:
 	jp PokeBall_DeckCheck
 
 ProfessorBirchEffect:
-	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
-	call GetTurnDuelistVariable
+	farcall GetHandSizeWithSupporter
 	; the played card is still in hand at this point
 	cpl
 	add 6 + 1 + 1 ; a = 7 - hand size

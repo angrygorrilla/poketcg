@@ -440,10 +440,10 @@ HandleAIPkmnPowers:
 	call CopyAttackDataAndDamage_FromDeckIndex
 	ld a, [wLoadedAttackCategory]
 	cp POKEMON_POWER
-	jr nz, .next_slot
+	jp nz, .next_slot
 	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
 	bank1call TryExecuteEffectCommandFunction
-	jr c, .next_slot
+	jp c, .next_slot
 
 ; TryExecuteEffectCommandFunction was successful,
 ; so check what Pkmn Power this is (by its effect, so it works in any slot).
@@ -454,10 +454,50 @@ HandleAIPkmnPowers:
 	push bc
 
 ; heal
+	cp16 PICHU
+	jr z, .baby_evolution
+	cp16 AZURILL
+	jr z, .baby_evolution
+	cp16 ELEKID
+	jr z, .baby_evolution
+	cp16 WYNAUT
+	jr z, .baby_evolution
+	cp16 LUNATONE
+	jr z, .lunar_eclipse
+	cp16 SOLROCK
+	jr z, .solar_eclipse
 	cp16 SHIFTRY_LV45
 	jr nz, .healing_wind
 	call HandleAIFanAway
-	jr .next_slot
+	jp .next_slot
+
+.baby_evolution
+	push bc
+	ld a, c
+	farcall BabyEvolution_AIChooseCard
+	pop bc
+	ld e, a
+	call HandleAIEnergyPowers.use_power
+	jp .next_slot
+
+.lunar_eclipse
+	ld e, WR_DARKNESS
+	jr .eclipse
+.solar_eclipse
+	ld e, WR_FIRE
+.eclipse
+	; only if it's Active and the Defending Pokemon is weak to the new type
+	ld a, c
+	or a ; cp PLAY_AREA_ARENA
+	jp nz, .next_slot
+	push de
+	call SwapTurn
+	call GetArenaCardWeakness
+	call SwapTurn
+	pop de
+	and e
+	call nz, HandleAIEnergyPowers.use_power
+	jp .next_slot
 
 .healing_wind
 	cp16 XATU
@@ -741,7 +781,7 @@ HandleAIShift:
 	push bc
 	call GetCardIDFromDeckIndex
 	call GetCardType ; bug, this could be a Trainer card
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	pop bc
 	and b
 	jr z, .loop_play_area

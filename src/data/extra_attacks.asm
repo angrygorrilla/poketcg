@@ -19,6 +19,8 @@ ENDM
 	const EXTRA_ATTACKS_DUSTOX
 	const EXTRA_ATTACKS_PELIPPER_LV30
 	const EXTRA_ATTACKS_SWAMPERT_LV46
+	const EXTRA_ATTACKS_LUNATONE
+	const EXTRA_ATTACKS_SOLROCK
 
 ExtraAttackPointers::
 	dw NULL
@@ -33,6 +35,8 @@ ExtraAttackPointers::
 	dw DustoxExtraAttacks
 	dw PelipperLv30ExtraAttacks
 	dw SwampertLv46ExtraAttacks
+	dw LunatoneExtraAttacks
+	dw SolrockExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -228,6 +232,42 @@ SwampertLv46ExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_WATER_JETS ; animation
+
+	; attack 4
+	no_attack
+
+LunatoneExtraAttacks:
+	; attack 3
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
+	tx LunarBlastName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	; attack 4
+	no_attack
+
+SolrockExtraAttacks:
+	; attack 3
+	energy FIGHTING, 1, COLORLESS, 2 ; energies
+	tx SolarBlastName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
 
 	; attack 4
 	no_attack

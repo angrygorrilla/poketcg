@@ -107,7 +107,7 @@ AIDecideWhetherToRetreat:
 	jr z, .exit_loop_resistance_1
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Type]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	and b
 	jr nz, .loop_resistance_1
 	jr .check_weakness_1
@@ -170,7 +170,7 @@ AIDecideWhetherToRetreat:
 	push de
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Type]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	pop de
 	and b
 	jr z, .loop_weakness_2
@@ -581,7 +581,7 @@ AIDecideBenchPokemonToSwitchTo:
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Type]
-	call TranslateColorToWR
+	call TranslateColorToWR_Single
 	ld c, a
 	ld hl, wAIPlayerWeakness
 	and [hl]

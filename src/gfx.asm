@@ -2787,3 +2787,45 @@ ZigzagoonLv11CardGfx::
 WailordExCardGfx::
 	INCBIN "gfx/cards/wailordex.2bpp"
 	INCBIN "gfx/cards/wailordex.pal"
+
+LunatoneCardGfx::
+	INCBIN "gfx/cards/lunatone.2bpp"
+	INCBIN "gfx/cards/lunatone.pal"
+
+SolrockCardGfx::
+	INCBIN "gfx/cards/solrock.2bpp"
+	INCBIN "gfx/cards/solrock.pal"
+
+MawileCardGfx::
+	INCBIN "gfx/cards/mawile.2bpp"
+	INCBIN "gfx/cards/mawile.pal"
+
+SECTION "Card Gfx 17", ROMX
+
+SableyeCardGfx::
+	INCBIN "gfx/cards/sableye.2bpp"
+	INCBIN "gfx/cards/sableye.pal"
+
+KecleonCardGfx::
+	INCBIN "gfx/cards/kecleon.2bpp"
+	INCBIN "gfx/cards/kecleon.pal"
+
+WobbuffetCardGfx::
+	INCBIN "gfx/cards/wobbuffet.2bpp"
+	INCBIN "gfx/cards/wobbuffet.pal"
+
+PichuCardGfx::
+	INCBIN "gfx/cards/pichu.2bpp"
+	INCBIN "gfx/cards/pichu.pal"
+
+AzurillCardGfx::
+	INCBIN "gfx/cards/azurill.2bpp"
+	INCBIN "gfx/cards/azurill.pal"
+
+ElekidCardGfx::
+	INCBIN "gfx/cards/elekid.2bpp"
+	INCBIN "gfx/cards/elekid.pal"
+
+WynautCardGfx::
+	INCBIN "gfx/cards/wynaut.2bpp"
+	INCBIN "gfx/cards/wynaut.pal"

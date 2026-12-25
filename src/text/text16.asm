@@ -327,3 +327,412 @@ ChooseWaterEnergyToAttachText:
 	text "Choose Water"
 	line "Energy to attach."
 	done
+
+LunarEclipseDescription:
+	text "Once during your turn (before your"
+	line "attack), if Solrock is in play, you"
+	line "may use this power. Until the end"
+	line "of your turn, Lunatone's type is"
+	line "Darkness. This power can't be used"
+	line "if Lunatone is affected by a"
+	line "Special Condition."
+	done
+
+LunarEclipseName:
+	text "Lunar Eclipse"
+	done
+
+CosmicDrawDescription:
+	text "If your opponent has any Evolved"
+	line "Pokémon in play, draw 3 cards."
+	done
+
+CosmicDrawName:
+	text "Cosmic Draw"
+	done
+
+LunarBlastName:
+	text "Lunar Blast"
+	done
+
+MeteoriteName:
+	text "Meteorite"
+	done
+
+LunatoneDescription:
+	text "It was found where a rock fell from"
+	line "the sky. It grows lively when the"
+	line "moon is full."
+	done
+
+LunatoneName:
+	text "Lunatone"
+	done
+
+SolarEclipseDescription:
+	text "Once during your turn (before your"
+	line "attack), if Lunatone is in play,"
+	line "you may use this power. Until the"
+	line "end of your turn, Solrock's type is"
+	line "Fire. This power can't be used if"
+	line "Solrock is affected by a Special"
+	line "Condition."
+	done
+
+SolarEclipseName:
+	text "Solar Eclipse"
+	done
+
+SolarBlastName:
+	text "Solar Blast"
+	done
+
+SolrockDescription:
+	text "Sunlight is its food. It spins as"
+	line "it floats, giving off heat and a"
+	line "blinding glow."
+	done
+
+SolrockName:
+	text "Solrock"
+	done
+
+ScamDescription:
+	text "Look at your opponent's hand. You"
+	line "may have your opponent shuffle a"
+	line "Supporter card you find there into"
+	line "their deck. If you do, your"
+	line "opponent draws a card."
+	done
+
+ScamName:
+	text "Scam"
+	done
+
+MetalHookDescription:
+	text "Before doing damage, you may switch"
+	line "1 of your opponent's Benched"
+	line "Pokémon with the Defending Pokémon."
+	line "If you do, this attack does 20"
+	line "damage to the new Defending"
+	line "Pokémon."
+	done
+
+MetalHookName:
+	text "Metal Hook"
+	done
+
+DeceiverName:
+	text "Deceiver"
+	done
+
+MawileDescription:
+	text "Its sweet face puts foes at ease."
+	line "Then it turns and bites with the"
+	line "big jaws on its head."
+	done
+
+MawileName:
+	text "Mawile"
+	done
+
+SupernaturalDescription:
+	text "Look at your opponent's hand. You"
+	line "may use the effect of a Supporter"
+	line "card you find there as the effect"
+	line "of this attack. (The Supporter card"
+	line "remains in your opponent's hand.)"
+	done
+
+SupernaturalName:
+	text "Supernatural"
+	done
+
+DarkBindDescription:
+	text "You may discard a Darkness Energy"
+	line "card attached to Sableye. If you"
+	line "do, the Defending Pokémon is now"
+	line "Paralyzed."
+	done
+
+DarkBindName:
+	text "Dark Bind"
+	done
+
+SableyeDescription:
+	text "It lives quietly in deep caves. It"
+	line "eats gems, and its eyes have turned"
+	line "into gemstones."
+	done
+
+SableyeName:
+	text "Sableye"
+	done
+
+EnergyVariationDescription:
+	text "Kecleon's type is the same as every"
+	line "type of basic Energy card attached"
+	line "to Kecleon."
+	done
+
+EnergyVariationName:
+	text "Energy Variation"
+	done
+
+DoubleScratch20Description:
+	text "Flip 2 coins. This attack does 20"
+	line "damage times the number of heads."
+	done
+
+ColorSwapName:
+	text "Color Swap"
+	done
+
+KecleonDescription:
+	text "It changes color to blend in with"
+	line "what's around it, except for the"
+	line "zigzag on its belly."
+	done
+
+KecleonName:
+	text "Kecleon"
+	done
+
+SafeguardDescription:
+	text "Prevent all effects of attacks,"
+	line "including damage, done to Wobbuffet"
+	line "by your opponent's Pokémon-ex."
+	done
+
+SafeguardName:
+	text "Safeguard"
+	done
+
+FlipOverDescription:
+	text "Wobbuffet does 10 damage to itself,"
+	line "and don't apply Weakness and"
+	line "Resistance to this damage."
+	done
+
+FlipOverName:
+	text "Flip Over"
+	done
+
+PatientName:
+	text "Patient"
+	done
+
+WobbuffetDescription:
+	text "It never attacks first. It would"
+	line "rather endure, and it keeps its"
+	line "black tail out of sight."
+	done
+
+WobbuffetName:
+	text "Wobbuffet"
+	done
+
+PichuBabyEvolutionDescription:
+	text "Once during your turn (before your"
+	line "attack), you may put Pikachu from"
+	line "your hand onto Pichu (this counts"
+	line "as evolving Pichu) and remove all"
+	line "damage counters from Pichu."
+	done
+
+BabyEvolutionName:
+	text "Baby Evolution"
+	done
+
+EnergyRetrievalAttackDescription:
+	text "Search your discard pile for up to"
+	line "2 basic Energy cards and attach"
+	line "them to 1 of your Pokémon. Put 1"
+	line "damage counter on that Pokémon for"
+	line "each Energy card attached in this"
+	line "way."
+	done
+
+EnergyRetrievalName:
+	text "Energy Retrieval"
+	done
+
+TinyMouseName:
+	text "Tiny Mouse"
+	done
+
+PichuDescription:
+	text "It can't store electricity well"
+	line "yet, and shocks itself when it's"
+	line "startled or amused."
+	done
+
+PichuName:
+	text "Pichu"
+	done
+
+AzurillBabyEvolutionDescription:
+	text "Once during your turn (before your"
+	line "attack), you may put Marill from"
+	line "your hand onto Azurill (this counts"
+	line "as evolving Azurill) and remove all"
+	line "damage counters from Azurill."
+	done
+
+JumpCatchDescription:
+	text "Search your deck for a Trainer"
+	line "card, show it to your opponent, and"
+	line "put it into your hand. Shuffle your"
+	line "deck afterward."
+	done
+
+JumpCatchName:
+	text "Jump Catch"
+	done
+
+PolkaDotName:
+	text "Polka Dot"
+	done
+
+AzurillDescription:
+	text "The ball on its springy tail is"
+	line "full of what it needs to grow. It"
+	line "bounces on it to play."
+	done
+
+AzurillName:
+	text "Azurill"
+	done
+
+ElekidBabyEvolutionDescription:
+	text "Once during your turn (before your"
+	line "attack), you may put Electabuzz"
+	line "from your hand onto Elekid (this"
+	line "counts as evolving Elekid) and"
+	line "remove all damage counters from"
+	line "Elekid."
+	done
+
+GatherEnergyDescription:
+	text "Search your deck for a basic Energy"
+	line "card and attach it to 1 of your"
+	line "Pokémon. Shuffle your deck"
+	line "afterward."
+	done
+
+GatherEnergyName:
+	text "Gather Energy"
+	done
+
+ElekidDescription:
+	text "It spins its arms to make"
+	line "electricity, but it gets tired"
+	line "before it has stored very much."
+	done
+
+ElekidName:
+	text "Elekid"
+	done
+
+WynautBabyEvolutionDescription:
+	text "Once during your turn (before your"
+	line "attack), you may put Wobbuffet from"
+	line "your hand onto Wynaut (this counts"
+	line "as evolving Wynaut) and remove all"
+	line "damage counters from Wynaut."
+	done
+
+AlluringSmileDescription:
+	text "Search your deck for a Basic"
+	line "Pokémon card or Evolution card for"
+	line "each Energy attached to Wynaut,"
+	line "show them to your opponent, and put"
+	line "them into your hand. Shuffle your"
+	line "deck afterward."
+	done
+
+AlluringSmileName:
+	text "Alluring Smile"
+	done
+
+BrightName:
+	text "Bright"
+	done
+
+WynautDescription:
+	text "It always smiles, so watch its"
+	line "tail: if that is slapping the"
+	line "ground, it's angry."
+	done
+
+WynautName:
+	text "Wynaut"
+	done
+
+NoEvolvedPokemonText:
+	text "The opponent has no Evolved"
+	line "Pokémon in play."
+	done
+
+SolrockNotInPlayText:
+	text "Solrock isn't in play."
+	done
+
+LunatoneNotInPlayText:
+	text "Lunatone isn't in play."
+	done
+
+LunarEclipseText:
+	text "Lunatone's type is Darkness until"
+	line "the end of the turn."
+	done
+
+SolarEclipseText:
+	text "Solrock's type is Fire until"
+	line "the end of the turn."
+	done
+
+OpponentHasNoHandText:
+	text "The opponent has no cards"
+	line "in hand."
+	done
+
+ChooseSupporterText:
+	text "Choose a"
+	line "Supporter card."
+	done
+
+DiscardDarknessEnergyToParalyzeText:
+	text "Discard a Darkness Energy to make"
+	line "it Paralyzed?"
+	done
+
+UsedTheEffectOfText:
+	text "Supernatural used the effect of"
+	line "<RAMTEXT>."
+	done
+
+NoEvolutionInHandText:
+	text "There's no card in your hand that"
+	line "it can evolve into."
+	done
+
+ChooseUpTo2EnergyText:
+	text "Choose up to 2"
+	line "Energy cards."
+	done
+
+ChooseTrainerCardText:
+	text "Choose a"
+	line "Trainer card."
+	done
+
+ChoosePokemonForHandText:
+	text "Choose Pokémon"
+	line "for your hand."
+	done
+
+NoDamageOrEffectDueToSafeguardText:
+	text "No damage or effect due to"
+	line "Safeguard."
+	done

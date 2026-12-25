@@ -5,10 +5,15 @@ GetArenaCardColor::
 
 ; input: a = play area location offset (PLAY_AREA_*) of the desired card
 ; return the turn holder's card's color in a, accounting for Venomoth's Shift Pokemon Power if active
+; Kecleon can have several types: a is the first one, and [wMultiTypeWR] has all of them.
+; use TranslateColorToWR right after this to compare with all the types
 GetPlayAreaCardColor::
 	push hl
 	push de
 	ld e, a
+	xor a
+	ld [wMultiTypeWR], a
+	ld a, e
 	bank1call HasCrystalShard
 	ld a, COLORLESS
 	jr c, .got_type
@@ -19,13 +24,7 @@ GetPlayAreaCardColor::
 	jr nz, .has_changed_color
 .regular_color
 	ld a, e
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	call GetCardType
-	cp TYPE_TRAINER
-	jr nz, .got_type
-	ld a, COLORLESS
+	farcall GetRegularCardColor
 .got_type
 	pop de
 	pop hl

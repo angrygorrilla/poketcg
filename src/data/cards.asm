@@ -345,6 +345,16 @@ CardPointers::
 	card_pointer WailmerLv22Card
 	card_pointer ZigzagoonLv11Card
 	card_pointer WailordExCard
+	card_pointer LunatoneCard
+	card_pointer SolrockCard
+	card_pointer MawileCard
+	card_pointer SableyeCard
+	card_pointer KecleonCard
+	card_pointer WobbuffetCard
+	card_pointer PichuCard
+	card_pointer AzurillCard
+	card_pointer ElekidCard
+	card_pointer WynautCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

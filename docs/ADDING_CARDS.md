@@ -128,3 +128,9 @@ set `c` to the most cards that can be chosen. The result is in `hTempList`. Give
 
 The main effect functions bank is full. New functions go in `src/engine/duel/effect_functions2.asm`, and are listed
 in `effect_commands.asm` with `far_effect` instead of `dbw`.
+
+## Types
+
+A Pokémon can have several types (Kecleon). `GetPlayAreaCardColor` and `GetArenaCardColor` return the first one. To compare with
+all of them, call `TranslateColorToWR` right after and test the `WR_*` bits. Use `TranslateColorToWR_Single` for a type that
+comes from somewhere else.

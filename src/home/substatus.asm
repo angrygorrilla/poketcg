@@ -108,11 +108,9 @@ HandleDamageReductionExceptSubstatus2::
 	call SwapTurn
 	call GetArenaCardColor
 	call SwapTurn
-	cp FIGHTING
-	jr z, .glowing_screen_type
-	cp DARKNESS
-	ret nz
-.glowing_screen_type
+	call TranslateColorToWR
+	and WR_FIGHTING | WR_DARKNESS
+	ret z
 	push de
 	ld de, VOLBEAT
 	call CountPokemonWithIDInBothPlayAreas
@@ -185,7 +183,7 @@ HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	or a
 	call nz, HandleDamageReductionExceptSubstatus2.pkmn_power
 	push de ; push damage from call above, which handles Invisible Wall and Kabuto Armor
-	call HandleNoDamageOrEffectSubstatus.pkmn_power
+	farcall HandlePlayAreaNoDamage
 	call nc, HandleTransparency
 	pop de ; restore damage
 	ret nc
@@ -380,59 +378,8 @@ CheckSandAttackOrSmokescreenSubstatus::
 ; that prevents any damage or effect dealt to it for a turn.
 ; also return the cause of the substatus in wNoDamageOrEffect
 HandleNoDamageOrEffectSubstatus::
-	xor a
-	ld [wNoDamageOrEffect], a
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	ret z
-	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
-	call GetTurnDuelistVariable
-	ld e, NO_DAMAGE_OR_EFFECT_FLY
-	ldtx hl, NoDamageOrEffectDueToFlyText
-	cp SUBSTATUS1_FLY
-	jr z, .no_damage_or_effect
-	ld e, NO_DAMAGE_OR_EFFECT_BARRIER
-	ldtx hl, NoDamageOrEffectDueToBarrierText
-	cp SUBSTATUS1_BARRIER
-	jr z, .no_damage_or_effect
-	ld e, NO_DAMAGE_OR_EFFECT_AGILITY
-	ldtx hl, NoDamageOrEffectDueToAgilityText
-	cp SUBSTATUS1_AGILITY
-	jr z, .no_damage_or_effect
-	call IsToxicGasActive
-	ccf
-	ret nc
-	; Dustox's Protective Dust only prevents effects
-	cp16_var wTempNonTurnDuelistCardID, DUSTOX
-	jr nz, .pkmn_power
-	ld a, NO_EFFECT_PROTECTIVE_DUST
-	ld [wNoDamageOrEffect], a
-	or a
+	farcall HandleNoDamageOrEffectSubstatus_
 	ret
-.pkmn_power
-	ld_de_var wTempNonTurnDuelistCardID
-	cp16_small MEW_LV8
-	jr z, .neutralizing_shield
-	or a
-	ret
-.no_damage_or_effect
-	ld a, e
-	ld [wNoDamageOrEffect], a
-	scf
-	ret
-.neutralizing_shield
-	ld a, [wIsDamageToSelf]
-	or a
-	ret nz
-	; prevent damage if attacked by a non-basic Pokemon
-	ld_de_var wTempTurnDuelistCardID
-	call LoadCardDataToBuffer2_FromCardID
-	ld a, [wLoadedCard2Stage]
-	or a
-	ret z
-	ld e, NO_DAMAGE_OR_EFFECT_NSHIELD
-	ldtx hl, NoDamageOrEffectDueToNShieldText
-	jr .no_damage_or_effect
 
 ; if the Pokemon being attacked is HAUNTER_LV17, and its Transparency is active,
 ; there is a 50% chance that any damage or effect is prevented
@@ -496,6 +443,7 @@ NoDamageOrEffectTextIDTable::
 	tx NoDamageOrEffectDueToTransparencyText ; NO_DAMAGE_OR_EFFECT_TRANSPARENCY
 	tx NoDamageOrEffectDueToNShieldText      ; NO_DAMAGE_OR_EFFECT_NSHIELD
 	tx NoEffectDueToProtectiveDustText       ; NO_EFFECT_PROTECTIVE_DUST
+	tx NoDamageOrEffectDueToSafeguardText    ; NO_DAMAGE_OR_EFFECT_SAFEGUARD
 
 ; return z if damage can be done to the defending Pokemon, going by wNoDamageOrEffect
 IsDamagePrevented::
@@ -725,6 +673,7 @@ UpdateSubstatusConditions_StartOfTurn::
 
 ; clears the SUBSTATUS2, Headache, and updates the double damage condition of the player ending his turn
 UpdateSubstatusConditions_EndOfTurn::
+	farcall ClearEclipses
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
 	call GetTurnDuelistVariable
 	res SUBSTATUS3_HEADACHE_F, [hl]

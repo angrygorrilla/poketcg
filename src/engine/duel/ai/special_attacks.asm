@@ -78,6 +78,18 @@ HandleSpecialAIAttacks:
 	jp z, .Drizzle
 	cp16 WAILORD_EX
 	jp z, .SuperDeepDive
+	cp16 MAWILE
+	jp z, .OpponentsHand
+	cp16 SABLEYE
+	jp z, .OpponentsHand
+	cp16 PICHU
+	jp z, .EnergyRetrieval
+	cp16 AZURILL
+	jp z, .DeckSearch
+	cp16 ELEKID
+	jp z, .DeckSearch
+	cp16 WYNAUT
+	jp z, .DeckSearch
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -493,6 +505,34 @@ HandleSpecialAIAttacks:
 	cp 60
 	jp c, .zero_score
 	ld a, $84
+	ret
+
+; Scam and Supernatural
+.OpponentsHand:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetNonTurnDuelistVariable
+	cp 3
+	jp c, .zero_score
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE - 10
+	jp nc, .zero_score
+	ld a, $81
+	ret
+
+.EnergyRetrieval:
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	jp c, .zero_score
+	ld a, $83
+	ret
+
+; Jump Catch, Gather Energy and Alluring Smile
+.DeckSearch:
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE - 5
+	jp nc, .zero_score
+	ld a, $83
 	ret
 
 .GrowthSpurt:

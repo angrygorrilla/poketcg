@@ -203,6 +203,19 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
     flips a coin for each Energy.
   - Super Deep Dive (Wailord ex): removes 3 damage counters and switches out. Without a Bench it can't be used.
 
+- **EX Sandstorm Pokémon, part 3:** the last 10 of the set: Lunatone, Solrock, Mawile, Sableye, Kecleon, Wobbuffet, and the
+  babies Pichu, Azurill, Elekid and Wynaut. Nobody has them in a deck yet, and they have placeholder art.
+  - Baby Evolution: once per turn, puts Pikachu, Marill, Electabuzz or Wobbuffet from your hand onto its baby and removes
+    all damage. It also works on the turn the baby was played and with a Special Condition. The evolved Pokémon still
+    counts as a Basic Pokémon, and can also be played without the baby.
+  - Energy Variation (Kecleon): it's every type of the basic Energy attached to it. The type icon shows the first one.
+  - Lunar Eclipse and Solar Eclipse: Lunatone becomes Darkness, or Solrock becomes Fire, until the end of the turn. The
+    other one has to be in play.
+  - Safeguard (Wobbuffet): attacks of Pokémon-ex do nothing to it, even on the Bench.
+  - Supernatural (Sableye): uses the effect of a Supporter in the opponent's hand. The card stays there. Computer
+    opponents only use Supporters that draw or search for cards.
+  - Scam (Mawile): shuffles a Supporter from the opponent's hand into their deck.
+
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
 

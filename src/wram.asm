@@ -762,6 +762,23 @@ wDuelStatesEnd::
 wStrikeBackDamage::
 	ds $1
 
+; types (WR_*) of the Pokemon that GetPlayAreaCardColor was last used on,
+; if it can have several. otherwise 0
+wMultiTypeWR::
+	ds $1
+
+; name of the Pokemon that a Baby Pokemon can evolve into
+wBabyEvolutionName::
+	ds $2
+
+; TRUE while Sableye's Supernatural is using a Supporter
+wUsingSupernatural::
+	ds $1
+
+; deck index of that Supporter in the opponent's deck
+wSupernaturalCard::
+	ds $1
+
 ; number of times one player had to redraw their hand during the duel setup
 wNumMulligans::
 	ds $1

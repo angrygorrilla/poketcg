@@ -1777,7 +1777,7 @@ BaltoyCard:
 	db WR_GRASS ; weakness
 	db NONE ; resistance
 	tx ClayDollName ; category
-	db 126 ; Pokedex number (Hoenn)
+	db 131 ; Pokedex number (Hoenn)
 	db 0
 	db 14 ; level
 	db 1, 8 ; length
@@ -3517,4 +3517,514 @@ WailordExCard:
 	db 47, 7 ; length
 	dw 877 * 10 ; weight
 	tx WailordDescription ; description
+	db 0 ; AI info
+
+LunatoneCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx LunatoneCardGfx ; gfx
+	tx LunatoneName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw LUNATONE
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx LunarEclipseName ; name
+	tx LunarEclipseDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw LunarEclipseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx CosmicDrawName ; name
+	tx CosmicDrawDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw CosmicDrawEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DRAW_CARD ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx MeteoriteName ; category
+	db 125 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_LUNATONE ; extra attacks
+	db 28 ; level
+	db 3, 3 ; length
+	dw 370 * 10 ; weight
+	tx LunatoneDescription ; description
+	db 0 ; AI info
+
+SolrockCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx SolrockCardGfx ; gfx
+	tx SolrockName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw SOLROCK
+	db 70 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx SolarEclipseName ; name
+	tx SolarEclipseDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw SolarEclipseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx CosmicDrawName ; name
+	tx CosmicDrawDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw CosmicDrawEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DRAW_CARD ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx MeteoriteName ; category
+	db 126 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_SOLROCK ; extra attacks
+	db 30 ; level
+	db 3, 11 ; length
+	dw 340 * 10 ; weight
+	tx SolrockDescription ; description
+	db 0 ; AI info
+
+MawileCard:
+	db TYPE_PKMN_METAL ; type
+	gfx MawileCardGfx ; gfx
+	tx MawileName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw MAWILE
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx ScamName ; name
+	tx ScamDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw MawileScamEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy METAL, 1, COLORLESS, 1 ; energies
+	tx MetalHookName ; name
+	tx MetalHookDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MawileMetalHookEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx DeceiverName ; category
+	db 69 ; Pokedex number (Hoenn)
+	db 0
+	db 22 ; level
+	db 2, 0 ; length
+	dw 25 * 10 ; weight
+	tx MawileDescription ; description
+	db 0 ; AI info
+
+SableyeCard:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx SableyeCardGfx ; gfx
+	tx SableyeName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw SABLEYE
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx SupernaturalName ; name
+	tx SupernaturalDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw SableyeSupernaturalEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
+	tx DarkBindName ; name
+	tx DarkBindDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SableyeDarkBindEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_DARK_GAS ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx DarknessName ; category
+	db 68 ; Pokedex number (Hoenn)
+	db 0
+	db 22 ; level
+	db 1, 8 ; length
+	dw 24 * 10 ; weight
+	tx SableyeDescription ; description
+	db 0 ; AI info
+
+KecleonCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx KecleonCardGfx ; gfx
+	tx KecleonName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw KECLEON
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx EnergyVariationName ; name
+	tx EnergyVariationDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx DoubleScratchName ; name
+	tx DoubleScratch20Description ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_X ; category
+	dw DoubleScratch20EffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_MULTIPLE_SLASH ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx ColorSwapName ; category
+	db 145 ; Pokedex number (Hoenn)
+	db 0
+	db 24 ; level
+	db 3, 3 ; length
+	dw 49 * 10 ; weight
+	tx KecleonDescription ; description
+	db 0 ; AI info
+
+WobbuffetCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx WobbuffetCardGfx ; gfx
+	tx WobbuffetName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw WOBBUFFET
+	db 80 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx SafeguardName ; name
+	tx SafeguardDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy PSYCHIC, 1, COLORLESS, 2 ; energies
+	tx FlipOverName ; name
+	tx FlipOverDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw WobbuffetFlipOverEffectCommands ; effect commands
+	db LOW_RECOIL ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_HIT_RECOIL ; animation
+
+	db 2 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx PatientName ; category
+	db 161 ; Pokedex number (Hoenn)
+	db 0
+	db 28 ; level
+	db 4, 3 ; length
+	dw 63 * 10 ; weight
+	tx WobbuffetDescription ; description
+	db 0 ; AI info
+
+PichuCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx PichuCardGfx ; gfx
+	tx PichuName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw PICHU
+	db 40 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx BabyEvolutionName ; name
+	tx PichuBabyEvolutionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw BabyEvolutionEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy LIGHTNING, 1 ; energies
+	tx EnergyRetrievalName ; name
+	tx EnergyRetrievalAttackDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw PichuEnergyRetrievalEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx TinyMouseName ; category
+	db 155 ; Pokedex number (Hoenn)
+	db 0
+	db 5 ; level
+	db 1, 0 ; length
+	dw 4 * 10 ; weight
+	tx PichuDescription ; description
+	db 0 ; AI info
+
+AzurillCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx AzurillCardGfx ; gfx
+	tx AzurillName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw AZURILL
+	db 40 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx BabyEvolutionName ; name
+	tx AzurillBabyEvolutionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw BabyEvolutionEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx JumpCatchName ; name
+	tx JumpCatchDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw AzurillJumpCatchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx PolkaDotName ; category
+	db 54 ; Pokedex number (Hoenn)
+	db 0
+	db 6 ; level
+	db 0, 8 ; length
+	dw 4 * 10 ; weight
+	tx AzurillDescription ; description
+	db 0 ; AI info
+
+ElekidCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx ElekidCardGfx ; gfx
+	tx ElekidName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw ELEKID
+	db 40 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx BabyEvolutionName ; name
+	tx ElekidBabyEvolutionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw BabyEvolutionEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy LIGHTNING, 1 ; energies
+	tx GatherEnergyName ; name
+	tx GatherEnergyDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw ElekidGatherEnergyEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx ElectricName ; category
+	db 239 ; Pokedex number (National)
+	db 0
+	db 8 ; level
+	db 2, 0 ; length
+	dw 52 * 10 ; weight
+	tx ElekidDescription ; description
+	db 0 ; AI info
+
+WynautCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx WynautCardGfx ; gfx
+	tx WynautName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw WYNAUT
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx BabyEvolutionName ; name
+	tx WynautBabyEvolutionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw BabyEvolutionEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy PSYCHIC, 1 ; energies
+	tx AlluringSmileName ; name
+	tx AlluringSmileDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw WynautAlluringSmileEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx BrightName ; category
+	db 160 ; Pokedex number (Hoenn)
+	db 0
+	db 8 ; level
+	db 2, 0 ; length
+	dw 31 * 10 ; weight
+	tx WynautDescription ; description
 	db 0 ; AI info

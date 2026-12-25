@@ -336,6 +336,16 @@
 	const WAILMER_LV22                  ; $14d
 	const ZIGZAGOON_LV11                ; $14e
 	const WAILORD_EX                    ; $14f
+	const LUNATONE                      ; $150
+	const SOLROCK                       ; $151
+	const MAWILE                        ; $152
+	const SABLEYE                       ; $153
+	const KECLEON                       ; $154
+	const WOBBUFFET                     ; $155
+	const PICHU                         ; $156
+	const AZURILL                       ; $157
+	const ELEKID                        ; $158
+	const WYNAUT                        ; $159
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

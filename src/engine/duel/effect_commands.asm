@@ -2169,3 +2169,85 @@ WailordExSuperDeepDiveEffectCommands:
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Teleport_PlayerSelectEffect
 	far_effect EFFECTCMDTYPE_AI_SELECTION, RapidSpin_AISelection
 	db  $00
+
+LunarEclipseEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, LunarEclipse_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LunarEclipse_ChangeTypeEffect
+	db  $00
+
+SolarEclipseEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, SolarEclipse_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SolarEclipse_ChangeTypeEffect
+	db  $00
+
+CosmicDrawEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CosmicDraw_Check
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, CosmicDraw_DrawEffect
+	db  $00
+
+MawileScamEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckOpponentHasHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Scam_ShuffleEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Scam_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Scam_AISelection
+	db  $00
+
+MawileMetalHookEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MetalHook_SwitchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LurePoison_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LurePoison_AISelection
+	db  $00
+
+SableyeSupernaturalEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckOpponentHasHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SupernaturalEffect
+	db  $00
+
+SableyeDarkBindEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, DarkBind_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DarkBind_ParalyzeEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DarkSlash_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DarkBind_AISelection
+	db  $00
+
+DoubleScratch20EffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleScratch20_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, DoubleScratch20_AIEffect
+	db  $00
+
+WobbuffetFlipOverEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, FlipOver_RecoilEffect
+	db  $00
+
+BabyEvolutionEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, BabyEvolution_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, BabyEvolution_EvolveEffect
+	db  $00
+
+PichuEnergyRetrievalEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRetrieval_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRetrieval_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergyRetrieval_AISelection
+	db  $00
+
+AzurillJumpCatchEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, JumpCatch_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, JumpCatch_AISelection
+	db  $00
+
+ElekidGatherEnergyEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, GatherEnergy_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, GatherEnergy_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, GatherEnergy_AISelection
+	db  $00
+
+WynautAlluringSmileEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, AlluringSmile_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, AlluringSmile_AISelection
+	db  $00

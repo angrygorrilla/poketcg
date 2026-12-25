@@ -8301,6 +8301,13 @@ GetCardOneStageBelow:
 	cp TYPE_ENERGY
 	jr nc, .next
 	ld b, l
+	farcall IsBabyPokemon
+	jr nc, .not_baby
+	; the Basic Pokemon that a Baby evolved into comes first
+	ld a, [wAllStagesIndices]
+	cp $ff
+	jr nz, .next
+.not_baby
 	push hl
 	ld a, [wLoadedCard2Stage]
 	ld e, a
@@ -8424,6 +8431,9 @@ CheckCantPlaySupporter::
 ; any other card goes to the discard pile.
 ; does nothing if the card already left the hand.
 PutPlayedTrainerAway::
+	ld a, [wUsingSupernatural]
+	or a
+	ret nz ; the Supporter stays in the opponent's hand
 	ldh a, [hTempCardIndex_ff9f]
 	call GetTurnDuelistVariable
 	and $ff ^ CARD_LOCATION_JUST_DRAWN
