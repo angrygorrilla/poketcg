@@ -82,7 +82,7 @@ Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossi
 (evolves from Wailmer), and Aggron ex, Gardevoir ex and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). From later
 sets: Suicune ex and Rayquaza ex (Basic), and Blaziken ex, Swampert ex and Sceptile ex. Their card text shows the ex
 rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
-and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
+and Poisoned. They're star-rarity cards in booster packs, and many opponents' decks run one or two. Limits:
 - ex cards had no level printed; here the level is half their HP (99 for Wailord ex).
 - They use the art of the regular card with the badge added (Sneasel ex and the ones added
   after it have placeholders).
@@ -103,7 +103,6 @@ Energy Search and so on).
   to the Active Pokémon for each Darkness Energy (before Weakness and Resistance).
 - Metal Energy: damage done by attacks to the Metal Pokémon it's attached to is 10 less for each
   Metal Energy (after Weakness and Resistance), on the Bench too.
-- Opponents' decks with the Aron line now run 4 Metal Energy and more of their other Energy.
 - The computer's own damage estimate doesn't count its Darkness Energy bonus yet (it does count the
   player's, and Metal Energy on both sides).
 
@@ -139,7 +138,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   is Asleep, Confused or Paralyzed, and isn't in the Poké-Power menu. Toxic Gas stops both; Slaking's Lazy stops
   all of the opponent's Poké-Powers, including those used when a Pokémon is played.
 - **Special Energy:** five new cards, up to 4 of each per deck. They can turn up wherever a pack gives a random
-  Energy. Computer opponents can use them, but none has one in their deck yet.
+  Energy.
   - Rainbow Energy counts as every type, 1 Energy at a time, and puts 1 damage counter on the Pokémon when it's
     attached from the hand.
   - Multi Energy counts as every type, 1 Energy at a time, but only as Colorless if the Pokémon has any other
@@ -178,8 +177,8 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
     which count as Basic Pokémon then. Pull Down and Time Spiral take away the top Evolution card.
 
 - **More EX Ruby & Sapphire Pokémon:** the last 28 cards of that set, as extra cards. Cascoon, Dustox, Carvanha and
-  Sharpedo are new; the others are second or third versions of Pokémon that were already in the game. Nobody has them
-  in a deck yet. They have placeholder art.
+  Sharpedo are new; the others are second or third versions of Pokémon that were already in the game. They have
+  placeholder art.
   - Protective Dust (Dustox): attacks still damage it, but their other effects don't work on it.
   - Rough Skin (Carvanha, Sharpedo): puts 1 or 2 damage counters on whoever damages it with an attack.
   - Natural Cure (Grovyle, Combusken, Marshtomp): attaching Energy of its type from your hand removes its Special
@@ -188,7 +187,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
 - **EX Sandstorm Pokémon, part 1:** 22 extra cards: two Cacnea, Cacturne, Cyndaquil, Quilava, Typhlosion ex, Baltoy,
   Natu, Xatu, Sandshrew, Sandslash, Spearow, Fearow, Trapinch, and new versions of Shroomish, Breloom, Seedot, Nuzleaf,
-  Shiftry, Lotad, Lombre and Wingull. Nobody has them in a deck yet. Sandshrew, Sandslash, Spearow and Fearow have
+  Shiftry, Lotad, Lombre and Wingull. Sandshrew, Sandslash, Spearow and Fearow have
   their art from the original game; the others have placeholder art.
   - Poison Payback (Cacnea, Cacturne): whoever damages it with an attack while it's Active is Poisoned.
   - Rain Dish (Lotad, Lombre, as on Ludicolo): between turns, removes 1 damage counter from it.
@@ -199,7 +198,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
 - **EX Sandstorm Pokémon, part 2:** 19 extra cards: Espeon, Umbreon, Steelix, Murkrow, Dunsparce, Marill, Azumarill,
   Wailord ex, and new versions of Delcatty, Kirlia, Lairon, Linoone, Vigoroth, Aron, Ralts, Skitty, Slakoth, Wailmer
-  and Zigzagoon. Nobody has them in a deck yet, and they have placeholder art.
+  and Zigzagoon. They have placeholder art.
   - Strike and Run (Dunsparce): puts up to 3 Basic Pokémon from the deck onto the Bench, then Dunsparce may switch out.
   - Focus Energy (Vigoroth): its Slash does 90 instead of 40 on the next turn.
   - Drizzle (Azumarill): attaches as many Water Energy as you like from your hand, up to 7 at a time. Max Bubbles then
@@ -207,7 +206,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Super Deep Dive (Wailord ex): removes 3 damage counters and switches out. Without a Bench it can't be used.
 
 - **EX Sandstorm Pokémon, part 3:** the last 10 of the set: Lunatone, Solrock, Mawile, Sableye, Kecleon, Wobbuffet, and the
-  babies Pichu, Azurill, Elekid and Wynaut. Nobody has them in a deck yet, and they have placeholder art.
+  babies Pichu, Azurill, Elekid and Wynaut. They have placeholder art.
   - Baby Evolution: once per turn, puts Pikachu, Marill, Electabuzz or Wobbuffet from your hand onto its baby and removes
     all damage. It also works on the turn the baby was played and with a Special Condition. The evolved Pokémon still
     counts as a Basic Pokémon, and can also be played without the baby.
@@ -221,7 +220,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
 - **For the headline decks:** 11 cards from later sets that the 2004 tournament decks use: Blaziken ex, Swampert ex,
   Sceptile ex, Suicune ex and Team Aqua's Electrike and Manectric (Team Magma vs Team Aqua), Rayquaza ex, Magnemite and
-  Magneton (Dragon), and Oddish and Bellossom (Hidden Legends). Nobody has them in a deck yet, and they have placeholder art.
+  Magneton (Dragon), and Oddish and Bellossom (Hidden Legends). They have placeholder art.
   - Team Aqua's Manectric is Lightning and Darkness at once: both count for Weakness, Resistance and Darkness Energy.
     The type icon shows Lightning. Power Shift moves up to 6 Energy at a time, and computer opponents don't use it.
   - Rayquaza ex is weak to Colorless, a Weakness that the game couldn't have before.
@@ -231,8 +230,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Long Team names lose a letter to the level on the screen that lists the Pokémon in play.
 
 - **Team Magma:** 10 cards from EX Team Magma vs Team Aqua: Groudon, Zangoose, Baltoy, Claydol, Numel and Camerupt, the
-  Supporters Maxie and Team Magma Conspirator, Team Magma Ball, and Magma Energy (above). Nobody has them in a deck yet,
-  and they have placeholder art.
+  Supporters Maxie and Team Magma Conspirator, Team Magma Ball, and Magma Energy (above). They have placeholder art.
   - Groudon is Fighting and Darkness at once, and Claydol is Psychic and Darkness. The type icon shows the first one.
   - Power Saver (Groudon): it can't attack while 3 or fewer Pokémon in play, on both sides, are Team Magma's.
   - Magma Switch (Claydol): once per turn, moves any Energy card from a Team Magma Pokémon to another of your Pokémon.
@@ -242,6 +240,15 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Maxie: puts a Team Magma Pokémon from your hand or discard pile onto the Bench, even an Evolution card.
   - Team Magma Ball: on heads, searches for any Team Magma Pokémon; on tails, for a Basic one.
   - Team Magma Conspirator: searches for up to 2 cards, Basic Team Magma Pokémon or basic Energy.
+
+- **New decks:** every opponent, Ronald, Imakuni? and the three starters now play cards from this era. The deck names,
+  in-game text and Auto Deck Machines still describe the old ones.
+  - Three Grand Masters copy a 60-card list from the 2003–04 season: Courtney has Blaziken, Jack has Swampert and Steve has
+    Gardevoir. Rod has the Team Magma list, with this game's Baltoy.
+  - Club Masters: Typhlosion ex and Camerupt, Wailord ex and Ludicolo, Sceptile and Shiftry, Manectric and Raichu ex,
+    Mewtwo ex and Dusclops, Fossil Pokémon, Hariyama and Hitmonchan ex, and Dustox and Weezing.
+  - Ronald starts with Linoone and Mightyena, then plays Slaking and Delcatty, then Aggron ex and Steelix, then
+    Rayquaza ex and Blaziken ex.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
@@ -360,7 +367,7 @@ Differences from the printed cards:
 
 ### Known limits
 
-- Computer opponents don't have the new cards in their decks, and the AI has no logic for
+- The AI has no logic for
   playing the new Trainers.
 - Don't link, trade or Card Pop! with an unmodified game. It doesn't know the new cards.
 

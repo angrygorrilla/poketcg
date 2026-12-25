@@ -119,9 +119,6 @@ AIProcessEnergyCards:
 	dec b
 	jr nz, .loop
 
-; Legendary Articuno Deck has its own energy card logic
-	call HandleLegendaryArticunoEnergyScoring
-
 ; start the main Play Area loop
 	ld b, PLAY_AREA_ARENA
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
@@ -879,11 +876,7 @@ AITryToPlayEnergyCard:
 	call GetEnergyCardForDiscardOrEnergyBoostAttack
 	ret nc
 
-; some decks allow basic Pokémon to be given double colorless
-; in anticipation for evolution, so play card if that is the case.
 .check_deck
-	call CheckSpecificDecksToAttachDoubleColorless
-	jp c, .play_energy_card
 
 	ld a, b
 	or a
@@ -1005,91 +998,6 @@ AITryToPlayEnergyCard:
 	ld a, [wSelectedAttack]
 	cp NUM_ATTACK_SLOTS - 1
 	jp c, .next_attack
-	ret
-
-; check if playing certain decks so that AI can decide whether to play
-; double colorless to some specific cards.
-; these are cards that do not need double colorless to any of their attacks
-; but are required by their evolutions.
-; return carry if there's a double colorless in hand to attach
-; and it's one of the card IDs from these decks.
-; output:
-;	[hTemp_ffa0] = card index of double colorless in hand;
-;	carry set if can play energy card.
-CheckSpecificDecksToAttachDoubleColorless:
-	push bc
-	push de
-	push hl
-
-; check if AI is playing any of the applicable decks.
-	ld a, [wOpponentDeckID]
-	cp LEGENDARY_DRAGONITE_DECK_ID
-	jr z, .legendary_dragonite_deck
-	cp FIRE_CHARGE_DECK_ID
-	jr z, .fire_charge_deck
-	cp LEGENDARY_RONALD_DECK_ID
-	jr z, .legendary_ronald_deck
-
-.no_carry
-	pop hl
-	pop de
-	pop bc
-	or a
-	ret
-
-; if playing Legendary Dragonite deck,
-; check for Torchic and Dratini.
-.legendary_dragonite_deck
-	call .get_id
-	cp16 TORCHIC
-	jr z, .check_colorless_attached
-	cp16 DRATINI
-	jr z, .check_colorless_attached
-	jr .no_carry
-
-; if playing Fire Charge deck,
-; check for Growlithe.
-.fire_charge_deck
-	call .get_id
-	cp16 GROWLITHE
-	jr z, .check_colorless_attached
-	jr .no_carry
-
-; if playing Legendary Ronald deck,
-; check for Dratini.
-.legendary_ronald_deck
-	call .get_id
-	cp16 DRATINI
-	jr z, .check_colorless_attached
-	jr .no_carry
-
-; check if card has any colorless energy cards attached,
-; and if there are any, return no carry.
-.check_colorless_attached
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	ld e, a
-	call GetPlayAreaCardAttachedEnergies
-	ld a, [wAttachedEnergies + COLORLESS]
-	or a
-	jr nz, .no_carry
-
-; card has no colorless energy, so look for double colorless
-; in hand and if found, return carry and its card index.
-	ld de, DOUBLE_COLORLESS_ENERGY
-	call LookForCardIDInHand
-	jr c, .no_carry
-	ldh [hTemp_ffa0], a
-	pop hl
-	pop de
-	pop bc
-	scf
-	ret
-
-.get_id:
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
 	ret
 
 ; attach Boost Energy to the arena Pokemon if it's an Evolved Pokemon that can use

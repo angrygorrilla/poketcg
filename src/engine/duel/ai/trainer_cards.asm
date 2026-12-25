@@ -1723,12 +1723,6 @@ AIDecide_EnergySearch:
 	ret
 
 .start
-	ld a, [wOpponentDeckID]
-	cp HEATED_BATTLE_DECK_ID
-	jr z, .heated_battle
-	cp WONDERS_OF_SCIENCE_DECK_ID
-	jr z, .wonders_of_science
-
 ; if no energy cards in deck, return no carry
 	ld a, CARD_LOCATION_DECK
 	call FindBasicEnergyCardsInLocation
@@ -1744,29 +1738,6 @@ AIDecide_EnergySearch:
 ; ...otherwise save the list in a before return carry.
 .no_useful
 	ld a, [wDuelTempList]
-	scf
-	ret
-
-; Heated Battle deck only searches for Fire and Lightning
-; if they are found to be useful to some card in Play Area
-.heated_battle
-	ld a, CARD_LOCATION_DECK
-	call FindBasicEnergyCardsInLocation
-	jr c, .no_carry
-	call .CheckUsefulFireOrLightningEnergy
-	jr c, .no_carry
-	scf
-	ret
-
-; this subroutine has a bug.
-; it was supposed to use the .CheckUsefulGrassEnergy subroutine
-; but uses .CheckUsefulFireOrLightningEnergy instead.
-.wonders_of_science
-	ld a, CARD_LOCATION_DECK
-	call FindBasicEnergyCardsInLocation
-	jr c, .no_carry
-	call .CheckUsefulFireOrLightningEnergy
-	jr c, .no_carry
 	scf
 	ret
 
@@ -1816,127 +1787,6 @@ AIDecide_EnergySearch:
 	cp d
 	jr nz, .loop_play_area_1
 
-	scf
-	ret
-
-; checks whether there are useful energies
-; only for Fire and Lightning type Pokemon cards
-; in Play Area. If none found, return carry.
-.CheckUsefulFireOrLightningEnergy:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld d, a
-	ld e, PLAY_AREA_ARENA
-
-.loop_play_area_2
-	ld a, DUELVARS_ARENA_CARD
-	add e
-	push de
-	call GetTurnDuelistVariable
-
-; get card's ID and Type
-	call GetCardIDFromDeckIndex
-	ld_var_de wTempCardID
-	call LoadCardDataToBuffer1_FromCardID
-	pop de
-	ld a, [wLoadedCard1Type]
-	or TYPE_ENERGY
-
-; only do check if the Pokemon's type
-; is either Fire or Lightning
-	cp TYPE_ENERGY_FIRE
-	jr z, .fire_or_lightning
-	cp TYPE_ENERGY_LIGHTNING
-	jr nz, .next_play_area
-
-; loop each energy card in list
-.fire_or_lightning
-	ld [wTempCardType], a
-	ld hl, wDuelTempList
-.loop_energy_2
-	ld a, [hli]
-	cp $ff
-	jr z, .next_play_area
-
-; if this energy card is useful,
-; return no carry.
-	ld b, a
-	push hl
-	farcall CheckIfEnergyIsUseful
-	pop hl
-	jr nc, .loop_energy_2
-
-	ld a, b
-	or a
-	ret
-
-.next_play_area
-	inc e
-	ld a, e
-	cp d
-	jr nz, .loop_play_area_2
-
-; no card was found to be useful
-; for Fire/Lightning type Pokemon card.
-	scf
-	ret
-
-; checks whether there are useful energies
-; only for Grass type Pokemon cards
-; in Play Area. If none found, return carry.
-.CheckUsefulGrassEnergy:
-; unreferenced
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld d, a
-	ld e, PLAY_AREA_ARENA
-
-.loop_play_area_3
-	ld a, DUELVARS_ARENA_CARD
-	add e
-	push de
-	call GetTurnDuelistVariable
-
-; get card's ID and Type
-	call GetCardIDFromDeckIndex
-	ld_var_de wTempCardID
-	call LoadCardDataToBuffer1_FromCardID
-	pop de
-	ld a, [wLoadedCard1Type]
-	or TYPE_ENERGY
-
-; only do check if the Pokemon's type is Grass
-	cp TYPE_ENERGY_GRASS
-	jr nz, .next_play_area_3
-
-; loop each energy card in list
-	ld [wTempCardType], a
-	ld hl, wDuelTempList
-.loop_energy_3
-	ld a, [hli]
-	cp $ff
-	jr z, .next_play_area_3
-
-; if this energy card is useful,
-; return no carry.
-	ld b, a
-	push hl
-	farcall CheckIfEnergyIsUseful
-	pop hl
-	jr nc, .loop_energy_3
-
-	ld a, b
-	or a
-	ret
-
-.next_play_area_3
-	inc e
-	ld a, e
-	cp d
-	jr nz, .loop_play_area_3
-
-; no card was found to be useful
-; for Grass type Pokemon card.
 	scf
 	ret
 
@@ -2060,13 +1910,6 @@ AIDecide_SuperScoopUp:
 	cp 2
 	jr c, .no_carry
 
-; handle some decks differently
-	ld a, [wOpponentDeckID]
-	cp LEGENDARY_ARTICUNO_DECK_ID
-	jr z, .HandleLegendaryArticuno
-	cp LEGENDARY_RONALD_DECK_ID
-	jp z, .HandleLegendaryRonald
-
 ; if can't KO defending Pokemon, check if defending Pokemon
 ; can KO this card. If so, then continue.
 ; If not, return no carry.
@@ -2138,112 +1981,6 @@ AIDecide_SuperScoopUp:
 	xor a
 	scf
 	ret
-
-; this deck will use Scoop Up on a benched ArticunoLv37.
-; it checks if the defending Pokemon is a Snorlax,
-; (interestingly does not check for Muk in play.)
-; will also use Scoop Up on Arena ArticunoLv37 or Chansey
-; if they will be KO'd by the player
-.HandleLegendaryArticuno
-; if less than 3 Play Area Pokemon cards, skip.
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	cp 3
-	jr c, .no_carry
-
-; look for ArticunoLv37 in bench
-	ld de, ARTICUNO_LV37
-	ld b, PLAY_AREA_BENCH_1
-	call LookForCardIDInPlayArea_Bank8
-	jr c, .articuno_bench
-
-; check Arena card
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	cp16 ARTICUNO_LV37
-	jr z, .articuno_or_chansey
-	cp16 CHANSEY
-	jr nz, .no_carry
-
-; here either ArticunoLv37 or Chansey
-; is the Arena Card.
-.articuno_or_chansey
-; if can't KO defending Pokemon, check if defending Pokemon
-; can KO this card. If so, then continue.
-; If not, return no carry.
-
-; if it can KO the defending Pokemon this turn,
-; return no carry.
-	farcall CheckIfAnyAttackKnocksOutDefendingCard
-	jr nc, .check_ko
-	farcall CheckIfSelectedAttackIsUnusable
-	jr nc, .no_carry
-	farcall LookForEnergyNeededForAttackInHand
-	jr c, .no_carry
-.check_ko
-	farcall CheckIfDefendingPokemonCanKnockOut
-	jr nc, .no_carry
-	jr .decide_switch
-
-.articuno_bench
-; skip if the defending card is Snorlax
-	push af
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call SwapTurn
-	call GetCardIDFromDeckIndex
-	call SwapTurn
-	cp16 SNORLAX
-	pop bc
-	jp z, .no_carry
-
-; check attached energy cards.
-; if it has any, return no carry.
-	ld a, b
-.check_attached_energy
-	ld e, a
-	push af
-	farcall CountNumberOfEnergyCardsAttached
-	or a
-	pop bc
-	ld a, b
-	jr z, .no_energy
-	jp .no_carry
-
-.no_energy
-; has decided to Scoop Up benched card,
-; store $ff as the Pokemon card to switch to
-; because there's no need to switch.
-	push af
-	ld a, $ff
-	ld [wce1a], a
-	pop af
-	scf
-	ret
-
-; this deck will use Scoop Up on a benched ArticunoLv37, ZapdosLv68 or MoltresLv37.
-; interestingly, does not check for Muk in both Play Areas.
-.HandleLegendaryRonald
-; if less than 3 Play Area Pokemon cards, skip.
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	cp 3
-	jp c, .no_carry
-
-	ld de, ARTICUNO_LV37
-	ld b, PLAY_AREA_BENCH_1
-	call LookForCardIDInPlayArea_Bank8
-	jr c, .articuno_bench
-	ld de, ZAPDOS_LV68
-	ld b, PLAY_AREA_BENCH_1
-	call LookForCardIDInPlayArea_Bank8
-	jr c, .check_attached_energy
-	ld de, MOLTRES_LV37
-	ld b, PLAY_AREA_BENCH_1
-	call LookForCardIDInPlayArea_Bank8
-	jr c, .check_attached_energy
-	jp .no_carry
 
 AIPlay_DesertShaman:
 	jp AIPlay_ProfessorOak
@@ -2320,205 +2057,38 @@ AIPlay_Pokeball:
 	bank1call AIMakeDecision
 	ret
 
+; a card that evolves one of its Pokemon, or a Basic Pokemon while it has at most 3 in play.
+; output: a = the card, and carry
 AIDecide_Pokeball:
-; go to the routines associated with deck ID
-	ld a, [wOpponentDeckID]
-	cp FIRE_CHARGE_DECK_ID
-	jr z, .fire_charge
-	cp HARD_POKEMON_DECK_ID
-	jr z, .hard_pokemon
-	cp PIKACHU_DECK_ID
-	jr z, .pikachu
-	cp ETCETERA_DECK_ID
-	jr z, .etcetera
-	cp LOVELY_NIDORAN_DECK_ID
-	jp z, .lovely_nidoran
+	call AIDecide_ElmsTrainingMethod
+	ret c
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 3 + 1
+	ret nc
+	ld l, DUELVARS_CARD_LOCATIONS
+.loop
+	ld a, [hl]
+	cp CARD_LOCATION_DECK
+	jr nz, .next
+	push hl
+	ld a, l
+	call LoadCardDataToBuffer1_FromDeckIndex
+	pop hl
+	ld a, [wLoadedCard1Type]
+	cp TYPE_ENERGY
+	jr nc, .next
+	ld a, [wLoadedCard1Stage]
+	or a ; cp BASIC
+	ld a, l
+	scf
+	ret z
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
 	or a
-	ret
-
-; this deck runs a deck check for specific
-; card IDs in order of decreasing priority
-.fire_charge
-	ld de, CHANSEY
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, ZANGOOSE
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, JIGGLYPUFF_LV12
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ret
-
-; this deck runs a deck check for specific
-; card IDs in order of decreasing priority
-.hard_pokemon
-	ld de, RHYHORN
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, RHYDON
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, ONIX
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ret
-
-; this deck runs a deck check for specific
-; card IDs in order of decreasing priority
-.pikachu
-	ld de, PIKACHU_LV14
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, PIKACHU_LV16
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, PIKACHU_ALT_LV16
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, PIKACHU_LV12
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, FLYING_PIKACHU
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ret
-
-; this deck runs a deck check for specific
-; card IDs in order of decreasing priority
-; given a specific energy card in hand.
-; also it avoids redundancy, so if it already
-; has that card ID in the hand, it is skipped.
-.etcetera
-; fire
-	ld de, FIRE_ENERGY
-	call LookForCardIDInHandList_Bank8
-	jr nc, .lightning
-	ld de, TORCHIC
-	call LookForCardIDInHandList_Bank8
-	jr c, .lightning
-	ld de, MAGMAR_LV31
-	call LookForCardIDInHandList_Bank8
-	jr c, .lightning
-	ld de, TORCHIC
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, MAGMAR_LV31
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-
-.lightning
-	ld de, LIGHTNING_ENERGY
-	call LookForCardIDInHandList_Bank8
-	jr nc, .fighting
-	ld de, PIKACHU_LV12
-	call LookForCardIDInHandList_Bank8
-	jr c, .fighting
-	ld de, ELECTRIKE_LV13
-	call LookForCardIDInHandList_Bank8
-	jr c, .fighting
-	ld de, PIKACHU_LV12
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, ELECTRIKE_LV13
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-
-.fighting
-	ld de, FIGHTING_ENERGY
-	call LookForCardIDInHandList_Bank8
-	jr nc, .psychic
-	ld de, DIGLETT
-	call LookForCardIDInHandList_Bank8
-	jr c, .psychic
-	ld de, MACHOP
-	call LookForCardIDInHandList_Bank8
-	jr c, .psychic
-	ld de, DIGLETT
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, MACHOP
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-
-.psychic
-	ld de, PSYCHIC_ENERGY
-	call LookForCardIDInHandList_Bank8
-	jr nc, .done_etcetera
-	ld de, GASTLY_LV8
-	call LookForCardIDInHandList_Bank8
-	jr c, .done_etcetera
-	ld de, JYNX
-	call LookForCardIDInHandList_Bank8
-	jr c, .done_etcetera
-	ld de, GASTLY_LV8
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-	ld de, JYNX
-	ld a, CARD_LOCATION_DECK
-	call LookForCardIDInLocation_Bank8
-	ret c
-.done_etcetera
-	or a
-	ret
-
-; this deck looks for card evolutions if
-; its pre-evolution is in hand or in Play Area.
-; if none of these are found, it looks for pre-evolutions
-; of cards it has in hand.
-; it does this for both the NidoranM (first)
-; and NidoranF (second) families.
-.lovely_nidoran
-	ld bc, NIDORANM
-	ld de, NIDORINO
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	ret c
-	ld bc, NIDORINO
-	ld de, NIDOKING
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	ret c
-	ld de, NIDORANM
-	ld bc, NIDORINO
-	call LookForCardIDInDeck_GivenCardIDInHand
-	ret c
-	ld de, NIDORINO
-	ld bc, NIDOKING
-	call LookForCardIDInDeck_GivenCardIDInHand
-	ret c
-	ld bc, NIDORANF
-	ld de, NIDORINA
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	ret c
-	ld bc, NIDORINA
-	ld de, NIDOQUEEN
-	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
-	ret c
-	ld de, NIDORANF
-	ld bc, NIDORINA
-	call LookForCardIDInDeck_GivenCardIDInHand
-	ret c
-	ld de, NIDORINA
-	ld bc, NIDOQUEEN
-	call LookForCardIDInDeck_GivenCardIDInHand
-	ret c
 	ret
 
 AIPlay_ElmsTrainingMethod:
