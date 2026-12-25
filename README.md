@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**293 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**294 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -254,6 +254,10 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Crush Draw (Walrein), Scavenger Hunt (Furret) and Magnetic Call (Beldum): once per turn.
   - Power Saver (Team Aqua's Kyogre): it can't attack while 3 or fewer Team Aqua Pokémon are in play.
   - Addictive Pollen (Vileplume): on heads, the opponent can't play a Supporter in their next turn.
+
+- **Ditto:** Copy lets you pick any attack of the Defending Pokémon, as long as Ditto has the Energy for it. Ditto then
+  uses that attack, with its coin flips, choices and costs. Prismatic Body makes each basic Energy on Ditto count as every
+  type, so any 2 basic Energy pay for a Fire and Colorless attack. The computer copies the attack that does the most damage.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

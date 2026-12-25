@@ -194,6 +194,9 @@ INCLUDE "data/maps/tilemaps.asm"
 SECTION "Effect Functions 2", ROMX
 INCLUDE "engine/duel/effect_functions2.asm"
 
+SECTION "Effect Functions 3", ROMX
+INCLUDE "engine/duel/effect_functions3.asm"
+
 SECTION "Card IDs", ROMX
 INCLUDE "engine/card_ids.asm"
 

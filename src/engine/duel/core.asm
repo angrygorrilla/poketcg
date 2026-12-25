@@ -1376,6 +1376,7 @@ GetSpecialEnergyAmounts::
 ; Multi Energy only provides Colorless if the Pokemon has any other Special Energy.
 ; input: e = CARD_LOCATION_* of the Pokemon
 AddAnyTypeEnergies::
+	farcall ApplyPrismaticBody
 	call CountMagmaEnergies
 	ld a, [wAttachedAnyTypeEnergies]
 	ld [wAnyTypeEnergiesLeft], a
@@ -1566,6 +1567,15 @@ IsCardEnergyOfType::
 	call GetCardType
 	cp b
 	jr z, .yes
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr nc, .special_energy
+	; basic Energy provides every type on Ditto
+	ld a, c
+	call GetTurnDuelistVariable
+	farcall IsPrismaticBodyAtLocation
+	jr c, .yes
+	jr .no
+.special_energy
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
 	jr nz, .no
 	cp16 MAGMA_ENERGY

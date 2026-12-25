@@ -211,6 +211,8 @@ ROMX $51
 	"Text 16"
 ROMX $52
 	"Text 17"
+ROMX $60
+	"Effect Functions 3"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

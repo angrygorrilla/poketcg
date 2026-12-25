@@ -292,6 +292,7 @@
 	const TEAM_AQUAS_MANECTRIC_LV32     ; $123
 	const SENTRET                       ; $124
 	const FURRET                        ; $125
+	const DITTO                         ; $126
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

@@ -139,6 +139,7 @@ AITryUseAttack:
 	call GetTurnDuelistVariable
 	ld d, a
 	call CopyAttackDataAndDamage_FromDeckIndex
+	farcall Copy_AILoadAttack
 	ld a, OPPACTION_USE_ATTACK
 	bank1call AIMakeDecision
 	ret c

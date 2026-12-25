@@ -133,7 +133,8 @@ set `c` to the most cards that can be chosen. The result is in `hTempList`. Give
 ## More room for effects
 
 The main effect functions bank is full. New functions go in `src/engine/duel/effect_functions2.asm`, and are listed
-in `effect_commands.asm` with `far_effect` instead of `dbw`.
+in `effect_commands.asm` with `far_effect` instead of `dbw`. That bank is nearly full too, so new functions that don't
+choose cards with a filter go in `effect_functions3.asm`, with `far_effect3`.
 
 ## Types
 

@@ -1169,3 +1169,49 @@ ChooseEnergyFromDeckText:
 	text "Choose an Energy"
 	line "card."
 	done
+
+PrismaticBodyDescription:
+	text "Each basic Energy card attached to"
+	line "Ditto provides every type of Energy"
+	line "but provides only 1 Energy at a"
+	line "time."
+	done
+
+PrismaticBodyName:
+	text "Prismatic Body"
+	done
+
+CopyDescription:
+	text "Choose 1 of the Defending Pokémon's"
+	line "attacks. Copy copies that attack."
+	line "Ditto needs the Energy for that"
+	line "attack, and you must do anything"
+	line "else it asks for."
+	done
+
+CopyName:
+	text "Copy"
+	done
+
+TransformName:
+	text "Transform"
+	done
+
+DittoDescription:
+	text "It can change every cell of its"
+	line "body to look like someone else. If"
+	line "it laughs, it changes back."
+	done
+
+DittoName:
+	text "Ditto"
+	done
+
+CantCopyAttackText:
+	text "Ditto can't copy that. It needs"
+	line "the Energy for that attack."
+	done
+
+ChooseAttackToCopyText:
+	text "Choose an attack to copy."
+	done

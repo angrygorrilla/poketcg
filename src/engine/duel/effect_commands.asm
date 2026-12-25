@@ -1793,3 +1793,10 @@ GloomDoubleRazorLeafEffectCommands:
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleRazorLeaf_DamageEffect
 	far_effect EFFECTCMDTYPE_AI, DoubleRazorLeaf_AIEffect
 	db  $00
+
+DittoCopyEffectCommands:
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Copy_Check
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, Copy_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, Copy_AISelection
+	far_effect3 EFFECTCMDTYPE_AI, Copy_AIEffect
+	db  $00

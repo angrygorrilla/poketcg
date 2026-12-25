@@ -3254,3 +3254,12 @@ TextOffsets::
 	textpointer Choose2ToReturnText                                ; 0x0cb0
 	textpointer Need2CardsInHandText                               ; 0x0cb1
 	textpointer ChooseEnergyFromDeckText                           ; 0x0cb2
+	textpointer PrismaticBodyDescription                           ; 0x0cb3
+	textpointer PrismaticBodyName                                  ; 0x0cb4
+	textpointer CopyDescription                                    ; 0x0cb5
+	textpointer CopyName                                           ; 0x0cb6
+	textpointer TransformName                                      ; 0x0cb7
+	textpointer DittoDescription                                   ; 0x0cb8
+	textpointer DittoName                                          ; 0x0cb9
+	textpointer CantCopyAttackText                                 ; 0x0cba
+	textpointer ChooseAttackToCopyText                             ; 0x0cbb

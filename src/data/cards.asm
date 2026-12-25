@@ -303,6 +303,7 @@ CardPointers::
 	card_pointer TeamAquasManectricLv32Card
 	card_pointer SentretCard
 	card_pointer FurretCard
+	card_pointer DittoCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

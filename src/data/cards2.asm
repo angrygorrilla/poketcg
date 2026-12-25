@@ -6880,3 +6880,54 @@ FurretCard:
 	dw 72 * 10 ; weight
 	tx FurretDescription ; description
 	db 0 ; AI info
+
+DittoCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx DittoCardGfx ; gfx
+	tx DittoName ; name
+	db CIRCLE ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw DITTO
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PrismaticBodyName ; name
+	tx PrismaticBodyDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx CopyName ; name
+	tx CopyDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DittoCopyEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx TransformName ; category
+	db 132 ; Pokedex number (National)
+	db 0
+	db 14 ; level
+	db 1, 0 ; length
+	dw 9 * 10 ; weight
+	tx DittoDescription ; description
+	db 0 ; AI info

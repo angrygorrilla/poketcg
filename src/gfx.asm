@@ -2663,3 +2663,7 @@ SentretCardGfx::
 FurretCardGfx::
 	INCBIN "gfx/cards/furret.2bpp"
 	INCBIN "gfx/cards/furret.pal"
+
+DittoCardGfx::
+	INCBIN "gfx/cards/ditto.2bpp"
+	INCBIN "gfx/cards/ditto.pal"

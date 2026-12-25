@@ -3287,7 +3287,10 @@ FindCardOrRainbowEnergyInLocation:
 	call FindCardInLocation
 	ret nc
 	ld de, RAINBOW_ENERGY
-	jr FindCardInLocation
+	call FindCardInLocation
+	ret nc
+	farcall FindBasicEnergyOnDitto
+	ret
 
 ; looks for a card in the turn duelist's deck. always finds the same one
 ; on both sides of a link duel, so no data has to be exchanged.
