@@ -264,8 +264,8 @@ FirestarterDescription:
 	line "attack), you may attach 1 <FIRE> Energy"
 	line "card from your discard pile to 1 of"
 	line "your Benched Pokémon. This power"
-	line "can't be used if Blaziken is Asleep,"
-	line "Confused, or Paralyzed."
+	line "can't be used if Blaziken is"
+	line "affected by a Special Condition."
 	done
 
 FireStreamName:
@@ -303,8 +303,8 @@ WaterCallDescription:
 	line "attack), you may attach 1 <WATER> Energy"
 	line "card from your hand to your Active"
 	line "Pokémon. This power can't be used"
-	line "if Swampert is Asleep, Confused, or"
-	line "Paralyzed."
+	line "if Swampert is affected by a"
+	line "Special Condition."
 	done
 
 HypnoSplashName:
@@ -354,8 +354,8 @@ PsyShadowDescription:
 
 PsyShadowDescriptionCont:
 	text "This power can't be used if"
-	line "Gardevoir is Asleep, Confused, or"
-	line "Paralyzed."
+	line "Gardevoir is affected by a Special"
+	line "Condition."
 	done
 
 EnergyBurstName:
@@ -511,8 +511,8 @@ LazyName:
 
 LazyDescription:
 	text "As long as Slaking is your Active"
-	line "Pokémon, your opponent can't choose"
-	line "to use any Pokémon Powers."
+	line "Pokémon, your opponent's Pokémon"
+	line "can't use any Poké-Powers."
 	done
 
 CriticalMoveName:
@@ -584,8 +584,8 @@ EnergyDrawDescription:
 	line "attack), you may discard 1 Energy"
 	line "card from your hand. Then draw 3"
 	line "cards. This power can't be used if"
-	line "Delcatty is Asleep, Confused, or"
-	line "Paralyzed."
+	line "Delcatty is affected by a Special"
+	line "Condition."
 	done
 
 MaxEnergySourceName:
@@ -1049,10 +1049,10 @@ DriveOffDescription:
 	text "Once during your turn (before your"
 	line "attack), if Swellow is your Active"
 	line "Pokémon, you may have your opponent"
-	line "switch the Defending Pokémon with a"
-	line "Benched Pokémon of their choice."
-	line "This power can't be used if Swellow"
-	line "is Asleep, Confused, or Paralyzed."
+	line "switch the Defending Pokémon with 1"
+	line "of his or her Benched Pokémon. This"
+	line "power can't be used if Swellow is"
+	line "affected by a Special Condition."
 	done
 
 SwallowName:
@@ -1662,4 +1662,13 @@ RainbowEnergyDescription:
 RainbowEnergyDamageText:
 	text "Rainbow Energy put a damage"
 	line "counter on the Pokémon."
+	done
+
+PokeBodyText:
+	text "Poké-Body"
+	done
+
+HavePokeBodyText:
+	text "<RAMTEXT> has a"
+	line "Poké-Body."
 	done

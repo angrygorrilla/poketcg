@@ -4676,9 +4676,15 @@ PrintAttackOrPkmnPowerInformation:
 	pop bc
 	ret
 .print_pokemon_power
-	; print "PKMN PWR" at 2,e
-	ld d, 2
+	; print "Poké-Power" or "Poké-Body" at 1,e
+	ld bc, CARD_DATA_ATTACK1_EFFECT_PARAM - CARD_DATA_ATTACK1_CATEGORY
+	add hl, bc
+	bit POKE_BODY_F, [hl]
+	ld d, 1
 	ldtx hl, PKMNPWRText
+	jr z, .got_power_text
+	ldtx hl, PokeBodyText
+.got_power_text
 	call InitTextPrinting_ProcessTextFromID
 	pop bc
 	ret
@@ -6064,10 +6070,11 @@ DisplayPlayAreaScreenToUsePkmnPower:
 	ret
 
 .PrintCardNameIfHasPkmnPower:
-; print the name of the card's (first) Pokemon Power, if any.
+; print the name of the card's (first) Poke-Power, if any.
+; Poke-Bodies aren't listed: they're always on, so there's nothing to use.
 ; return a = POKEMON_POWER if it has one, 0 otherwise.
 	xor a
-	call FindNextPkmnPowerSlot
+	call FindNextPokePowerSlot
 	jr nc, .has_power
 	xor a
 	ret
@@ -6111,17 +6118,34 @@ FindNextPkmnPowerSlot:
 	scf
 	ret
 
+; same as FindNextPkmnPowerSlot, but skip Poke-Bodies
+FindNextPokePowerSlot:
+	call FindNextPkmnPowerSlot
+	ret c
+	push af
+	call GetLoadedCard1AttackSlot
+	ld de, CARD_DATA_ATTACK1_EFFECT_PARAM - CARD_DATA_ATTACK1
+	add hl, de
+	bit POKE_BODY_F, [hl]
+	jr nz, .poke_body
+	pop af
+	ret ; nc
+.poke_body
+	pop af
+	inc a
+	jr FindNextPokePowerSlot
+
 ; for the card at hTempCardIndex_ff98, return in e the attack slot of the
 ; Pokemon Power to use. if it has two, let the player choose (carry if cancelled).
 ChoosePkmnPowerSlot:
 	ldh a, [hTempCardIndex_ff98]
 	call LoadCardDataToBuffer1_FromDeckIndex
 	xor a
-	call FindNextPkmnPowerSlot
+	call FindNextPokePowerSlot
 	ld e, a
 	inc a
 	push de
-	call FindNextPkmnPowerSlot
+	call FindNextPokePowerSlot
 	pop de
 	jr nc, .two_powers
 	or a

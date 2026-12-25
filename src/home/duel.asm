@@ -1372,20 +1372,34 @@ ProcessPlayedPokemonCard::
 	ld h, [hl]
 	ld l, a
 	call LoadTxRam2
+	ld a, [wLoadedAttackEffectParam]
+	bit POKE_BODY_F, a
+	jr nz, .poke_body
 	ldtx hl, HavePokemonPowerText
 	call DrawWideTextBox_WaitForInput
 	call ExchangeRNG
-	ld_de_var wLoadedCard1ID
-	cp16_small MUK
-	jr z, .use_pokemon_power
 	ld a, PLAY_AREA_BENCH_1 ; don't check status
 	call CheckIsIncapableOfUsingPkmnPower
 	jr nc, .use_pokemon_power
+.unable_to_use
+	push hl
 	call DisplayUsePokemonPowerScreen
-	ldtx hl, UnableToUsePkmnPowerDueToToxicGasText
+	pop hl
 	call DrawWideTextBox_WaitForInput
 	call ExchangeRNG
 	ret
+
+.poke_body
+	ldtx hl, HavePokeBodyText
+	call DrawWideTextBox_WaitForInput
+	call ExchangeRNG
+	call IsToxicGasActive
+	ret nc
+	ld_de_var wLoadedCard1ID
+	cp16_small MUK
+	ret z
+	ldtx hl, UnableDueToToxicGasText
+	jr .unable_to_use
 
 .use_pokemon_power
 	ld hl, wLoadedAttackEffectCommands
@@ -1658,8 +1672,6 @@ HandleConfusionDamageToSelf::
 ; use Pokemon Power
 UsePokemonPower::
 	call ResetAttackAnimationIsPlaying
-	call CheckLazyPower
-	jr c, DisplayUsePokemonPowerScreen_WaitForInput
 	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
 	call TryExecuteEffectCommandFunction
 	jr c, DisplayUsePokemonPowerScreen_WaitForInput

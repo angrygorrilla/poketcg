@@ -76,7 +76,7 @@ HandleDamageReductionExceptSubstatus2::
 	jr z, .halve_damage
 
 .not_affected_by_substatus1
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
+	call IsToxicGasActive
 	ret c
 .pkmn_power
 	ld a, [wLoadedAttackCategory]
@@ -111,7 +111,7 @@ HandleDamageReductionExceptSubstatus2::
 .glowing_screen_type
 	push de
 	ld de, VOLBEAT
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	ret nc
 	ld hl, -30
@@ -220,12 +220,6 @@ HandleStrikesBack_AgainstDamagingAttack::
 	ld a, [wLoadedAttackCategory] ; category of attack used
 	cp POKEMON_POWER
 	ret z
-	ld a, [wTempPlayAreaLocation_cceb] ; defending Pokemon's PLAY_AREA_*
-	or a ; cp PLAY_AREA_ARENA
-	jr nz, .in_bench
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
-	ret c
-.in_bench
 	push hl
 	push de
 	; subtract 10 HP from attacking Pokemon (turn holder's arena Pokemon)
@@ -410,7 +404,7 @@ HandleNoDamageOrEffectSubstatus::
 	ldtx hl, NoDamageOrEffectDueToAgilityText
 	cp SUBSTATUS1_AGILITY
 	jr z, .no_damage_or_effect
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
+	call IsToxicGasActive
 	ccf
 	ret nc
 .pkmn_power
@@ -452,8 +446,7 @@ HandleTransparency::
 	ld a, [wLoadedAttackCategory]
 	cp POKEMON_POWER
 	jr z, .done ; Transparency has no effect against Pkmn Powers
-	ld a, [wTempPlayAreaLocation_cceb]
-	call CheckIsIncapableOfUsingPkmnPower
+	call IsToxicGasActive
 	jr c, .done
 	xor a
 	ld [wDuelDisplayedScreen], a
@@ -508,29 +501,28 @@ IsClairvoyanceActive::
 	ret nc
 	push de
 	ld de, OMANYTE
-	call CountTurnDuelistPokemonWithActivePkmnPower
+	call CountTurnDuelistPokemonWithID
 	pop de
 	ret
 
-; returns carry if turn holder's arena card is paralyzed, asleep, confused,
-; and/or toxic gas in play (i.e. its pkmn power cannot be used)
-CheckIsIncapableOfUsingPkmnPower_ArenaCard::
-	xor a ; PLAY_AREA_ARENA
-
 ; returns carry if Pokemon in turn holder's Play Area location in register a
-; cannot use its Pkmn Power
+; cannot use its Poke-Power: if it has any Special Condition, if the opponent has
+; an Active Slaking, or because of Toxic Gas. also returns the cause in hl.
+; Poke-Bodies are always on, so for them check only IsToxicGasActive.
 ; input:
 ;	a = play area location offset of the Pokémon to check (PLAY_AREA_* constant)
 CheckIsIncapableOfUsingPkmnPower::
 	or a
-	jr nz, .check_toxic_gas
+	jr nz, .check_lazy
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
+	or a
 	ldtx hl, CannotUseDueToStatusText
 	scf
 	jr nz, .done ; return carry
-.check_toxic_gas
+.check_lazy
+	call CheckLazyPower
+	ret c
 	call IsToxicGasActive
 	ldtx hl, UnableDueToToxicGasText
 .done
@@ -541,20 +533,20 @@ CheckIsIncapableOfUsingPkmnPower::
 IsToxicGasActive::
 	push de
 	ld de, MUK
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	ret
 
 ; return, in a, the amount of times that the Pokemon card with a given ID is found in the
 ; play area of both duelists. Also return carry if the Pokemon card is at least found once.
-; if the arena Pokemon is asleep, confused, or paralyzed (Pkmn Power-incapable), it doesn't count.
+; used for Poke-Bodies, so it doesn't matter if the arena Pokemon has a Special Condition.
 ; input: de = Pokemon card ID to search
-CountPokemonWithActivePkmnPowerInBothPlayAreas::
+CountPokemonWithIDInBothPlayAreas::
 	push bc
-	call CountTurnDuelistPokemonWithActivePkmnPower
+	call CountTurnDuelistPokemonWithID
 	ld c, a
 	call SwapTurn
-	call CountTurnDuelistPokemonWithActivePkmnPower
+	call CountTurnDuelistPokemonWithID
 	call SwapTurn
 	add c
 	or a
@@ -567,12 +559,24 @@ CountPokemonWithActivePkmnPowerInBothPlayAreas::
 
 ; return, in a, the amount of times that the Pokemon card with a given ID is found in the
 ; turn holder's play area. Also return carry if the Pokemon card is at least found once.
-; if the arena Pokemon is asleep, confused, or paralyzed (Pkmn Power-incapable), it doesn't count.
+; if the arena Pokemon has a Special Condition (so it can't use its Poke-Power), it doesn't count.
 ; input: de = Pokemon card ID to search
 CountTurnDuelistPokemonWithActivePkmnPower::
 	push hl
 	push de
 	push bc
+	ld b, $ff
+	jr CountTurnDuelistPokemon
+
+; same, but count the arena Pokemon even if it has a Special Condition
+CountTurnDuelistPokemonWithID::
+	push hl
+	push de
+	push bc
+	ld b, 0
+;	fallthrough
+
+CountTurnDuelistPokemon:
 	ld_var_de wTempPokemonID_ce7c
 	ld c, $0
 	ld a, DUELVARS_ARENA_CARD
@@ -583,7 +587,7 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 	jr nz, .check_bench
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
+	and b
 	jr nz, .check_bench
 	inc c
 .check_bench
@@ -597,7 +601,6 @@ CountTurnDuelistPokemonWithActivePkmnPower::
 	jr nz, .skip
 	inc c
 .skip
-	inc b
 	jr .next_bench_slot
 .done
 	ld a, c
@@ -635,7 +638,7 @@ GetLoadedCard1RetreatCost::
 	jr c, .pop_normal
 	push de
 	ld de, ILLUMISE
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	jr nc, .pop_normal
 	pop af
@@ -681,7 +684,7 @@ CheckCantUseTrainerDueToEffect::
 IsPrehistoricPowerActive::
 	push de
 	ld de, AERODACTYL
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	ret nc
 	call IsToxicGasActive
@@ -801,9 +804,7 @@ HandleStrikesBack_AgainstResidualAttack::
 	ld a, [wDealtDamage]
 	or a
 	ret z
-	call SwapTurn
-	call CheckIsIncapableOfUsingPkmnPower_ArenaCard
-	call SwapTurn
+	call IsToxicGasActive
 	ret c
 	ld hl, 10 ; damage to be dealt to attacker
 	call ApplyStrikesBack_AgainstResidualAttack
@@ -862,6 +863,10 @@ ClearChangedTypesIfMuk::
 ; Slaking's Lazy: return carry and text in hl if the opponent of the turn
 ; duelist has Slaking as their Arena Pokemon
 CheckLazyPower::
+	call IsToxicGasActive
+	ccf
+	ret nc
+	push de
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -869,6 +874,7 @@ CheckLazyPower::
 	call SwapTurn
 	ldtx hl, UnableDueToLazyText
 	cp16_small SLAKING
+	pop de
 	scf
 	ret z
 	or a

@@ -68,11 +68,8 @@ QueueStatusCondition:
 	cp16_small SNORLAX
 	jr nz, .can_induce_status
 .check_power
-	call SwapTurn
-	xor a ; PLAY_AREA_ARENA
-	; ...unless already so, or if affected by Muk's Toxic Gas
-	call CheckIsIncapableOfUsingPkmnPower
-	call SwapTurn
+	; ...unless affected by Muk's Toxic Gas
+	call IsToxicGasActive
 	jr c, .can_induce_status
 
 .cant_induce_status
@@ -7520,8 +7517,7 @@ ImakuniEffect:
 ; cannot confuse Snorlax if its Pkmn Power is active
 	cp16_small SNORLAX
 	jr nz, .success
-	xor a ; PLAY_AREA_ARENA
-	call CheckIsIncapableOfUsingPkmnPower
+	call IsToxicGasActive
 	jr c, .success
 	; fallthrough if Thick Skinned is active
 

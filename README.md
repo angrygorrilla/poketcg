@@ -132,6 +132,10 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Stadiums:** one per turn. A Stadium stays in play for both players until another one replaces it, then goes to
   its owner's discard pile. "Stadium" shows on the duel screen while one is in play; hold B and press Select to
   read it. Desert Ruins is the first, in place of Lucky Coins.
+- **Poké-Powers and Poké-Bodies** replace Pokémon Powers, with their own labels on the cards. A Poké-Power can't be
+  used with any Special Condition, now including Poisoned and Burned. A Poké-Body is always on, even when its Pokémon
+  is Asleep, Confused or Paralyzed, and isn't in the Poké-Power menu. Toxic Gas stops both; Slaking's Lazy stops
+  all of the opponent's Poké-Powers, including those used when a Pokémon is played.
 - **Special Energy:** Rainbow Energy is a new card. It counts as every type, but only 1 Energy at a time, and puts
   1 damage counter on the Pokémon when it's attached from the hand. It can turn up wherever a pack gives a random
   Energy, and a deck can have 4. Computer opponents can use it, but none has one in their deck yet.
@@ -209,7 +213,6 @@ Differences from the printed cards:
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
 - Energy Burst counts Energy cards, so Double Colorless Energy counts once.
 - Swift ignores Weakness and Resistance, but not other effects.
-- Poké-Bodies and Poké-Powers are both shown as Pokémon Powers, so Muk's Toxic Gas stops both.
 - Max Energy Source counts Energy cards too.
 - Hariyama and the others with more than one printing use just one or two of them.
 - The printed cards have no levels, so the levels are made up (the game needs them).

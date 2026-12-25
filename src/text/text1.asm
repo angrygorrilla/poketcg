@@ -11,7 +11,7 @@ AttackText:
 	done
 
 PKMNPowerText:
-	text "PKMN Power"
+	text "Poké-Power"
 	done
 
 DoneText:
@@ -35,7 +35,7 @@ ResistanceText:
 	done
 
 PKMNPWRText:
-	text "PKMN PWR"
+	text "Poké-Power"
 	done
 
 UnusedText000b: ; Unused (Pokemon Card)
@@ -261,12 +261,12 @@ MayOnlyAttachOneEnergyCardText:
 	done
 
 UseThisPokemonPowerText:
-	text "Use this Pokémon Power?"
+	text "Use this Poké-Power?"
 	done
 
 PokemonPowerSelectNotRequiredText:
-	text "You do not need to select the"
-	line "Pokémon Power to use it."
+	text "You do not need to select this"
+	line "Poké-Power to use it."
 	done
 
 DiscardDescription:
@@ -274,7 +274,7 @@ DiscardDescription:
 	line "your turn."
 	line "It will be counted as a Knock Out"
 	line "(This Discard is not"
-	line "a Pokémon Power)"
+	line "a Poké-Power)"
 	done
 
 WillDrawNPrizesText:
@@ -399,7 +399,7 @@ RetreatWasUnsuccessfulText: ; Unused
 
 WillUseThePokemonPowerText:
 	text "<RAMTEXT> will use the"
-	line "Pokémon Power <RAMTEXT>."
+	line "Poké-Power <RAMTEXT>."
 	done
 
 FinishedTurnWithoutAttackingText:
@@ -578,13 +578,12 @@ WasKnockedOutText:
 	done
 
 HavePokemonPowerText:
-	text "<RAMTEXT> have"
-	line "Pokémon Power."
+	text "<RAMTEXT> has a"
+	line "Poké-Power."
 	done
 
-UnableToUsePkmnPowerDueToToxicGasText:
-	text "Unable to us Pokémon Power due to"
-	line "the effect of Toxic Gas."
+UnableToUsePkmnPowerDueToToxicGasText: ; unused
+	text ""
 	done
 
 PlayCheck1Text:
@@ -948,8 +947,8 @@ OnlyOncePerTurnText:
 	done
 
 CannotUseDueToStatusText:
-	text "Cannot use due to Sleep, Paralysis,"
-	line "or Confusion."
+	text "Cannot be used while affected by a"
+	line "Special Condition."
 	done
 
 CannotBeUsedInTurnWhichWasPlayedText:

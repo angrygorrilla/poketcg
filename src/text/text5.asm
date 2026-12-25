@@ -199,7 +199,7 @@ CombosBookName:
 CombosBookText:
 	text "You can create powerful combos by"
 	line "combining the abilities of 2 cards."
-	line "Pokémon Powers and Trainer Cards "
+	line "Poké-Powers and Trainer Cards "
 	line "are useful in creating combos! "
 	line "Find card combinations that will"
 	line "create your own powerful combos."
@@ -225,9 +225,10 @@ ToxicGasBookName:
 
 ToxicGasBookText:
 	text "Muk's Toxic Gas is very powerful!"
-	line "It can block all Pokémon Powers!"
-	line "But be careful because it also"
-	line "blocks your own Pokémon's Powers!"
+	line "It blocks all Poké-Powers and"
+	line "Poké-Bodies! But be careful because"
+	line "it also blocks those of your own"
+	line "Pokémon!"
 	done
 
 RainDanceBookName:
@@ -235,7 +236,7 @@ RainDanceBookName:
 	done
 
 RainDanceBookText:
-	text "Swampert's Pokémon Power, Water Call,"
+	text "Swampert's Poké-Power, Water Call,"
 	line "is a great boon for your deck! Once"
 	line "during your turn, each Swampert can"
 	line "attach 1 Water Energy card from your"
@@ -380,7 +381,7 @@ FightingPokemonAndCombosBookText:
 	text "It is difficult to create combos"
 	line "with a Fighting Pokémon, since"
 	line "not many Fighting Pokémon have "
-	line "Pokémon Power. However, their "
+	line "Poké-Powers. However, their "
 	line "strong attacks make up for this."
 	done
 
@@ -472,7 +473,7 @@ ParalyzeBookText:
 	text "When a Pokémon is paralyzed, it"
 	line "is unable to do anything."
 	line "It cannot retreat, attack or use"
-	line "Pokémon Power, but the player may"
+	line "Poké-Powers, but the player may"
 	line "use any cards in his or her hand."
 	line "Paralysis lasts until the end of "
 	line "the paralyzed player's turn. "
@@ -585,7 +586,7 @@ SleepBookText:
 	text "When a Pokémon is asleep,"
 	line "it is unable to do anything."
 	line "It cannot attack, retreat or use"
-	line "Pokémon Power. A coin will be "
+	line "Poké-Powers. A coin will be "
 	line "flipped at the end of each player's "
 	line "turn. If the coin comes up heads, "
 	line "the Pokémon will wake up. If it's"
@@ -594,18 +595,18 @@ SleepBookText:
 	done
 
 PokemonPowerBookName:
-	text "Pokémon Power"
+	text "Powers and Bodies"
 	done
 
 PokemonPowerBookText:
-	text "Some Pokémon have special "
-	line "abilities called Pokémon Power."
-	line "They are very powerful abilities!"
-	line "They can be used before attacking, "
-	line "even if the Pokémon with the "
-	line "Pokémon Power is still on the Bench."
-	line "There are many different Pokémon "
-	line "Powers, so check your cards!"
+	text "Some Pokémon have Poké-Powers and"
+	line "Poké-Bodies. They work even if the"
+	line "Pokémon is on the Bench!"
+	line "Poké-Powers are used before you"
+	line "attack. Most can't be used with a"
+	line "Special Condition. Poké-Bodies are"
+	line "always on, so there's nothing to"
+	line "choose. Check your cards!"
 	done
 
 ScienceClubPokemonBookName:

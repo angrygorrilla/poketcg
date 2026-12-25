@@ -1175,15 +1175,14 @@ Text05d9:
 	done
 
 Text05da:
-	text "Some Pokémon have special"
-	line "abilities called Pokémon Powers."
-	line "Some Pokémon Powers are used as"
-	line "soon as the Pokémon is played,"
-	line "while others must be used by"
-	line "choosing the PKMN Power command."
-	line "There are many different Pokémon"
-	line "Powers, so read each card's text"
-	line "carefully."
+	text "Some Pokémon have Poké-Powers or"
+	line "Poké-Bodies. Some Poké-Powers are"
+	line "used as soon as the Pokémon is"
+	line "played, while others must be used by"
+	line "choosing the Poké-Power command."
+	line "Poké-Bodies are always on."
+	line "There are many different ones, so"
+	line "read each card's text carefully."
 	done
 
 	ds $bc

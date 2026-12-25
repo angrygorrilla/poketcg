@@ -93,9 +93,6 @@ TransparencyDescription:
 	line "Haunter, flip a coin. If heads,"
 	line "prevent all effects of that attack,"
 	line "including damage, done to Haunter."
-	line "This power stops working while"
-	line "Haunter is Asleep, Confused, or"
-	line "Paralyzed."
 	done
 
 NightmareName:
@@ -129,10 +126,10 @@ CurseDescription:
 	text "Once during your turn (before your"
 	line "attack), you may move 1 damage"
 	line "counter from 1 of your opponent's"
-	line "Pokémon to another (even if it would"
-	line "Knock Out the other Pokémon)."
+	line "Pokémon to another (even if it"
+	line "would Knock Out the other Pokémon)."
 	line "This power can't be used if Gengar"
-	line "is Asleep, Confused, or Paralyzed."
+	line "is affected by a Special Condition."
 	done
 
 DarkMindName:
@@ -323,9 +320,7 @@ NeutralizingShieldDescription:
 	text "Prevent all effects of attacks,"
 	line "including damage, done to Mew by"
 	line "evolved Pokémon (excluding your"
-	line "own). This power stops working while"
-	line "Mew is Asleep, Confused, or"
-	line "Paralyzed."
+	line "own)."
 	done
 
 NewSpeciesName:
@@ -841,9 +836,6 @@ ThickSkinnedName:
 ThickSkinnedDescription:
 	text "Snorlax can't become Asleep,"
 	line "Confused, Paralyzed, or Poisoned."
-	line "This power can't be used if Snorlax"
-	line "is already Asleep, Confused, or"
-	line "Paralyzed."
 	done
 
 BodySlamName:
@@ -1035,7 +1027,7 @@ ClefairyDollDescriptionCont:
 	line "Pokémon. At any time during your"
 	line "turn before your attack, you may"
 	line "discard Clefairy Doll."
-	line "(Use GameBoy Pokémon Power menu"
+	line "(Use GameBoy Poké-Power menu"
 	line "option to do this.)"
 	done
 

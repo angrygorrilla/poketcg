@@ -27,9 +27,8 @@ GetPlayAreaCardColor::
 	pop hl
 	ret
 .has_changed_color
-	ld a, e
-	call CheckIsIncapableOfUsingPkmnPower
-	jr c, .regular_color ; jump if can't use Shift
+	call IsToxicGasActive
+	jr c, .regular_color ; jump if Shift is ignored
 	ld a, e
 	add DUELVARS_ARENA_CARD_CHANGED_TYPE
 	call GetTurnDuelistVariable
@@ -80,7 +79,7 @@ GetArenaCardResistance::
 	jr c, .no_withering_dust
 	push de
 	ld de, BEAUTIFLY
-	call CountPokemonWithActivePkmnPowerInBothPlayAreas
+	call CountPokemonWithIDInBothPlayAreas
 	pop de
 	jr nc, .no_withering_dust
 	xor a

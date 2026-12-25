@@ -485,7 +485,7 @@ FlowerGardenDescriptionText:
 	done
 
 KaleidoscopeDescriptionText:
-	text "Uses Venomoth's Pokémon Power to"
+	text "Uses Venomoth's Poké-Power to"
 	line "change the opponent's Weakness."
 	done
 
@@ -540,7 +540,7 @@ PoisonDescriptionText:
 	done
 
 WondersOfScienceDescriptionText:
-	text "Block Pokémon Powers with "
+	text "Block Powers and Bodies with"
 	line "Muk and attack with Mewtwo!"
 	done
 
@@ -632,7 +632,7 @@ GlossaryMenuPage1Text:
 	done
 
 GlossaryMenuPage2Text:
-	text "Energy Card         Pokémon Power "
+	text "Energy Card         Powers, Bodies"
 	line "Trainer Card        Weakness       "
 	line "Basic Pokémon       Resistance"
 	line "Evolution Card      Retreat       "
@@ -701,7 +701,7 @@ AboutAttackingText:
 	done
 
 AboutPokemonPowerText:
-	text "About Pokémon Power"
+	text "About Powers and Bodies"
 	done
 
 AboutWeaknessText:
@@ -866,13 +866,12 @@ AttackingDescriptionText:
 	done
 
 PokemonPowerDescriptionText:
-	text "Unlike Attacks, Pokémon Power"
-	line "can be used by Active or Benched"
-	line "Pokémon. Some Pokémon Power are"
-	line "effective by just placing the"
-	line "Pokémon in the Play Area, but for"
-	line "some you must choose the"
-	line "command, PKMN Power."
+	text "Poké-Powers can be used by Active"
+	line "or Benched Pokémon: choose"
+	line "Poké-Power in the menu. A Special"
+	line "Condition usually stops them."
+	line "Poké-Bodies are always on while"
+	line "the Pokémon is in play."
 	done
 
 WeaknessDescriptionText:
@@ -1971,7 +1970,7 @@ SamRulesMenuText:
 	line "Attacking"
 	line "Retreating"
 	line "Evolving Pokémon"
-	line "Using Pokémon Power"
+	line "Using Poké-Powers"
 	line "Ending Your Turn"
 	line "Win or Loss of a Duel"
 	line "Nothing to Ask"

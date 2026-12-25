@@ -334,8 +334,8 @@ HealDescription:
 	line "attack), you may flip a coin. If"
 	line "heads, remove 1 damage counter from"
 	line "1 of your Pokémon. This power can't"
-	line "be used if Vileplume is Asleep,"
-	line "Confused, or Paralyzed."
+	line "be used if Vileplume is affected by"
+	line "a Special Condition."
 	done
 
 PetalDanceName:
@@ -431,9 +431,9 @@ ShiftDescription:
 	line "attack), you may change the type of"
 	line "Venomoth to the type of any other"
 	line "Pokémon in play other than"
-	line "Colorless."
-	line "This power can't be used if Venomoth"
-	line "is Asleep, Confused, or Paralyzed."
+	line "Colorless. This power can't be used"
+	line "if Venomoth is affected by a"
+	line "Special Condition."
 	done
 
 VenomPowderName:
@@ -561,10 +561,8 @@ ToxicGasName:
 	done
 
 ToxicGasDescription:
-	text "Ignore all Pokémon Powers other"
-	line "than Toxic Gases. This power stops"
-	line "working while Muk is Asleep,"
-	line "Confused, or Paralyzed."
+	text "Ignore all Poké-Powers and"
+	line "Poké-Bodies other than Toxic Gas."
 	done
 
 MukDescription:
@@ -1202,12 +1200,12 @@ CowardiceName:
 
 CowardiceDescription:
 	text "At any time during your turn"
-	line "(before your attack), you may return"
-	line "Tentacool to your hand. (Discard all"
-	line "cards attached to Tentacool.) This"
-	line "power can't be used the turn you put"
-	line "Tentacool into play or if Tentacool"
-	line "is Asleep, Confused, or Paralyzed."
+	line "(before your attack), you may"
+	line "return Tentacool to your hand."
+	line "(Discard all cards attached to it.)"
+	line "This power can't be used the turn"
+	line "Tentacool came into play, or if it"
+	line "is affected by a Special Condition."
 	done
 
 JellyfishName:

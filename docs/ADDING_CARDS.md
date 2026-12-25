@@ -82,6 +82,13 @@ handle the rule. An effect that moves the played card itself should call `PutPla
 Tools use the `Tool_*` functions to be attached. `GetAttachedTool` finds the Tool of a Pokémon by its card location.
 A Stadium's card has no effect commands: the code it changes checks `GetStadiumCardID`.
 
+## Poké-Powers and Poké-Bodies
+
+Both have the category `POKEMON_POWER`. For a Poké-Body, also set the byte after the 3 flags to `POKE_BODY`: that
+changes its label and takes it out of the Poké-Power menu. In code, a Poké-Power checks
+`CheckIsIncapableOfUsingPkmnPower`, and a Poké-Body only `IsToxicGasActive`. To find a Poké-Body in play, use
+`CountTurnDuelistPokemonWithID` or `CountPokemonWithIDInBothPlayAreas`.
+
 ## Special Energy
 
 Special Energy cards that aren't Metal or Darkness all have the type `TYPE_ENERGY_DOUBLE_COLORLESS`. What each one

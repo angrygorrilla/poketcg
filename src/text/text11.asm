@@ -212,9 +212,7 @@ ClairvoyanceName:
 
 ClairvoyanceDescription:
 	text "Your opponent plays with his or her"
-	line "hand face up. This power stops"
-	line "working while Omanyte is Asleep,"
-	line "Confused, or Paralyzed."
+	line "hand face up."
 	done
 
 OmanytesWaterGunDescription:
@@ -877,10 +875,8 @@ StrikesBackName:
 StrikesBackDescription:
 	text "Whenever your opponent's attack"
 	line "damages Machamp (even if Machamp is"
-	line "Knocked Out), this power does 10"
-	line "damage to the attacking Pokémon."
-	line "(Don't apply Weakness and"
-	line "Resistance.) "
+	line "Knocked Out), put 1 damage counter"
+	line "on the attacking Pokémon."
 	done
 
 StrikesBackDescriptionCont:
@@ -1179,9 +1175,7 @@ KabutoArmorDescription:
 
 KabutoArmorDescriptionCont:
 	text "(Any other effects of attacks still"
-	line "happen.) This power stops working"
-	line "while Kabuto is Asleep, Confused,"
-	line "or Paralyzed."
+	line "happen.)"
 	done
 
 KabutoDescription:
@@ -1233,9 +1227,7 @@ PrehistoricPowerName:
 
 PrehistoricPowerDescription:
 	text "No more Evolution cards can be"
-	line "played. This power stops working"
-	line "while Aerodactyl is Asleep,"
-	line "Confused, or Paralyzed."
+	line "played."
 	done
 
 FossilName:

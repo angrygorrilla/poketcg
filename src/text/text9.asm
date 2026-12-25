@@ -1296,8 +1296,8 @@ EnergyTransDescription:
 	line "take 1 <GRASS> Energy card attached to 1"
 	line "of your Pokémon and attach it to a"
 	line "different one. This power can't be"
-	line "used if Sceptile is Asleep,"
-	line "Confused, or Paralyzed."
+	line "used if Sceptile is affected by a"
+	line "Special Condition."
 	done
 
 SolarBeamName:

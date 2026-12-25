@@ -544,7 +544,7 @@ SilcoonCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -595,7 +595,7 @@ BeautiflyCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -1870,7 +1870,7 @@ MukCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -2125,7 +2125,7 @@ VolbeatCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -2176,7 +2176,7 @@ IllumiseCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -3553,7 +3553,7 @@ LudicoloCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -4573,7 +4573,7 @@ OmanyteCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -6351,14 +6351,14 @@ MachampCard:
 	energy 0 ; energies
 	tx StrikesBackName ; name
 	tx StrikesBackDescription ; description
-	tx StrikesBackDescriptionCont ; description (cont)
+	dw NONE ; description (cont)
 	db 0 ; damage
 	db POKEMON_POWER ; category
 	dw MachampStrikesBackEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
@@ -6970,7 +6970,7 @@ KabutoCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -7072,7 +7072,7 @@ AerodactylCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -7531,7 +7531,7 @@ HaunterLv17Card:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -7779,14 +7779,14 @@ MrMimeCard:
 	energy 0 ; energies
 	tx InvisibleWallName ; name
 	tx InvisibleWallDescription ; description
-	tx InvisibleWallDescriptionCont ; description (cont)
+	dw NONE ; description (cont)
 	db 0 ; damage
 	db POKEMON_POWER ; category
 	dw MrMimeInvisibleWallEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
@@ -8041,7 +8041,7 @@ MewLv8Card:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -8347,7 +8347,7 @@ SlakingCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -9367,7 +9367,7 @@ ZangooseCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
@@ -9571,7 +9571,7 @@ SnorlaxCard:
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 0
+	db POKE_BODY
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2

@@ -420,7 +420,7 @@ HandleAIPkmnPowers:
 	ld c, PLAY_AREA_ARENA
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
+	or a
 	jp nz, .next_2
 
 .loop_play_area
@@ -861,7 +861,7 @@ HandleAICowardice:
 	ld c, PLAY_AREA_ARENA
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
+	or a
 	jr nz, .next
 .loop
 	ld a, DUELVARS_ARENA_CARD

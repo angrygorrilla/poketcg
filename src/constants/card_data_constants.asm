@@ -294,6 +294,10 @@ DEF SECOND_ATTACK              EQU $1
 DEF THIRD_ATTACK               EQU $2
 DEF FOURTH_ATTACK              EQU $3
 
+; EFFECT_PARAM of a POKEMON_POWER that is a Poke-Body (always on) instead of a Poke-Power
+DEF POKE_BODY_F EQU 7
+DEF POKE_BODY   EQU 1 << POKE_BODY_F
+
 ; special EFFECT_PARAM values to be used with the HEAL_USER flag
 DEF HEALING_EQUALS_10_HP             EQU $1
 DEF HEALING_EQUALS_HALF_DAMAGE_DEALT EQU $2

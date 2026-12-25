@@ -3173,3 +3173,5 @@ TextOffsets::
 	textpointer RainbowEnergyName                                  ; 0x0c5f
 	textpointer RainbowEnergyDescription                           ; 0x0c60
 	textpointer RainbowEnergyDamageText                            ; 0x0c61
+	textpointer PokeBodyText                                       ; 0x0c62
+	textpointer HavePokeBodyText                                   ; 0x0c63
