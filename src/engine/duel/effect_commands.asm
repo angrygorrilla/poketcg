@@ -1661,3 +1661,135 @@ LanturnLightningStrikeEffectCommands:
 	far_effect EFFECTCMDTYPE_AI_SELECTION, LightningStrike90_AISelection
 	far_effect EFFECTCMDTYPE_AI, LightningStrike90_AIEffect
 	db  $00
+
+BeldumMagneticCallEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, MagneticCall_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MagneticCallEffect
+	db  $00
+
+BeldumMetalChargeEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, MetalCharge_DamageCounterEffect
+	db  $00
+
+MetangMetalLoadEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, MetalLoad_FindEnergy
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, MetalLoad_AttachEffect
+	db  $00
+
+MetangMetalBallEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, MetalBall_DamageCountersEffect
+	far_effect EFFECTCMDTYPE_AI, MetalBall_AIEffect
+	db  $00
+
+MetagrossMetalJunctureEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, MetalJuncture_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MetalJunctureEffect
+	db  $00
+
+MetagrossSquaredAttackEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SquaredAttack_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, SquaredAttack_AIEffect
+	db  $00
+
+GorebyssMysticWaterEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MysticWater_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, MysticWater_AIEffect
+	db  $00
+
+FeebasAscensionEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, WallysTraining_Check
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, WallysTraining_EvolveEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, WallysTraining_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, WallysTraining_AISelection
+	db  $00
+
+MiloticHealingShowerEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ThickSkinnedEffect
+	far_effect EFFECTCMDTYPE_PKMN_POWER_TRIGGER, HealingShowerEffect
+	db  $00
+
+MiloticDistortedWaveEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DistortedWave_HealEffect
+	db  $00
+
+SphealFreezingBreathEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FreezingBreathEffect
+	db  $00
+
+SealeoSuperIcyWindEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SuperIcyWind_DamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FireStream_BenchDamageEffect
+	far_effect EFFECTCMDTYPE_AI, RandomSpark_AIEffect
+	db  $00
+
+WalreinCrushDrawEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, CrushDraw_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CrushDrawEffect
+	db  $00
+
+WalreinSheerColdEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SheerColdEffect
+	db  $00
+
+VileplumePoisonScentEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonScentEffect
+	db  $00
+
+VileplumeAddictivePollenEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddictivePollenEffect
+	db  $00
+
+AquaKyogreAquaTripEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AquaTripEffect
+	db  $00
+
+AquaKyogreAquaSmashEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AquaSmash_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, AquaSmash_AIEffect
+	db  $00
+
+AquaSeviperCallForFamilyEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, AquaCallForFamily_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, AquaCallForFamily_AISelection
+	db  $00
+
+AquaSeviperThickPoisonEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, ThickPoisonEffect
+	db  $00
+
+AquaElectrikeSelfChargeEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, SelfCharge_CheckHand
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, SelfCharge_PlayerSelection
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SelfCharge_AttachEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, SelfCharge_AISelection
+	db  $00
+
+AquaManectricAquaBeamEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AquaBeamEffect
+	db  $00
+
+AquaManectricChaosCrushEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GolduckHyperBeam_DiscardEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, ChaosCrush_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, ChaosCrush_AISelection
+	db  $00
+
+SentretSpyEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SpyEffect
+	db  $00
+
+FurretScavengerHuntEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, ScavengerHunt_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, ScavengerHuntEffect
+	db  $00
+
+GloomClingEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Cling_HealEffect
+	db  $00
+
+GloomDoubleRazorLeafEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleRazorLeaf_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, DoubleRazorLeaf_AIEffect
+	db  $00

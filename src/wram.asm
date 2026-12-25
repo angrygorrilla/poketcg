@@ -779,6 +779,15 @@ wUsingSupernatural::
 wAttackKnockOuts::
 	ds $1
 
+; TRUE while a Pokemon evolves with a card from the deck, for Milotic's Healing Shower
+wEvolvedFromDeck::
+	ds $1
+
+; hWhoseTurn value of the player who can't play a Supporter in their next turn
+; (Vileplume's Addictive Pollen), or 0
+wAddictivePollen::
+	ds $1
+
 ; deck index of that Supporter in the opponent's deck
 wSupernaturalCard::
 	ds $1

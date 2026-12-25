@@ -535,3 +535,637 @@ Received30DamageDueToPoisonText:
 	text "<RAMTEXT>"
 	line "received 30 damage due to Poison."
 	done
+
+BeldumLevitateDescription:
+	text "If Beldum has any Energy attached"
+	line "to it, Beldum's Retreat Cost is 0."
+	done
+
+LevitateName:
+	text "Levitate"
+	done
+
+IronBallName:
+	text "Iron Ball"
+	done
+
+BeldumDescription:
+	text "Magnetism runs through its body"
+	line "instead of blood. It holds on to"
+	line "cliffs with the hooks on its arm."
+	done
+
+BeldumName:
+	text "Beldum"
+	done
+
+MagneticCallDescription:
+	text "Once during your turn (before your"
+	line "attack), you may flip a coin. If"
+	line "heads, put a Metal Basic Pokémon"
+	line "from your deck onto your Bench."
+	line "Can't be used if Beldum is affected"
+	line "by a Special Condition."
+	done
+
+MagneticCallName:
+	text "Magnetic Call"
+	done
+
+MetalChargeDescription:
+	text "Put 1 damage counter on Beldum."
+	done
+
+MetalChargeName:
+	text "Metal Charge"
+	done
+
+MetalLoadDescription:
+	text "Search your discard pile for a"
+	line "Metal Energy card and attach it to"
+	line "Metang."
+	done
+
+MetalLoadName:
+	text "Metal Load"
+	done
+
+IronClawName:
+	text "Iron Claw"
+	done
+
+MetangDescription:
+	text "Two Beldum joined together. Their"
+	line "brains are linked too, so it thinks"
+	line "twice as fast."
+	done
+
+MetangName:
+	text "Metang"
+	done
+
+MetalBallDescription:
+	text "Put 5 damage counters on the"
+	line "Defending Pokémon."
+	done
+
+MetalBallName:
+	text "Metal Ball"
+	done
+
+MetalJunctureDescription:
+	text "As often as you like during your"
+	line "turn (before your attack), you may"
+	line "move a Metal Energy from 1 of your"
+	line "Benched Pokémon to your Active"
+	line "Pokémon. Can't be used if Metagross"
+	line "is affected by a Special Condition."
+	done
+
+MetalJunctureName:
+	text "Metal Juncture"
+	done
+
+SquaredAttackDescription:
+	text "Flip 4 coins. This attack does 30"
+	line "damage times the number of heads."
+	done
+
+SquaredAttackName:
+	text "Squared Attack"
+	done
+
+IronLegName:
+	text "Iron Leg"
+	done
+
+MetagrossDescription:
+	text "It has four brains and can"
+	line "out-think a computer. It folds its"
+	line "legs under it to float."
+	done
+
+MetagrossName:
+	text "Metagross"
+	done
+
+ClamperlExoskeletonDescription:
+	text "Any damage done to Clamperl by"
+	line "attacks is reduced by 10 (after"
+	line "applying Weakness and Resistance)."
+	done
+
+BivalveName:
+	text "Bivalve"
+	done
+
+ClamperlDescription:
+	text "It makes just one pearl in its"
+	line "life. The pearl is said to make"
+	line "psychic powers stronger."
+	done
+
+ClamperlName:
+	text "Clamperl"
+	done
+
+StunNeedleName:
+	text "Stun Needle"
+	done
+
+MysticWaterDescription:
+	text "Does 20 damage plus 10 more damage"
+	line "for each Psychic Energy in play."
+	done
+
+MysticWaterName:
+	text "Mystic Water"
+	done
+
+SouthSeaName:
+	text "South Sea"
+	done
+
+GorebyssDescription:
+	text "It lives at the bottom of the sea."
+	line "Its pink color grows brighter when"
+	line "the water turns warm."
+	done
+
+GorebyssName:
+	text "Gorebyss"
+	done
+
+AscensionDescription:
+	text "Search your deck for a card that"
+	line "evolves from Feebas and put it on"
+	line "Feebas. (This counts as evolving"
+	line "Feebas.) Shuffle your deck"
+	line "afterward."
+	done
+
+AscensionName:
+	text "Ascension"
+	done
+
+FishName:
+	text "Fish"
+	done
+
+FeebasDescription:
+	text "Its shabby fins look worn out, but"
+	line "it's tough and can live in any"
+	line "water, even a dirty pond."
+	done
+
+FeebasName:
+	text "Feebas"
+	done
+
+HealingShowerDescription:
+	text "Once during your turn, when you"
+	line "play Milotic from your hand to"
+	line "evolve 1 of your Pokémon, you may"
+	line "remove all damage counters from all"
+	line "of your Pokémon and your opponent's"
+	line "Pokémon (excluding Pokémon-ex)."
+	done
+
+HealingShowerName:
+	text "Healing Shower"
+	done
+
+WaveSplashName:
+	text "Wave Splash"
+	done
+
+DistortedWaveDescription:
+	text "Before doing damage, remove 3"
+	line "damage counters from the Defending"
+	line "Pokémon (all if there are less than"
+	line "3)."
+	done
+
+DistortedWaveName:
+	text "Distorted Wave"
+	done
+
+TenderName:
+	text "Tender"
+	done
+
+MiloticDescription:
+	text "It's said to be the most beautiful"
+	line "Pokémon. Seeing one calms anger and"
+	line "ends quarrels."
+	done
+
+MiloticName:
+	text "Milotic"
+	done
+
+FreezingBreathDescription:
+	text "Flip a coin. If heads, the"
+	line "Defending Pokémon is now Paralyzed."
+	line "If tails, the Defending Pokémon is"
+	line "now Asleep."
+	done
+
+FreezingBreathName:
+	text "Freezing Breath"
+	done
+
+ClapName:
+	text "Clap"
+	done
+
+SphealDescription:
+	text "It rolls across the ice, because"
+	line "that's faster than walking. It"
+	line "claps its fins when it's happy."
+	done
+
+SphealName:
+	text "Spheal"
+	done
+
+SuperIcyWindDescription:
+	text "Does 10 damage to each of your"
+	line "opponent's Pokémon. This attack's"
+	line "damage isn't affected by Weakness"
+	line "or Resistance."
+	done
+
+SuperIcyWindName:
+	text "Super Icy Wind"
+	done
+
+SkullBashName:
+	text "Skull Bash"
+	done
+
+BallRollName:
+	text "Ball Roll"
+	done
+
+SealeoDescription:
+	text "It spins things on its nose to"
+	line "learn their smell and feel, and to"
+	line "see if it likes them."
+	done
+
+SealeoName:
+	text "Sealeo"
+	done
+
+CrushDrawDescription:
+	text "Once during your turn (before your"
+	line "attack), you may show the top card"
+	line "of your deck. If it's a basic"
+	line "Energy, attach it to 1 of your"
+	line "Pokémon. If not, put it back. Can't"
+	line "be used if Walrein is affected by a"
+	line "Special Condition."
+	done
+
+CrushDrawName:
+	text "Crush Draw"
+	done
+
+SheerColdDescription:
+	text "Flip a coin. If heads, the"
+	line "Defending Pokémon can't attack"
+	line "during your opponent's next turn."
+	done
+
+SheerColdName:
+	text "Sheer Cold"
+	done
+
+IceBreakName:
+	text "Ice Break"
+	done
+
+WalreinDescription:
+	text "It breaks ice with its two big"
+	line "tusks. Its thick blubber keeps out"
+	line "the cold and softens blows."
+	done
+
+WalreinName:
+	text "Walrein"
+	done
+
+PoisonScentDescription:
+	text "Flip a coin. If heads, the"
+	line "Defending Pokémon is now Poisoned"
+	line "and Confused. If tails, the"
+	line "Defending Pokémon is now Poisoned"
+	line "and Asleep."
+	done
+
+PoisonScentName:
+	text "Poison Scent"
+	done
+
+AddictivePollenDescription:
+	text "Flip a coin. If heads, your"
+	line "opponent can't play Supporter cards"
+	line "during his or her next turn."
+	done
+
+AddictivePollenName:
+	text "Addictive Pollen"
+	done
+
+VileplumeDescription:
+	text "Its petals are the biggest in the"
+	line "world. When it walks, thick clouds"
+	line "of pollen come out."
+	done
+
+VileplumeName:
+	text "Vileplume"
+	done
+
+AquaPowerSaverDescription:
+	text "As long as 3 or fewer Pokémon in"
+	line "play (both yours and your"
+	line "opponent's) have Team Aqua in their"
+	line "names, Team Aqua's Kyogre can't"
+	line "attack."
+	done
+
+AquaTripDescription:
+	text "Flip a coin. If heads, the"
+	line "Defending Pokémon is now Confused."
+	line "If tails, the Defending Pokémon is"
+	line "now Asleep."
+	done
+
+AquaTripName:
+	text "Aqua Trip"
+	done
+
+AquaSmashDescription:
+	text "If the Defending Pokémon is"
+	line "affected by a Special Condition,"
+	line "this attack does 50 damage plus 20"
+	line "more damage."
+	done
+
+AquaSmashName:
+	text "Aqua Smash"
+	done
+
+SeaBasinName:
+	text "Sea Basin"
+	done
+
+TeamAquasKyogreDescription:
+	text "It is said to have made the sea"
+	line "wider with heavy rain and great"
+	line "waves, before it fell asleep."
+	done
+
+TeamAquasKyogreName:
+	text "Team Aqua's Kyogre"
+	done
+
+AquaCallForFamilyDescription:
+	text "Search your deck for a Grass Basic"
+	line "Pokémon or Basic Pokémon with Team"
+	line "Aqua in its name and put it onto"
+	line "your Bench. Shuffle your deck"
+	line "afterward."
+	done
+
+ThickPoisonDescription:
+	text "Flip a coin. If heads, the"
+	line "Defending Pokémon is now Confused"
+	line "and Poisoned. If tails, the"
+	line "Defending Pokémon is now Poisoned."
+	done
+
+ThickPoisonName:
+	text "Thick Poison"
+	done
+
+TeamAquasSeviperName:
+	text "Team Aqua's Seviper"
+	done
+
+SelfChargeDescription:
+	text "Attach an Energy card from your"
+	line "hand to Team Aqua's Electrike."
+	done
+
+SelfChargeName:
+	text "Self Charge"
+	done
+
+AquaBeamDescription:
+	text "If the Defending Pokémon has Team"
+	line "Magma in its name, the Defending"
+	line "Pokémon is now Confused."
+	done
+
+AquaBeamName:
+	text "Aqua Beam"
+	done
+
+ChaosCrushDescription:
+	text "If the Defending Pokémon is"
+	line "Confused, discard an Energy card"
+	line "attached to the Defending Pokémon."
+	done
+
+ChaosCrushName:
+	text "Chaos Crush"
+	done
+
+SpyDescription:
+	text "Look at the top 3 cards of your"
+	line "opponent's deck. Put them back in"
+	line "the same order."
+	done
+
+SpyName:
+	text "Spy"
+	done
+
+ScoutName:
+	text "Scout"
+	done
+
+SentretDescription:
+	text "It stands on its tail to see far"
+	line "away. When it spots danger, it"
+	line "cries out to warn its friends."
+	done
+
+SentretName:
+	text "Sentret"
+	done
+
+ScavengerHuntDescription:
+	text "Once during your turn (before your"
+	line "attack), you may put 2 cards from"
+	line "your hand into your deck. Then"
+	line "search your deck for an Energy card"
+	line "and put it into your hand. Can't be"
+	line "used if Furret is affected by a"
+	line "Special Condition."
+	done
+
+ScavengerHuntName:
+	text "Scavenger Hunt"
+	done
+
+SpinningAttackName:
+	text "Spinning Attack"
+	done
+
+LongBodyName:
+	text "Long Body"
+	done
+
+FurretDescription:
+	text "Its nest is a long, narrow tunnel"
+	line "that fits its body. No other"
+	line "Pokémon can get in."
+	done
+
+FurretName:
+	text "Furret"
+	done
+
+GloomClingDescription:
+	text "After your attack, remove from"
+	line "Gloom the number of damage counters"
+	line "equal to the damage you did to the"
+	line "Defending Pokémon."
+	done
+
+ClingName:
+	text "Cling"
+	done
+
+Flip2CoinsX40Description:
+	text "Flip 2 coins. This attack does 40"
+	line "damage times the number of heads."
+	done
+
+DoubleRazorLeafName:
+	text "Double Razor Leaf"
+	done
+
+ChooseMetalPokemonText:
+	text "Choose a Basic Metal"
+	line "Pokémon."
+	done
+
+ChooseBenchWithMetalText:
+	text "Choose a Benched Pokémon with"
+	line "Metal Energy."
+	done
+
+NoMetalOnBenchText:
+	text "There's no Metal Energy on"
+	line "your Bench."
+	done
+
+NoMetalInDiscardText:
+	text "There's no Metal Energy in"
+	line "the discard pile."
+	done
+
+MagneticCallCoinText:
+	text "If heads, search for a Metal"
+	line "Basic Pokémon."
+	done
+
+HealingShowerHandText:
+	text "It only works when Milotic"
+	line "is played from the hand."
+	done
+
+UseHealingShowerText:
+	text "Remove all damage counters?"
+	done
+
+HealingShowerText:
+	text "All damage counters were removed,"
+	line "except from Pokémon-ex."
+	done
+
+TopCardIsText:
+	text "The top card of the deck is"
+	line "<RAMTEXT>."
+	done
+
+FreezingBreathCoinText:
+	text "If heads, Paralyzed."
+	line "If tails, Asleep."
+	done
+
+SheerColdCoinText:
+	text "If heads, the Defending Pokémon"
+	line "can't attack next turn."
+	done
+
+PoisonScentCoinText:
+	text "Poisoned. If heads, Confused."
+	line "If tails, Asleep."
+	done
+
+AddictivePollenCoinText:
+	text "If heads, no Supporter next turn."
+	done
+
+NoSupporterAddictivePollenText:
+	text "Addictive Pollen: you can't play"
+	line "a Supporter this turn."
+	done
+
+AquaTripCoinText:
+	text "If heads, Confused."
+	line "If tails, Asleep."
+	done
+
+ThickPoisonCoinText:
+	text "Poisoned. If heads, Confused too."
+	done
+
+AquaPowerSaverText:
+	text "Unable to attack: 3 or fewer Team"
+	line "Aqua Pokémon in play (Power Saver)."
+	done
+
+ChooseEnergyToAttachShortText:
+	text "Choose an Energy"
+	line "to attach."
+	done
+
+TopOfOpponentsDeckText:
+	text "Opponent's deck"
+	done
+
+SpyBText:
+	text "Press B when"
+	line "you're done."
+	done
+
+Choose2ToReturnText:
+	text "Choose 2 cards"
+	line "to return."
+	done
+
+Need2CardsInHandText:
+	text "You need 2 cards in your hand."
+	done
+
+ChooseEnergyFromDeckText:
+	text "Choose an Energy"
+	line "card."
+	done

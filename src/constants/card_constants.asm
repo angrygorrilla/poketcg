@@ -273,6 +273,25 @@
 	const CHINCHOU_LV12                 ; $110
 	const CHINCHOU_LV14                 ; $111
 	const LANTURN                       ; $112
+	const BELDUM_LV14                   ; $113
+	const BELDUM_LV11                   ; $114
+	const METANG_LV30                   ; $115
+	const METANG_LV27                   ; $116
+	const METAGROSS                     ; $117
+	const CLAMPERL                      ; $118
+	const GOREBYSS                      ; $119
+	const FEEBAS                        ; $11a
+	const MILOTIC                       ; $11b
+	const SPHEAL                        ; $11c
+	const SEALEO                        ; $11d
+	const WALREIN                       ; $11e
+	const VILEPLUME                     ; $11f
+	const TEAM_AQUAS_KYOGRE             ; $120
+	const TEAM_AQUAS_SEVIPER            ; $121
+	const TEAM_AQUAS_ELECTRIKE_LV12     ; $122
+	const TEAM_AQUAS_MANECTRIC_LV32     ; $123
+	const SENTRET                       ; $124
+	const FURRET                        ; $125
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery

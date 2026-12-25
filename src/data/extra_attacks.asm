@@ -26,6 +26,8 @@ ENDM
 	const EXTRA_ATTACKS_TEAM_MAGMAS_GROUDON
 	const EXTRA_ATTACKS_MUK_EX
 	const EXTRA_ATTACKS_EXPLOUD
+	const EXTRA_ATTACKS_MILOTIC
+	const EXTRA_ATTACKS_TEAM_AQUAS_KYOGRE
 
 ExtraAttackPointers::
 	dw NULL
@@ -47,6 +49,8 @@ ExtraAttackPointers::
 	dw TeamMagmasGroudonExtraAttacks
 	dw MukExExtraAttacks
 	dw ExploudExtraAttacks
+	dw MiloticExtraAttacks
+	dw TeamAquasKyogreExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -382,3 +386,39 @@ ExploudExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_CRY ; animation
+
+MiloticExtraAttacks:
+	; attack 3
+	energy WATER, 2, COLORLESS, 2 ; energies
+	tx DistortedWaveName ; name
+	tx DistortedWaveDescription ; description
+	dw NONE ; description (cont)
+	db 80 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MiloticDistortedWaveEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLPOOL ; animation
+
+	; attack 4
+	no_attack
+
+TeamAquasKyogreExtraAttacks:
+	; attack 3
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx AquaSmashName ; name
+	tx AquaSmashDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw AquaKyogreAquaSmashEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	; attack 4
+	no_attack

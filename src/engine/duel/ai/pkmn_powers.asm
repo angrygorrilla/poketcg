@@ -496,6 +496,35 @@ HandleAIPkmnPowers:
 .heal
 	cp16 BELLOSSOM
 	jp z, .use_heal
+	cp16 BELDUM_LV11
+	jr z, .use_now
+	cp16 WALREIN
+	jr nz, .scavenger_hunt
+.use_now
+	call HandleAIEnergyPowers.use_power
+	jp .next_slot
+
+.scavenger_hunt
+	cp16 FURRET
+	jr nz, .metal_juncture
+	push bc
+	farcall ScavengerHunt_AICheck
+	pop bc
+	call c, HandleAIEnergyPowers.use_power
+	jp .next_slot
+
+.metal_juncture
+	cp16 METAGROSS
+	jr nz, .not_metagross
+	push bc
+	farcall MetalJuncture_AIChooseCard
+	pop bc
+	jp nc, .next_slot
+	ld e, a
+	call HandleAIEnergyPowers.use_power
+	jp .next_slot
+
+.not_metagross
 	cp16 MAGNETON
 	jp z, .magnetic_field
 	cp16 TEAM_MAGMAS_CLAYDOL

@@ -89,6 +89,9 @@ HandleDamageReductionExceptSubstatus2::
 	ld hl, .glowing_screen
 	cp16_small ILLUMISE
 	jr z, .got_power
+	ld hl, .reduce_damage_by_10
+	cp16_small CLAMPERL ; Exoskeleton
+	jr z, .got_power
 	pop de
 	ret
 .got_power

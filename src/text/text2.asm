@@ -42,8 +42,8 @@ UnableToAttackDueToLeerText:
 	done
 
 UnableToAttackDueToBoneAttackText:
-	text "Unable to Attack due to"
-	line "the effects of Bone attack."
+	text "Unable to attack due to"
+	line "Sheer Cold."
 	done
 
 UnableToUseAttackDueToAmnesiaText:

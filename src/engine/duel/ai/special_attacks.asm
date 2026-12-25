@@ -60,6 +60,8 @@ HandleSpecialAIAttacks:
 	jp z, .Fetch
 	cp16 TEAM_MAGMAS_ZANGOOSE
 	jp z, .PutPokemonOnBench
+	cp16 TEAM_AQUAS_SEVIPER
+	jp z, .PutPokemonOnBench
 	cp16 TEAM_MAGMAS_BALTOY
 	jp z, .Baltoy
 

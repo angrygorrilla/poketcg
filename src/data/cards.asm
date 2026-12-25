@@ -284,6 +284,25 @@ CardPointers::
 	card_pointer ChinchouLv12Card
 	card_pointer ChinchouLv14Card
 	card_pointer LanturnCard
+	card_pointer BeldumLv14Card
+	card_pointer BeldumLv11Card
+	card_pointer MetangLv30Card
+	card_pointer MetangLv27Card
+	card_pointer MetagrossCard
+	card_pointer ClamperlCard
+	card_pointer GorebyssCard
+	card_pointer FeebasCard
+	card_pointer MiloticCard
+	card_pointer SphealCard
+	card_pointer SealeoCard
+	card_pointer WalreinCard
+	card_pointer VileplumeCard
+	card_pointer TeamAquasKyogreCard
+	card_pointer TeamAquasSeviperCard
+	card_pointer TeamAquasElectrikeLv12Card
+	card_pointer TeamAquasManectricLv32Card
+	card_pointer SentretCard
+	card_pointer FurretCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
@@ -904,39 +923,39 @@ GloomCard:
 	gfx GloomCardGfx ; gfx
 	tx GloomName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | JUNGLE ; sets
+	db MYSTERY | NONE ; sets
 	dw GLOOM
-	db 60 ; hp
+	db 70 ; hp
 	db STAGE1 ; stage
 	tx OddishName ; pre-evo name
 
 	; attack 1
-	energy GRASS, 1 ; energies
-	tx PoisonPowderName ; name
-	tx InflictPoisonDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db DAMAGE_NORMAL ; category
-	dw GloomPoisonPowderEffectCommands ; effect commands
-	db INFLICT_POISON ; flags 1
-	db ENCOURAGE_THIS_ATTACK ; flags 2
-	db NONE ; flags 3
-	db 3 ; attack score bonus for ENCOURAGE_THIS_ATTACK (-2 if Defending Pokémon is already Double Poisoned)
-	db ATK_ANIM_POISON_POWDER ; animation
-
-	; attack 2
-	energy GRASS, 2 ; energies
-	tx FoulOdorName ; name
-	tx FoulOdorDescription ; description
+	energy GRASS, 1, COLORLESS, 1 ; energies
+	tx ClingName ; name
+	tx GloomClingDescription ; description
 	dw NONE ; description (cont)
 	db 20 ; damage
 	db DAMAGE_NORMAL ; category
-	dw GloomFoulOdorEffectCommands ; effect commands
-	db INFLICT_CONFUSION ; flags 1
-	db FLAG_2_BIT_7 ; flags 2
+	dw GloomClingEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_FOUL_ODOR ; animation
+	db ATK_ANIM_DRAIN ; animation
+
+	; attack 2
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx DoubleRazorLeafName ; name
+	tx Flip2CoinsX40Description ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_X ; category
+	dw GloomDoubleRazorLeafEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
 
 	db 1 ; retreat cost
 	db WR_FIRE ; weakness

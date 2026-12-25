@@ -7983,6 +7983,9 @@ InitVariablesToBeginDuel:
 	ld [wPlayedSupporter], a
 	ld [wUsedTool], a
 	ld [wStadium], a
+	ld [wAddictivePollen], a
+	ld [wEvolvedFromDeck], a
+	ld [wAttackKnockOuts], a
 	ld a, $ff
 	ld [wPlayerAttackingCardIndex], a
 	ld [wPlayerAttackingAttackIndex], a
@@ -8042,6 +8045,12 @@ CheckCantPlaySupporter::
 	jr nz, .can_play
 	farcall IsPrimalVeilActive
 	ret c
+	ldtx hl, NoSupporterAddictivePollenText
+	ldh a, [hWhoseTurn]
+	ld b, a
+	ld a, [wAddictivePollen]
+	cp b
+	jr z, .cant_play
 	ldtx hl, NoSupporterOnFirstTurnText
 	ld a, [wDuelTurns]
 	or a

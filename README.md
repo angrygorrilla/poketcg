@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**274 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**293 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -231,8 +231,8 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   Blaziken ex for Linoone, Kecleon and Wobbuffet.
 
 - **Older cards removed:** 111 cards from before the Ruby & Sapphire era are gone, and with them Double Colorless Energy,
-  Imakuni?'s card and the 12 custom Quickstart cards. That left 255. Gloom is the only older Pokémon left, because
-  Bellossom evolves from it.
+  Imakuni?'s card and the 12 custom Quickstart cards. That left 255. Gloom stayed, because Bellossom
+  evolves from it, and now has its EX Hidden Legends attacks.
   - Booster packs only hold cards from this era. The four Legendary Cards moved to the Promotional set.
   - Two Promotional cards, Sceptile Lv64 and Sneasel ex, only come from Card Pop!.
   - Sam's practice duel is gone until it's rewritten for the new cards and rules.
@@ -245,6 +245,15 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Energy Grounding (Lanturn): when an attack Knocks Out one of your Pokémon, you're asked if you want to move one of its
     basic Energy cards to Lanturn.
   - The Card Album can now count and number sets of 100 cards or more. From card 100, the number has no letter.
+
+- **Wave 1, part 2:** 19 more Pokémon: the Metagross, Gorebyss, Milotic, Walrein and Furret lines, Vileplume, and Team
+  Aqua's Kyogre, Seviper, Electrike and Manectric (a second one of the last two). They're in booster packs too.
+  - Metal Juncture (Metagross): as often as you like, moves a Metal Energy from your Bench to your Active Pokémon.
+  - Healing Shower (Milotic): asks if you want to heal every Pokémon that isn't an ex, on both sides. It only works when
+    you play Milotic from your hand, so not with Ascension or Wally's Training.
+  - Crush Draw (Walrein), Scavenger Hunt (Furret) and Magnetic Call (Beldum): once per turn.
+  - Power Saver (Team Aqua's Kyogre): it can't attack while 3 or fewer Team Aqua Pokémon are in play.
+  - Addictive Pollen (Vileplume): on heads, the opponent can't play a Supporter in their next turn.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
