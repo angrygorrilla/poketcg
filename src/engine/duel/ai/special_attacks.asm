@@ -48,8 +48,8 @@ HandleSpecialAIAttacks:
 	jp z, .Earthquake
 	cp16 ELECTRODE_LV35
 	jp z, .EnergySpike
-	cp16 GOLDUCK
-	jp z, .HyperBeam
+	cp16 EEVEE
+	jp z, .SignsOfEvolution
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -388,6 +388,22 @@ HandleSpecialAIAttacks:
 	call AIProcessButDontPlayEnergy_SkipEvolution
 	jp nc, .zero_score
 	ld a, $83
+	ret
+
+; use it if there's no Evolution of this Pokemon in hand but there's one in the deck
+.SignsOfEvolution:
+	call CreateHandCardList
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	push af
+	call CheckForEvolutionInList
+	pop bc
+	jp c, .zero_score
+	ld a, b
+	call CheckForEvolutionInDeck
+	jp nc, .zero_score
+	ld a, $85
 	ret
 
 ; only incentivize attack if player's active card,

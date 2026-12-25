@@ -5,7 +5,7 @@ HandleDoubleDamageSubstatus::
 	call GetTurnDuelistVariable
 	bit SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F, [hl]
 	call nz, .double_damage_at_de
-	bank1call ApplyDarknessEnergy ; +10 per Darkness Energy, before W/R
+	bank1call ApplyDamageModifiersBeforeWR
 	ret
 .double_damage_at_de
 	ld a, e

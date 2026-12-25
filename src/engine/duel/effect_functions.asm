@@ -3172,7 +3172,7 @@ Quickfreeze_Paralysis50PercentEffect:
 	call TossCoin_BankB
 	jr c, .heads
 
-; tails
+.tails
 	call SetWasUnsuccessful
 	bank1call DrawDuelMainScene
 	bank1call PrintFailedEffectText
@@ -3182,6 +3182,11 @@ Quickfreeze_Paralysis50PercentEffect:
 .heads
 	call ParalysisEffect
 	ldh a, [hTempPlayAreaLocation_ff9d]
+;	fallthrough
+
+; show the animation of a Poke-Power used by the Pokemon in play area location a,
+; then apply the Special Condition that was just queued
+ApplyPowerSpecialCondition:
 	ld b, a
 	ld c, $00
 	ldh a, [hWhoseTurn]
@@ -6264,17 +6269,17 @@ TailWagEffect:
 	ret
 
 EeveeQuickAttack_AIEffect:
-	ld a, (10 + 30) / 2
-	lb de, 10, 30
+	ld a, (10 + 20) / 2
+	lb de, 10, 20
 	jp SetExpectedAIDamage
 
 EeveeQuickAttack_DamageBoostEffect:
-	ld hl, 20
+	ld hl, 10
 	call LoadTxRam3
 	ldtx de, DamageCheckIfHeadsPlusDamageText
 	call TossCoin_BankB
 	ret nc ; return if tails
-	ld a, 20
+	ld a, 10
 	call AddToDamage
 	ret
 
@@ -9746,3 +9751,192 @@ SetDamageToATimes10:
 .got_amount
 	call ATimes10
 	jp SetDefiniteDamage
+
+; ---- EX Ruby & Sapphire and EX Sandstorm versions of older Pokemon
+
+Recoil10Effect:
+	ld a, 10
+	jp DealRecoilDamageToSelf
+
+BurnUp_DiscardEffect:
+	ldtx de, IfTailsDiscardAllFireEnergyText
+	call TossCoin_BankB
+	ret c ; heads
+	ld a, TYPE_ENERGY_FIRE
+;	fallthrough
+
+; discard all Energy cards attached to the Attacking Pokemon that provide a type
+; input: a = TYPE_ENERGY_*
+DiscardAllEnergyOfType:
+	call CreateListOfEnergyAttachedToArena
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z
+	call PutCardInDiscardPile
+	jr .loop
+
+ChaosFlash_Check:
+	call OncePerTurnPower_Check
+	ret c
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ret z
+	ldtx hl, CanOnlyBeUsedInTheArenaText
+	scf
+	ret
+
+ChaosFlash_ConfuseEffect:
+	ld a, DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	call SetUsedPkmnPowerFlag
+	ld a, DUELVARS_ARENA_CARD
+	call GetNonTurnDuelistVariable
+	call SwapTurn
+	call GetCardIDFromDeckIndex
+	call SwapTurn
+	ld_var_de wTempNonTurnDuelistCardID
+	xor a
+	ld [wStatusConditionQueueIndex], a
+	ld [wNoDamageOrEffect], a
+	ld [wEffectFailed], a
+	ldtx de, ConfusionCheckText
+	call TossCoin_BankB
+	jp nc, Quickfreeze_Paralysis50PercentEffect.tails
+	call ConfusionEffect
+	xor a ; PLAY_AREA_ARENA
+	jp ApplyPowerSpecialCondition
+
+SpecialBlow_AIEffect:
+	call SpecialBlow_DamageBoostEffect
+	jp SetDefiniteAIDamage
+
+SpecialBlow_DamageBoostEffect:
+	call SwapTurn
+	ld e, CARD_LOCATION_ARENA
+	bank1call CountSpecialEnergy
+	call SwapTurn
+	ld a, b
+	or a
+	ret z
+	ld a, 40
+	jp AddToDamage
+
+; these attacks do damage to a Pokemon chosen by the attacker, [hTemp_ffa0].
+; for the Active Pokemon it's done as normal damage, so Weakness and Resistance apply
+WaterArrow_ArenaDamageEffect:
+	ld a, 20
+	jr DamageIfArenaPokemonChosen
+
+ThunderSpear_ArenaDamageEffect:
+	ld a, 40
+;	fallthrough
+
+DamageIfArenaPokemonChosen:
+	ld c, a
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ld a, c
+	jp SetDefiniteDamage
+
+WaterArrow_BenchDamageEffect:
+	ld de, 20
+	jr DamageIfBenchedPokemonChosen
+
+ThunderSpear_BenchDamageEffect:
+	ld de, 40
+;	fallthrough
+
+DamageIfBenchedPokemonChosen:
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	ret z
+	ld b, a
+	call SwapTurn
+	call DealDamageToPlayAreaPokemon_RegularAnim
+	jp SwapTurn
+
+WaterArrow_AIEffect:
+	ld a, 20
+	call SetDefiniteDamage
+	jp SetDefiniteAIDamage
+
+ThunderSpear_AIEffect:
+	ld a, 40
+	call SetDefiniteDamage
+	jp SetDefiniteAIDamage
+
+Plasma_AttachEffect:
+	call Charge_CheckDiscardPile
+	ret c ; no Lightning Energy
+	ldtx de, IfHeadsAttachLightningEnergyText
+	call TossCoin_BankB
+	ret nc
+	jp Charge_AttachEffect
+
+LightningStrike_AIEffect:
+	ld a, 40
+	lb de, 40, 70
+	jp SetExpectedAIDamage
+
+LightningStrike_PlayerSelectEffect:
+	ldtx hl, DiscardAllLightningText
+	call YesOrNoMenuWithText
+	ld a, FALSE
+	jr c, .got_choice
+	inc a ; TRUE
+.got_choice
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; only discard to Knock Out the Defending Pokemon
+LightningStrike_AISelectEffect:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 40 + 1
+	ret c
+	cp 70 + 1
+	ret nc
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	ret
+
+LightningStrike_DamageEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	ld a, 70
+	jp SetDefiniteDamage
+
+LightningStrike_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	ld a, TYPE_ENERGY_LIGHTNING
+	jp DiscardAllEnergyOfType
+
+WaterArrow_AISelectEffect:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 20 + 1
+	ret c
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	ret c
+	call AIFindTargetForBenchAttack
+	ld b, a
+	add DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 20 + 1
+	ret nc
+	ld a, b
+	ldh [hTemp_ffa0], a
+	ret

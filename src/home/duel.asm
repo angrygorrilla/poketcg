@@ -2131,7 +2131,7 @@ DealDamageToPlayAreaPokemon::
 	ld a, [wTempPlayAreaLocation_cceb]
 	or CARD_LOCATION_PLAY_AREA
 	ld b, a
-	bank1call ApplyMetalEnergy
+	bank1call ApplyPlayAreaDamageReduction
 .skip_defender
 	ld a, [wTempPlayAreaLocation_cceb]
 	or a ; cp PLAY_AREA_ARENA

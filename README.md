@@ -157,6 +157,14 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 | Claw Fossil | 40 | Jagged Stone: when an attack damages it while Active, puts 1 damage counter on the attacker | Evolution (replaces Clefairy Doll) |
 | Root Fossil | 40 | Spongy Stone: between turns, removes 1 damage counter from it | Laboratory |
 
+- **Newer versions of older Pokémon:** 17 cards now match EX Ruby & Sapphire or EX Sandstorm: Ekans, Arbok, Koffing,
+  Weezing, Growlithe, Arcanine Lv45, Psyduck, Golduck, Goldeen, Seaking, Eevee, Flareon Lv28, Jolteon Lv29,
+  Vaporeon Lv42, Pikachu Lv12, Electabuzz Lv35 and Onix Lv12. They keep their art and made-up levels. Other versions of
+  these Pokémon are still in the game for now; they leave as new cards take their place.
+  - Fire Veil (Growlithe, Arcanine): whoever damages it with an attack while it's Active is Burned.
+  - Intimidating Fang (Arbok): while it's Active, attacks do 10 less damage to all your Pokémon.
+  - Chaos Flash (Golduck): once per turn, flip a coin to Confuse the Defending Pokémon.
+
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
 

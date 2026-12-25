@@ -1390,6 +1390,15 @@ ApplyHighPressureSystem::
 ; Magnetic Storm: return carry if the attacker (the opponent of the turn holder) is
 ; Psychic or Fighting, so that the turn holder's Resistance doesn't matter
 IsResistanceIgnored::
+	; Vaporeon's Aqua Sonic
+	ld a, [wLoadedAttackEffectCommands + 0]
+	cp LOW(VaporeonAquaSonicEffectCommands)
+	jr nz, .check_stadium
+	ld a, [wLoadedAttackEffectCommands + 1]
+	cp HIGH(VaporeonAquaSonicEffectCommands)
+	scf
+	ret z
+.check_stadium
 	push de
 	bank1call GetStadiumCardID
 	cp16 MAGNETIC_STORM
@@ -1458,3 +1467,73 @@ WarpEnergy_PlayerSelection::
 	ldh a, [hTemp_ffa0]
 	ldh [hTempCardIndex_ff98], a
 	ret
+
+; ---- Eevee's Signs of Evolution: up to 3 cards that evolve from Eevee
+
+EeveeSignsOfEvolution_PlayerSelection:
+	call EeveeSignsOfEvolution_SetUp
+	jp ChooseCards
+
+EeveeSignsOfEvolution_AISelection:
+	call EeveeSignsOfEvolution_SetUp
+	jp AIChooseCards
+
+EeveeSignsOfEvolution_SetUp:
+	call CreateDeckCardList
+	card_choice EvolvesFromEeveeFilter, ChooseUpTo3EeveeEvolutionsText, DuelistDeckText, TRUE
+	ld c, 3
+	ret
+
+EvolvesFromEeveeFilter:
+	call PokemonFilter
+	ret nc
+	ld a, [wLoadedCard2PreEvoName + 0]
+	cp LOW(EeveeName_)
+	jr nz, .no
+	ld a, [wLoadedCard2PreEvoName + 1]
+	cp HIGH(EeveeName_)
+	scf
+	ret z
+.no
+	or a
+	ret
+
+; ---- Poke-Bodies
+
+; Fire Veil: if the Defending Pokemon has it and was just damaged by an attack,
+; the Attacking Pokemon (the turn holder's) is now Burned
+HandleFireVeil::
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	ret z
+	ld hl, wDealtDamage
+	ld a, [hli]
+	or [hl]
+	ret z
+	ld_de_var wTempNonTurnDuelistCardID
+	cp16 GROWLITHE
+	jr z, .fire_veil
+	cp16 ARCANINE_LV45
+	ret nz
+.fire_veil
+	call IsToxicGasActive
+	ret c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	ret z ; Knocked Out
+	ld l, DUELVARS_ARENA_CARD_STATUS
+	bit BURNED_F, [hl]
+	ret nz
+	set BURNED_F, [hl]
+	ld l, DUELVARS_ARENA_CARD
+	ld a, [hl]
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, wLoadedCard2Name
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call LoadTxRam2
+	bank1call DrawDuelHUDs
+	ldtx hl, IsNowBurnedByFireVeilText
+	jp DrawWideTextBox_WaitForInput

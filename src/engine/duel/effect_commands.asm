@@ -1824,3 +1824,68 @@ RaichuExDazzleBlastEffectCommands:
 MagmarExSuperSingeEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, BurnEffect
 	db  $00
+
+KoffingDoubleEdgeEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Recoil10Effect
+	db  $00
+
+WeezingConfusionGasEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ConfusionEffect
+	db  $00
+
+WeezingPoisonSmogEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FireStream_BenchDamageEffect
+	db  $00
+
+ArcanineBurnUpEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, BurnUp_DiscardEffect
+	db  $00
+
+GolduckChaosFlashEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, ChaosFlash_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ChaosFlash_ConfuseEffect
+	db  $00
+
+GolduckSpecialBlowEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SpecialBlow_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AI, SpecialBlow_AIEffect
+	db  $00
+
+SeakingWaterArrowEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, WaterArrow_ArenaDamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, WaterArrow_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, WaterArrow_AISelectEffect
+	dbw EFFECTCMDTYPE_AI, WaterArrow_AIEffect
+	db  $00
+
+ElectabuzzThunderSpearEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ThunderSpear_ArenaDamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ThunderSpear_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, FeintAttack_AISelectEffect
+	dbw EFFECTCMDTYPE_AI, ThunderSpear_AIEffect
+	db  $00
+
+ElectabuzzPlasmaEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Plasma_AttachEffect
+	db  $00
+
+EeveeSignsOfEvolutionEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EeveeSignsOfEvolution_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, EeveeSignsOfEvolution_AISelection
+	db  $00
+
+JolteonLightningStrikeEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, LightningStrike_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LightningStrike_DamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, LightningStrike_DiscardEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, LightningStrike_AISelectEffect
+	dbw EFFECTCMDTYPE_AI, LightningStrike_AIEffect
+	db  $00
+
+VaporeonAquaSonicEffectCommands:
+	db  $00

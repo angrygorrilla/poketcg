@@ -401,12 +401,7 @@ GetAIScoreOfAttack:
 	call GetCardIDFromDeckIndex
 	cp16 CHANSEY
 	jr z, .chansey
-	cp16 WEEZING
-	jr z, .weezing
 	ld b, 20 ; bench damage
-	jr .check_bench_kos
-.weezing
-	ld b, 10 ; bench damage
 	jr .check_bench_kos
 .chansey
 	ld b, 0 ; no bench damage

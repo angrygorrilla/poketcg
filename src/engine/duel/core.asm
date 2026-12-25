@@ -7864,6 +7864,7 @@ ConvertSpecialTrainerCardToPokemon::
 ; return carry if any status conditions were applied
 ; and the defending Pokemon didn't have "No Damage or Effect" status
 ApplyStatusConditionQueue::
+	farcall HandleFireVeil
 	xor a
 	ld [wPlayerArenaCardLastTurnStatus], a
 	ld [wOpponentArenaCardLastTurnStatus], a
@@ -9749,6 +9750,52 @@ LoadPlayedCardPower::
 	ld e, FIRST_ATTACK_OR_PKMN_POWER
 .copy
 	jp CopyAttackDataAndDamage_FromDeckIndex
+
+; Arbok's Intimidating Fang: if it's the turn holder's Active Pokemon, damage done by the
+; opponent's attacks (de) to the turn holder's Pokemon is reduced by 10.
+; preserves all registers but af and de
+ApplyIntimidatingFang:
+	ld a, e
+	or d
+	ret z
+	push hl
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 ARBOK
+	jr nz, .done
+	call IsToxicGasActive
+	jr c, .done
+	pop de
+	ld hl, -10
+	add hl, de
+	ld e, l
+	ld d, h
+	bit 6, d
+	jr z, .no_underflow
+	ld de, 0
+.no_underflow
+	pop hl
+	ret
+.done
+	pop de
+	pop hl
+	ret
+
+; damage done to a Pokemon chosen by an attack (see DealDamageToPlayAreaPokemon)
+ApplyPlayAreaDamageReduction::
+	ld a, [wIsDamageToSelf]
+	or a
+	call z, ApplyIntimidatingFang
+	jp ApplyMetalEnergy
+
+; damage modifiers of an attack before applying Weakness and Resistance
+ApplyDamageModifiersBeforeWR::
+	call ApplyDarknessEnergy
+	call SwapTurn
+	call ApplyIntimidatingFang
+	jp SwapTurn
 
 ; Darkness Energy: if the turn holder's Active Pokemon is Darkness,
 ; its attack does 10 more damage (de) to the Active Pokemon for each

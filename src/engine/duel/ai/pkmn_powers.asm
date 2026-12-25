@@ -479,6 +479,8 @@ HandleAIPkmnPowers:
 	jr .next_slot
 
 .energy_powers
+	cp16 GOLDUCK
+	call z, HandleAIChaosFlash
 	call HandleAIEnergyPowers
 
 .next_slot
@@ -489,7 +491,7 @@ HandleAIPkmnPowers:
 	inc a
 	ld [wAIPowerSlot], a
 	cp NUM_ATTACK_SLOTS
-	jr c, .loop_slots
+	jp c, .loop_slots
 .next_2
 	inc c
 	ld a, c
@@ -995,6 +997,32 @@ HandleAIEnergyPowers:
 	bank1call AIMakeDecision
 	ld a, OPPACTION_DUEL_MAIN_SCENE
 	bank1call AIMakeDecision
+	ret
+
+; AI logic for Golduck's Chaos Flash
+; input:
+;	c = Play Area location (PLAY_AREA_*) of Golduck
+HandleAIChaosFlash:
+	ld a, c
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and CNF_SLP_PRZ
+	ret nz
+	ld a, DUELVARS_ARENA_CARD
+	call GetNonTurnDuelistVariable
+	push de
+	call SwapTurn
+	call GetCardIDFromDeckIndex
+	call SwapTurn
+	call IsFossilCardID
+	pop de
+	ret z
+	push de
+	ld e, PLAY_AREA_ARENA ; not used
+	call HandleAIEnergyPowers.use_power
+	pop de
 	ret
 
 ; AI logic for Delcatty's Energy Draw.
