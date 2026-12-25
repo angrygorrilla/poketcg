@@ -1009,48 +1009,45 @@ RareCandyDescription:
 	line "as evolving that Pokémon.)"
 	done
 
-ClefairyDollName:
-	text "Clefairy Doll"
+ClawFossilName:
+	text "Claw Fossil"
 	done
 
-ClefairyDollDescription:
-	text "Play Clefairy Doll as if it were a"
-	line "Basic Pokémon. While in play,"
-	line "Clefairy Doll counts as a Pokémon"
-	line "(instead of a Trainer card)."
-	line "Clefairy Doll has no attacks, can't"
-	line "retreat, and can't be Asleep,"
-	line "Confused, Paralyzed, or Poisoned."
+ClawFossilDescription:
+	text "Play Claw Fossil as if it were a"
+	line "Basic Pokémon. While in play, it"
+	line "counts as a Colorless Pokémon"
+	line "(instead of a Trainer card). It has"
+	line "40 HP and no attacks, and can't"
+	line "retreat or be affected by any"
+	line "Special Conditions."
 	done
 
-ClefairyDollDescriptionCont:
-	text "If Clefairy Doll is Knocked Out, it"
-	line "doesn't count as a Knocked Out"
-	line "Pokémon. At any time during your"
-	line "turn before your attack, you may"
-	line "discard Clefairy Doll."
-	line "(Use GameBoy Poké-Power menu"
-	line "option to do this.)"
+ClawFossilDescriptionCont:
+	text "Poké-Body: Jagged Stone. If damaged"
+	line "by an attack while Active, puts 1"
+	line "damage counter on the attacker. If"
+	line "it is Knocked Out, no Prize is"
+	line "taken. During your turn before your"
+	line "attack, you may discard it from"
+	line "play (from the Poké-Power menu)."
 	done
 
 MysteriousFossilDescription:
-	text "Play Mysterious Fossil as if it were"
-	line "a Basic Pokémon. While in play,"
-	line "Mysterious Fossil counts as a"
-	line "Pokémon (instead of a Trainer card)."
-	line "Mysterious Fossil has no attacks,"
-	line "can't retreat, and can't be Asleep,"
-	line "Confused, Paralyzed, or Poisoned."
+	text "Play Mysterious Fossil as if it"
+	line "were a Basic Pokémon. While in"
+	line "play, it counts as a Colorless"
+	line "Pokémon (instead of a Trainer"
+	line "card). It has 10 HP and no attacks,"
+	line "and can't retreat or be affected by"
+	line "any Special Conditions."
 	done
 
 MysteriousFossilDescriptionCont:
-	text "If Mysterious Fossil is Knocked Out,"
-	line "it doesn't count as a Knocked Out"
-	line "Pokémon. (Discard it anyway.) At any"
-	line "time during your turn before your"
-	line "attack, you may discard Mysterious"
-	line "Fossil from play. (Use GameBoy Poké-"
-	line "mon Power menu option to do this.)"
+	text "If it is Knocked Out, no Prize is"
+	line "taken. During your turn before your"
+	line "attack, you may discard it from"
+	line "play (from the Poké-Power menu)."
 	done
 
 EnergyRestoreName:

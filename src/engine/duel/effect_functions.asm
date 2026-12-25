@@ -53,9 +53,7 @@ QueueStatusCondition:
 	cp [hl]
 	jr nz, .can_induce_status
 	ld_de_var_hl wTempNonTurnDuelistCardID
-	cp16_small CLEFAIRY_DOLL
-	jr z, .cant_induce_status
-	cp16_small MYSTERIOUS_FOSSIL
+	call IsFossilCardID
 	jr z, .cant_induce_status
 	; Zangoose's Poison Resistance prevents it from being Poisoned...
 	cp16_small ZANGOOSE
@@ -7625,7 +7623,7 @@ ShuffleHandIntoDeck:
 	jr .loop_return_deck
 
 ; return carry if Bench is full.
-MysteriousFossil_BenchCheck:
+Fossil_BenchCheck:
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
 	cp MAX_PLAY_AREA_POKEMON
@@ -7633,7 +7631,7 @@ MysteriousFossil_BenchCheck:
 	ldtx hl, NoSpaceOnTheBenchText
 	ret
 
-MysteriousFossil_PlaceInPlayAreaEffect:
+Fossil_PlaceInPlayAreaEffect:
 	ldh a, [hTempCardIndex_ff9f]
 	call PutHandPokemonCardInPlayArea
 	ret
@@ -7655,20 +7653,6 @@ FullHeal_ClearStatusEffect:
 	call GetTurnDuelistVariable
 	ld [hl], NO_STATUS
 	bank1call DrawDuelHUDs
-	ret
-
-; return carry if Bench is full.
-ClefairyDoll_BenchCheck:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ldtx hl, NoSpaceOnTheBenchText
-	cp MAX_PLAY_AREA_POKEMON
-	ccf
-	ret
-
-ClefairyDoll_PlaceInPlayAreaEffect:
-	ldh a, [hTempCardIndex_ff9f]
-	call PutHandPokemonCardInPlayArea
 	ret
 
 ; return carry if no Pokemon in the Bench.

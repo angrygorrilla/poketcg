@@ -1447,7 +1447,7 @@ LonelyFriendsDeck:
 	card_item WIGGLYTUFF,              4
 	card_item STEVENS_ADVICE,           2
 	card_item TV_REPORTER,                    2
-	card_item CLEFAIRY_DOLL,           4
+	card_item CLAW_FOSSIL,           4
 	card_item MYSTERIOUS_FOSSIL,       4
 	card_item SUPER_SCOOP_UP,                2
 	card_item POTION,                  4

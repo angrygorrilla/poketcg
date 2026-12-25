@@ -778,6 +778,17 @@ CountCardsInDuelTempList::
 	pop hl
 	ret
 
+; Fossils are Trainers that are Basic Pokemon while in play
+; input: de = card ID
+; output: z if it's a Fossil. only modifies a
+IsFossilCardID::
+	cp16_small MYSTERIOUS_FOSSIL
+	ret z
+	cp16_small CLAW_FOSSIL
+	ret z
+	cp16_small ROOT_FOSSIL
+	ret
+
 ; load data of card with deck index a (0-59) to wLoadedCard1
 LoadCardDataToBuffer1_FromDeckIndex::
 	push hl

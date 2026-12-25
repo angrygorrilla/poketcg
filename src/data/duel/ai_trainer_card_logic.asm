@@ -22,8 +22,9 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, DOUBLE_FULL_HEAL,              AIDecide_DoubleFullHeal,                       AIPlay_DoubleFullHeal
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_10, SUPER_SCOOP_UP,               AIDecide_SuperScoopUp,                        AIPlay_SuperScoopUp
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, DESERT_SHAMAN,                   AIDecide_DesertShaman,                           AIPlay_DesertShaman
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, CLEFAIRY_DOLL,          AIDecide_ClefairyDollOrMysteriousFossil, AIPlay_ClefairyDollOrMysteriousFossil
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, MYSTERIOUS_FOSSIL,      AIDecide_ClefairyDollOrMysteriousFossil, AIPlay_ClefairyDollOrMysteriousFossil
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, CLAW_FOSSIL,          AIDecide_Fossil, AIPlay_Fossil
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, MYSTERIOUS_FOSSIL,      AIDecide_Fossil, AIPlay_Fossil
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, ROOT_FOSSIL,            AIDecide_Fossil, AIPlay_Fossil
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, POKE_BALL,              AIDecide_Pokeball,                       AIPlay_Pokeball
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, ELMS_TRAINING_METHOD,         AIDecide_ElmsTrainingMethod,                  AIPlay_ElmsTrainingMethod
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, PROFESSOR_OAKS_RESEARCH, AIDecide_ProfessorOaksResearch,         AIPlay_ProfessorOak

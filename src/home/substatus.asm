@@ -199,7 +199,15 @@ HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	ld de, 0
 	ret
 
-; when MACHAMP is damaged, if its Strikes Back is active, the
+; return z if the defending Pokemon is Machamp (Strikes Back) or Claw Fossil (Jagged Stone)
+DoesDefendingPokemonStrikeBack:
+	ld_de_var_hl wTempNonTurnDuelistCardID
+	cp16_small MACHAMP
+	ret z
+	cp16_small CLAW_FOSSIL
+	ret
+
+; when MACHAMP or CLAW_FOSSIL is damaged, if its Poke-Body is active, the
 ; attacking Pokemon (turn holder's arena Pokemon) takes 10 damage.
 ; ignore if damage taken at de is 0.
 ; used to bounce back a damaging attack.
@@ -211,8 +219,7 @@ HandleStrikesBack_AgainstDamagingAttack::
 	or a
 	ret nz
 	push de
-	ld_de_var wTempNonTurnDuelistCardID ; ID of defending Pokemon
-	cp16_small MACHAMP
+	call DoesDefendingPokemonStrikeBack
 	pop de
 	ret nz
 	call IsToxicGasActive
@@ -789,15 +796,12 @@ HandleDestinyBondSubstatus::
 	call DrawWideTextBox_WaitForInput
 	ret
 
-; when MACHAMP is damaged, if its Strikes Back is active, the
+; when MACHAMP or CLAW_FOSSIL is damaged, if its Poke-Body is active, the
 ; attacking Pokemon (turn holder's arena Pokemon) takes 10 damage.
 ; used to bounce back an attack of the RESIDUAL category
 HandleStrikesBack_AgainstResidualAttack::
-	ld_de_var wTempNonTurnDuelistCardID
-	cp16_small MACHAMP
-	jr z, .strikes_back
-	ret
-.strikes_back
+	call DoesDefendingPokemonStrikeBack
+	ret nz
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
 	ret nz

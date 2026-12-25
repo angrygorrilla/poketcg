@@ -2272,9 +2272,9 @@ RareCandyCardGfx::
 	INCBIN "gfx/cards/rarecandy.2bpp"
 	INCBIN "gfx/cards/rarecandy.pal"
 
-ClefairyDollCardGfx::
-	INCBIN "gfx/cards/clefairydoll.2bpp"
-	INCBIN "gfx/cards/clefairydoll.pal"
+ClawFossilCardGfx::
+	INCBIN "gfx/cards/clawfossil.2bpp"
+	INCBIN "gfx/cards/clawfossil.pal"
 
 MysteriousFossilCardGfx::
 	INCBIN "gfx/cards/mysteriousfossil.2bpp"
@@ -2477,3 +2477,7 @@ BoostEnergyCardGfx::
 WarpEnergyCardGfx::
 	INCBIN "gfx/cards/warpenergy.2bpp"
 	INCBIN "gfx/cards/warpenergy.pal"
+
+RootFossilCardGfx::
+	INCBIN "gfx/cards/rootfossil.2bpp"
+	INCBIN "gfx/cards/rootfossil.pal"

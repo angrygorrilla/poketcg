@@ -78,7 +78,7 @@ KnockedOutDueToDestinyBondText:
 
 ReceivesDamageDueToStrikesBackText:
 	text "<RAMTEXT> receives <RAMNUM> damage"
-	line "due to the effects of Strikes Back."
+	line "due to a Poké-Body."
 	done
 
 UnableToEvolveDueToPrehistoricPowerText:

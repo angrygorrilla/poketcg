@@ -2265,15 +2265,15 @@ AIDecide_DesertShaman:
 	ret nc
 	jp AIDecide_Bill
 
-AIPlay_ClefairyDollOrMysteriousFossil:
+AIPlay_Fossil:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
 	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
 	bank1call AIMakeDecision
 	ret
 
-; AI logic for playing Clefairy Doll
-AIDecide_ClefairyDollOrMysteriousFossil:
+; AI logic for playing a Fossil
+AIDecide_Fossil:
 ; if has max number of Play Area Pokemon, skip
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable

@@ -212,7 +212,7 @@ CardPointers::
 	card_pointer MagneticStormCard
 	card_pointer ElmsTrainingMethodCard
 	card_pointer RareCandyCard
-	card_pointer ClefairyDollCard
+	card_pointer ClawFossilCard
 	card_pointer MysteriousFossilCard
 	card_pointer EnergyRestoreCard
 	card_pointer LadyOutingCard
@@ -269,6 +269,7 @@ CardPointers::
 	card_pointer WarpEnergyCard
 	card_pointer HighPressureSystemCard
 	card_pointer LowPressureSystemCard
+	card_pointer RootFossilCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
@@ -9982,16 +9983,16 @@ RareCandyCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-ClefairyDollCard:
+ClawFossilCard:
 	db TYPE_TRAINER ; type
-	gfx ClefairyDollCardGfx ; gfx
-	tx ClefairyDollName ; name
-	db STAR ; rarity
+	gfx ClawFossilCardGfx ; gfx
+	tx ClawFossilName ; name
+	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
-	dw CLEFAIRY_DOLL
-	dw ClefairyDollEffectCommands ; effect commands
-	tx ClefairyDollDescription ; description
-	tx ClefairyDollDescriptionCont ; description (cont)
+	dw CLAW_FOSSIL
+	dw FossilEffectCommands ; effect commands
+	tx ClawFossilDescription ; description
+	tx ClawFossilDescriptionCont ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
 MysteriousFossilCard:
@@ -10001,7 +10002,7 @@ MysteriousFossilCard:
 	db CIRCLE ; rarity
 	db MYSTERY | FOSSIL ; sets
 	dw MYSTERIOUS_FOSSIL
-	dw MysteriousFossilEffectCommands ; effect commands
+	dw FossilEffectCommands ; effect commands
 	tx MysteriousFossilDescription ; description
 	tx MysteriousFossilDescriptionCont ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
@@ -11410,3 +11411,15 @@ LowPressureSystemCard:
 	tx LowPressureSystemDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_STADIUM ; Trainer kind
+
+RootFossilCard:
+	db TYPE_TRAINER ; type
+	gfx RootFossilCardGfx ; gfx
+	tx RootFossilName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw ROOT_FOSSIL
+	dw FossilEffectCommands ; effect commands
+	tx RootFossilDescription ; description
+	tx RootFossilDescriptionCont ; description (cont)
+	db TRAINER_ITEM ; Trainer kind

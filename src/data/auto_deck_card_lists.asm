@@ -365,7 +365,7 @@ CutePokemonCardList:
 	card_item EEVEE,                    4
 	card_item STEVENS_ADVICE,            2
 	card_item TV_REPORTER,                     3
-	card_item CLEFAIRY_DOLL,            2
+	card_item CLAW_FOSSIL,            2
 	card_item SUPER_SCOOP_UP,                 2
 	card_item ORACLE,          1
 	card_item STRENGTH_CHARM,                1

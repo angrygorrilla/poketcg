@@ -366,10 +366,9 @@ AIDecideWhetherToRetreat:
 	push hl
 	call LoadCardDataToBuffer2_FromDeckIndex
 	pop hl
+	ld_de_var wLoadedCard2ID
+	call IsFossilCardID
 	pop de
-	cp16_var wLoadedCard2ID, MYSTERIOUS_FOSSIL
-	jr z, .loop_ko_2
-	cp16_var wLoadedCard2ID, CLEFAIRY_DOLL
 	jr z, .loop_ko_2
 	ld a, e
 	ldh [hTempPlayAreaLocation_ff9d], a
@@ -388,10 +387,8 @@ AIDecideWhetherToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 MYSTERIOUS_FOSSIL
-	jr z, .mysterious_fossil_or_clefairy_doll
-	cp16 CLEFAIRY_DOLL
-	jr z, .mysterious_fossil_or_clefairy_doll
+	call IsFossilCardID
+	jr z, .fossil
 
 ; if wAIScore is at least 131, set carry
 	ld a, [wAIScore]
@@ -405,10 +402,10 @@ AIDecideWhetherToRetreat:
 	ret
 
 ; set carry regardless if active card is
-; either Mysterious Fossil or Clefairy Doll
+; a Fossil
 ; and there's a bench Pokémon who is not KO'd
 ; by defending Pokémon and can damage it
-.mysterious_fossil_or_clefairy_doll
+.fossil
 	ld e, 0
 .loop_ko_3
 	inc e
@@ -697,18 +694,16 @@ AIDecideBenchPokemonToSwitchTo:
 	ld a, [wLoadedCard1AIInfo]
 	; bug, should mask out HAS_EVOLUTION flag first
 	cp AI_INFO_BENCH_UTILITY
-	jr nz, .mysterious_fossil_or_clefairy_doll
+	jr nz, .fossil
 	ld a, 2
 	call AIDiscourage
 
-; if card is Mysterious Fossil or Clefairy Doll,
+; if card is a Fossil,
 ; lower AI score
-.mysterious_fossil_or_clefairy_doll
-	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
-	jr z, .lower_score_2
-	cp16_var wLoadedCard1ID, CLEFAIRY_DOLL
+.fossil
+	ld_de_var wLoadedCard1ID
+	call IsFossilCardID
 	jr nz, .ai_score_bonus
-.lower_score_2
 	ld a, 10
 	call AIDiscourage
 
@@ -766,7 +761,7 @@ AIDecideBenchPokemonToSwitchTo:
 ; handles AI action of retreating Arena Pokémon
 ; and chooses which energy cards to discard.
 ; if card can't discard, return carry.
-; in case it's Clefairy Doll or Mysterious Fossil,
+; in case it's a Fossil,
 ; handle its effect to discard itself instead of retreating.
 ; input:
 ;	- a = Play Area location (PLAY_AREA_*) of card to retreat to.
@@ -823,10 +818,8 @@ AITryToRetreat:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 MYSTERIOUS_FOSSIL
-	jp z, .mysterious_fossil_or_clefairy_doll
-	cp16 CLEFAIRY_DOLL
-	jp z, .mysterious_fossil_or_clefairy_doll
+	call IsFossilCardID
+	jp z, .fossil
 
 ; if card is Asleep or Paralyzed, set carry and exit
 ; else, load the status in hTemp_ffa0
@@ -976,10 +969,10 @@ AITryToRetreat:
 	scf
 	ret
 
-; handle Mysterious Fossil and Clefairy Doll
+; handle Fossils
 ; if there are bench Pokémon, use effect to discard card
 ; this is equivalent to using its Pokémon Power
-.mysterious_fossil_or_clefairy_doll
+.fossil
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
 	cp 2

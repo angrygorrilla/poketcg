@@ -1069,9 +1069,9 @@ LumBerryEffectCommands:
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
 
-MysteriousFossilEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, MysteriousFossil_BenchCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MysteriousFossil_PlaceInPlayAreaEffect
+FossilEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Fossil_BenchCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Fossil_PlaceInPlayAreaEffect
 	db  $00
 
 DoubleFullHealEffectCommands:
@@ -1088,11 +1088,6 @@ OracleEffectCommands:
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Oracle_ReorderDeckEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Oracle_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Oracle_AISelection
-	db  $00
-
-ClefairyDollEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ClefairyDoll_BenchCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ClefairyDoll_PlaceInPlayAreaEffect
 	db  $00
 
 MrBrineysCompassionEffectCommands:

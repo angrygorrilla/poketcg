@@ -271,10 +271,8 @@ PokemonPowerSelectNotRequiredText:
 
 DiscardDescription:
 	text "You may discard this card during"
-	line "your turn."
-	line "It will be counted as a Knock Out"
-	line "(This Discard is not"
-	line "a Poké-Power)"
+	line "your turn. No Prize is taken for"
+	line "it. (This isn't a Poké-Power.)"
 	done
 
 WillDrawNPrizesText:

@@ -85,6 +85,12 @@ A Stadium's card has no effect commands: the code it changes checks `GetStadiumC
 `GetLoadedCard1MaxHP` gives the maximum HP with it. `FinishPlayedTrainer` handles any Knock Outs this causes.
 For the computer to play a Stadium that helps some types, use `AIDecideStadiumForTypes`.
 
+## Fossils
+
+A Fossil is a Trainer that becomes a Colorless Basic Pokémon while in play. To add one, use `FossilEffectCommands`, add
+its ID to `IsFossilCardID` in `src/home/duel.asm`, and set its HP and in-play text in
+`ConvertSpecialTrainerCardToPokemon` in `src/engine/duel/core.asm`.
+
 ## Poké-Powers and Poké-Bodies
 
 Both have the category `POKEMON_POWER`. For a Poké-Body, also set the byte after the 3 flags to `POKE_BODY`: that

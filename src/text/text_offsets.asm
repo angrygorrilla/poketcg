@@ -2937,9 +2937,9 @@ TextOffsets::
 	textpointer ElmsTrainingMethodDescription                           ; 0x0b75
 	textpointer RareCandyName                                 ; 0x0b76
 	textpointer RareCandyDescription                          ; 0x0b77
-	textpointer ClefairyDollName                                   ; 0x0b78
-	textpointer ClefairyDollDescription                            ; 0x0b79
-	textpointer ClefairyDollDescriptionCont                        ; 0x0b7a
+	textpointer ClawFossilName                                   ; 0x0b78
+	textpointer ClawFossilDescription                            ; 0x0b79
+	textpointer ClawFossilDescriptionCont                        ; 0x0b7a
 	textpointer MysteriousFossilDescription                        ; 0x0b7b
 	textpointer MysteriousFossilDescriptionCont                    ; 0x0b7c
 	textpointer EnergyRestoreName                                ; 0x0b7d
@@ -3213,3 +3213,9 @@ TextOffsets::
 	textpointer OnlyToEvolvedPokemonText                           ; 0x0c87
 	textpointer CantRetreatDueToBoostEnergyText                    ; 0x0c88
 	textpointer LumBerryHealText                                   ; 0x0c89
+	textpointer RootFossilName                                     ; 0x0c8a
+	textpointer RootFossilDescription                              ; 0x0c8b
+	textpointer RootFossilDescriptionCont                          ; 0x0c8c
+	textpointer ClawFossilInPlayDescription                        ; 0x0c8d
+	textpointer RootFossilInPlayDescription                        ; 0x0c8e
+	textpointer SpongyStoneHealText                                ; 0x0c8f

@@ -313,22 +313,23 @@ AIDecideEvolution:
 	ld e, a
 	call GetCardDamageAndMaxHP
 	or a
-	jr z, .check_mysterious_fossil
+	jr z, .check_fossil
 	srl a
 	srl a
 	call ConvertHPToDamageCounters_Bank5
 	call AIDiscourage
 
-; if is Mysterious Fossil or
+; if is a Fossil or
 ; wLoadedCard1AIInfo is AI_INFO_ENCOURAGE_EVO,
 ; raise AI score
-.check_mysterious_fossil
+.check_fossil
 	ld a, [wTempAI]
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
-	jr z, .mysterious_fossil
+	ld_de_var wLoadedCard1ID
+	call IsFossilCardID
+	jr z, .fossil
 	ld a, [wLoadedCard1AIInfo]
 	; bug, should mask out HAS_EVOLUTION flag first
 	cp AI_INFO_ENCOURAGE_EVO
@@ -337,7 +338,7 @@ AIDecideEvolution:
 	call AIEncourage
 	jr .pikachu_deck
 
-.mysterious_fossil
+.fossil
 	ld a, 5
 	call AIEncourage
 

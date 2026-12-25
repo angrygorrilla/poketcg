@@ -146,6 +146,17 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
     at the end of the turn.
   - Warp Energy gives 1 Colorless Energy. Attached to the Active Pokémon, it switches it with a Benched one.
 
+- **Fossils:** Claw Fossil and Root Fossil join Mysterious Fossil. All three are Trainers that you play as Colorless
+  Basic Pokémon: they can't attack, retreat or get a Special Condition, and give no Prize when Knocked Out. You can
+  discard one on your turn from the Poké-Power menu. Clefairy Doll is gone. The Pokémon that evolve from the two new
+  Fossils aren't in the game yet.
+
+| Fossil | HP | Poké-Body | Set |
+|---|---|---|---|
+| Mysterious Fossil | 10 | None | Mystery |
+| Claw Fossil | 40 | Jagged Stone: when an attack damages it while Active, puts 1 damage counter on the attacker | Evolution (replaces Clefairy Doll) |
+| Root Fossil | 40 | Spongy Stone: between turns, removes 1 damage counter from it | Laboratory |
+
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
 

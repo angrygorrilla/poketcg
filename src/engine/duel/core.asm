@@ -2322,7 +2322,7 @@ ShuffleDeckAndDrawSevenCards:
 	push hl
 	push bc
 	call LoadCardDataToBuffer1_FromDeckIndex
-	call IsLoadedCard1BasicPokemon.skip_mysterious_fossil_clefairy_doll
+	call IsLoadedCard1BasicPokemon.skip_fossils
 	pop bc
 	pop hl
 	or b
@@ -2337,17 +2337,18 @@ ShuffleDeckAndDrawSevenCards:
 	ret
 
 ; return nc if the card at wLoadedCard1 is a basic Pokemon card
-; MYSTERIOUS_FOSSIL and CLEFAIRY_DOLL do count as basic Pokemon cards
+; Fossils do count as basic Pokemon cards
 IsLoadedCard1BasicPokemon:
-	cp16_var wLoadedCard1ID, MYSTERIOUS_FOSSIL
-	jr z, .basic
-	cp16_var wLoadedCard1ID, CLEFAIRY_DOLL
+	push de
+	ld_de_var wLoadedCard1ID
+	call IsFossilCardID
+	pop de
 	jr z, .basic
 ;	fallthrough
 
 ; return nc if the card at wLoadedCard1 is a basic Pokemon card
-; MYSTERIOUS_FOSSIL and CLEFAIRY_DOLL do NOT count unless already checked
-.skip_mysterious_fossil_clefairy_doll
+; Fossils do NOT count unless already checked
+.skip_fossils
 	ld a, [wLoadedCard1Type]
 	cp TYPE_ENERGY
 	jr nc, .energy_trainer_nonbasic
@@ -2364,7 +2365,7 @@ IsLoadedCard1BasicPokemon:
 	scf
 	ret
 
-.basic ; MYSTERIOUS_FOSSIL or CLEFAIRY_DOLL
+.basic ; Fossil
 	ld a, $01
 	or a
 	ret ; nz
@@ -7340,7 +7341,7 @@ HandleBetweenTurnsEvents:
 	jp HandleBerries
 
 .handle_events
-	call HandleRainDish
+	call HandleHealingPokeBodies
 	call HandleBerries
 	call HandleDesertRuins
 	jr c, .something_to_handle ; it may have Knocked Out a Pokemon
@@ -7797,7 +7798,7 @@ HandlePoisonDamage:
 
 ; given the deck index of a turn holder's card in register a,
 ; and a pointer in hl to the wLoadedCard* buffer where the card data is loaded,
-; check if the card is Clefairy Doll or Mysterious Fossil, and, if so, convert it
+; check if the card is a Fossil in play, and, if so, convert it
 ; to a Pokemon card in the wLoadedCard* buffer, using .trainer_to_pkmn_data.
 ConvertSpecialTrainerCardToPokemon::
 	ld c, a
@@ -7812,15 +7813,13 @@ ConvertSpecialTrainerCardToPokemon::
 	and CARD_LOCATION_PLAY_AREA
 	pop hl
 	ret z ; return if the card is not in the arena or bench
-	cp16 MYSTERIOUS_FOSSIL
-	jr z, .start_ram_data_overwrite
-	cp16 CLEFAIRY_DOLL
+	call IsFossilCardID
 	ret nz
-.start_ram_data_overwrite
 	push de
 	ld [hl], TYPE_PKMN_COLORLESS
 	ld bc, CARD_DATA_HP
 	add hl, bc
+	push hl
 	ld de, .trainer_to_pkmn_data
 	ld c, CARD_DATA_AI_INFO - CARD_DATA_HP + NUM_EXTRA_ATTACK_SLOTS * ATTACK_DATA_LENGTH
 .loop
@@ -7829,7 +7828,22 @@ ConvertSpecialTrainerCardToPokemon::
 	ld [hli], a
 	dec c
 	jr nz, .loop
+	pop hl
 	pop de
+	cp16 MYSTERIOUS_FOSSIL
+	ret z
+	; Claw Fossil and Root Fossil have more HP and a Poke-Body
+	ld [hl], 40
+	ld bc, CARD_DATA_ATTACK1_DESCRIPTION - CARD_DATA_HP
+	add hl, bc
+	cp16 CLAW_FOSSIL
+	ldtx bc, ClawFossilInPlayDescription
+	jr z, .got_description
+	ldtx bc, RootFossilInPlayDescription
+.got_description
+	ld a, c
+	ld [hli], a
+	ld [hl], b
 	ret
 
 .trainer_to_pkmn_data
@@ -8144,7 +8158,7 @@ Func_6fa5:
 ; return in wNumberPrizeCardsToTake the amount of Pokemon in the turn holder's
 ; play area that are still there despite having 0 HP.
 ; that is, the number of Pokemon that have just been knocked out.
-; Clefairy Doll and Mysterious Fossil don't count.
+; Fossils don't count.
 CountKnockedOutPokemon:
 	ld a, DUELVARS_ARENA_CARD_HP
 	call GetTurnDuelistVariable
@@ -8166,7 +8180,7 @@ CountKnockedOutPokemon:
 	call GetCardType
 	pop de
 	cp TYPE_TRAINER
-	jr z, .next ; jump if this is a trainer card (Clefairy Doll or Mysterious Fossil)
+	jr z, .next ; jump if this is a trainer card (Fossil)
 	inc b
 	ld a, [de]
 	push de
@@ -9637,8 +9651,8 @@ HandleBerries:
 	pop de
 	jr .next
 
-; remove 1 damage counter from every Ludicolo in play
-HandleRainDish:
+; remove 1 damage counter from every Ludicolo and Root Fossil in play
+HandleHealingPokeBodies:
 	call IsToxicGasActive
 	ret c
 	call .heal
@@ -9658,6 +9672,9 @@ HandleRainDish:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	cp16 LUDICOLO
+	jr z, .has_body
+	cp16 ROOT_FOSSIL
+.has_body
 	pop de
 	jr nz, .next
 	ld a, DUELVARS_ARENA_CARD_HP
@@ -9674,8 +9691,20 @@ HandleRainDish:
 	add 10
 	ld [hl], a
 	push de
+	push de
 	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	pop de
+	ldtx hl, SpongyStoneHealText
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	push hl
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	pop hl
+	cp16 ROOT_FOSSIL
+	jr z, .got_text
 	ldtx hl, RainDishHealText
+.got_text
 	call DrawWideTextBox_WaitForInput
 	pop de
 .next

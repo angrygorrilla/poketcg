@@ -201,7 +201,7 @@
 	const MAGNETIC_STORM                ; $c8
 	const ELMS_TRAINING_METHOD              ; $c9
 	const RARE_CANDY             ; $ca
-	const CLEFAIRY_DOLL               ; $cb
+	const CLAW_FOSSIL               ; $cb
 	const MYSTERIOUS_FOSSIL           ; $cc
 	const ENERGY_RESTORE            ; $cd
 	const LADY_OUTING      ; $ce
@@ -262,6 +262,7 @@ DEF LAST_POKEMON_EX EQU const_value - 1
 	const WARP_ENERGY                   ; $101
 	const HIGH_PRESSURE_SYSTEM          ; $102
 	const LOW_PRESSURE_SYSTEM           ; $103
+	const ROOT_FOSSIL                   ; $104
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)
