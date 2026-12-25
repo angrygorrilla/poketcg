@@ -378,6 +378,7 @@ GenerateRandomEnergy:
 	dw MULTI_ENERGY
 	dw BOOST_ENERGY
 	dw WARP_ENERGY
+	dw MAGMA_ENERGY
 .EndEnergyIDs
 
 ; generates a booster with 10 random energies

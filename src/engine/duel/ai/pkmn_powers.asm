@@ -503,18 +503,39 @@ HandleAIPkmnPowers:
 	cp16 XATU
 	jr nz, .heal
 	call HandleAIEnergyPowers.use_power
-	jr .next_slot
+	jp .next_slot
 
 .heal
 	cp16 BELLOSSOM
-	jr z, .use_heal
+	jp z, .use_heal
 	cp16 MAGNETON
-	jr z, .magnetic_field
+	jp z, .magnetic_field
+	cp16 TEAM_MAGMAS_CLAYDOL
+	jr z, .magma_switch
+	cp16 TEAM_MAGMAS_CAMERUPT
+	jr z, .overheat
 	cp16 VILEPLUME
-	jr nz, .shift
+	jp nz, .shift
 .use_heal
 	call HandleAIHeal
 	jr .next_slot
+
+; if the Active Pokemon is 1 Energy short of its best attack, and a Team Magma Pokemon
+; on the Bench has that Energy
+.magma_switch
+	push bc
+	farcall MagmaSwitch_AIChooseCard
+	pop bc
+	jp nc, .next_slot
+	ld e, a
+	call HandleAIEnergyPowers.use_power
+	jp .next_slot
+
+; while it needs Energy to attack and has enough HP left
+.overheat
+	farcall Overheat_AICheck
+	call c, HandleAIEnergyPowers.use_power
+	jp .next_slot
 
 ; only if it has no Energy in hand, and a card that it can discard
 .magnetic_field

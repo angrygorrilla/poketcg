@@ -117,6 +117,10 @@ provides is in `SpecialEnergyTable` in `src/engine/duel/core.asm`: how much Ener
 `GetPlayAreaCardAttachedEnergies` counts Energy of any type once in the total and once in every colored type, so to
 check a cost with several colors use `PayForEnergyOfType`. To check one card, use `IsCardEnergyOfType`.
 
+Magma Energy can only be 2 of the types, so it has its own count, `wAttachedMagmaEnergies`, which is also included in both
+types. A card that can only be attached to some Pokémon needs a check in `CheckEnergyCantBeAttachedTo`
+(`effect_functions2.asm`). New Team Magma Pokémon go in `TeamMagmaIDs`, in the same file.
+
 ## Choosing cards from a list
 
 Cards that search or reorder something use `ChooseCards` and `AIChooseCards` in `effect_functions2.asm`: fill

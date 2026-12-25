@@ -89,6 +89,8 @@ RetrievePlayAreaAIScoreFromBackup1:
 AIProcessAndTryToPlayEnergy:
 	call AITryToPlayBoostEnergy
 	ret c
+	call AITryToPlayMagmaEnergy
+	ret c
 	xor a
 	ld [wAIEnergyAttachLogicFlags], a
 
@@ -949,12 +951,14 @@ AITryToPlayEnergyCard:
 	call GetCardIDFromDeckIndex
 	pop hl
 	; don't use Rainbow or Multi Energy only for their Colorless Energy.
-	; Boost Energy has its own logic, and so does Warp Energy on the arena Pokemon
+	; Boost and Magma Energy have their own logic, and so does Warp Energy on the arena Pokemon
 	cp16 RAINBOW_ENERGY
 	jr z, .skip_card
 	cp16 MULTI_ENERGY
 	jr z, .skip_card
 	cp16 BOOST_ENERGY
+	jr z, .skip_card
+	cp16 MAGMA_ENERGY
 	jr z, .skip_card
 	cp16 WARP_ENERGY
 	jr nz, .can_play_card
@@ -1127,6 +1131,71 @@ AITryToPlayBoostEnergy:
 	or a
 	ret
 .play
+	ld a, $ff
+	ldh [hWarpEnergyTarget], a
+	jr AIAttachEnergyToArenaPokemon
+
+; same for Magma Energy: the arena Pokemon must be Team Magma's, and need 2 more Energy
+; (or 1, if this is the only Energy card in hand) to use one of its attacks this turn
+AITryToPlayMagmaEnergy:
+	ld de, MAGMA_ENERGY
+	call LookForCardIDInHand
+	jr c, AITryToPlayBoostEnergy.no_carry
+	ldh [hTemp_ffa0], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	farcall IsTeamMagmaPokemon
+	ret nc
+	bank1call HandleCantAttackSubstatus
+	ccf
+	ret nc
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp ASLEEP
+	ret nc ; asleep or paralyzed
+	call CreateEnergyCardListFromHand
+	ld a, [wDuelTempList + 1]
+	inc a ; cp $ff
+	ld a, 2
+	jr nz, .got_minimum
+	dec a
+.got_minimum
+	push af
+	ld a, NUM_ATTACK_SLOTS - 1
+.loop_attacks
+	ld [wSelectedAttack], a
+	call CheckEnergyNeededForAttack
+	jr nc, .no_carry ; it can already use this attack
+	ld a, b
+	or a
+	jr z, .got_type
+	cp16 FIGHTING_ENERGY
+	jr z, .got_type
+	cp16 DARKNESS_ENERGY
+	jr nz, .next_attack
+.got_type
+	ld a, b
+	add c
+	ld c, a
+	pop af
+	push af
+	ld b, a
+	ld a, c
+	cp 2 + 1
+	jr nc, .next_attack ; not enough
+	cp b
+	jr nc, .play
+.next_attack
+	ld a, [wSelectedAttack]
+	sub 1
+	jr nc, .loop_attacks
+.no_carry
+	pop af
+	or a
+	ret
+.play
+	pop af
 	ld a, $ff
 	ldh [hWarpEnergyTarget], a
 ;	fallthrough

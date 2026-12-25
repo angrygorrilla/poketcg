@@ -50,4 +50,7 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, MAGNETIC_STORM,         AIDecide_MagneticStorm,                  AIPlay_Bill
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, HIGH_PRESSURE_SYSTEM,   AIDecide_HighPressureSystem,             AIPlay_Bill
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, LOW_PRESSURE_SYSTEM,    AIDecide_LowPressureSystem,              AIPlay_Bill
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, TEAM_MAGMA_BALL,        AIDecide_DualBall,                       AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, MAXIE,                  AIDecide_FriendBall,                     AIPlay_WithSelection
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_12, TEAM_MAGMA_CONSPIRATOR, AIDecide_TeamMagmaConspirator,           AIPlay_WithSelection
 	db $ff

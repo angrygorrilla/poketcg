@@ -94,6 +94,12 @@ HandleSpecialAIAttacks:
 	jp z, .GreenHeal
 	cp16 RAYQUAZA_EX
 	jp z, .SpiralGrowth
+	cp16 TEAM_MAGMAS_NUMEL
+	jp z, .Fetch
+	cp16 TEAM_MAGMAS_ZANGOOSE
+	jp z, .PutPokemonOnBench
+	cp16 TEAM_MAGMAS_BALTOY
+	jp z, .Baltoy
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -543,6 +549,19 @@ HandleSpecialAIAttacks:
 	farcall GreenHeal_AICheck
 	jp nc, .zero_score
 	ld a, $8a
+	ret
+
+; Psymist, or Pain Amplifier if at least 2 Pokemon have damage counters
+.Baltoy:
+	ld a, [wSelectedAttack]
+	or a ; cp FIRST_ATTACK
+	ld a, $82
+	ret z
+	farcall PainAmplifier_AICheck
+	ld a, c
+	cp 2
+	jp c, .zero_score
+	add $82
 	ret
 
 .SpiralGrowth:

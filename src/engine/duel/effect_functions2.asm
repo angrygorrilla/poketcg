@@ -1420,20 +1420,35 @@ IsResistanceIgnored::
 	or a
 	ret
 
-; return carry, with a message in hl, if the Energy card [hTempCardIndex_ff98] can't
-; be attached to the Pokemon at [hTempPlayAreaLocation_ff9d]
+; return carry if the Energy card that the player chose, [hTempCardIndex_ff98], can't be
+; attached to the Pokemon at [hTempPlayAreaLocation_ff9d], with the reason in hl
 CheckCantAttachEnergy::
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
 	ldh a, [hTempCardIndex_ff98]
+;	fallthrough
+
+; same, for the card with deck index a and the turn holder's Pokemon at b (PLAY_AREA_*).
+; preserves bc
+CheckEnergyCantBeAttachedTo:
 	call GetCardIDFromDeckIndex
+	cp16 MAGMA_ENERGY
+	jr z, .magma_energy
 	cp16 BOOST_ENERGY
 	jr nz, .can_attach
-	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld a, b
 	add DUELVARS_ARENA_CARD_STAGE
 	call GetTurnDuelistVariable
 	or a ; cp BASIC
 	jr nz, .can_attach
 	ldtx hl, OnlyToEvolvedPokemonText
 	scf
+	ret
+.magma_energy
+	ld a, b
+	call IsTeamMagmaPokemon
+	ldtx hl, OnlyToTeamMagmaPokemonText
+	ccf
 	ret
 .can_attach
 	or a
@@ -2858,11 +2873,20 @@ Psyimpact_AIEffect:
 	farcall SetExpectedAIDamage
 	ret
 
-; these are damage counters, not damage, so nothing modifies them
 Psyimpact_DamageCountersEffect:
-	ld a, ATK_ANIM_BENCH_HIT
-	ld [wLoadedAttackAnimation], a
+	ld c, FALSE
+	jr PutDamageCounterOnOpponentsPokemon
+
+PainAmplifier_DamageCountersEffect:
+	ld c, TRUE
+;	fallthrough
+
+; 1 damage counter on each of the opponent's Pokemon, or if c = TRUE, only on those
+; that already have some.
+PutDamageCounterOnOpponentsPokemon:
+	push bc
 	farcall HandleNoDamageOrEffect
+	pop bc
 	ld e, PLAY_AREA_ARENA
 	jr nc, .start
 	inc e ; the Active Pokemon is protected
@@ -2876,10 +2900,35 @@ Psyimpact_DamageCountersEffect:
 	cp d
 	jr nc, .done
 	push de
+	push bc
+	ld a, c
+	or a ; FALSE
+	jr z, .put_counter
+	push de
+	call GetCardDamageAndMaxHP
+	pop de
+	or a
+	jr z, .next
+.put_counter
+	call PutDamageCounterOnPokemon
+.next
+	pop bc
+	pop de
+	inc e
+	jr .loop
+.done
+	jp SwapTurn
+
+; put 1 damage counter on the turn holder's Pokemon at e (PLAY_AREA_*).
+; these are damage counters, not damage, so nothing modifies them
+PutDamageCounterOnPokemon:
+	ld a, ATK_ANIM_BENCH_HIT
+	ld [wLoadedAttackAnimation], a
+	ld a, e
 	add DUELVARS_ARENA_CARD_HP
 	call GetTurnDuelistVariable
 	or a
-	jr z, .next ; already Knocked Out
+	ret z ; already Knocked Out
 	push hl
 	ld a, e
 	add DUELVARS_ARENA_CARD
@@ -2892,20 +2941,14 @@ Psyimpact_DamageCountersEffect:
 	cp16 DUSTOX
 	jr nz, .put_counter
 	call IsToxicGasActive
-	jr nc, .next
+	ret nc
 .put_counter
 	ld c, 0
 	ld de, 10
 	push hl
 	bank1call PlayAttackAnimation_DealAttackDamageSimple
 	pop hl
-	call PrintKnockedOutIfHLZero
-.next
-	pop de
-	inc e
-	jr .loop
-.done
-	jp SwapTurn
+	jp PrintKnockedOutIfHLZero
 
 SandSwirlEffect:
 	farcall Damage20Effect
@@ -4424,6 +4467,8 @@ GetSecondType:
 
 .DualTypes
 	dwb TEAM_AQUAS_MANECTRIC, WR_LIGHTNING | WR_DARKNESS
+	dwb TEAM_MAGMAS_GROUDON,  WR_FIGHTING | WR_DARKNESS
+	dwb TEAM_MAGMAS_CLAYDOL,  WR_PSYCHIC | WR_DARKNESS
 	dw 0 ; end
 
 ; for choices made while an attack or Power is taking effect:
@@ -5543,3 +5588,757 @@ Thunderspark_BenchDamageEffect:
 	dec c
 	jr nz, .loop
 	ret
+
+; ---- Team Magma
+
+TeamMagmaIDs:
+	dw TEAM_MAGMAS_GROUDON
+	dw TEAM_MAGMAS_ZANGOOSE
+	dw TEAM_MAGMAS_BALTOY
+	dw TEAM_MAGMAS_CLAYDOL
+	dw TEAM_MAGMAS_NUMEL
+	dw TEAM_MAGMAS_CAMERUPT
+	dw 0 ; end
+
+; return carry if the turn holder's Pokemon at a (PLAY_AREA_*) has Team Magma in its name.
+; preserves all but af
+IsTeamMagmaPokemon::
+	push hl
+	push de
+	push bc
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld hl, TeamMagmaIDs
+	call LoadedCard2IDFilter.loop
+	pop bc
+	pop de
+	pop hl
+	ret
+
+TeamMagmaFilter:
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, TeamMagmaIDs
+	jp LoadedCard2IDFilter
+
+BasicTeamMagmaFilter:
+	call BasicPokemonFilter
+	ret nc
+	ld hl, TeamMagmaIDs
+	jp LoadedCard2IDFilter
+
+; output: a = c = Team Magma Pokemon in play, on both sides
+CountTeamMagmaPokemon:
+	ld c, 0
+	call .CountTurnHolder
+	call SwapTurn
+	call .CountTurnHolder
+	call SwapTurn
+	ld a, c
+	ret
+
+.CountTurnHolder
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+.loop
+	ld a, b
+	dec a
+	call IsTeamMagmaPokemon
+	jr nc, .next
+	inc c
+.next
+	dec b
+	jr nz, .loop
+	ret
+
+; Team Magma's Groudon: return carry if the turn holder's Active Pokemon can't attack
+; because there are at most 3 Team Magma Pokemon in play, with the reason in hl
+HandlePowerSaver::
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 TEAM_MAGMAS_GROUDON
+	jr nz, .can_attack
+	call IsToxicGasActive
+	ccf
+	ret nc
+	call CountTeamMagmaPokemon
+	cp 3 + 1
+	ldtx hl, UnableToAttackDueToPowerSaverText
+	ret
+.can_attack
+	or a
+	ret
+
+Pulverize_AIEffect:
+	call Pulverize_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+Pulverize_DamageBoostEffect:
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	call SwapTurn
+	cp 20
+	ret c
+	ld a, 20
+	jp AddToDamage
+
+MagmaCallForFamily_SetUp:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseABasicPokemonText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+; Basic Pokemon that are Colorless or Team Magma's
+.Filter
+	call BasicPokemonFilter
+	ret nc
+	ld a, [wLoadedCard2Type]
+	cp TYPE_PKMN_COLORLESS
+	scf
+	ret z
+	ld hl, TeamMagmaIDs
+	jp LoadedCard2IDFilter
+
+MagmaCallForFamily_PlayerSelection:
+	call MagmaCallForFamily_SetUp
+	jp ChooseCards
+
+MagmaCallForFamily_AISelection:
+	call MagmaCallForFamily_SetUp
+	jp AIChooseCards
+
+TeamPlay_AIEffect:
+	call TeamPlay_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+TeamPlay_DamageEffect:
+	call CountTeamMagmaPokemon
+	call ATimes10
+	farcall SetDefiniteDamage
+	ret
+
+DarkHand_AIEffect:
+	call DarkHand_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+DarkHand_DamageBoostEffect:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetNonTurnDuelistVariable
+	ld c, a
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp c
+	ret c
+	ret z
+	ld a, 20
+	jp AddToDamage
+
+; for each heads, choose where the damage counter goes
+Psymist_DamageCountersEffect:
+	ldtx de, PsymistCoinText
+	ld a, 2
+	call TossCoinATimes
+	or a
+	ret z
+	ld c, a
+.loop
+	call .IsAnyPokemonLeft
+	ret z ; the first damage counter Knocked Out the last one
+	push bc
+	call .ChooseTarget ; e = PLAY_AREA_*
+	ld a, e
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .put_counter
+	push de
+	farcall HandleNoDamageOrEffect
+	pop de
+	jr c, .next
+.put_counter
+	call SwapTurn
+	call PutDamageCounterOnPokemon
+	call SwapTurn
+.next
+	pop bc
+	dec c
+	jr nz, .loop
+	ret
+
+; output: nz if at least 1 of the opponent's Pokemon isn't Knocked Out. preserves bc
+.IsAnyPokemonLeft
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld d, a
+	ld l, DUELVARS_ARENA_CARD_HP
+.loop_hp
+	ld a, [hli]
+	or a
+	ret nz
+	dec d
+	jr nz, .loop_hp
+	ret
+
+.ChooseTarget
+	call CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	ldtx hl, ChoosePokemonForDamageCounterText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	call SwapTurn
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempList], a
+	call SendTempList
+	jr .got_target
+.link_opp
+	call RecvTempList
+.got_target
+	ldh a, [hTempList]
+	ld e, a
+	ret
+
+; the Pokemon with the least HP left that isn't Knocked Out yet
+.computer
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld b, a
+	ld c, 255
+	ld e, PLAY_AREA_ARENA
+.loop_ai
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP - 1
+	call GetNonTurnDuelistVariable
+	or a
+	jr z, .next_ai
+	cp c
+	jr z, .found
+	jr nc, .next_ai
+.found
+	ld c, a
+	ld e, b
+	dec e
+.next_ai
+	dec b
+	jr nz, .loop_ai
+	ret
+
+; output: c = how many of the opponent's Pokemon have damage counters
+PainAmplifier_AICheck::
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld c, 0
+.loop
+	ld e, b
+	dec e
+	push bc
+	call GetCardDamageAndMaxHP
+	pop bc
+	or a
+	jr z, .next
+	inc c
+.next
+	dec b
+	jr nz, .loop
+	jp SwapTurn
+
+; ---- Magma Switch: move any Energy card from a Team Magma Pokemon
+
+; carry if the Pokemon at b is Team Magma's and has an Energy card. preserves bc
+MagmaSwitch_CanMoveFrom:
+	ld a, b
+	call IsTeamMagmaPokemon
+	ret nc
+	push bc
+	ld a, b
+	call CreateArenaOrBenchEnergyCardList
+	pop bc
+	ccf
+	ret
+
+MagmaSwitch_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	cp 2
+	jr c, .cant_use
+	ld b, PLAY_AREA_ARENA
+.loop
+	call MagmaSwitch_CanMoveFrom
+	ccf
+	ret nc
+	inc b
+	dec c
+	jr nz, .loop
+.cant_use
+	ldtx hl, NoTeamMagmaEnergyText
+	scf
+	ret
+
+; hTempList = the Energy card, or $ff if it was cancelled, [hTempList + 1] = the
+; Pokemon that gets it
+MagmaSwitch_MoveEffect:
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	push hl
+	call CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	call .Choose
+	call SendTempList
+	jr .move
+.link_opp
+	call RecvTempList
+	jr .move
+.computer
+	ldh a, [hPlayAreaEffectTarget]
+	ldh [hTempList], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempList + 1], a
+.move
+	pop hl
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .done ; cancelled
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call AddCardToHand
+	ldh a, [hTempList + 1]
+	ld e, a
+	ldh a, [hTempList]
+	call PutHandCardInPlayArea
+; Magma Energy and Boost Energy may not be able to stay there
+	ldh a, [hTempList + 1]
+	ld b, a
+	ldh a, [hTempList]
+	call CheckEnergyCantBeAttachedTo
+	jr nc, .done
+	ldh a, [hTempList]
+	call PutCardInDiscardPile
+	ldh a, [hTempList]
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+.done
+	call UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	call ExchangeRNG
+	ret
+
+.Choose
+	ldtx hl, ChooseTeamMagmaPokemonText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .cancel
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	call MagmaSwitch_CanMoveFrom
+	jr nc, .select
+	push bc
+	card_choice AnyCardFilter, ChooseEnergyToMoveShortText, EnergyCardsText, TRUE
+	ld c, 1
+	call ChooseCards
+	pop bc
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call ChooseAnotherPokemonForEnergy
+	ld a, b
+	ldh [hTempList + 1], a
+	ret
+.cancel
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+; the same choice as Energy Switch, from a Team Magma Pokemon.
+; output: a = card, and carry
+MagmaSwitch_AIChooseCard::
+	ld a, [wSelectedAttack]
+	push af
+	farcall AIDecide_EnergySwitch
+	ld c, a
+	jr nc, .no
+	call GetTurnDuelistVariable ; its location
+	and CARD_LOCATION_PLAY_AREA ^ %11111
+	call IsTeamMagmaPokemon
+	jr nc, .no
+	pop af
+	ld [wSelectedAttack], a
+	ld a, c
+	scf
+	ret
+.no
+	pop af
+	ld [wSelectedAttack], a
+	or a
+	ret
+
+; ---- Team Magma's Camerupt
+
+; input: c = PLAY_AREA_* of Camerupt. preserves bc
+; carry if it has less than 3 Energy and at least 50 HP
+Overheat_AICheck::
+	ld a, c
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 50
+	ccf
+	ret nc
+	ld e, c
+	push bc
+	call GetPlayAreaCardAttachedEnergies
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	cp 3
+	ret
+
+Overheat_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	ldtx hl, OverheatNotEnoughHPText
+	cp 20 + 1
+	ret c ; it would be Knocked Out
+	jp EnergyRestore_DiscardPileCheck
+
+Overheat_AttachEffect:
+	ldh a, [hTemp_ffa0]
+	push af
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call CheckWhoChooses
+	jr z, .link_opp
+	push af
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	card_choice AnyCardFilter, ChooseBasicEnergyText, DuelistDiscardPileText, FALSE
+	ld c, 1
+	pop af
+	jr c, .computer
+	call ChooseCards
+	call SendTempList
+	jr .attach
+.link_opp
+	call RecvTempList
+	jr .attach
+.computer
+; Fire Energy if there is any
+	ld hl, FireEnergyFilter
+	call SetCardFilter
+	call AIChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	jr nz, .attach
+	ld hl, AnyCardFilter
+	call SetCardFilter
+	ld c, 1
+	call AIChooseCards
+.attach
+	pop af
+	push af
+	ld e, a
+	ldh a, [hTempList]
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+	call PutHandCardInPlayArea
+	pop af
+	push af
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	sub 20
+	ld [hl], a
+	call UpdateHPBonuses
+	pop af
+	farcall DrawPlayAreaScreenToShowChanges
+	ld hl, 20
+	call LoadTxRam3
+	ldtx hl, OverheatDamageText
+	call DrawWideTextBox_WaitForInput
+	call ExchangeRNG
+	ret
+
+FireEnergyFilter:
+	call GetCardIDFromDeckIndex
+	cp16 FIRE_ENERGY
+	scf
+	ret z
+	ccf
+	ret
+
+; output: hTempList = Fire Energy card or $ff, [hTempList + 1] = the Benched Pokemon
+FlameBall_PlayerSelection:
+	ld a, $ff
+	ldh [hTempList], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	ccf
+	ret nc
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	ccf
+	ret nc
+	card_choice FireEnergyFilter, ChooseFireEnergyToMoveText, EnergyCardsText, TRUE
+	call AnyCardPassesFilter
+	ret nc
+	ld c, 1
+	call ChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call EmptyScreen
+	ldtx hl, ChoosePokemonToMoveEnergyToText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInBench
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempList + 1], a
+	or a
+	ret
+
+; the computer keeps its Energy
+FlameBall_AISelection:
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+FlameBall_MoveEnergyEffect:
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	ldh a, [hTempList + 1]
+	ld e, a
+	ldh a, [hTempList]
+	call AddCardToHand
+	call PutHandCardInPlayArea
+	jp UpdateHPBonuses
+
+; ---- Team Magma's Trainers
+
+; list the cards in the hand, except for the Trainer that's being played, and in the
+; discard pile. there are at most 60 in all
+Maxie_SetUp:
+	call CreateHandCardList
+	jr c, .got_hand
+	ldh a, [hTempCardIndex_ff9f]
+	call RemoveCardFromDuelTempList
+.got_hand
+	ld de, wDuelTempList
+.find_end
+	ld a, [de]
+	cp $ff
+	jr z, .found_end
+	inc de
+	jr .find_end
+.found_end
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	ld a, [hl]
+	cp CARD_LOCATION_DISCARD_PILE
+	jr nz, .next
+	ld a, l
+	ld [de], a
+	inc de
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ld a, $ff
+	ld [de], a
+	card_choice TeamMagmaFilter, ChooseTeamMagmaPokemonShortText, HandAndDiscardPileText, FALSE
+	ld c, 1
+	ret
+
+Maxie_Check:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp MAX_PLAY_AREA_POKEMON
+	ccf
+	ldtx hl, NoSpaceOnTheBenchText
+	ret c
+	call Maxie_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoTeamMagmaPokemonText
+	ccf
+	ret
+
+Maxie_PlayerSelection:
+	call Maxie_SetUp
+	jp ChooseCards
+
+; an Evolution card if possible, or else a Basic Pokemon in the discard pile
+Maxie_AISelection:
+	call Maxie_SetUp
+	ld hl, .EvolvedFilter
+	call SetCardFilter
+	call AIChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	ret nz
+	ld hl, .DiscardPileFilter
+	call SetCardFilter
+	ld c, 1
+	jp AIChooseCards
+
+.EvolvedFilter
+	call TeamMagmaFilter
+	ret nc
+	ld a, [wLoadedCard2Stage]
+	cp STAGE1
+	ccf
+	ret
+
+.DiscardPileFilter
+	push af
+	call TeamMagmaFilter
+	pop bc
+	ret nc
+	ld a, b
+	call GetTurnDuelistVariable
+	cp CARD_LOCATION_DISCARD_PILE
+	scf
+	ret z
+	ccf
+	ret
+
+Maxie_PutOnBenchEffect:
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call GetTurnDuelistVariable
+	cp CARD_LOCATION_DISCARD_PILE
+	ldh a, [hTempList]
+	jr nz, .in_hand
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+.in_hand
+	call PutHandPokemonCardInPlayArea
+	ld e, a
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	ld b, [hl]
+	ld [hl], BASIC
+	ld a, b
+	cp STAGE2
+	jr nz, .show
+	ld a, e
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	sub 20
+	ld [hl], a
+.show
+	ldh a, [hTempList]
+	ldtx hl, PlacedOnTheBenchText
+	bank1call DisplayCardDetailScreen
+	ret
+
+; heads: any Team Magma Pokemon, tails: a Basic one
+TeamMagmaBall_SetUp:
+	push af
+	call CreateDeckCardList
+	card_choice TeamMagmaFilter, ChooseTeamMagmaPokemonShortText, DuelistDeckText, TRUE
+	pop af
+	or a
+	ld c, 1
+	ret nz
+	ld hl, BasicTeamMagmaFilter
+	jp SetCardFilter
+
+TeamMagmaBall_PlayerSelection:
+	ldtx de, TeamMagmaBallCoinText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	call TeamMagmaBall_SetUp
+	ld c, 1
+	jp ChooseCards
+
+TeamMagmaBall_AISelection:
+	ldtx de, TeamMagmaBallCoinText
+	ld a, 1
+	call TossCoinATimes
+	call TeamMagmaBall_SetUp
+	; look for an Evolution card first
+	push bc
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .any
+	push hl
+	push af
+	call PassesCardFilter
+	jr nc, .next
+	ld a, [wLoadedCard2Stage]
+	or a
+	jr z, .next
+	pop af
+	pop hl
+	pop bc
+	jp AddChosenCard
+.next
+	pop af
+	pop hl
+	jr .loop
+.any
+	pop bc
+	ld c, 1
+	jp AIChooseCards
+
+TeamMagmaConspirator_SetUp:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseBasicMagmaOrEnergyText, DuelistDeckText, TRUE
+	ld c, 2
+	ret
+
+.Filter
+	push af
+	call BasicEnergyFilter
+	pop bc
+	ret c
+	ld a, b
+	jp BasicTeamMagmaFilter
+
+TeamMagmaConspirator_PlayerSelection:
+	call TeamMagmaConspirator_SetUp
+	jp ChooseCards
+
+; a Pokemon first, then an Energy card
+TeamMagmaConspirator_AISelection:
+	call TeamMagmaConspirator_SetUp
+	ld hl, BasicTeamMagmaFilter
+	call SetCardFilter
+	ld c, 1
+	call AIChooseCards
+	ld hl, TeamMagmaConspirator_SetUp.Filter
+	call SetCardFilter
+	ld a, [wNumChosenCards]
+	ld c, 2
+	or a
+	jr z, .choose
+	dec c
+	ld hl, BasicEnergyFilter
+	call SetCardFilter
+.choose
+	jp AIChooseCards

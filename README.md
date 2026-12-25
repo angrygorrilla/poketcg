@@ -138,7 +138,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   used with any Special Condition, now including Poisoned and Burned. A Poké-Body is always on, even when its Pokémon
   is Asleep, Confused or Paralyzed, and isn't in the Poké-Power menu. Toxic Gas stops both; Slaking's Lazy stops
   all of the opponent's Poké-Powers, including those used when a Pokémon is played.
-- **Special Energy:** four new cards, up to 4 of each per deck. They can turn up wherever a pack gives a random
+- **Special Energy:** five new cards, up to 4 of each per deck. They can turn up wherever a pack gives a random
   Energy. Computer opponents can use them, but none has one in their deck yet.
   - Rainbow Energy counts as every type, 1 Energy at a time, and puts 1 damage counter on the Pokémon when it's
     attached from the hand.
@@ -147,6 +147,8 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Boost Energy gives 3 Colorless Energy to an Evolved Pokémon, which can't retreat while it has it. It's discarded
     at the end of the turn.
   - Warp Energy gives 1 Colorless Energy. Attached to the Active Pokémon, it switches it with a Benched one.
+  - Magma Energy gives 2 Energy, each Fighting or Darkness, only to a Pokémon with Team Magma in its name. It's
+    discarded at the end of the turn.
 
 - **Fossils:** Claw Fossil and Root Fossil join Mysterious Fossil. All three are Trainers that you play as Colorless
   Basic Pokémon: they can't attack, retreat or get a Special Condition, and give no Prize when Knocked Out. You can
@@ -227,6 +229,19 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Heal Dance (Bellossom): removes 2 damage counters from 1 of your Pokémon. Only one Heal Dance per turn.
   - Bellossom evolves from Gloom, or from Oddish with Rare Candy.
   - Long Team names lose a letter to the level on the screen that lists the Pokémon in play.
+
+- **Team Magma:** 10 cards from EX Team Magma vs Team Aqua: Groudon, Zangoose, Baltoy, Claydol, Numel and Camerupt, the
+  Supporters Maxie and Team Magma Conspirator, Team Magma Ball, and Magma Energy (above). Nobody has them in a deck yet,
+  and they have placeholder art.
+  - Groudon is Fighting and Darkness at once, and Claydol is Psychic and Darkness. The type icon shows the first one.
+  - Power Saver (Groudon): it can't attack while 3 or fewer Pokémon in play, on both sides, are Team Magma's.
+  - Magma Switch (Claydol): once per turn, moves any Energy card from a Team Magma Pokémon to another of your Pokémon.
+    Magma or Boost Energy is discarded if it can't be on that Pokémon.
+  - Overheat (Camerupt): once per turn, attaches a basic Energy card from the discard pile to Camerupt and puts 2 damage
+    counters on it. It can't be used if that would Knock Out Camerupt.
+  - Maxie: puts a Team Magma Pokémon from your hand or discard pile onto the Bench, even an Evolution card.
+  - Team Magma Ball: on heads, searches for any Team Magma Pokémon; on tails, for a Basic one.
+  - Team Magma Conspirator: searches for up to 2 cards, Basic Team Magma Pokémon or basic Energy.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

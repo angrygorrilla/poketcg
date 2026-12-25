@@ -71,6 +71,8 @@ CreateCardSetList:
 	call .AddCardToList
 	ld de, WARP_ENERGY
 	call .AddCardToList
+	ld de, MAGMA_ENERGY
+	call .AddCardToList
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
@@ -395,6 +397,8 @@ PrintCardSetListEntries:
 	jp z, .boost_energy_card
 	cp16 WARP_ENERGY
 	jp z, .warp_energy_card
+	cp16 MAGMA_ENERGY
+	jp z, .magma_energy_card
 	cp16 SCEPTILE_LV64
 	jp z, .phantom_card
 	cp16 MEW_LV15
@@ -435,6 +439,9 @@ PrintCardSetListEntries:
 	pop bc
 	ret
 
+.magma_energy_card
+	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 7) ; show it as E14
+	jr .energy_card
 .warp_energy_card
 	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 6) ; show it as E13
 	jr .energy_card

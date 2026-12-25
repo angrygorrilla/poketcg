@@ -357,6 +357,16 @@
 	const BELLOSSOM                     ; $162
 	const TEAM_AQUAS_ELECTRIKE          ; $163
 	const TEAM_AQUAS_MANECTRIC          ; $164
+	const TEAM_MAGMAS_GROUDON           ; $165
+	const TEAM_MAGMAS_ZANGOOSE          ; $166
+	const TEAM_MAGMAS_BALTOY            ; $167
+	const TEAM_MAGMAS_CLAYDOL           ; $168
+	const TEAM_MAGMAS_NUMEL             ; $169
+	const TEAM_MAGMAS_CAMERUPT          ; $16a
+	const MAXIE                         ; $16b
+	const TEAM_MAGMA_BALL               ; $16c
+	const TEAM_MAGMA_CONSPIRATOR        ; $16d
+	const MAGMA_ENERGY                  ; $16e
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

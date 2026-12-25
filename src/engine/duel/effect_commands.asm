@@ -2356,3 +2356,70 @@ AquaManectricPowerShiftEffectCommands:
 AquaManectricThundersparkEffectCommands:
 	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Thunderspark_BenchDamageEffect
 	db  $00
+
+MagmaGroudonPulverizeEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Pulverize_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI, Pulverize_AIEffect
+	db  $00
+
+MagmaZangooseCallForFamilyEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, MagmaCallForFamily_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, MagmaCallForFamily_AISelection
+	db  $00
+
+MagmaZangooseTeamPlayEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, TeamPlay_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, TeamPlay_AIEffect
+	db  $00
+
+MagmaBaltoyPsymistEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Psymist_DamageCountersEffect
+	db  $00
+
+MagmaBaltoyPainAmplifierEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PainAmplifier_DamageCountersEffect
+	db  $00
+
+MagmaClaydolMagmaSwitchEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, MagmaSwitch_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MagmaSwitch_MoveEffect
+	db  $00
+
+MagmaClaydolDarkHandEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DarkHand_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI, DarkHand_AIEffect
+	db  $00
+
+MagmaCameruptOverheatEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Overheat_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Overheat_AttachEffect
+	db  $00
+
+MagmaCameruptFlameBallEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, FlameBall_MoveEnergyEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, FlameBall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, FlameBall_AISelection
+	db  $00
+
+MaxieEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Maxie_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Maxie_PutOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Maxie_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Maxie_AISelection
+	db  $00
+
+TeamMagmaBallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamMagmaBall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamMagmaBall_AISelection
+	db  $00
+
+TeamMagmaConspiratorEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamMagmaConspirator_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamMagmaConspirator_AISelection
+	db  $00

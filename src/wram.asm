@@ -817,6 +817,15 @@ wAttachedAnyTypeEnergies::
 wAnyTypeEnergiesLeft::
 	ds $1
 
+; how much of wTotalAttachedEnergies comes from Magma Energy, which can pay for Fighting or
+; Darkness. it's also included in both of their amounts in wAttachedEnergies
+wAttachedMagmaEnergies::
+	ds $1
+
+; how much of wAttachedMagmaEnergies wasn't used yet to pay for an attack's cost
+wMagmaEnergiesLeft::
+	ds $1
+
 ; Used as temporary storage for a card's data
 wLoadedCard1:: ; cc24
 	card_data_struct wLoadedCard1

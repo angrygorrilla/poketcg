@@ -2873,3 +2873,45 @@ TeamAquasElectrikeCardGfx::
 TeamAquasManectricCardGfx::
 	INCBIN "gfx/cards/teamaquasmanectric.2bpp"
 	INCBIN "gfx/cards/teamaquasmanectric.pal"
+
+TeamMagmasGroudonCardGfx::
+	INCBIN "gfx/cards/teammagmasgroudon.2bpp"
+	INCBIN "gfx/cards/teammagmasgroudon.pal"
+
+TeamMagmasZangooseCardGfx::
+	INCBIN "gfx/cards/teammagmaszangoose.2bpp"
+	INCBIN "gfx/cards/teammagmaszangoose.pal"
+
+TeamMagmasBaltoyCardGfx::
+	INCBIN "gfx/cards/teammagmasbaltoy.2bpp"
+	INCBIN "gfx/cards/teammagmasbaltoy.pal"
+
+SECTION "Card Gfx 18", ROMX
+
+TeamMagmasClaydolCardGfx::
+	INCBIN "gfx/cards/teammagmasclaydol.2bpp"
+	INCBIN "gfx/cards/teammagmasclaydol.pal"
+
+TeamMagmasNumelCardGfx::
+	INCBIN "gfx/cards/teammagmasnumel.2bpp"
+	INCBIN "gfx/cards/teammagmasnumel.pal"
+
+TeamMagmasCameruptCardGfx::
+	INCBIN "gfx/cards/teammagmascamerupt.2bpp"
+	INCBIN "gfx/cards/teammagmascamerupt.pal"
+
+MaxieCardGfx::
+	INCBIN "gfx/cards/maxie.2bpp"
+	INCBIN "gfx/cards/maxie.pal"
+
+TeamMagmaBallCardGfx::
+	INCBIN "gfx/cards/teammagmaball.2bpp"
+	INCBIN "gfx/cards/teammagmaball.pal"
+
+TeamMagmaConspiratorCardGfx::
+	INCBIN "gfx/cards/teammagmaconspirator.2bpp"
+	INCBIN "gfx/cards/teammagmaconspirator.pal"
+
+MagmaEnergyCardGfx::
+	INCBIN "gfx/cards/magmaenergy.2bpp"
+	INCBIN "gfx/cards/magmaenergy.pal"

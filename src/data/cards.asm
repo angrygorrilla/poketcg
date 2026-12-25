@@ -366,6 +366,16 @@ CardPointers::
 	card_pointer BellossomCard
 	card_pointer TeamAquasElectrikeCard
 	card_pointer TeamAquasManectricCard
+	card_pointer TeamMagmasGroudonCard
+	card_pointer TeamMagmasZangooseCard
+	card_pointer TeamMagmasBaltoyCard
+	card_pointer TeamMagmasClaydolCard
+	card_pointer TeamMagmasNumelCard
+	card_pointer TeamMagmasCameruptCard
+	card_pointer MaxieCard
+	card_pointer TeamMagmaBallCard
+	card_pointer TeamMagmaConspiratorCard
+	card_pointer MagmaEnergyCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

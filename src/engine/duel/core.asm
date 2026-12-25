@@ -1325,6 +1325,8 @@ CheckIfEnoughEnergiesForGivenAttack:
 	jr z, .not_usable_or_not_enough_energies
 	xor a
 	ld [wAttachedEnergiesAccum], a
+	ld a, [wAttachedMagmaEnergies]
+	ld [wMagmaEnergiesLeft], a
 	ld a, [wAttachedAnyTypeEnergies]
 	ld [wAnyTypeEnergiesLeft], a
 	ld hl, wAttachedEnergies
@@ -1372,6 +1374,7 @@ ENDM
 	special_energy MULTI_ENERGY,            1, 0 ; see AddAnyTypeEnergies
 	special_energy BOOST_ENERGY,            0, 3
 	special_energy WARP_ENERGY,             0, 1
+	special_energy MAGMA_ENERGY,            0, 2 ; see CountMagmaEnergies
 	dw 0 ; end
 
 ; input: de = ID of a card of type TYPE_ENERGY_DOUBLE_COLORLESS
@@ -1411,6 +1414,7 @@ GetSpecialEnergyAmounts::
 ; Multi Energy only provides Colorless if the Pokemon has any other Special Energy.
 ; input: e = CARD_LOCATION_* of the Pokemon
 AddAnyTypeEnergies::
+	call CountMagmaEnergies
 	ld a, [wAttachedAnyTypeEnergies]
 	ld [wAnyTypeEnergiesLeft], a
 	or a
@@ -1449,6 +1453,36 @@ AddAnyTypeEnergies::
 	ld [hli], a
 	dec c
 	jr nz, .loop
+	ret
+
+; Magma Energy was counted as Colorless: make it count as both Fighting and Darkness.
+; preserves bc and de
+CountMagmaEnergies:
+	push de
+	push bc
+	ld b, e
+	ld de, MAGMA_ENERGY
+	ldh a, [hWhoseTurn]
+	ld h, a
+	call CountCardIDInLocation
+	add a
+	ld [wAttachedMagmaEnergies], a
+	ld [wMagmaEnergiesLeft], a
+	ld b, a
+	ld hl, wAttachedEnergies + COLORLESS
+	ld a, [hl]
+	sub b
+	ld [hl], a
+	ld l, LOW(wAttachedEnergies + FIGHTING)
+	ld a, [hl]
+	add b
+	ld [hl], a
+	ld l, LOW(wAttachedEnergies + DARKNESS)
+	ld a, [hl]
+	add b
+	ld [hl], a
+	pop bc
+	pop de
 	ret
 
 ; input: e = CARD_LOCATION_* of a Pokemon of the turn holder
@@ -1504,6 +1538,37 @@ PayForEnergyOfType::
 	ld a, [hl]
 	sub c
 	ld c, a ; only that type
+	ld a, l
+	cp LOW(wAttachedEnergies + FIGHTING)
+	jr z, .magma_energy
+	cp LOW(wAttachedEnergies + DARKNESS)
+	jr nz, .got_type
+; pay with Magma Energy before the Energy that can be of any type
+.magma_energy
+	push hl
+	ld a, c
+	ld hl, wAttachedMagmaEnergies
+	sub [hl]
+	ld c, a
+	pop hl
+	ld a, b
+	sub c
+	jr z, .paid
+	jr c, .paid
+	ld b, a
+	ld c, 0
+	ld a, [wMagmaEnergiesLeft]
+	sub b
+	jr c, .use_all_magma
+	ld [wMagmaEnergiesLeft], a
+	jr .paid
+.use_all_magma
+	cpl
+	inc a
+	ld b, a ; still missing
+	xor a
+	ld [wMagmaEnergiesLeft], a
+.got_type
 	ld a, b
 	sub c
 	jr z, .paid
@@ -1541,6 +1606,15 @@ IsCardEnergyOfType::
 	jr z, .yes
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
 	jr nz, .no
+	cp16 MAGMA_ENERGY
+	jr nz, .not_magma
+	ld a, b
+	cp TYPE_ENERGY_FIGHTING
+	jr z, .yes
+	cp TYPE_ENERGY_DARKNESS
+	jr z, .yes
+	jr .no
+.not_magma
 	cp16 MULTI_ENERGY
 	jr nz, .check_table
 	ld a, c
@@ -5959,6 +6033,20 @@ PrintPlayAreaCardAttachedEnergies:
 	ld a, [de] ; energy count of current color
 	jr z, .got_amount
 	sub b ; Energy of any type has its own symbol
+	ld b, a
+	ld a, c
+	cp NUM_TYPES - FIGHTING
+	jr z, .magma_energy
+	cp NUM_TYPES - DARKNESS
+	ld a, b
+	jr nz, .got_amount
+.magma_energy
+; it's in both amounts: show 1 Fighting and 1 Darkness for each Magma Energy
+	ld a, [wAttachedMagmaEnergies]
+	srl a
+	cpl
+	inc a
+	add b
 .got_amount
 	pop bc
 	inc de
@@ -7416,12 +7504,14 @@ HandleBetweenTurnsEvents:
 	call HandleBetweenTurnKnockOuts
 	ret
 
-; discard the turn holder's Boost Energy, and the Strength Charm or Crystal Shard
+; discard the turn holder's Boost Energy and Magma Energy, and the Strength Charm or Crystal Shard
 ; of the Pokemon that attacked this turn
 DiscardCardsUsedThisTurn:
 	ldh a, [hWhoseTurn]
 	ld h, a
 	ld de, BOOST_ENERGY
+	call MoveCardToDiscardPileIfInPlayArea
+	ld de, MAGMA_ENERGY
 	call MoveCardToDiscardPileIfInPlayArea
 	ld hl, wUsedTool
 	ld a, [hl]

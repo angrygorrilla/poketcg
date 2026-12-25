@@ -201,6 +201,8 @@ ROMX $48
 	"Card Gfx 16"
 ROMX $49
 	"Card Gfx 17"
+ROMX $4a
+	"Card Gfx 18"
 ROMX $51
 	"Text 16"
 WRAM0

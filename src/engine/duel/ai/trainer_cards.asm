@@ -2690,6 +2690,12 @@ AIDecide_TownVolunteers:
 	ccf
 	ret
 
+; return carry if there's at most 1 Energy card in hand, or at most 3 Pokemon in play
+AIDecide_TeamMagmaConspirator:
+	call AIDecide_DualBall
+	ret c
+;	fallthrough
+
 ; return carry if there's at most 1 Energy card in hand
 AIDecide_LadyOuting:
 	farcall CreateEnergyCardListFromHand

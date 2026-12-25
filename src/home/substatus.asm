@@ -291,6 +291,8 @@ HandleNShieldAndTransparency::
 ; return carry if the turn holder's arena Pokemon is under a condition that makes
 ; it unable to attack. also return in hl the text id to be displayed
 HandleCantAttackSubstatus::
+	farcall HandlePowerSaver
+	ret c
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetTurnDuelistVariable
 	or a

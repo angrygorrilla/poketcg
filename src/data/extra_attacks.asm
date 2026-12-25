@@ -23,6 +23,7 @@ ENDM
 	const EXTRA_ATTACKS_SOLROCK
 	const EXTRA_ATTACKS_SCEPTILE_EX
 	const EXTRA_ATTACKS_BELLOSSOM
+	const EXTRA_ATTACKS_TEAM_MAGMAS_GROUDON
 
 ExtraAttackPointers::
 	dw NULL
@@ -41,6 +42,7 @@ ExtraAttackPointers::
 	dw SolrockExtraAttacks
 	dw SceptileExExtraAttacks
 	dw BellossomExtraAttacks
+	dw TeamMagmasGroudonExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -308,6 +310,24 @@ BellossomExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_BEAM ; animation
+
+	; attack 4
+	no_attack
+
+TeamMagmasGroudonExtraAttacks:
+	; attack 3
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx PulverizeName ; name
+	tx PulverizeDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw MagmaGroudonPulverizeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
 
 	; attack 4
 	no_attack

@@ -2230,7 +2230,7 @@ XatuCard:
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 1
-	db ATK_ANIM_PSYCHIC_HIT ; animation
+	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	db 0 ; retreat cost
 	db WR_PSYCHIC ; weakness
@@ -4589,3 +4589,356 @@ TeamAquasManectricCard:
 	dw 89 * 10 ; weight
 	tx ManectricLv28Description ; description
 	db 0 ; AI info
+
+TeamMagmasGroudonCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx TeamMagmasGroudonCardGfx ; gfx
+	tx TeamMagmasGroudonName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw TEAM_MAGMAS_GROUDON
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PowerSaverName ; name
+	tx PowerSaverDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx LinearAttackName ; name
+	tx WaterArrowDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SeakingWaterArrowEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_BEAM ; animation
+
+	db 3 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx ContinentName ; category
+	db 199 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_TEAM_MAGMAS_GROUDON ; extra attacks
+	db 50 ; level
+	db 11, 6 ; length
+	dw 2094 * 10 ; weight
+	tx TeamMagmasGroudonDescription ; description
+	db 0 ; AI info
+
+TeamMagmasZangooseCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx TeamMagmasZangooseCardGfx ; gfx
+	tx TeamMagmasZangooseName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_ZANGOOSE
+	db 70 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx CallforFamilyName ; name
+	tx MagmaCallForFamilyDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw MagmaZangooseCallForFamilyEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx TeamPlayName ; name
+	tx TeamPlayDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw MagmaZangooseTeamPlayEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx CatFerretName ; category
+	db 123 ; Pokedex number (Hoenn)
+	db 0
+	db 27 ; level
+	db 4, 3 ; length
+	dw 89 * 10 ; weight
+	tx ZangooseDescription ; description
+	db 0 ; AI info
+
+TeamMagmasBaltoyCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx TeamMagmasBaltoyCardGfx ; gfx
+	tx TeamMagmasBaltoyName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_BALTOY
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx PsymistName ; name
+	tx PsymistDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaBaltoyPsymistEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
+	tx PainAmplifierName ; name
+	tx PainAmplifierDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaBaltoyPainAmplifierEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx ClayDollName ; category
+	db 131 ; Pokedex number (Hoenn)
+	db 0
+	db 19 ; level
+	db 1, 8 ; length
+	dw 47 * 10 ; weight
+	tx BaltoyDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+TeamMagmasClaydolCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx TeamMagmasClaydolCardGfx ; gfx
+	tx TeamMagmasClaydolName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMAS_CLAYDOL
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx TeamMagmasBaltoyName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx MagmaSwitchName ; name
+	tx MagmaSwitchDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw MagmaClaydolMagmaSwitchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy PSYCHIC, 1, COLORLESS, 2 ; energies
+	tx DarkHandName ; name
+	tx DarkHandDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_PLUS ; category
+	dw MagmaClaydolDarkHandEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PSYCHIC_HIT ; animation
+
+	db 2 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx ClayDollName ; category
+	db 132 ; Pokedex number (Hoenn)
+	db 0
+	db 38 ; level
+	db 4, 11 ; length
+	dw 238 * 10 ; weight
+	tx TeamMagmasClaydolDescription ; description
+	db 0 ; AI info
+
+TeamMagmasNumelCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx TeamMagmasNumelCardGfx ; gfx
+	tx TeamMagmasNumelName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw TEAM_MAGMAS_NUMEL
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx CollectName ; name
+	tx FetchDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw KangaskhanFetchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy FIRE, 1, COLORLESS, 1 ; energies
+	tx CombustionName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx NumbName ; category
+	db 101 ; Pokedex number (Hoenn)
+	db 0
+	db 16 ; level
+	db 2, 4 ; length
+	dw 53 * 10 ; weight
+	tx NumelDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+TeamMagmasCameruptCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx TeamMagmasCameruptCardGfx ; gfx
+	tx TeamMagmasCameruptName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw TEAM_MAGMAS_CAMERUPT
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx TeamMagmasNumelName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx OverheatName ; name
+	tx OverheatDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw MagmaCameruptOverheatEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy FIRE, 1, COLORLESS, 2 ; energies
+	tx FlameBallName ; name
+	tx FlameBallDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MagmaCameruptFlameBallEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	db NONE ; resistance
+	tx EruptionName ; category
+	db 102 ; Pokedex number (Hoenn)
+	db 0
+	db 37 ; level
+	db 6, 3 ; length
+	dw 485 * 10 ; weight
+	tx CameruptDescription ; description
+	db 0 ; AI info
+
+MaxieCard:
+	db TYPE_TRAINER ; type
+	gfx MaxieCardGfx ; gfx
+	tx MaxieName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw MAXIE
+	dw MaxieEffectCommands ; effect commands
+	tx MaxieDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
+
+TeamMagmaBallCard:
+	db TYPE_TRAINER ; type
+	gfx TeamMagmaBallCardGfx ; gfx
+	tx TeamMagmaBallName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw TEAM_MAGMA_BALL
+	dw TeamMagmaBallEffectCommands ; effect commands
+	tx TeamMagmaBallDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
+
+TeamMagmaConspiratorCard:
+	db TYPE_TRAINER ; type
+	gfx TeamMagmaConspiratorCardGfx ; gfx
+	tx TeamMagmaConspiratorName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_MAGMA_CONSPIRATOR
+	dw TeamMagmaConspiratorEffectCommands ; effect commands
+	tx TeamMagmaConspiratorDescription ; description
+	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
+
+MagmaEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type (what it provides is in SpecialEnergyTable)
+	gfx MagmaEnergyCardGfx ; gfx
+	tx MagmaEnergyName ; name
+	db DIAMOND ; rarity
+	db ENERGY | NONE ; sets
+	dw MAGMA_ENERGY
+	dw DoubleColorlessEnergyEffectCommands ; effect commands
+	tx MagmaEnergyDescription ; description
+	dw NONE ; description (cont)

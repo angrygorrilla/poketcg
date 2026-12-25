@@ -1125,3 +1125,283 @@ ChooseTeamAquaPokemonText:
 	text "Choose a Team Aqua Pokémon"
 	line "to move Energy from."
 	done
+
+PowerSaverDescription:
+	text "As long as 3 or fewer Pokémon in"
+	line "play (both yours and your"
+	line "opponent's) have Team Magma in"
+	line "their names, Team Magma's Groudon"
+	line "can't attack."
+	done
+
+PowerSaverName:
+	text "Power Saver"
+	done
+
+LinearAttackName:
+	text "Linear Attack"
+	done
+
+PulverizeDescription:
+	text "If the Defending Pokémon already"
+	line "has at least 2 damage counters on"
+	line "it, this attack does 50 damage plus"
+	line "20 more damage."
+	done
+
+PulverizeName:
+	text "Pulverize"
+	done
+
+ContinentName:
+	text "Continent"
+	done
+
+TeamMagmasGroudonDescription:
+	text "Said to have raised the land with"
+	line "its heat and light, long ago. It"
+	line "sleeps deep in magma."
+	done
+
+TeamMagmasGroudonName:
+	text "Team Magma's Groudon"
+	done
+
+MagmaCallForFamilyDescription:
+	text "Search your deck for a Colorless"
+	line "Basic Pokémon or a Basic Pokémon"
+	line "with Team Magma in its name and put"
+	line "it onto your Bench. Shuffle your"
+	line "deck afterward."
+	done
+
+CallforFamilyName:
+	text "Call for Family"
+	done
+
+TeamPlayDescription:
+	text "Does 10 damage times the number of"
+	line "Pokémon in play with Team Magma in"
+	line "their names (both yours and your"
+	line "opponent's)."
+	done
+
+TeamPlayName:
+	text "Team Play"
+	done
+
+TeamMagmasZangooseName:
+	text "Team Magma's Zangoose"
+	done
+
+PsymistDescription:
+	text "Flip 2 coins. For each heads,"
+	line "choose 1 of your opponent's Pokémon"
+	line "and put 1 damage counter on that"
+	line "Pokémon."
+	done
+
+PsymistName:
+	text "Psymist"
+	done
+
+PainAmplifierDescription:
+	text "Put 1 damage counter on each of"
+	line "your opponent's Pokémon that"
+	line "already has damage counters on it."
+	done
+
+PainAmplifierName:
+	text "Pain Amplifier"
+	done
+
+TeamMagmasBaltoyName:
+	text "Team Magma's Baltoy"
+	done
+
+MagmaSwitchDescription:
+	text "Once during your turn (before your"
+	line "attack), you may move an Energy"
+	line "card from 1 of your Team Magma"
+	line "Pokémon to another of your Pokémon."
+	line "This power can't be used with a"
+	line "Special Condition."
+	done
+
+MagmaSwitchName:
+	text "Magma Switch"
+	done
+
+DarkHandDescription:
+	text "If you have more cards in your hand"
+	line "than your opponent, this attack"
+	line "does 40 damage plus 20 more damage."
+	done
+
+DarkHandName:
+	text "Dark Hand"
+	done
+
+TeamMagmasClaydolDescription:
+	text "An ancient clay figure that came to"
+	line "life. It floats, and looks in every"
+	line "direction at once."
+	done
+
+TeamMagmasClaydolName:
+	text "Team Magma's Claydol"
+	done
+
+CombustionName:
+	text "Combustion"
+	done
+
+TeamMagmasNumelName:
+	text "Team Magma's Numel"
+	done
+
+OverheatDescription:
+	text "Once during your turn (before your"
+	line "attack), you may attach a basic"
+	line "Energy card from your discard pile"
+	line "to Team Magma's Camerupt. Put 2"
+	line "damage counters on it. This power"
+	line "can't be used with a Special"
+	line "Condition."
+	done
+
+OverheatName:
+	text "Overheat"
+	done
+
+FlameBallDescription:
+	text "You may move a Fire Energy card"
+	line "attached to Team Magma's Camerupt"
+	line "to 1 of your Benched Pokémon."
+	done
+
+FlameBallName:
+	text "Flame Ball"
+	done
+
+TeamMagmasCameruptName:
+	text "Team Magma's Camerupt"
+	done
+
+MaxieName:
+	text "Maxie"
+	done
+
+MaxieDescription:
+	text "Search your hand or discard pile"
+	line "for a Pokémon with Team Magma in"
+	line "its name and put it onto your"
+	line "Bench, as if it were a Basic"
+	line "Pokémon. If it is a Stage 2"
+	line "Pokémon, put 2 damage counters on"
+	line "it."
+	done
+
+TeamMagmaBallName:
+	text "Team Magma Ball"
+	done
+
+TeamMagmaBallDescription:
+	text "Flip a coin. If heads, search your"
+	line "deck for any Pokémon with Team"
+	line "Magma in its name. If tails, search"
+	line "for a Basic one. Show it to your"
+	line "opponent and put it into your hand."
+	line "Shuffle your deck afterward."
+	done
+
+TeamMagmaConspiratorName:
+	text "Team Magma Conspirator"
+	done
+
+TeamMagmaConspiratorDescription:
+	text "Search your deck for up to 2 cards,"
+	line "which can be Basic Pokémon with"
+	line "Team Magma in their names or basic"
+	line "Energy. Show them to your opponent"
+	line "and put them into your hand."
+	line "Shuffle your deck afterward."
+	done
+
+MagmaEnergyName:
+	text "Magma Energy"
+	done
+
+MagmaEnergyDescription:
+	text "Provides 2 Energy, each of which is"
+	line "Fighting or Darkness. It can only"
+	line "be attached to a Pokémon with Team"
+	line "Magma in its name. Discard Magma"
+	line "Energy at the end of your turn."
+	done
+
+OnlyToTeamMagmaPokemonText:
+	text "Magma Energy can only be attached to"
+	line "Team Magma's Pokémon."
+	done
+
+UnableToAttackDueToPowerSaverText:
+	text "Unable to attack: 3 or fewer Team"
+	line "Magma Pokémon in play (Power Saver)."
+	done
+
+PsymistCoinText:
+	text "1 damage counter for each heads."
+	done
+
+ChoosePokemonForDamageCounterText:
+	text "Choose a Pokémon to put 1 damage"
+	line "counter on."
+	done
+
+NoTeamMagmaEnergyText:
+	text "There's no Energy to move from a"
+	line "Team Magma Pokémon."
+	done
+
+ChooseTeamMagmaPokemonText:
+	text "Choose a Team Magma Pokémon to"
+	line "move Energy from."
+	done
+
+OverheatNotEnoughHPText:
+	text "It would be Knocked Out."
+	done
+
+OverheatDamageText:
+	text "Overheat did <RAMNUM> damage."
+	done
+
+ChooseFireEnergyToMoveText:
+	text "Choose a Fire"
+	line "Energy to move."
+	done
+
+HandAndDiscardPileText:
+	text "Hand and Discard Pile"
+	done
+
+ChooseTeamMagmaPokemonShortText:
+	text "Choose a Team"
+	line "Magma Pokémon."
+	done
+
+NoTeamMagmaPokemonText:
+	text "There are no Team Magma Pokémon in"
+	line "your hand or discard pile."
+	done
+
+TeamMagmaBallCoinText:
+	text "Heads: any Team Magma Pokémon."
+	line "Tails: a Basic one."
+	done
+
+ChooseBasicMagmaOrEnergyText:
+	text "Choose Basic Magma"
+	line "Pokémon or Energy."
+	done

@@ -920,6 +920,8 @@ CheckEnergyNeededForAttackAfterDiscard:
 	jr nz, .any_type_loop
 
 .decremented_energy
+	ld a, [wAttachedMagmaEnergies]
+	ld [wMagmaEnergiesLeft], a
 	ld a, [wAttachedAnyTypeEnergies]
 	ld [wAnyTypeEnergiesLeft], a
 	xor a
