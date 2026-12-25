@@ -2986,12 +2986,7 @@ GetStrikeBackDamage_PlayArea::
 	call GetStrikeBackDamage
 	jp SwapTurn
 .bench
-	; only Machamp strikes back from the Bench
-	push de
-	ld_de_var wTempNonTurnDuelistCardID
-	cp16 MACHAMP
-	pop de
-	jr z, GetStrikeBackDamageAmount
+	; nothing strikes back from the Bench
 .none
 	xor a
 	ld [wStrikeBackDamage], a
@@ -3027,7 +3022,6 @@ GetStrikeBackDamageAmount:
 	ret
 
 .StrikeBackCards
-	dwb MACHAMP, 10
 	dwb CLAW_FOSSIL, 10
 	dwb CARVANHA, 10
 	dwb SHARPEDO, 20
@@ -3069,8 +3063,6 @@ HandlePoisonPayback:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	cp16 ZANGOOSE ; Poison Resistance
-	ret z
-	cp16 SNORLAX ; Thick Skinned
 	ret z
 	ld a, DUELVARS_ARENA_CARD_STATUS
 	call GetTurnDuelistVariable
@@ -3696,8 +3688,6 @@ HandleNoDamageOrEffectSubstatus_::
 	ld_de_var wTempNonTurnDuelistCardID
 	cp16 WOBBUFFET
 	jr z, .safeguard
-	cp16_small MEW_LV8
-	jr z, .neutralizing_shield
 	or a
 	ret
 .no_damage_or_effect
@@ -3705,19 +3695,6 @@ HandleNoDamageOrEffectSubstatus_::
 	ld [wNoDamageOrEffect], a
 	scf
 	ret
-.neutralizing_shield
-	ld a, [wIsDamageToSelf]
-	or a
-	ret nz
-	; prevent damage if attacked by a non-basic Pokemon
-	ld_de_var wTempTurnDuelistCardID
-	call LoadCardDataToBuffer2_FromCardID
-	ld a, [wLoadedCard2Stage]
-	or a
-	ret z
-	ld e, NO_DAMAGE_OR_EFFECT_NSHIELD
-	ldtx hl, NoDamageOrEffectDueToNShieldText
-	jr .no_damage_or_effect
 .safeguard
 	ld a, [wIsDamageToSelf]
 	or a

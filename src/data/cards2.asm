@@ -4187,7 +4187,7 @@ SuicuneExCard:
 	gfx SuicuneExCardGfx ; gfx
 	tx SuicuneexName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db PROMOTIONAL | NONE ; sets
 	dw SUICUNE_EX
 	db 100 ; hp
 	db BASIC ; stage
@@ -4238,7 +4238,7 @@ RayquazaExCard:
 	gfx RayquazaExCardGfx ; gfx
 	tx RayquazaexName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db PROMOTIONAL | NONE ; sets
 	dw RAYQUAZA_EX
 	db 100 ; hp
 	db BASIC ; stage
@@ -4595,7 +4595,7 @@ TeamMagmasGroudonCard:
 	gfx TeamMagmasGroudonCardGfx ; gfx
 	tx TeamMagmasGroudonName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db PROMOTIONAL | NONE ; sets
 	dw TEAM_MAGMAS_GROUDON
 	db 100 ; hp
 	db BASIC ; stage

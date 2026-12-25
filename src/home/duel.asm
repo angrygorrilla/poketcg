@@ -1369,8 +1369,6 @@ GetNonTurnDuelistVariable::
 ; the player, and possibly to use it if it triggers when the card is played.
 ProcessPlayedPokemonCard::
 	ldh a, [hTempCardIndex_ff98]
-	call ClearChangedTypesIfMuk
-	ldh a, [hTempCardIndex_ff98]
 	ld d, a
 	bank1call LoadPlayedCardPower
 	call UpdateArenaCardIDsAndClearTwoTurnDuelVars
@@ -1413,8 +1411,6 @@ ProcessPlayedPokemonCard::
 	call IsToxicGasActive
 	ret nc
 	ld_de_var wLoadedCard1ID
-	cp16_small MUK
-	ret z
 	ldtx hl, UnableDueToToxicGasText
 	jr .unable_to_use
 

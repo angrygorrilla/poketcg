@@ -177,23 +177,6 @@ AIDecideWhetherToRetreat:
 	ld a, 2
 	call AIEncourage
 
-	push de
-	ld a, DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	cp16 PORYGON
-	pop de
-	jr nz, .check_weakness_3
-
-; handle Porygon
-	ld a, e
-	call CheckIfCanDamageDefendingPokemon
-	jr nc, .check_weakness_3
-	ld a, 10
-	call AIEncourage
-	jr .check_resistance_3
-
-.check_weakness_3
 	call GetArenaCardColor
 	call TranslateColorToWR
 	ld b, a
@@ -233,7 +216,7 @@ AIDecideWhetherToRetreat:
 	inc c
 	ld a, [hli]
 	cp $ff
-	jr z, .check_defending_id
+	jr z, .check_retreat_cost
 	ld a, c
 	ldh [hTempPlayAreaLocation_ff9d], a
 	push hl
@@ -261,61 +244,18 @@ AIDecideWhetherToRetreat:
 
 	ld a, [wAIOpponentPrizeCount]
 	cp 2
-	jr nc, .check_defending_id
+	jr nc, .check_retreat_cost
 	call CheckIfNotABossDeckID
-	jr c, .check_defending_id
+	jr c, .check_retreat_cost
 
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	call CheckIfAnyAttackKnocksOutDefendingCard
 	jr nc, .active_cant_ko_2
 	call CheckIfSelectedAttackIsUnusable
-	jp nc, .check_defending_id
+	jp nc, .check_retreat_cost
 .active_cant_ko_2
 	ld a, 40
-	call AIEncourage
-	ld a, TRUE
-	ld [wAIPlayEnergyCardForRetreat], a
-
-.check_defending_id
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call SwapTurn
-	call GetCardIDFromDeckIndex
-	call SwapTurn
-	cp16 MR_MIME
-	jr z, .mr_mime_or_hitmonlee
-	cp16 HITMONLEE
-	jr nz, .check_retreat_cost
-
-; check bench if there's any Pokémon
-; that can damage defending Pokémon
-; this is done because of Mr. Mime's PKMN PWR
-; and Hitmonlee's ability to attack Bench
-.mr_mime_or_hitmonlee
-	xor a ; PLAY_AREA_ARENA
-	call CheckIfCanDamageDefendingPokemon
-	jr c, .check_retreat_cost
-	ld a, DUELVARS_BENCH
-	call GetTurnDuelistVariable
-	ld c, 0
-.loop_damage
-	inc c
-	ld a, [hli]
-	cp $ff
-	jr z, .check_retreat_cost
-	ld a, c
-	push hl
-	push bc
-	call CheckIfCanDamageDefendingPokemon
-	jr c, .can_damage
-	pop bc
-	pop hl
-	jr .loop_damage
-.can_damage
-	pop bc
-	pop hl
-	ld a, 5
 	call AIEncourage
 	ld a, TRUE
 	ld [wAIPlayEnergyCardForRetreat], a
@@ -547,32 +487,9 @@ AIDecideBenchPokemonToSwitchTo:
 	call GetPlayAreaCardAttachedEnergies
 	ld a, [wTotalAttachedEnergies]
 	or a
-	jr nz, .check_mr_mime
+	jr nz, .check_defending_weak
 	ld a, 1
 	call AIDiscourage
-
-; if can damage Mr Mime, raise AI score
-.check_mr_mime
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call SwapTurn
-	call LoadCardDataToBuffer2_FromDeckIndex
-	call SwapTurn
-	cp16_var wLoadedCard2ID, MR_MIME
-	jr nz, .check_defending_weak
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-	call EstimateDamage_VersusDefendingCard
-	ld a, [wDamage]
-	or a
-	jr nz, .can_damage
-	ld a, SECOND_ATTACK
-	call EstimateDamage_VersusDefendingCard
-	ld a, [wDamage]
-	or a
-	jr z, .check_defending_weak
-.can_damage
-	ld a, 5
-	call AIEncourage
 
 ; if defending card is weak to this card, raise AI score
 .check_defending_weak
@@ -670,30 +587,13 @@ AIDecideBenchPokemonToSwitchTo:
 	call ConvertHPToDamageCounters_Bank5
 	call AIEncourage
 
-; raise AI score if
-;	- is a Mr Mime OR
-;	- is a MewLv8 and defending card is not basic stage
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	add DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, MR_MIME
-	jr z, .raise_score
-	cp16_var wLoadedCard1ID, MEW_LV8
-	jr nz, .check_if_has_bench_utility
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call LoadCardDataToBuffer2_FromDeckIndex
-	ld a, [wLoadedCard2Stage]
-	or a
-	jr z, .check_if_has_bench_utility
-.raise_score
-	ld a, 5
-	call AIEncourage
 
 ; if wLoadedCard1AIInfo == AI_INFO_BENCH_UTILITY,
 ; lower AI score
-.check_if_has_bench_utility
 	ld a, [wLoadedCard1AIInfo]
 	; bug, should mask out HAS_EVOLUTION flag first
 	cp AI_INFO_BENCH_UTILITY
@@ -886,40 +786,14 @@ AITryToRetreat:
 	ld a, [wTempCardRetreatCost]
 	ld c, a
 
-; first, look for and discard double colorless energy
-; if retreat cost is >= 2
-	ld hl, wDuelTempList
 	ld de, hTempRetreatCostCards
-.loop_2
-	ld a, c
-	cp 2
-	jr c, .energy_not_same_color
-	ld a, [hli]
-	cp $ff
-	jr z, .energy_not_same_color
-	ld [de], a
-	push de
-	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	pop de
-	jr nz, .loop_2
-	ld a, [de]
-	call RemoveCardFromDuelTempList
-	dec hl
-	inc de
-	dec c
-	dec c
-	jr nz, .loop_2
-	jr .end_retreat_list
-
-; second, shuffle attached cards and discard energy cards
+; first, shuffle attached cards and discard energy cards
 ; that are not of the same type as the Pokémon
 ; the exception for this are cards that are needed for
 ; some attacks but are not of the same color as the Pokémon
 ; (i.e. Psyduck's Headache attack)
 ; and energy cards attached to Eevee corresponding to a
 ; color of any of its evolutions (water, fire, lightning)
-.energy_not_same_color
 	ld hl, wDuelTempList
 	call CountCardsInDuelTempList
 	call ShuffleCards
@@ -938,7 +812,7 @@ AITryToRetreat:
 	jr nz, .loop_3
 	jr .end_retreat_list
 
-; third, discard any card until
+; then, discard any card until
 ; cost requirement is met
 .any_energy
 	ld hl, wDuelTempList
@@ -948,14 +822,6 @@ AITryToRetreat:
 	jr z, .set_carry
 	ld [de], a
 	inc de
-	push de
-	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	pop de
-	jr nz, .not_double_colorless
-	dec c
-	jr z, .end_retreat_list
-.not_double_colorless
 	dec c
 	jr nz, .loop_4
 

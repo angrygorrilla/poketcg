@@ -27,8 +27,8 @@ CreateCardSetList:
 ; it's same set as input
 	cp16 SCEPTILE_LV64
 	jp z, .SetSceptileLv64OwnedFlag
-	cp16 MEW_LV15
-	jp z, .SetMewLv15OwnedFlag
+	cp16 SNEASEL_EX
+	jp z, .SetSneaselExOwnedFlag
 
 	ld a, l
 	cp MAX_CARDS_IN_CARD_LIST - NUM_ENERGY_CARDS_IN_ALBUM
@@ -37,54 +37,36 @@ CreateCardSetList:
 	jr .loop_all_cards
 
 .done_pkmn_cards
-; for the energy cards, put all basic energy cards in Colosseum
-; and Double Colorless energy in Mystery
+; the Energy cards are the first ones of all. basic, Metal and Darkness Energy are shown in
+; Colosseum, and the others in Mystery
 	ld a, b
+	ld de, RAINBOW_ENERGY
+	ld c, NUM_MYSTERY_ENERGY_CARDS
 	cp CARD_SET_MYSTERY
-	jr z, .mystery
+	jr z, .loop_energy_cards
 	or a
 	jr nz, .skip_energy_cards
-
-; colosseum
-; places all basic energy cards in wFilteredCardList
-	ld de, GRASS_ENERGY - 1
-.loop_basic_energy_cards
+	ld de, GRASS_ENERGY
+	ld c, NUM_COLOSSEUM_ENERGY_CARDS
+.loop_energy_cards
+	push bc
+	call .AddCardToList
+	pop bc
 	inc de
-	cp16 DARKNESS_ENERGY + 1
-	jr z, .skip_energy_cards
-	cp16 DOUBLE_COLORLESS_ENERGY
-	jr nz, .add_basic_energy
-	ld de, METAL_ENERGY ; last one
-.add_basic_energy
-	call .AddCardToList
-	jr .loop_basic_energy_cards
-
-.mystery
-; places double colorless energy card in wFilteredCardList
-	ld de, DOUBLE_COLORLESS_ENERGY
-	call .AddCardToList
-	ld de, RAINBOW_ENERGY
-	call .AddCardToList
-	ld de, MULTI_ENERGY
-	call .AddCardToList
-	ld de, BOOST_ENERGY
-	call .AddCardToList
-	ld de, WARP_ENERGY
-	call .AddCardToList
-	ld de, MAGMA_ENERGY
-	call .AddCardToList
+	dec c
+	jr nz, .loop_energy_cards
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
 	bit SCEPTILE_OWNED_PHANTOM_F, a
-	jr z, .check_mew
+	jr z, .check_sneasel
 	ld de, SCEPTILE_LV64
 	ld a, 1
 	call .AddCardToListWithCount
-.check_mew
-	bit MEW_OWNED_PHANTOM_F, a
+.check_sneasel
+	bit SNEASEL_OWNED_PHANTOM_F, a
 	jr z, .find_first_owned
-	ld de, MEW_LV15
+	ld de, SNEASEL_EX
 	ld a, 1
 	call .AddCardToListWithCount
 
@@ -150,8 +132,8 @@ CreateCardSetList:
 	pop bc
 	ret
 
-.SetMewLv15OwnedFlag
-	ld a, (1 << MEW_OWNED_PHANTOM_F)
+.SetSneaselExOwnedFlag
+	ld a, (1 << SNEASEL_OWNED_PHANTOM_F)
 ;	fallthrough
 
 .SetPhantomOwnedFlag
@@ -385,25 +367,11 @@ PrintCardSetListEntries:
 	ld a, [hld]
 	ld d, a
 	ld e, [hl]
-	cp16 METAL_ENERGY
-	jp z, .metal_energy_card
-	cp16 DARKNESS_ENERGY
-	jp z, .darkness_energy_card
-	cp16 RAINBOW_ENERGY
-	jp z, .rainbow_energy_card
-	cp16 MULTI_ENERGY
-	jp z, .multi_energy_card
-	cp16 BOOST_ENERGY
-	jp z, .boost_energy_card
-	cp16 WARP_ENERGY
-	jp z, .warp_energy_card
-	cp16 MAGMA_ENERGY
-	jp z, .magma_energy_card
 	cp16 SCEPTILE_LV64
 	jp z, .phantom_card
-	cp16 MEW_LV15
+	cp16 SNEASEL_EX
 	jp z, .phantom_card
-	cp16 DOUBLE_COLORLESS_ENERGY + 1
+	cp16 MAGMA_ENERGY + 1
 	ld a, e
 	jp c, .energy_card
 
@@ -439,26 +407,6 @@ PrintCardSetListEntries:
 	pop bc
 	ret
 
-.magma_energy_card
-	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 7) ; show it as E14
-	jr .energy_card
-.warp_energy_card
-	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 6) ; show it as E13
-	jr .energy_card
-.boost_energy_card
-	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 5) ; show it as E12
-	jr .energy_card
-.multi_energy_card
-	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 4) ; show it as E11
-	jr .energy_card
-.rainbow_energy_card
-	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 3) ; show it as E10
-	jr .energy_card
-.darkness_energy_card
-	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 2) ; show it as E09
-	jr .energy_card
-.metal_energy_card
-	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 1) ; show it as E08
 .energy_card
 	call CalculateOnesAndTensDigits
 	ld hl, wDecimalDigitsSymbols
@@ -850,10 +798,10 @@ CardAlbum:
 	ld e, NUM_CARDS_PROMOTIONAL - 2 ; minus the phantom cards
 	ld a, [wOwnedPhantomCardFlags]
 	bit SCEPTILE_OWNED_PHANTOM_F, a
-	jr z, .check_owns_mew
+	jr z, .check_owns_sneasel
 	inc e
-.check_owns_mew
-	bit MEW_OWNED_PHANTOM_F, a
+.check_owns_sneasel
+	bit SNEASEL_OWNED_PHANTOM_F, a
 	jr z, .has_card_set_count
 	inc e
 	jr .has_card_set_count

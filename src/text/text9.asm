@@ -1226,25 +1226,8 @@ PsychicEnergyDescription:
 	text "Provides 1 <PSYCHIC> Energy."
 	done
 
-DoubleColorlessEnergyName:
-	text "Double Colorless Energy"
-	done
-
-DoubleColorlessEnergyDescription:
-	text "Provides <COLORLESS><COLORLESS> Energy. (Doesn't"
-	line "count as a basic Energy card.) "
-	line "Colorless Energy can't be used to"
-	line "pay colored Energy costs. (Any type"
-	line "of Energy can be used to pay"
-	line "Colorless Energy costs.)"
-	done
-
 TreeckoName:
 	text "Treecko"
-	done
-
-LeechSeedName:
-	text "Leech Seed"
 	done
 
 TreeckoDescription:
@@ -1255,10 +1238,6 @@ TreeckoDescription:
 
 GrovyleName:
 	text "Grovyle"
-	done
-
-VineWhipName:
-	text "Vine Whip"
 	done
 
 PoisonPowderName:

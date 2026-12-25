@@ -18,10 +18,6 @@ DoneText:
 	text "Done"
 	done
 
-TypeText:
-	text "Type"
-	done
-
 RetreatText:
 	text "Retreat"
 	done
@@ -52,10 +48,6 @@ WeightText:
 
 PokemonText:
 	text " Pokémon"
-	done
-
-MetresText:
-	textfw "m"
 	done
 
 LbsText:
@@ -134,10 +126,6 @@ UnusedText0022: ; Unused
 	text "Attack"
 	done
 
-NoPokemonOnTheBenchText:
-	text "No Pokémon on the Bench."
-	done
-
 UnableDueToSleepText:
 	text "Unable to due to Sleep."
 	done
@@ -175,16 +163,8 @@ BetweenTurnsText:
 	text "Between Turns."
 	done
 
-UnableToUseItText:
-	text "Unable to use it."
-	done
-
 NoEnergyCardsText:
 	text "No Energy cards."
-	done
-
-IsThisOKText:
-	text "Is this OK?"
 	done
 
 YesOrNoText:
@@ -193,10 +173,6 @@ YesOrNoText:
 
 DiscardName:
 	text "Discard"
-	done
-
-IncompleteText:
-	text "Incomplete"
 	done
 
 UnusedText0032: ; Unused
@@ -288,47 +264,6 @@ DuelistPlacedACardText:
 	line "a <RAMTEXT>."
 	done
 
-UnableToSelectText:
-	text "Unable to select."
-	done
-
-ColorListText:
-	text "Grass"
-	line "Fire"
-	line "Water"
-	line "Lightning"
-	line "Fighting"
-	line "Psychic"
-	done
-
-GrassSymbolText:
-	textfw "<GRASS>"
-	done
-
-FireSymbolText:
-	textfw "<FIRE>"
-	done
-
-WaterSymbolText:
-	textfw "<WATER>"
-	done
-
-LightningSymbolText:
-	textfw "<LIGHTNING>"
-	done
-
-FightingSymbolText:
-	textfw "<FIGHTING>"
-	done
-
-PsychicSymbolText:
-	textfw "<PSYCHIC>"
-	done
-
-BenchText:
-	text "Bench"
-	done
-
 KnockOutText:
 	text "Knock Out"
 	done
@@ -341,11 +276,6 @@ DamageToSelfDueToConfusionText:
 ChooseEnergyCardToDiscardText:
 	text "Choose the"
 	line "Energy card."
-	done
-
-ChooseNextActivePokemonText:
-	text "The Active Pokémon was Knocked Out."
-	line "Please choose the next Pokémon."
 	done
 
 PressStartWhenReadyText:
@@ -431,11 +361,6 @@ PlacedInTheArenaText:
 
 ShufflesTheDeckText:
 	text "<RAMNAME> shuffles the Deck."
-	done
-
-ThisIsJustPracticeDoNotShuffleText:
-	text "Since this is just practice,"
-	line "Do not shuffle the Deck."
 	done
 
 EachPlayerShuffleOpponentsDeckText:
@@ -784,10 +709,6 @@ DuelistHandText:
 	text "<RAMNAME>'s Hand"
 	done
 
-DuelistPlayAreaText:
-	text "<RAMNAME>'s Play Area"
-	done
-
 DuelistDeckText:
 	text "<RAMNAME>'s Deck"
 	done
@@ -857,21 +778,6 @@ EffectNoPokemonOnTheBenchText:
 	text "No Pokémon on the Bench."
 	done
 
-ThereAreNoPokemonInDiscardPileText:
-	text "There are no Pokémon"
-	line "in the Discard Pile."
-	done
-
-ConditionsForEvolvingToStage2NotFulfilledText:
-	text "Conditions for evolving to"
-	line "Stage 2 not fulfilled."
-	done
-
-ThereAreNoCardsInHandThatYouCanChangeText:
-	text "There are no cards in Hand"
-	line "that you can change."
-	done
-
 ThereAreNoCardsInTheDiscardPileText:
 	text "There are no cards in the"
 	line "Discard Pile."
@@ -880,16 +786,6 @@ ThereAreNoCardsInTheDiscardPileText:
 ThereAreNoStage1PokemonText:
 	text "There are no Stage 1 Pokémon"
 	line "in the Play Area."
-	done
-
-NoEnergyCardsAttachedToPokemonInYourPlayAreaText:
-	text "No Energy cards are attached to"
-	line "Pokémon in your Play Area."
-	done
-
-NoEnergyCardsAttachedToPokemonInOppPlayAreaText:
-	text "No Energy cards attached to Pokémon"
-	line "in your opponent's Play Area."
 	done
 
 EnergyCardsRequiredToRetreatText:
@@ -905,39 +801,8 @@ NotEnoughFireEnergyText:
 	text "Not enough Fire Energy."
 	done
 
-NotEnoughPsychicEnergyText:
-	text "Not enough Psychic Energy."
-	done
-
-NotEnoughWaterEnergyText:
-	text "Not enough Water Energy."
-	done
-
-ThereAreNoTrainerCardsInDiscardPileText:
-	text "There are no Trainer Cards"
-	line "in the Discard Pile."
-	done
-
 NoAttackMayBeChoosenText:
 	text "No Attacks may be choosen."
-	done
-
-YouDidNotReceiveAnAttackToMirrorMoveText:
-	text "You did not receive an Attack"
-	line "to Mirror Move."
-	done
-
-ThisAttackCannotBeUsedTwiceText:
-	text "This attack cannot"
-	line "be used twice."
-	done
-
-NoWeaknessText:
-	text "No Weakness."
-	done
-
-NoResistanceText:
-	text "No Resistance."
 	done
 
 OnlyOncePerTurnText:
@@ -949,39 +814,12 @@ CannotUseDueToStatusText:
 	line "Special Condition."
 	done
 
-CannotBeUsedInTurnWhichWasPlayedText:
-	text "Cannot be used in the turn in"
-	line "which it was played."
-	done
-
-ThereIsNoEnergyCardAttachedText:
-	text "There is no Energy card attached."
-	done
-
 NoGrassEnergyText:
 	text "No Grass Energy."
 	done
 
-CannotUseSinceTheresOnly1PkmnText:
-	text "Cannot use since there's only"
-	line "1 Pokémon."
-	done
-
-CannotUseBecauseItWillBeKnockedOutText:
-	text "Cannot use because"
-	line "it will be Knocked Out."
-	done
-
-CanOnlyBeUsedOnTheBenchText:
-	text "Can only be used on the Bench."
-	done
-
 ThereAreNoPokemonOnBenchText:
 	text "There are no Pokémon on the Bench."
-	done
-
-OpponentIsNotAsleepText:
-	text "Opponent is not Asleep"
 	done
 
 UnableDueToToxicGasText:
@@ -1048,11 +886,6 @@ ParalysisCheckText:
 	line "If Heads, opponent is Paralyzed."
 	done
 
-SleepCheckText:
-	text "Sleep check!"
-	line "If Heads, opponent becomes Asleep."
-	done
-
 PoisonCheckText:
 	text "Poison check!"
 	line "If Heads, opponent is Poisoned."
@@ -1063,27 +896,7 @@ ConfusionCheckText:
 	line "opponent becomes Confused."
 	done
 
-VenomPowderCheckText:
-	text "Venom Powder check! If Heads,"
-	line "opponent is Poisoned & Confused."
-	done
-
-IfTailsYourPokemonBecomesConfusedText:
-	text "If Tails,  your Pokémon"
-	line "becomes Confused."
-	done
-
 DamageCheckIfTailsNoDamageText:
 	text "Damage check!"
 	line "If Tails, no damage!!!"
-	done
-
-IfHeadsDraw1CardFromDeckText:
-	text "If Heads,"
-	line "Draw 1 card from Deck!"
-	done
-
-FlipUntilFailAppears10DamageForEachHeadsText:
-	text "Flip until Tails appears."
-	line "10 damage for each Heads!!!"
 	done

@@ -1445,10 +1445,6 @@ PsychicEnergyCardGfx::
 	INCBIN "gfx/cards/psychicenergy.2bpp"
 	INCBIN "gfx/cards/psychicenergy.pal"
 
-DoubleColorlessEnergyCardGfx::
-	INCBIN "gfx/cards/doublecolorlessenergy.2bpp"
-	INCBIN "gfx/cards/doublecolorlessenergy.pal"
-
 TreeckoCardGfx::
 	INCBIN "gfx/cards/treecko.2bpp"
 	INCBIN "gfx/cards/treecko.pal"
@@ -1497,53 +1493,13 @@ ArbokCardGfx::
 	INCBIN "gfx/cards/arbok.2bpp"
 	INCBIN "gfx/cards/arbok.pal"
 
-NidoranFCardGfx::
-	INCBIN "gfx/cards/nidoranf.2bpp"
-	INCBIN "gfx/cards/nidoranf.pal"
-
-NidorinaCardGfx::
-	INCBIN "gfx/cards/nidorina.2bpp"
-	INCBIN "gfx/cards/nidorina.pal"
-
 	ds $58
 
 SECTION "Card Gfx 2", ROMX
 
-NidoqueenCardGfx::
-	INCBIN "gfx/cards/nidoqueen.2bpp"
-	INCBIN "gfx/cards/nidoqueen.pal"
-
-NidoranMCardGfx::
-	INCBIN "gfx/cards/nidoranm.2bpp"
-	INCBIN "gfx/cards/nidoranm.pal"
-
-NidorinoCardGfx::
-	INCBIN "gfx/cards/nidorino.2bpp"
-	INCBIN "gfx/cards/nidorino.pal"
-
-NidokingCardGfx::
-	INCBIN "gfx/cards/nidoking.2bpp"
-	INCBIN "gfx/cards/nidoking.pal"
-
-ZubatCardGfx::
-	INCBIN "gfx/cards/zubat.2bpp"
-	INCBIN "gfx/cards/zubat.pal"
-
-GolbatCardGfx::
-	INCBIN "gfx/cards/golbat.2bpp"
-	INCBIN "gfx/cards/golbat.pal"
-
-OddishCardGfx::
-	INCBIN "gfx/cards/oddish.2bpp"
-	INCBIN "gfx/cards/oddish.pal"
-
 GloomCardGfx::
 	INCBIN "gfx/cards/gloom.2bpp"
 	INCBIN "gfx/cards/gloom.pal"
-
-VileplumeCardGfx::
-	INCBIN "gfx/cards/vileplume.2bpp"
-	INCBIN "gfx/cards/vileplume.pal"
 
 ShroomishCardGfx::
 	INCBIN "gfx/cards/shroomish.2bpp"
@@ -1552,42 +1508,6 @@ ShroomishCardGfx::
 BreloomCardGfx::
 	INCBIN "gfx/cards/breloom.2bpp"
 	INCBIN "gfx/cards/breloom.pal"
-
-VenonatCardGfx::
-	INCBIN "gfx/cards/venonat.2bpp"
-	INCBIN "gfx/cards/venonat.pal"
-
-VenomothCardGfx::
-	INCBIN "gfx/cards/venomoth.2bpp"
-	INCBIN "gfx/cards/venomoth.pal"
-
-BellsproutCardGfx::
-	INCBIN "gfx/cards/bellsprout.2bpp"
-	INCBIN "gfx/cards/bellsprout.pal"
-
-WeepinbellCardGfx::
-	INCBIN "gfx/cards/weepinbell.2bpp"
-	INCBIN "gfx/cards/weepinbell.pal"
-
-VictreebelCardGfx::
-	INCBIN "gfx/cards/victreebel.2bpp"
-	INCBIN "gfx/cards/victreebel.pal"
-
-GrimerCardGfx::
-	INCBIN "gfx/cards/grimer.2bpp"
-	INCBIN "gfx/cards/grimer.pal"
-
-MukCardGfx::
-	INCBIN "gfx/cards/muk.2bpp"
-	INCBIN "gfx/cards/muk.pal"
-
-ExeggcuteCardGfx::
-	INCBIN "gfx/cards/exeggcute.2bpp"
-	INCBIN "gfx/cards/exeggcute.pal"
-
-ExeggutorCardGfx::
-	INCBIN "gfx/cards/exeggutor.2bpp"
-	INCBIN "gfx/cards/exeggutor.pal"
 
 KoffingCardGfx::
 	INCBIN "gfx/cards/koffing.2bpp"
@@ -1609,10 +1529,6 @@ IllumiseCardGfx::
 	INCBIN "gfx/cards/illumise.2bpp"
 	INCBIN "gfx/cards/illumise.pal"
 
-ScytherCardGfx::
-	INCBIN "gfx/cards/scyther.2bpp"
-	INCBIN "gfx/cards/scyther.pal"
-
 SeviperCardGfx::
 	INCBIN "gfx/cards/seviper.2bpp"
 	INCBIN "gfx/cards/seviper.pal"
@@ -1629,25 +1545,9 @@ BlazikenCardGfx::
 	INCBIN "gfx/cards/blaziken.2bpp"
 	INCBIN "gfx/cards/blaziken.pal"
 
-VulpixCardGfx::
-	INCBIN "gfx/cards/vulpix.2bpp"
-	INCBIN "gfx/cards/vulpix.pal"
-
-NinetalesLv32CardGfx::
-	INCBIN "gfx/cards/ninetales1.2bpp"
-	INCBIN "gfx/cards/ninetales1.pal"
-
-NinetalesLv35CardGfx::
-	INCBIN "gfx/cards/ninetales2.2bpp"
-	INCBIN "gfx/cards/ninetales2.pal"
-
 GrowlitheCardGfx::
 	INCBIN "gfx/cards/growlithe.2bpp"
 	INCBIN "gfx/cards/growlithe.pal"
-
-ArcanineLv34CardGfx::
-	INCBIN "gfx/cards/arcanine1.2bpp"
-	INCBIN "gfx/cards/arcanine1.pal"
 
 ArcanineLv45CardGfx::
 	INCBIN "gfx/cards/arcanine2.2bpp"
@@ -1661,33 +1561,13 @@ CameruptCardGfx::
 	INCBIN "gfx/cards/camerupt.2bpp"
 	INCBIN "gfx/cards/camerupt.pal"
 
-MagmarLv24CardGfx::
-	INCBIN "gfx/cards/magmar1.2bpp"
-	INCBIN "gfx/cards/magmar1.pal"
-
-MagmarLv31CardGfx::
-	INCBIN "gfx/cards/magmar2.2bpp"
-	INCBIN "gfx/cards/magmar2.pal"
-
-FlareonLv22CardGfx::
-	INCBIN "gfx/cards/flareon1.2bpp"
-	INCBIN "gfx/cards/flareon1.pal"
-
 FlareonLv28CardGfx::
 	INCBIN "gfx/cards/flareon2.2bpp"
 	INCBIN "gfx/cards/flareon2.pal"
 
-MoltresLv35CardGfx::
-	INCBIN "gfx/cards/moltres1.2bpp"
-	INCBIN "gfx/cards/moltres1.pal"
-
 	ds $58
 
 SECTION "Card Gfx 4", ROMX
-
-MoltresLv37CardGfx::
-	INCBIN "gfx/cards/moltres2.2bpp"
-	INCBIN "gfx/cards/moltres2.pal"
 
 MudkipCardGfx::
 	INCBIN "gfx/cards/mudkip.2bpp"
@@ -1721,14 +1601,6 @@ LudicoloCardGfx::
 	INCBIN "gfx/cards/ludicolo.2bpp"
 	INCBIN "gfx/cards/ludicolo.pal"
 
-TentacoolCardGfx::
-	INCBIN "gfx/cards/tentacool.2bpp"
-	INCBIN "gfx/cards/tentacool.pal"
-
-TentacruelCardGfx::
-	INCBIN "gfx/cards/tentacruel.2bpp"
-	INCBIN "gfx/cards/tentacruel.pal"
-
 WingullCardGfx::
 	INCBIN "gfx/cards/wingull.2bpp"
 	INCBIN "gfx/cards/wingull.pal"
@@ -1736,22 +1608,6 @@ WingullCardGfx::
 PelipperCardGfx::
 	INCBIN "gfx/cards/pelipper.2bpp"
 	INCBIN "gfx/cards/pelipper.pal"
-
-ShellderCardGfx::
-	INCBIN "gfx/cards/shellder.2bpp"
-	INCBIN "gfx/cards/shellder.pal"
-
-CloysterCardGfx::
-	INCBIN "gfx/cards/cloyster.2bpp"
-	INCBIN "gfx/cards/cloyster.pal"
-
-KrabbyCardGfx::
-	INCBIN "gfx/cards/krabby.2bpp"
-	INCBIN "gfx/cards/krabby.pal"
-
-KinglerCardGfx::
-	INCBIN "gfx/cards/kingler.2bpp"
-	INCBIN "gfx/cards/kingler.pal"
 
 WailmerCardGfx::
 	INCBIN "gfx/cards/wailmer.2bpp"
@@ -1773,30 +1629,6 @@ SeakingCardGfx::
 
 SECTION "Card Gfx 5", ROMX
 
-StaryuCardGfx::
-	INCBIN "gfx/cards/staryu.2bpp"
-	INCBIN "gfx/cards/staryu.pal"
-
-StarmieCardGfx::
-	INCBIN "gfx/cards/starmie.2bpp"
-	INCBIN "gfx/cards/starmie.pal"
-
-MagikarpCardGfx::
-	INCBIN "gfx/cards/magikarp.2bpp"
-	INCBIN "gfx/cards/magikarp.pal"
-
-GyaradosCardGfx::
-	INCBIN "gfx/cards/gyarados.2bpp"
-	INCBIN "gfx/cards/gyarados.pal"
-
-LaprasCardGfx::
-	INCBIN "gfx/cards/lapras.2bpp"
-	INCBIN "gfx/cards/lapras.pal"
-
-VaporeonLv29CardGfx::
-	INCBIN "gfx/cards/vaporeon1.2bpp"
-	INCBIN "gfx/cards/vaporeon1.pal"
-
 VaporeonLv42CardGfx::
 	INCBIN "gfx/cards/vaporeon2.2bpp"
 	INCBIN "gfx/cards/vaporeon2.pal"
@@ -1809,49 +1641,9 @@ OmastarCardGfx::
 	INCBIN "gfx/cards/omastar.2bpp"
 	INCBIN "gfx/cards/omastar.pal"
 
-ArticunoLv35CardGfx::
-	INCBIN "gfx/cards/articuno1.2bpp"
-	INCBIN "gfx/cards/articuno1.pal"
-
-ArticunoLv37CardGfx::
-	INCBIN "gfx/cards/articuno2.2bpp"
-	INCBIN "gfx/cards/articuno2.pal"
-
 PikachuLv12CardGfx::
 	INCBIN "gfx/cards/pikachu1.2bpp"
 	INCBIN "gfx/cards/pikachu1.pal"
-
-PikachuLv14CardGfx::
-	INCBIN "gfx/cards/pikachu2.2bpp"
-	INCBIN "gfx/cards/pikachu2.pal"
-
-PikachuLv16CardGfx::
-	INCBIN "gfx/cards/pikachu3.2bpp"
-	INCBIN "gfx/cards/pikachu3.pal"
-
-PikachuAltLv16CardGfx::
-	INCBIN "gfx/cards/pikachu4.2bpp"
-	INCBIN "gfx/cards/pikachu4.pal"
-
-FlyingPikachuCardGfx::
-	INCBIN "gfx/cards/flyingpikachu.2bpp"
-	INCBIN "gfx/cards/flyingpikachu.pal"
-
-SurfingPikachuLv13CardGfx::
-	INCBIN "gfx/cards/surfingpikachu1.2bpp"
-	INCBIN "gfx/cards/surfingpikachu1.pal"
-
-SurfingPikachuAltLv13CardGfx::
-	INCBIN "gfx/cards/surfingpikachu2.2bpp"
-	INCBIN "gfx/cards/surfingpikachu2.pal"
-
-RaichuLv40CardGfx::
-	INCBIN "gfx/cards/raichu1.2bpp"
-	INCBIN "gfx/cards/raichu1.pal"
-
-RaichuLv45CardGfx::
-	INCBIN "gfx/cards/raichu2.2bpp"
-	INCBIN "gfx/cards/raichu2.pal"
 
 ElectrikeLv13CardGfx::
 	INCBIN "gfx/cards/electrike1.2bpp"
@@ -1873,45 +1665,13 @@ ManectricLv35CardGfx::
 	INCBIN "gfx/cards/manectric2.2bpp"
 	INCBIN "gfx/cards/manectric2.pal"
 
-VoltorbCardGfx::
-	INCBIN "gfx/cards/voltorb.2bpp"
-	INCBIN "gfx/cards/voltorb.pal"
-
-ElectrodeLv35CardGfx::
-	INCBIN "gfx/cards/electrode1.2bpp"
-	INCBIN "gfx/cards/electrode1.pal"
-
-ElectrodeLv42CardGfx::
-	INCBIN "gfx/cards/electrode2.2bpp"
-	INCBIN "gfx/cards/electrode2.pal"
-
-ElectabuzzLv20CardGfx::
-	INCBIN "gfx/cards/electabuzz1.2bpp"
-	INCBIN "gfx/cards/electabuzz1.pal"
-
 ElectabuzzLv35CardGfx::
 	INCBIN "gfx/cards/electabuzz2.2bpp"
 	INCBIN "gfx/cards/electabuzz2.pal"
 
-JolteonLv24CardGfx::
-	INCBIN "gfx/cards/jolteon1.2bpp"
-	INCBIN "gfx/cards/jolteon1.pal"
-
 JolteonLv29CardGfx::
 	INCBIN "gfx/cards/jolteon2.2bpp"
 	INCBIN "gfx/cards/jolteon2.pal"
-
-ZapdosLv40CardGfx::
-	INCBIN "gfx/cards/zapdos1.2bpp"
-	INCBIN "gfx/cards/zapdos1.pal"
-
-ZapdosLv64CardGfx::
-	INCBIN "gfx/cards/zapdos2.2bpp"
-	INCBIN "gfx/cards/zapdos2.pal"
-
-ZapdosLv68CardGfx::
-	INCBIN "gfx/cards/zapdos3.2bpp"
-	INCBIN "gfx/cards/zapdos3.pal"
 
 PhanpyCardGfx::
 	INCBIN "gfx/cards/phanpy.2bpp"
@@ -1921,14 +1681,6 @@ DonphanCardGfx::
 	INCBIN "gfx/cards/donphan.2bpp"
 	INCBIN "gfx/cards/donphan.pal"
 
-DiglettCardGfx::
-	INCBIN "gfx/cards/diglett.2bpp"
-	INCBIN "gfx/cards/diglett.pal"
-
-DugtrioCardGfx::
-	INCBIN "gfx/cards/dugtrio.2bpp"
-	INCBIN "gfx/cards/dugtrio.pal"
-
 MakuhitaCardGfx::
 	INCBIN "gfx/cards/makuhita.2bpp"
 	INCBIN "gfx/cards/makuhita.pal"
@@ -1937,21 +1689,9 @@ HariyamaCardGfx::
 	INCBIN "gfx/cards/hariyama.2bpp"
 	INCBIN "gfx/cards/hariyama.pal"
 
-MachopCardGfx::
-	INCBIN "gfx/cards/machop.2bpp"
-	INCBIN "gfx/cards/machop.pal"
-
-MachokeCardGfx::
-	INCBIN "gfx/cards/machoke.2bpp"
-	INCBIN "gfx/cards/machoke.pal"
-
 	ds $58
 
 SECTION "Card Gfx 7", ROMX
-
-MachampCardGfx::
-	INCBIN "gfx/cards/machamp.2bpp"
-	INCBIN "gfx/cards/machamp.pal"
 
 AronCardGfx::
 	INCBIN "gfx/cards/aron.2bpp"
@@ -1968,34 +1708,6 @@ AggronCardGfx::
 OnixCardGfx::
 	INCBIN "gfx/cards/onix.2bpp"
 	INCBIN "gfx/cards/onix.pal"
-
-CuboneCardGfx::
-	INCBIN "gfx/cards/cubone.2bpp"
-	INCBIN "gfx/cards/cubone.pal"
-
-MarowakLv26CardGfx::
-	INCBIN "gfx/cards/marowak1.2bpp"
-	INCBIN "gfx/cards/marowak1.pal"
-
-MarowakLv32CardGfx::
-	INCBIN "gfx/cards/marowak2.2bpp"
-	INCBIN "gfx/cards/marowak2.pal"
-
-HitmonleeCardGfx::
-	INCBIN "gfx/cards/hitmonlee.2bpp"
-	INCBIN "gfx/cards/hitmonlee.pal"
-
-HitmonchanCardGfx::
-	INCBIN "gfx/cards/hitmonchan.2bpp"
-	INCBIN "gfx/cards/hitmonchan.pal"
-
-RhyhornCardGfx::
-	INCBIN "gfx/cards/rhyhorn.2bpp"
-	INCBIN "gfx/cards/rhyhorn.pal"
-
-RhydonCardGfx::
-	INCBIN "gfx/cards/rhydon.2bpp"
-	INCBIN "gfx/cards/rhydon.pal"
 
 KabutoCardGfx::
 	INCBIN "gfx/cards/kabuto.2bpp"
@@ -2037,38 +1749,6 @@ DusclopsCardGfx::
 
 SECTION "Card Gfx 8", ROMX
 
-GastlyLv8CardGfx::
-	INCBIN "gfx/cards/gastly1.2bpp"
-	INCBIN "gfx/cards/gastly1.pal"
-
-GastlyLv17CardGfx::
-	INCBIN "gfx/cards/gastly2.2bpp"
-	INCBIN "gfx/cards/gastly2.pal"
-
-HaunterLv17CardGfx::
-	INCBIN "gfx/cards/haunter1.2bpp"
-	INCBIN "gfx/cards/haunter1.pal"
-
-HaunterLv22CardGfx::
-	INCBIN "gfx/cards/haunter2.2bpp"
-	INCBIN "gfx/cards/haunter2.pal"
-
-GengarCardGfx::
-	INCBIN "gfx/cards/gengar.2bpp"
-	INCBIN "gfx/cards/gengar.pal"
-
-DrowzeeCardGfx::
-	INCBIN "gfx/cards/drowzee.2bpp"
-	INCBIN "gfx/cards/drowzee.pal"
-
-HypnoCardGfx::
-	INCBIN "gfx/cards/hypno.2bpp"
-	INCBIN "gfx/cards/hypno.pal"
-
-MrMimeCardGfx::
-	INCBIN "gfx/cards/mrmime.2bpp"
-	INCBIN "gfx/cards/mrmime.pal"
-
 JynxCardGfx::
 	INCBIN "gfx/cards/jynx.2bpp"
 	vc_patch Lighten_Jynx_purple_color
@@ -2079,30 +1759,6 @@ ELSE
 	INCBIN "gfx/cards/jynx.pal"
 ENDC
 	vc_patch_end
-
-MewtwoLv53CardGfx::
-	INCBIN "gfx/cards/mewtwo1.2bpp"
-	INCBIN "gfx/cards/mewtwo1.pal"
-
-MewtwoLv60CardGfx::
-	INCBIN "gfx/cards/mewtwo2.2bpp"
-	INCBIN "gfx/cards/mewtwo2.pal"
-
-MewtwoAltLV60CardGfx::
-	INCBIN "gfx/cards/mewtwo3.2bpp"
-	INCBIN "gfx/cards/mewtwo3.pal"
-
-MewLv8CardGfx::
-	INCBIN "gfx/cards/mew1.2bpp"
-	INCBIN "gfx/cards/mew1.pal"
-
-MewLv15CardGfx::
-	INCBIN "gfx/cards/mew2.2bpp"
-	INCBIN "gfx/cards/mew2.pal"
-
-MewLv23CardGfx::
-	INCBIN "gfx/cards/mew3.2bpp"
-	INCBIN "gfx/cards/mew3.pal"
 
 SlakothCardGfx::
 	INCBIN "gfx/cards/slakoth.2bpp"
@@ -2119,14 +1775,6 @@ NosepassCardGfx::
 SlakingCardGfx::
 	INCBIN "gfx/cards/slaking.2bpp"
 	INCBIN "gfx/cards/slaking.pal"
-
-RattataCardGfx::
-	INCBIN "gfx/cards/rattata.2bpp"
-	INCBIN "gfx/cards/rattata.pal"
-
-RaticateCardGfx::
-	INCBIN "gfx/cards/raticate.2bpp"
-	INCBIN "gfx/cards/raticate.pal"
 
 	ds $58
 
@@ -2148,22 +1796,6 @@ LinooneCardGfx::
 	INCBIN "gfx/cards/linoone.2bpp"
 	INCBIN "gfx/cards/linoone.pal"
 
-JigglypuffLv12CardGfx::
-	INCBIN "gfx/cards/jigglypuff1.2bpp"
-	INCBIN "gfx/cards/jigglypuff1.pal"
-
-JigglypuffLv13CardGfx::
-	INCBIN "gfx/cards/jigglypuff2.2bpp"
-	INCBIN "gfx/cards/jigglypuff2.pal"
-
-JigglypuffLv14CardGfx::
-	INCBIN "gfx/cards/jigglypuff3.2bpp"
-	INCBIN "gfx/cards/jigglypuff3.pal"
-
-WigglytuffCardGfx::
-	INCBIN "gfx/cards/wigglytuff.2bpp"
-	INCBIN "gfx/cards/wigglytuff.pal"
-
 SkittyLv14CardGfx::
 	INCBIN "gfx/cards/skitty1.2bpp"
 	INCBIN "gfx/cards/skitty1.pal"
@@ -2176,10 +1808,6 @@ DelcattyCardGfx::
 	INCBIN "gfx/cards/delcatty.2bpp"
 	INCBIN "gfx/cards/delcatty.pal"
 
-FarfetchdCardGfx::
-	INCBIN "gfx/cards/farfetchd.2bpp"
-	INCBIN "gfx/cards/farfetchd.pal"
-
 TaillowCardGfx::
 	INCBIN "gfx/cards/taillow.2bpp"
 	INCBIN "gfx/cards/taillow.pal"
@@ -2188,57 +1816,21 @@ SwellowCardGfx::
 	INCBIN "gfx/cards/swellow.2bpp"
 	INCBIN "gfx/cards/swellow.pal"
 
-LickitungCardGfx::
-	INCBIN "gfx/cards/lickitung.2bpp"
-	INCBIN "gfx/cards/lickitung.pal"
-
-ChanseyCardGfx::
-	INCBIN "gfx/cards/chansey.2bpp"
-	INCBIN "gfx/cards/chansey.pal"
-
-KangaskhanCardGfx::
-	INCBIN "gfx/cards/kangaskhan.2bpp"
-	INCBIN "gfx/cards/kangaskhan.pal"
-
 ZangooseCardGfx::
 	INCBIN "gfx/cards/zangoose.2bpp"
 	INCBIN "gfx/cards/zangoose.pal"
-
-DittoCardGfx::
-	INCBIN "gfx/cards/ditto.2bpp"
-	INCBIN "gfx/cards/ditto.pal"
 
 EeveeCardGfx::
 	INCBIN "gfx/cards/eevee.2bpp"
 	INCBIN "gfx/cards/eevee.pal"
 
-PorygonCardGfx::
-	INCBIN "gfx/cards/porygon.2bpp"
-	INCBIN "gfx/cards/porygon.pal"
-
 	ds $58
 
 SECTION "Card Gfx 10", ROMX
 
-SnorlaxCardGfx::
-	INCBIN "gfx/cards/snorlax.2bpp"
-	INCBIN "gfx/cards/snorlax.pal"
-
 DratiniCardGfx::
 	INCBIN "gfx/cards/dratini.2bpp"
 	INCBIN "gfx/cards/dratini.pal"
-
-DragonairCardGfx::
-	INCBIN "gfx/cards/dragonair.2bpp"
-	INCBIN "gfx/cards/dragonair.pal"
-
-DragoniteLv41CardGfx::
-	INCBIN "gfx/cards/dragonite1.2bpp"
-	INCBIN "gfx/cards/dragonite1.pal"
-
-DragoniteLv45CardGfx::
-	INCBIN "gfx/cards/dragonite2.2bpp"
-	INCBIN "gfx/cards/dragonite2.pal"
 
 StevensAdviceCardGfx::
 	INCBIN "gfx/cards/stevensadvice.2bpp"

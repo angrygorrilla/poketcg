@@ -83,9 +83,6 @@ HandleDamageReductionExceptSubstatus2::
 	ret z
 	push de
 	ld_de_var wTempNonTurnDuelistCardID
-	ld hl, .invisible_wall
-	cp16_small MR_MIME
-	jr z, .got_power
 	ld hl, .exoskeleton
 	cp16_small KABUTO
 	jr z, .got_power
@@ -159,16 +156,6 @@ HandleDamageReductionExceptSubstatus2::
 	add hl, de
 	ld e, l
 	ld d, h
-	ret
-
-.invisible_wall
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	ret z
-	ld bc, 30
-	call CompareDEtoBC
-	ret c
-	ld de, 0
 	ret
 
 ; check for Invisible Wall, Kabuto Armor, NShield, or Transparency, in order to
@@ -256,37 +243,9 @@ HandleNShieldAndTransparency::
 	add e
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16_small MEW_LV8
-	jr z, .nshield
-	cp16_small HAUNTER_LV17
-	jr z, .transparency
-.done
 	pop de
 	or a
 	ret
-.nshield
-	ld a, DUELVARS_ARENA_CARD_STAGE
-	call GetNonTurnDuelistVariable
-	or a
-	jr z, .done
-	ld a, NO_DAMAGE_OR_EFFECT_NSHIELD
-	ld [wNoDamageOrEffect], a
-	ldtx hl, NoDamageOrEffectDueToNShieldText
-.print_text
-	call DrawWideTextBox_WaitForInput
-	pop de
-	scf
-	ret
-.transparency
-	xor a
-	ld [wDuelDisplayedScreen], a
-	ldtx de, TransparencyCheckText
-	call TossCoin
-	jr nc, .done
-	ld a, NO_DAMAGE_OR_EFFECT_TRANSPARENCY
-	ld [wNoDamageOrEffect], a
-	ldtx hl, NoDamageOrEffectDueToTransparencyText
-	jr .print_text
 
 ; return carry if the turn holder's arena Pokemon is under a condition that makes
 ; it unable to attack. also return in hl the text id to be displayed
@@ -388,26 +347,7 @@ HandleNoDamageOrEffectSubstatus::
 ; return carry if damage is prevented
 HandleTransparency::
 	ld_de_var wTempNonTurnDuelistCardID
-	cp16_small HAUNTER_LV17
-	jr z, .transparency
-.done
 	or a
-	ret
-.transparency
-	ld a, [wLoadedAttackCategory]
-	cp POKEMON_POWER
-	jr z, .done ; Transparency has no effect against Pkmn Powers
-	call IsToxicGasActive
-	jr c, .done
-	xor a
-	ld [wDuelDisplayedScreen], a
-	ldtx de, TransparencyCheckText
-	call TossCoin
-	ret nc
-	ld a, NO_DAMAGE_OR_EFFECT_TRANSPARENCY
-	ld [wNoDamageOrEffect], a
-	ldtx hl, NoDamageOrEffectDueToTransparencyText
-	scf
 	ret
 
 ; return carry and return the appropriate text id in hl if the target has an
@@ -478,13 +418,11 @@ CheckIsIncapableOfUsingPkmnPower::
 .done
 	ret
 
-; return carry if any duelist has Muk and its Toxic Gas Pkmn Power is active
+; return carry if a Poke-Body like Toxic Gas, which turns off all the others, is active.
+; no card in the game has one now.
 ; preserves all registers except a
 IsToxicGasActive::
-	push de
-	ld de, MUK
-	call CountPokemonWithIDInBothPlayAreas
-	pop de
+	or a
 	ret
 
 ; return, in a, the amount of times that the Pokemon card with a given ID is found in the
@@ -784,26 +722,6 @@ ApplyStrikesBack_AgainstResidualAttack::
 	call PrintPlayAreaCardKnockedOutIfNoHP
 	call DrawDuelHUDs
 	scf
-	ret
-
-; if the id of the card provided in register a as a deck index is MUK,
-; clear the changed type of all arena and bench Pokemon
-ClearChangedTypesIfMuk::
-	call GetCardIDFromDeckIndex
-	cp16_small MUK
-	ret nz
-	call SwapTurn
-	call .zero_changed_types
-	call SwapTurn
-.zero_changed_types
-	ld a, DUELVARS_ARENA_CARD_CHANGED_TYPE
-	call GetTurnDuelistVariable
-	ld c, MAX_PLAY_AREA_POKEMON
-.zero_changed_types_loop
-	xor a
-	ld [hli], a
-	dec c
-	jr nz, .zero_changed_types_loop
 	ret
 
 ; Slaking's Lazy: return carry and text in hl if the opponent of the turn

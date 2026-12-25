@@ -1080,7 +1080,7 @@ ScriptCommand_JumpIfAnyEnergyCardsInCollection:
 	add b
 	ld b, a
 	inc de
-	cp16 DOUBLE_COLORLESS_ENERGY + 1
+	cp16 PSYCHIC_ENERGY + 1
 	jr c, .loop
 	ld a, b
 	or a
@@ -1112,7 +1112,7 @@ ScriptCommand_RemoveAllEnergyCardsFromCollection:
 
 .no_energy
 	inc de
-	cp16 DOUBLE_COLORLESS_ENERGY + 1
+	cp16 PSYCHIC_ENERGY + 1
 	jr c, .next_energy
 	jp IncreaseScriptPointerBy1
 

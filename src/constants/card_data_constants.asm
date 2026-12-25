@@ -1,8 +1,5 @@
 DEF NONE EQU $0
 
-; value of sSaveDataVersion. older save data has 0, and card IDs of 1 byte
-DEF SAVE_DATA_VERSION            EQU 2
-DEF SAVE_DATA_VERSION_CONVERTING EQU $fe
 
 ; sCardCollection constants
 DEF CARD_COLLECTION_SIZE EQU $200 ; cards, one byte per card ID

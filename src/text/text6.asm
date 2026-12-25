@@ -1044,24 +1044,14 @@ Tech5ChallengeMachineExplanationText:
 	line "give it a try, <RAMNAME>!"
 	done
 
-Text05cb:
-	text "OK, let's start using the practice"
-	line "Deck. Listen and follow Dr. Mason's"
-	line "instructions."
-	done
-
-Text05cc:
-	text "Practice with Sam?"
-	done
-
 Text05cd:
-	text "You should practice again if there"
-	line "is anything you don't understand."
+	text "Ask me again if there is anything"
+	line "you don't understand."
 	done
 
 Text05ce:
-	text "OK, a 2-Prize duel using"
-	line "the practice deck!"
+	text "OK, a 2-Prize duel! Use your own"
+	line "deck. I play Fire and Water."
 	done
 
 Text05cf:
@@ -1088,13 +1078,6 @@ Text05d3:
 	line "you should be able to win."
 	line "Why don't you practice "
 	line "a little more?"
-	done
-
-Text05d4:
-	text "So, have you learned how to "
-	line "play the game?"
-	line "I hope you enjoy playing the"
-	line "Pokémon Trading Card Game!"
 	done
 
 Text05d5:

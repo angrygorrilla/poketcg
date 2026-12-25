@@ -1055,16 +1055,6 @@ PauseMenuOptionsText:
 	line "Exit"
 	done
 
-DebugPauseMenuOptionsText:
-	text "Status"
-	line "Diary"
-	line "Deck"
-	line "Card"
-	line "Config"
-	line "Debug"
-	line "Close"
-	done
-
 PlayerStatusNameText:
 	text "Name <RAMNAME>"
 	done
@@ -1959,8 +1949,7 @@ HowCanIHelpText:
 	done
 
 SamNormalMenuText:
-	text "Normal Duel"
-	line "Practice"
+	text "Duel"
 	line "Rules"
 	line "Nothing"
 	done

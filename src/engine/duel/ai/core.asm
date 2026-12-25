@@ -30,36 +30,6 @@ CheckIfAnyAttackKnocksOutDefendingCard:
 	scf
 	ret
 
-; returns carry if any of the defending Pokémon's attacks
-; brings card at hTempPlayAreaLocation_ff9d down
-; to exactly 0 HP.
-; outputs that attack index in wSelectedAttack.
-CheckIfAnyDefendingPokemonAttackDealsSameDamageAsHP:
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-.loop
-	push af
-	call .check_damage
-	pop bc
-	ret c
-	ld a, b
-	inc a
-	cp NUM_ATTACK_SLOTS
-	jr c, .loop
-	ret ; nc
-
-.check_damage
-	call EstimateDamage_FromDefendingPokemon
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	add DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	ld hl, wDamage
-	sub [hl]
-	jr z, .true
-	ret
-.true
-	scf
-	ret
-
 ; checks AI scores for all benched Pokémon
 ; returns the location of the card with highest score
 ; in a and [hTempPlayAreaLocation_ff9d]
@@ -211,20 +181,12 @@ CheckIfEnergyIsUseful:
 	ld_de_var wTempCardID
 
 	ld bc, PSYCHIC_ENERGY
-	cp16 EXEGGCUTE
-	jr z, .check_energy
-	cp16 EXEGGUTOR
-	jr z, .check_energy
 	cp16 PSYDUCK
 	jr z, .check_energy
 	cp16 GOLDUCK
 	jr z, .check_energy
 
 	ld bc, WATER_ENERGY
-	cp16 SURFING_PIKACHU_LV13
-	jr z, .check_energy
-	cp16 SURFING_PIKACHU_ALT_LV13
-	jr z, .check_energy
 
 	cp16 EEVEE
 	ld e, l
@@ -260,17 +222,6 @@ CheckIfEnergyIsUseful:
 .set_carry
 	pop de
 	scf
-	ret
-
-; pick a random Pokemon in the bench.
-; output:
-;	- a = PLAY_AREA_* of Bench Pokemon picked.
-PickRandomBenchPokemon:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	dec a
-	call Random
-	inc a
 	ret
 
 AIPickPrizeCards:
@@ -553,29 +504,6 @@ ConvertColorToEnergyCardID:
 	dw PSYCHIC_ENERGY
 	dw METAL_ENERGY
 	dw DARKNESS_ENERGY
-	dw DOUBLE_COLORLESS_ENERGY
-
-; returns carry if loaded attack effect has
-; an "initial effect 2" or "require selection" command type
-; unreferenced
-Func_14323:
-	ld hl, wLoadedAttackEffectCommands
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
-	push hl
-	call CheckMatchingCommand
-	pop hl
-	jr nc, .set_carry
-	ld a, EFFECTCMDTYPE_REQUIRE_SELECTION
-	call CheckMatchingCommand
-	jr nc, .set_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
 
 ; return carry depending on card index in a:
 ;	- if energy card, return carry if an energy card has been played already
@@ -1113,44 +1041,6 @@ LookForCardIDInLocation_Bank5:
 	scf
 	ret
 
-; counts total number of energy cards in opponent's hand
-; plus all the cards attached in Turn Duelist's Play Area.
-; output:
-;	a and wTempAI = total number of energy cards.
-CountOppEnergyCardsInHandAndAttached:
-	xor a
-	ld [wTempAI], a
-	call CreateEnergyCardListFromHand
-	jr c, .attached
-
-; counts number of energy cards in hand
-	ld b, -1
-	ld hl, wDuelTempList
-.loop_hand
-	inc b
-	ld a, [hli]
-	cp $ff
-	jr nz, .loop_hand
-	ld a, b
-	ld [wTempAI], a
-
-; counts number of energy cards
-; that are attached in Play Area
-.attached
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld d, a
-	ld e, PLAY_AREA_ARENA
-.loop_play_area
-	call CountNumberOfEnergyCardsAttached
-	ld hl, wTempAI
-	add [hl]
-	ld [hl], a
-	inc e
-	dec d
-	jr nz, .loop_play_area
-	ret
-
 ; returns carry if any card with ID in de is found
 ; in the list that is pointed by hl.
 ; if one is found, it is removed from the list.
@@ -1278,58 +1168,6 @@ TrySetUpBossStartingPlayArea:
 	ret
 
 ; expects a $00-terminated list of 4-byte data with the following:
-; - non-zero value (anything but $1 is ignored)
-; - card ID to look for in Play Area
-; - number of energy cards
-; returns carry if a card ID is found in bench with at least the
-; listed number of energy cards
-; unreferenced
-Func_1585b:
-	ld a, [hli]
-	or a
-	jr z, .no_carry
-	dec a
-	jr nz, .next_1
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-	ld b, PLAY_AREA_BENCH_1
-	push hl
-	call LookForCardIDInPlayArea_Bank5
-	jr nc, .next_2
-	ld e, a
-	push de
-	call CountNumberOfEnergyCardsAttached
-	pop de
-	pop hl
-	ld b, [hl]
-	cp b
-	jr nc, .set_carry
-	inc hl
-	jr Func_1585b
-
-.next_1
-	inc hl
-	inc hl
-	inc hl
-	jr Func_1585b
-
-.next_2
-	pop hl
-	inc hl
-	jr Func_1585b
-
-.no_carry
-	or a
-	ret
-
-.set_carry
-	ld a, e
-	scf
-	ret
-
-; expects a $00-terminated list of 4-byte data with the following:
 ; - non-zero value
 ; - card ID
 ; - number of energy cards
@@ -1392,31 +1230,6 @@ CopyListWithFFTerminatorFromHLToDE_Bank5:
 
 INCLUDE "engine/duel/ai/hand_pokemon.asm"
 
-; check if player's active Pokémon is Mr Mime
-; if it isn't, set carry
-; if it is, check if Pokémon at a
-; can damage it, and if it can, set carry
-; input:
-;	a = location of Pokémon card
-CheckDamageToMrMime:
-	push af
-	ld a, DUELVARS_ARENA_CARD
-	call GetNonTurnDuelistVariable
-	call SwapTurn
-	call GetCardIDFromDeckIndex
-	call SwapTurn
-	cp16 MR_MIME
-	pop bc
-	jr nz, .set_carry
-	ld a, b
-	call CheckIfCanDamageDefendingPokemon
-	jr c, .set_carry
-	or a
-	ret
-.set_carry
-	scf
-	ret
-
 ; returns carry if arena card
 ; can knock out defending Pokémon
 CheckIfActiveCardCanKnockOut:
@@ -1451,7 +1264,6 @@ CanArenaCardUseNonResidualAttack:
 	ld [wSelectedAttack], a
 	cp NUM_ATTACK_SLOTS
 	jr c, .loop
-.no_carry
 	; either both are Residual or
 	; all non-Residual attacks are unusable
 	or a
@@ -1515,9 +1327,6 @@ LookForEnergyNeededInHand:
 	ret
 
 .two_colorless
-	ld de, DOUBLE_COLORLESS_ENERGY
-	call LookForCardIDInHandList_Bank5
-	ret c
 	jr .no_carry
 
 ; looks for energy card(s) in hand depending on
@@ -1560,9 +1369,6 @@ LookForEnergyNeededForAttackInHand:
 	ret
 
 .two_colorless
-	ld de, DOUBLE_COLORLESS_ENERGY
-	call LookForCardIDInHandList_Bank5
-	ret c
 	jr .done
 
 ; goes through $0000 terminated list pointed
@@ -1675,10 +1481,7 @@ CheckEnergyFlagsNeededInList:
 	cp16 MULTI_ENERGY
 	jr z, .any_type
 	; there's no Colorless bit: a Colorless cost sets them all
-	cp16 DOUBLE_COLORLESS_ENERGY
-	jr z, .colorless
 	cp16 WARP_ENERGY
-.colorless
 	pop de
 	jp nz, .loop_cards
 	ld a, e
@@ -2120,64 +1923,11 @@ AISelectSpecialAttackParameters:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 MEW_LV23
-	jr z, .DevolutionBeam
-	cp16 MEWTWO_ALT_LV60
-	jr z, .EnergyAbsorption
-	cp16 MEWTWO_LV60
-	jr z, .EnergyAbsorption
-	cp16 EXEGGUTOR
-	jr z, .Teleport
-	cp16 ELECTRODE_LV35
-	jr z, .EnergySpike
 	; fallthrough
 
-.no_carry
 	or a
 	ret
 
-.DevolutionBeam
-; in case selected attack is Devolution Beam
-; store in hTempPlayAreaLocation_ffa1
-; the location of card to select to devolve
-	ld a, [wSelectedAttack]
-	or a
-	jp z, .no_carry ; can be jr
-
-	ld a, $01 ; always target the Player's play area
-	ldh [hTemp_ffa0], a
-	call LookForCardThatIsKnockedOutOnDevolution
-	ldh [hTempPlayAreaLocation_ffa1], a
-
-.set_carry_1
-	scf
-	ret
-
-.EnergyAbsorption
-; in case selected attack is Energy Absorption
-; make list from energy cards in Discard Pile
-	ld a, [wSelectedAttack]
-	or a
-	jp nz, .no_carry  ; can be jr
-
-	ld a, $ff
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ldh [hTempRetreatCostCards], a
-
-; search for Psychic energy cards in Discard Pile
-	ld de, PSYCHIC_ENERGY
-	ld a, CARD_LOCATION_DISCARD_PILE
-	call LookForCardIDInLocation_Bank5
-	ldh [hTemp_ffa0], a
-	farcall CreateEnergyCardListFromDiscardPile_AllEnergy
-
-; find any energy card different from
-; the one found by LookForCardIDInLocation_Bank5.
-; since using this attack requires a Psychic energy card,
-; and another one is in hTemp_ffa0,
-; then any other energy card would account
-; for the Energy Cost of Psyburn.
-	ld hl, wDuelTempList
 .loop_energy_cards
 	ld a, [hli]
 	cp $ff
@@ -2192,43 +1942,6 @@ AISelectSpecialAttackParameters:
 	ldh [hTempPlayAreaLocation_ffa1], a
 
 .set_carry_2
-	scf
-	ret
-
-.Teleport
-; in case selected attack is Teleport
-; decide Bench card to switch to.
-	ld a, [wSelectedAttack]
-	or a
-	jp nz, .no_carry  ; can be jr
-	call AIDecideBenchPokemonToSwitchTo
-	jr c, .no_carry
-	ldh [hTemp_ffa0], a
-	scf
-	ret
-
-.EnergySpike
-; in case selected attack is Energy Spike
-; decide basic energy card to fetch from Deck.
-	ld a, [wSelectedAttack]
-	or a
-	jp z, .no_carry  ; can be jr
-
-; if none were found in Deck, return carry...
-	ld a, CARD_LOCATION_DECK
-	ld de, LIGHTNING_ENERGY
-
-; if none were found in Deck, return carry...
-	call LookForCardIDInLocation_Bank5
-	ldh [hTemp_ffa0], a
-	jp nc, .no_carry  ; can be jr
-
-; ...else find a suitable Play Area Pokemon to
-; attach the energy card to.
-	call AIProcessButDontPlayEnergy_SkipEvolution
-	jp nc, .no_carry  ; can be jr
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	ldh [hTempPlayAreaLocation_ffa1], a
 	scf
 	ret
 

@@ -67,6 +67,8 @@ add a `<Name>ExCardGfx` entry at the end of `src/gfx.asm`, and point the card's 
 
 - A card ID goes in `de` (`GetCardIDFromDeckIndex`, `LoadCardDataToBuffer1_FromCardID`, `GetCardName`...).
   Routines that need two take the second one in `bc`.
+- Add new cards at the end of the list, so that existing cards keep their numbers and saves still work. If the numbers do
+  change, also change the last byte of the save signature in `src/home/clear_sram.asm`, so that old saves are erased.
 - `$0000` means no card, and ends lists of card IDs. Lists of deck indexes (0–59) still end in `$ff`.
 - Compare with the macros in `src/macros/code.asm`:
 

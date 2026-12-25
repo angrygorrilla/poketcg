@@ -182,17 +182,6 @@ AIProcessEnergyCards:
 	jr nz, .bench
 
 ; arena
-	ld a, [wAIBarrierFlagCounter]
-	bit AI_MEWTWO_MILL_F, a
-	jr z, .add_to_score
-
-; subtract from score instead
-; if Player is running MewtwoLv53 mill deck.
-	ld a, 5
-	call AIDiscourage
-	jr .check_defending_can_ko
-
-.add_to_score
 	ld a, 4
 	call AIEncourage
 
@@ -479,8 +468,6 @@ DetermineAIScoreOfAttackEnergyRequirement:
 ; if current card is ZapdosLv64, don't add to score.
 ; if there is no surplus energy, encourage playing energy.
 .discard_energy
-	cp16_var wLoadedCard1ID, ZAPDOS_LV64
-	jr z, .check_evolution
 	call CheckIfNoSurplusEnergyForAttack
 	jr c, .asm_166cd
 	jr .asm_166c5
@@ -730,10 +717,6 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 ; or Exeggutor's Big Eggsplosion,
 ; for these to be treated differently.
 ; for both attacks, load its energy cost.
-	cp16_var wLoadedCard2ID, ZAPDOS_LV64
-	jr z, .zapdos
-	cp16_var wLoadedCard2ID, EXEGGUTOR
-	jr z, .exeggutor
 	ld a, [wSelectedAttack]
 	ld hl, wLoadedCard2Atk1EnergyCost
 	call GetAttackSlotFromHL
@@ -797,18 +780,6 @@ GetEnergyCardForDiscardOrEnergyBoostAttack:
 	scf
 	ret
 
-; for ZapdosLv64's Thunderbolt attack, return with no carry.
-.zapdos
-	or a
-	ret
-
-; Blaziken's Fire Spin and Exeggutor's Big Eggsplosion,
-; return carry.
-.exeggutor
-	lb bc, FALSE, TRUE
-	scf
-	ret
-
 ; called after the AI has decided which card to attach
 ; energy from hand. AI does checks to determine whether
 ; this card needs more energy or not, and chooses the
@@ -839,7 +810,6 @@ AITryToPlayEnergyCard:
 ; neither attack needs energy cards to be used.
 ; check whether these attacks can be given
 ; extra energy cards for their effects.
-.check_discard_or_energy_boost
 	ld a, $01
 	ld [wTempAI], a
 
@@ -917,20 +887,7 @@ AITryToPlayEnergyCard:
 	cp 2
 	jr nz, .look_for_any_energy
 
-	; needs two colorless
-	ld hl, wDuelTempList
-.loop_1
-	ld a, [hli]
-	cp $ff
-	jr z, .look_for_any_energy
-	ldh [hTemp_ffa0], a
-	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	jr nz, .loop_1
-	jp .play_energy_card
-
 ; otherwise, look for any card and play it.
-; if it's a boss deck, don't play double colorless in this situation.
 .look_for_any_energy
 	ld hl, wDuelTempList
 	call CountCardsInDuelTempList
@@ -963,15 +920,6 @@ AITryToPlayEnergyCard:
 	jr .loop_2
 .can_play_card
 	pop af
-	call CheckIfOpponentHasBossDeckID
-	jr nc, .load_card
-	push af
-	call GetCardIDFromDeckIndex
-	cp16 DOUBLE_COLORLESS_ENERGY
-	pop bc
-	jr z, .loop_2
-	ld a, b
-.load_card
 	ldh [hTemp_ffa0], a
 
 ; plays energy card loaded in hTemp_ffa0 and sets carry flag.

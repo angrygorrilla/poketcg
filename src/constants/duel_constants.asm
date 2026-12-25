@@ -27,7 +27,6 @@ DEF OPPONENT_TURN EQUS "HIGH(wOpponentDuelVariables)"
 
 ; wDuelType constants
 DEF DUELTYPE_LINK     EQU $1
-DEF DUELTYPE_PRACTICE EQU $80
 ; for normal duels (vs AI), wDuelType is $80 + [wOpponentDeckID]
 
 ; wDuelFinished constants

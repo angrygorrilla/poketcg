@@ -560,8 +560,6 @@ AIDecide_StrengthCharm_Phase13:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	call SwapTurn
-	cp16 MR_MIME
-	ret z
 ; damage is >= 30 but not Mr. Mime
 	scf
 	ret
@@ -601,8 +599,6 @@ AIDecide_StrengthCharm_Phase14:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	call SwapTurn
-	cp16 MR_MIME
-	ret z
 ; damage is >= 30 but not Mr. Mime
 	scf
 	ret
@@ -748,10 +744,6 @@ AIDecide_PokemonReversal:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 MEW_LV23
-	jr z, .no_carry
-	cp16 MEWTWO_LV53
-	jr z, .no_carry
 
 	call .FindBenchCardToKnockOut
 	ret c
@@ -850,7 +842,6 @@ AIDecide_PokemonReversal:
 	jr z, .no_carry
 ; a card was found
 
-.set_carry
 	scf
 	ret
 
@@ -1519,28 +1510,6 @@ AIDecide_EnergyRestore:
 	farcall CreateEnergyCardListFromHand
 	ret
 
-; remove an element from the list
-; and shortens it accordingly
-; input:
-;   hl = pointer to element after the one to remove
-RemoveCardFromList:
-	push de
-	ld d, h
-	ld e, l
-	dec hl
-	push hl
-.loop_remove
-	ld a, [de]
-	ld [hli], a
-	cp $ff
-	jr z, .done_remove
-	inc de
-	jr .loop_remove
-.done_remove
-	pop hl
-	pop de
-	ret
-
 ; finds duplicates in card list in hl.
 ; if a duplicate of Pokemon cards are found, return in
 ; a the deck index of the second one.
@@ -1613,24 +1582,6 @@ FindDuplicateCards:
 ; two cards with the same ID were found
 ; of either Pokemon or Non-Pokemon cards
 	or a
-	ret
-
-; finds the card with deck index a in list hl,
-; and removes it from the list.
-; the card HAS to exist in the list, since this
-; routine does not check for the terminating byte $ff!
-; input:
-;   a  = card deck index to look
-;   hl = pointer to list of cards
-FindAndRemoveCardFromList:
-	push hl
-	ld b, a
-.loop
-	ld a, [hli]
-	cp b
-	jr nz, .loop
-	call RemoveCardFromList
-	pop hl
 	ret
 
 AIPlay_PokemonNurse:
@@ -1819,24 +1770,6 @@ AIDecide_DoubleFullHeal:
 	ret
 
 .asleep
-; set carry if any of the following
-; cards are in own Play Area.
-; bug, should be checking player's Play Area instead
-	ld de, GASTLY_LV8
-	ld b, PLAY_AREA_ARENA
-	call LookForCardIDInPlayArea_Bank8
-	jr c, .set_carry
-	ld de, GASTLY_LV17
-	ld b, PLAY_AREA_ARENA
-	call LookForCardIDInPlayArea_Bank8
-	jr c, .set_carry
-	ld de, HAUNTER_LV22
-	ld b, PLAY_AREA_ARENA
-	call LookForCardIDInPlayArea_Bank8
-	jr c, .set_carry
-
-; otherwise fallthrough
-
 .paralyzed
 ; if Scoop Up is in hand and decided to be played, skip.
 	ld de, SUPER_SCOOP_UP
@@ -1974,7 +1907,6 @@ AIDecide_SuperScoopUp:
 	jr c, .no_carry
 
 ; store Pokemon to switch to in wce1a and set carry.
-.decide_switch
 	farcall AIDecideBenchPokemonToSwitchTo
 	jr c, .no_carry
 	ld [wce1a], a
@@ -2024,15 +1956,12 @@ AIDecide_Fossil:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
-	cp16 WIGGLYTUFF
-	jr z, .set_carry
 
 ; if number of Play Area Pokemon >= 4, return no carry
 	ld a, [wce06]
 	cp 4
 	jr nc, .no_carry
 
-.set_carry
 	scf
 	ret
 .no_carry

@@ -11,32 +11,9 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 ## What's different
 
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
-lecture and the forced practice duel are gone. Sam still offers both if you talk to him.
+lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**12 new cards**, found in booster packs and listed at the end of each set in the Card Album.
-
-| Card | Type | HP | Attacks | Set | Rarity |
-|---|---|---|---|---|---|
-| Scyther Lv17 | Grass | 50 | Razor Edge (GC): 20, +10 on heads | Evolution | ◆ |
-| Onix Lv25 | Fighting | 90 | Stone Grip (FF): 20, may paralyze · Cave-in (FFFC): 50 | Evolution | ◆ |
-| Drowzee Lv18 | Psychic | 50 | Drowsy Haze (P): 10, may cause sleep · Dream Nibble (PPC): 20, heal 10 | Evolution | ● |
-| Growlithe Lv12 | Fire | 60 | Fetch Stick (C): draw a card · Flame Dash (RRC): 30 | Mystery | ◆ |
-| Eevee Lv15 | Colorless | 50 | Curious Sniff (C): draw a card · Playful Pounce (CC): 20 | Mystery | ● |
-| Lapras Lv27 | Water | 80 | Sea Lullaby (W): sleep · Tidal Wave (WWC): 40 | Laboratory | ★ |
-| Voltorb Lv16 | Lightning | 50 | Static Spark (L): 10, may paralyze | Laboratory | ● |
-| Snorlax Lv35 | Colorless | 100 | Contagious Yawn (CC): sleep · Belly Flop (CCCC): 40 | Laboratory | ★ |
-
-| Trainer | Effect | Set | Rarity |
-|---|---|---|---|
-| Oran Berry (Pokémon Tool) | Between turns, removes 2 damage counters once there are at least 2 | Evolution | ◆ |
-| Professor Birch (Supporter) | Draw until you have 6 cards in hand | Mystery | ◆ |
-| Desert Ruins (Stadium) | Between turns, puts 1 damage counter on each Pokémon-ex with a maximum HP of at least 100 | Mystery | ● |
-| Rainbow Energy (Special Energy) | Provides every type, 1 Energy at a time; puts 1 damage counter when attached from the hand | Mystery | ★ |
-| Professor Oak's Research (Supporter) | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
-
-![Art for the four new Trainer cards](docs/new-trainers.png)
-
-The Trainers have new art. The Pokémon reuse art already in the game.
+**255 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -82,7 +59,7 @@ Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossi
 (evolves from Wailmer), and Aggron ex, Gardevoir ex and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). From later
 sets: Suicune ex and Rayquaza ex (Basic), and Blaziken ex, Swampert ex and Sceptile ex. Their card text shows the ex
 rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
-and Poisoned. They're star-rarity cards in booster packs, and many opponents' decks run one or two. Limits:
+and Poisoned. They're star-rarity cards, most of them in booster packs, and many opponents' decks run one or two. Limits:
 - ex cards had no level printed; here the level is half their HP (99 for Wailord ex).
 - They use the art of the regular card with the badge added (Sneasel ex and the ones added
   after it have placeholders).
@@ -107,10 +84,9 @@ Energy Search and so on).
   player's, and Metal Energy on both sides).
 
 **2-byte card IDs:** a card's number used to be a single byte, which left almost no room for more cards.
-It's now 2 bytes, with room for 511 cards. All existing cards keep their numbers, and nothing changes in play.
-- **Old saves are converted** the first time you start the game: the collection, built decks, all 60
-  saved decks and the diary carry over. A duel saved in the middle is dropped, so finish it first.
-  Keep a copy of the save if you may want to go back: older versions can't read a converted one.
+It's now 2 bytes, with room for 511 cards.
+- **A new save is needed.** The cards have new numbers on this branch, so a save from an older version is erased
+  when the game starts. Keep a copy of it if you may want to go back.
 - Link duels, Card Pop! and the Gift Center only work between games that both have 2-byte card IDs.
 - See [docs/ADDING_CARDS.md](docs/ADDING_CARDS.md#card-ids-in-code) for how to use card IDs in code.
 
@@ -254,6 +230,13 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   Challenge Cups give Mewtwo ex, Aerodactyl ex and other ex cards, and Mr. Ishihara trades Swampert ex, Sceptile ex and
   Blaziken ex for Linoone, Kecleon and Wobbuffet.
 
+- **Older cards removed:** 111 cards from before the Ruby & Sapphire era are gone, and with them Double Colorless Energy,
+  Imakuni?'s card and the 12 custom Quickstart cards. That leaves 255. Gloom is the only older Pokémon left, because
+  Bellossom evolves from it.
+  - Booster packs only hold cards from this era. The four Legendary Cards moved to the Promotional set.
+  - Two Promotional cards, Sceptile Lv64 and Sneasel ex, only come from Card Pop!.
+  - Sam's practice duel is gone until it's rewritten for the new cards and rules.
+
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
 
@@ -292,8 +275,8 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
   When Low Pressure System leaves play, a Pokémon that only had the extra 10 HP left is Knocked Out.
 
-The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
-and in link duels the extra cards for redraws are always drawn, without asking.
+The in-game books and help text match. In link duels the extra cards for redraws are always drawn,
+without asking.
 
 ## Speed-up
 
@@ -363,7 +346,7 @@ Differences from the printed cards:
 - Surprise picks the card at random and shows it to both players.
 - Swellow's Drive Off always brings out the first Benched Pokémon in link duels.
 - Psy Shadow can't be used on a Pokémon with 20 HP or less, so it never Knocks Out your own Pokémon.
-- Energy Burst counts Energy cards, so Double Colorless Energy counts once.
+- Energy Burst counts Energy cards.
 - Swift ignores Weakness and Resistance, but not other effects.
 - Max Energy Source counts Energy cards too.
 - Hariyama and the others with more than one printing use just one or two of them.

@@ -2,9 +2,9 @@ DeckPointers::
 	table_width 2
 	dw TorchicAndFriendsDeck ; not used
 	dw TorchicAndFriendsDeck ; not used
-	dw SamsPracticeDeck
-	dw PracticePlayerDeck
-	dw SamsPracticeDeck
+	dw SamsNormalDeck ; not used
+	dw SamsNormalDeck ; not used
+	dw SamsNormalDeck
 	dw TorchicAndFriendsDeck
 	dw TorchicExtraDeck
 	dw MudkipAndFriendsDeck
@@ -58,124 +58,25 @@ DeckPointers::
 	dw NULL
 	assert_table_length NUM_VALID_DECKS + 1
 
-PracticePlayerDeck:
+SamsNormalDeck:
 	deck_list_start
-	card_item WATER_ENERGY,   2
-	card_item PSYCHIC_ENERGY, 1
-	card_item SEAKING,        1
-	card_item STARYU,         1
-	card_item DOUBLE_FULL_HEAL,      1
-	card_item GOLDEEN,        1
-	card_item WATER_ENERGY,   5
-	card_item DROWZEE,        1
-	card_item POTION,         1
-	card_item SEAKING,        1
-	card_item STARMIE,        1
-	card_item WATER_ENERGY,   1
-	card_item TV_REPORTER,           1
-	card_item PSYCHIC_ENERGY, 1
-	card_item JYNX,           1
-	card_item MUDKIP,       1
-	card_item WATER_ENERGY,   1
-	card_item MUDKIP,       1
-	card_item WATER_ENERGY,   1
-	card_item PSYCHIC_ENERGY, 1
-	card_item MARSHTOMP,      1
-	card_item TV_REPORTER,           1
-	card_item WATER_ENERGY,   1
-	card_item SWAMPERT,      1
-	card_item WATER_ENERGY,   1
-	card_item PSYCHIC_ENERGY, 1
-	card_item WATER_ENERGY,   1
-	card_item PSYCHIC_ENERGY, 1
-	card_item RATTATA,        1
-	card_item RALTS,           1
-	card_item PSYCHIC_ENERGY, 1
-	card_item HYPNO,          1
-	card_item WATER_ENERGY,   1
-	card_item PSYCHIC_ENERGY, 1
-	card_item WINGULL,           1
-	card_item PSYCHIC_ENERGY, 1
-	card_item KIRLIA,        1
-	card_item POTION,         1
-	card_item PSYCHIC_ENERGY, 1
-	card_item DROWZEE,        1
-	card_item PSYCHIC_ENERGY, 1
-	card_item RATTATA,        1
-	card_item GOLDEEN,        1
-	card_item WINGULL,           1
-	card_item PELIPPER,        1
-	card_item GOLDEEN,        1
-	card_item STARYU,         1
-	card_item LAPRAS,         1
-	card_item RALTS,           1
-	card_item DROWZEE,        1
-	card_item HYPNO,          1
-	card_item RATTATA,        1
-	card_item RATICATE,       1
-	card_item RATICATE,       1
-	card_item GARDEVOIR,       1
-	deck_list_end
-	tx PracticePlayerDeckName
-
-SamsPracticeDeck:
-	deck_list_start
-	card_item LIGHTNING_ENERGY,        2
-	card_item FIGHTING_ENERGY,         2
-	card_item MACHOP,                  1
-	card_item RATICATE,                1
-	card_item MACHAMP,                 1
-	card_item FIGHTING_ENERGY,         2
-	card_item MACHAMP,                 1
-	card_item RATTATA,                 1
-	card_item FIGHTING_ENERGY,         2
-	card_item MACHOP,                  1
-	card_item FIGHTING_ENERGY,         1
-	card_item RATICATE,                1
-	card_item LIGHTNING_ENERGY,        1
-	card_item MACHOP,                  1
-	card_item TV_REPORTER,                    1
-	card_item FIGHTING_ENERGY,         1
-	card_item DIGLETT,                 1
-	card_item DUGTRIO,                 1
-	card_item FIGHTING_ENERGY,         1
-	card_item MACHOKE,                 1
-	card_item LIGHTNING_ENERGY,        1
-	card_item LIGHTNING_ENERGY,        1
-	card_item POKEMON_REVERSAL,            1
-	card_item JOLTEON_LV29,            1
-	card_item LIGHTNING_ENERGY,        1
-	card_item ELECTABUZZ_LV35,         1
-	card_item FIGHTING_ENERGY,         1
-	card_item HITMONCHAN,              1
-	card_item LIGHTNING_ENERGY,        1
-	card_item STEVENS_ADVICE,           1
-	card_item FIGHTING_ENERGY,         1
-	card_item EEVEE,                   1
-	card_item FIGHTING_ENERGY,         1
-	card_item DOUBLE_COLORLESS_ENERGY, 1
-	card_item PIKACHU_LV12,            1
-	card_item LIGHTNING_ENERGY,        1
-	card_item PIKACHU_LV12,            1
-	card_item LIGHTNING_ENERGY,        1
-	card_item POTION,                  1
-	card_item LIGHTNING_ENERGY,        1
-	card_item PIKACHU_LV14,            1
-	card_item LIGHTNING_ENERGY,        1
-	card_item RAICHU_LV40,             1
-	card_item RAICHU_LV45,             1
-	card_item LIGHTNING_ENERGY,        1
-	card_item JOLTEON_LV29,            1
-	card_item DIGLETT,                 1
-	card_item MACHOP,                  1
-	card_item MACHOKE,                 1
-	card_item ONIX,                    1
-	card_item RHYHORN,                 1
-	card_item RHYHORN,                 1
-	card_item RHYDON,                  1
-	card_item RATTATA,                 1
-	card_item EEVEE,                   1
-	card_item EEVEE,                   1
+	card_item FIRE_ENERGY,            10
+	card_item WATER_ENERGY,           10
+	card_item FIGHTING_ENERGY,        4
+	card_item TORCHIC,                4
+	card_item COMBUSKEN,              2
+	card_item MUDKIP,                 4
+	card_item MARSHTOMP,              2
+	card_item ZIGZAGOON,              3
+	card_item LINOONE,                2
+	card_item MAKUHITA,               3
+	card_item HARIYAMA,               1
+	card_item PROFESSOR_BIRCH,        2
+	card_item TV_REPORTER,            2
+	card_item ENERGY_SEARCH,          3
+	card_item SWITCH,                 2
+	card_item POTION,                 4
+	card_item POKE_BALL,              2
 	deck_list_end
 	tx SamsPracticeDeckName
 
