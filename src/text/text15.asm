@@ -332,3 +332,276 @@ IfHeadsAttachLightningEnergyText:
 	text "If heads, attach a Lightning Energy"
 	line "card from your discard pile."
 	done
+
+KabutopsExName:
+	text "Kabutops ex"
+	done
+
+AerodactylExName:
+	text "Aerodactyl ex"
+	done
+
+TeamAssemblyDescription:
+	text "Search your deck for Omanyte,"
+	line "Kabuto, or any Basic Pokémon and"
+	line "put as many of them as you like"
+	line "onto your Bench. Shuffle your deck"
+	line "afterward. Treat the new Benched"
+	line "Pokémon as Basic Pokémon."
+	done
+
+TeamAssemblyName:
+	text "Team Assembly"
+	done
+
+PullDownDescription:
+	text "If your opponent has any Evolved"
+	line "Pokémon in play, remove the highest"
+	line "Stage Evolution card from each of"
+	line "them and put those cards back into"
+	line "his or her hand."
+	done
+
+PullDownName:
+	text "Pull Down"
+	done
+
+HydrocannonDescription:
+	text "Does 30 damage plus 20 more damage"
+	line "for each Water Energy attached to"
+	line "Omastar but not used to pay for"
+	line "this attack's Energy cost. You"
+	line "can't add more than 40 damage in"
+	line "this way."
+	done
+
+HydrocannonName:
+	text "Hydrocannon"
+	done
+
+ExoskeletonDescription:
+	text "Any damage done to Kabuto by"
+	line "attacks is reduced by 20 (after"
+	line "applying Weakness and Resistance)."
+	done
+
+ExoskeletonName:
+	text "Exoskeleton"
+	done
+
+PierceName:
+	text "Pierce"
+	done
+
+HydrocutterDescription:
+	text "Flip a number of coins equal to the"
+	line "amount of Energy attached to"
+	line "Kabutops ex. This attack does 40"
+	line "damage times the number of heads."
+	line "You can't flip more than 3 coins in"
+	line "this way."
+	done
+
+HydrocutterName:
+	text "Hydrocutter"
+	done
+
+KabutopsExSpiralDrainDescription:
+	text "Remove 2 damage counters from"
+	line "Kabutops ex (remove 1 if there is"
+	line "only 1)."
+	done
+
+SpiralDrainName:
+	text "Spiral Drain"
+	done
+
+PrimalLockDescription:
+	text "As long as Aerodactyl ex is in"
+	line "play, your opponent can't play"
+	line "Pokémon Tool cards. Remove any"
+	line "Pokémon Tool cards attached to your"
+	line "opponent's Pokémon and put them"
+	line "into his or her discard pile."
+	done
+
+PrimalLockName:
+	text "Primal Lock"
+	done
+
+AnorithName:
+	text "Anorith"
+	done
+
+ArmaldoName:
+	text "Armaldo"
+	done
+
+LileepName:
+	text "Lileep"
+	done
+
+CradilyName:
+	text "Cradily"
+	done
+
+OldShrimpName:
+	text "Old Shrimp"
+	done
+
+PlateName:
+	text "Plate"
+	done
+
+SeaLilyName:
+	text "Sea Lily"
+	done
+
+BarnacleName:
+	text "Barnacle"
+	done
+
+AnorithDescription:
+	text "An ancestor of today's Pokémon that"
+	line "lived in warm seas. It swam with"
+	line "eight wing-like fins and caught"
+	line "prey with its big claws."
+	done
+
+ArmaldoDescription:
+	text "Its shell is as hard as armor"
+	line "plate. It left the water to live on"
+	line "land, but still dives after food."
+	done
+
+LileepDescription:
+	text "It lived on the seafloor of long"
+	line "ago, held in place by its roots. It"
+	line "looks like a flower and grabs prey"
+	line "that swims near."
+	done
+
+CradilyDescription:
+	text "Its heavy body keeps it steady in"
+	line "rough seas. At low tide it walks up"
+	line "the beach to hunt."
+	done
+
+FastEvolutionDescription:
+	text "Search your deck for an Evolution"
+	line "card, show it to your opponent, and"
+	line "put it into your hand. Shuffle your"
+	line "deck afterward."
+	done
+
+FastEvolutionName:
+	text "Fast Evolution"
+	done
+
+PrimalVeilDescription:
+	text "As long as Armaldo is your Active"
+	line "Pokémon, each player can't play any"
+	line "Supporter Cards."
+	done
+
+PrimalVeilName:
+	text "Primal Veil"
+	done
+
+BladeArmsName:
+	text "Blade Arms"
+	done
+
+InfluenceDescription:
+	text "Search your deck for Omanyte,"
+	line "Kabuto, Aerodactyl, Lileep, or"
+	line "Anorith and put up to 2 of them"
+	line "onto your Bench. Shuffle your deck"
+	line "afterward. Treat the new Benched"
+	line "Pokémon as Basic Pokémon."
+	done
+
+InfluenceName:
+	text "Influence"
+	done
+
+TimeSpiralDescription:
+	text "If your opponent has any Evolved"
+	line "Pokémon in play, choose 1 of them"
+	line "and flip a coin. If heads, remove"
+	line "the highest Stage Evolution card on"
+	line "that Pokémon and have your opponent"
+	line "shuffle it into his or her deck."
+	done
+
+TimeSpiralName:
+	text "Time Spiral"
+	done
+
+SuperSuctionCupsDescription:
+	text "As long as Cradily is your Active"
+	line "Pokémon, your opponent's Pokémon"
+	line "can't retreat."
+	done
+
+SuperSuctionCupsName:
+	text "Super Suction Cups"
+	done
+
+LurePoisonDescription:
+	text "Before using this effect, you may"
+	line "switch the Defending Pokémon with 1"
+	line "of your opponent's Benched Pokémon,"
+	line "if any. The Defending Pokémon is"
+	line "now Poisoned."
+	done
+
+LurePoisonName:
+	text "Lure Poison"
+	done
+
+CradilySpiralDrainDescription:
+	text "Remove 2 damage counters from"
+	line "Cradily (remove 1 if there is only"
+	line "1)."
+	done
+
+CantPlayToolsDueToPrimalLockText:
+	text "You can't play Pokémon Tools"
+	line "due to Primal Lock."
+	done
+
+CantPlaySupportersDueToPrimalVeilText:
+	text "Supporters can't be played"
+	line "due to Primal Veil."
+	done
+
+UnableToRetreatDueToSuperSuctionCupsText:
+	text "It can't retreat due to"
+	line "Super Suction Cups."
+	done
+
+ChoosePokemonForTheBenchText:
+	text "Choose Pokémon"
+	line "for your Bench."
+	done
+
+ChooseUpTo2FossilPokemonText:
+	text "Choose up to 2"
+	line "fossil Pokémon."
+	done
+
+ChooseEvolvedPokemonText:
+	text "Choose 1 of your opponent's"
+	line "Evolved Pokémon."
+	done
+
+TimeSpiralCoinText:
+	text "If heads, remove its highest"
+	line "Evolution card."
+	done
+
+MaySwitchDefendingPokemonText:
+	text "You may choose a Benched Pokémon"
+	line "to switch in. Press B to skip."
+	done

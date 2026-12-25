@@ -50,6 +50,16 @@ HandleSpecialAIAttacks:
 	jp z, .EnergySpike
 	cp16 EEVEE
 	jp z, .SignsOfEvolution
+	cp16 ANORITH_LV24
+	jp z, .SignsOfEvolution
+	cp16 OMANYTE
+	jp z, .PutPokemonOnBench
+	cp16 KABUTO
+	jp z, .PutPokemonOnBench
+	cp16 LILEEP_LV22
+	jp z, .Lileep
+	cp16 OMASTAR
+	jp z, .Devolve
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -388,6 +398,60 @@ HandleSpecialAIAttacks:
 	call AIProcessButDontPlayEnergy_SkipEvolution
 	jp nc, .zero_score
 	ld a, $83
+	ret
+
+; Influence is the first attack, and Time Spiral the second
+.Lileep:
+	ld a, [wSelectedAttack]
+	or a
+	jr nz, .Devolve
+	ld hl, .InfluenceIDs
+.loop_influence
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jp z, .zero_score ; nothing to look for in the deck
+	push hl
+	ld a, CARD_LOCATION_DECK
+	call LookForCardIDInLocation_Bank5
+	pop hl
+	jr nc, .loop_influence
+	jr .PutPokemonOnBench
+
+.InfluenceIDs
+	dw OMANYTE
+	dw KABUTO
+	dw LILEEP_LV22
+	dw LILEEP_LV24
+	dw ANORITH_LV24
+	dw ANORITH_LV26
+	dw 0 ; end
+
+; the emptier the Bench, the better
+.PutPokemonOnBench:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld a, 4
+	sub b
+	jp c, .zero_score
+	jp z, .zero_score
+	inc a
+	add $80
+	ret
+
+; best if it Knocks Out a Pokemon, by taking away the HP of its Evolution card
+.Devolve:
+	call LookForCardThatIsKnockedOutOnDevolution
+	ld a, $86
+	ret c
+	call SwapTurn
+	farcall FindFirstNonBasicCardInPlayArea
+	call SwapTurn
+	jp nc, .zero_score
+	ld a, $82
 	ret
 
 ; use it if there's no Evolution of this Pokemon in hand but there's one in the deck

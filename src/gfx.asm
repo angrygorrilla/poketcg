@@ -2001,13 +2001,13 @@ KabutoCardGfx::
 	INCBIN "gfx/cards/kabuto.2bpp"
 	INCBIN "gfx/cards/kabuto.pal"
 
-KabutopsCardGfx::
-	INCBIN "gfx/cards/kabutops.2bpp"
-	INCBIN "gfx/cards/kabutops.pal"
+KabutopsExCardGfx::
+	INCBIN "gfx/cards/kabutopsex.2bpp"
+	INCBIN "gfx/cards/kabutopsex.pal"
 
-AerodactylCardGfx::
-	INCBIN "gfx/cards/aerodactyl.2bpp"
-	INCBIN "gfx/cards/aerodactyl.pal"
+AerodactylExCardGfx::
+	INCBIN "gfx/cards/aerodactylex.2bpp"
+	INCBIN "gfx/cards/aerodactylex.pal"
 
 RaltsCardGfx::
 	INCBIN "gfx/cards/ralts.2bpp"
@@ -2481,3 +2481,27 @@ WarpEnergyCardGfx::
 RootFossilCardGfx::
 	INCBIN "gfx/cards/rootfossil.2bpp"
 	INCBIN "gfx/cards/rootfossil.pal"
+
+AnorithLv24CardGfx::
+	INCBIN "gfx/cards/anorith24.2bpp"
+	INCBIN "gfx/cards/anorith24.pal"
+
+AnorithLv26CardGfx::
+	INCBIN "gfx/cards/anorith26.2bpp"
+	INCBIN "gfx/cards/anorith26.pal"
+
+ArmaldoCardGfx::
+	INCBIN "gfx/cards/armaldo.2bpp"
+	INCBIN "gfx/cards/armaldo.pal"
+
+LileepLv22CardGfx::
+	INCBIN "gfx/cards/lileep22.2bpp"
+	INCBIN "gfx/cards/lileep22.pal"
+
+LileepLv24CardGfx::
+	INCBIN "gfx/cards/lileep24.2bpp"
+	INCBIN "gfx/cards/lileep24.pal"
+
+CradilyCardGfx::
+	INCBIN "gfx/cards/cradily.2bpp"
+	INCBIN "gfx/cards/cradily.pal"

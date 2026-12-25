@@ -52,7 +52,7 @@ HandleDamageReduction::
 HandleDamageReductionExceptSubstatus2::
 	ld a, [wNoDamageOrEffect]
 	or a
-	jr nz, .no_damage
+	jp nz, .no_damage
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
 	call GetTurnDuelistVariable
 	or a
@@ -87,7 +87,7 @@ HandleDamageReductionExceptSubstatus2::
 	ld hl, .invisible_wall
 	cp16_small MR_MIME
 	jr z, .got_power
-	ld hl, .kabuto_armor
+	ld hl, .exoskeleton
 	cp16_small KABUTO
 	jr z, .got_power
 	ld hl, .glowing_screen
@@ -98,6 +98,11 @@ HandleDamageReductionExceptSubstatus2::
 .got_power
 	pop de
 	jp hl
+
+; -20 after Weakness and Resistance
+.exoskeleton
+	ld hl, -20
+	jr .subtract_damage
 
 ; -30 against attacks from Fighting and Darkness Pokemon while a Volbeat is in play
 .glowing_screen
@@ -115,6 +120,7 @@ HandleDamageReductionExceptSubstatus2::
 	pop de
 	ret nc
 	ld hl, -30
+.subtract_damage
 	add hl, de
 	ld e, l
 	ld d, h
@@ -166,17 +172,6 @@ HandleDamageReductionExceptSubstatus2::
 	call CompareDEtoBC
 	ret c
 	ld de, 0
-	ret
-
-.kabuto_armor
-	sla d ; bug, should be sra d
-	rr e
-	bit 0, e
-	ret z
-	ld hl, -5
-	add hl, de
-	ld e, l
-	ld d, h
 	ret
 
 ; check for Invisible Wall, Kabuto Armor, NShield, or Transparency, in order to
@@ -501,17 +496,6 @@ NoDamageOrEffectTextIDTable::
 	tx NoDamageOrEffectDueToTransparencyText ; NO_DAMAGE_OR_EFFECT_TRANSPARENCY
 	tx NoDamageOrEffectDueToNShieldText      ; NO_DAMAGE_OR_EFFECT_NSHIELD
 
-; return carry if turn holder has Omanyte and its Clairvoyance Pkmn Power is active
-IsClairvoyanceActive::
-	call IsToxicGasActive
-	ccf
-	ret nc
-	push de
-	ld de, OMANYTE
-	call CountTurnDuelistPokemonWithID
-	pop de
-	ret
-
 ; returns carry if Pokemon in turn holder's Play Area location in register a
 ; cannot use its Poke-Power: if it has any Special Condition, if the opponent has
 ; an Active Slaking, or because of Toxic Gas. also returns the cause in hl.
@@ -660,6 +644,8 @@ GetLoadedCard1RetreatCost::
 
 ; return carry if the turn holder's arena Pokemon is affected by Acid and can't retreat
 CheckUnableToRetreatDueToEffect::
+	farcall IsSuperSuctionCupsActive
+	ret c
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetTurnDuelistVariable
 	or a
@@ -685,18 +671,6 @@ CheckCantUseTrainerDueToEffect::
 	ret
 .no_headache
 	bank1call CheckCantPlaySupporter
-	ret
-
-; return carry if any duelist has Aerodactyl and its Prehistoric Power Pkmn Power is active
-IsPrehistoricPowerActive::
-	push de
-	ld de, AERODACTYL
-	call CountPokemonWithIDInBothPlayAreas
-	pop de
-	ret nc
-	call IsToxicGasActive
-	ldtx hl, UnableToEvolveDueToPrehistoricPowerText
-	ccf
 	ret
 
 ; clears some SUBSTATUS2 conditions from the turn holder's active Pokemon.

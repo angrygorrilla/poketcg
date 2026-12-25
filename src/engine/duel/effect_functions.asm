@@ -2647,10 +2647,6 @@ OmastarSpikeCannon_MultiplierEffect:
 	call SetDefiniteDamage ; 3 * 10 * heads
 	ret
 
-ClairvoyanceEffect:
-	scf
-	ret
-
 OmanyteWaterGunEffect:
 	lb bc, 1, 0
 	jp ApplyExtraWaterEnergyDamageBonus
@@ -5348,10 +5344,6 @@ EarthquakeEffect:
 	ld [wIsDamageToSelf], a
 	ld a, 10
 	call DealDamageToAllBenchedPokemon
-	ret
-
-PrehistoricPowerEffect:
-	scf
 	ret
 
 ; returns carry if Pkmn Power can't be used.

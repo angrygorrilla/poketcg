@@ -114,12 +114,7 @@ AIDecideEvolution:
 	jp z, .done
 	ld [wTempAIPokemonCard], a
 
-; check if Prehistoric Power is active
-; and if so, skip to next card in hand
 	push hl
-	call IsPrehistoricPowerActive
-	jp c, .done_hand_card
-
 ; load evolution data to buffer1
 ; skip if it's not a Pokémon card
 ; and if it's a basic stage card

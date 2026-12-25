@@ -149,8 +149,8 @@ CardPointers::
 	card_pointer RhyhornCard
 	card_pointer RhydonCard
 	card_pointer KabutoCard
-	card_pointer KabutopsCard
-	card_pointer AerodactylCard
+	card_pointer KabutopsExCard
+	card_pointer AerodactylExCard
 	card_pointer RaltsCard
 	card_pointer KirliaCard
 	card_pointer GardevoirCard
@@ -270,6 +270,12 @@ CardPointers::
 	card_pointer HighPressureSystemCard
 	card_pointer LowPressureSystemCard
 	card_pointer RootFossilCard
+	card_pointer AnorithLv24Card
+	card_pointer AnorithLv26Card
+	card_pointer ArmaldoCard
+	card_pointer LileepLv22Card
+	card_pointer LileepLv24Card
+	card_pointer CradilyCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
@@ -4562,42 +4568,42 @@ OmanyteCard:
 	gfx OmanyteCardGfx ; gfx
 	tx OmanyteName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | FOSSIL ; sets
+	db MYSTERY | NONE ; sets
 	dw OMANYTE
-	db 40 ; hp
+	db 70 ; hp
 	db STAGE1 ; stage
 	tx MysteriousFossilName ; pre-evo name
 
 	; attack 1
-	energy 0 ; energies
-	tx ClairvoyanceName ; name
-	tx ClairvoyanceDescription ; description
+	energy COLORLESS, 1 ; energies
+	tx TeamAssemblyName ; name
+	tx TeamAssemblyDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
-	db POKEMON_POWER ; category
-	dw OmanyteClairvoyanceEffectCommands ; effect commands
+	db RESIDUAL ; category
+	dw TeamAssemblyEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
-	db NONE ; flags 3
-	db POKE_BODY
-	db ATK_ANIM_PKMN_POWER_1 ; animation
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
-	energy WATER, 1 ; energies
-	tx WaterGunName ; name
-	tx OmanytesWaterGunDescription ; description
+	energy COLORLESS, 2 ; energies
+	tx BindName ; name
+	tx MayInflictParalysisDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_PLUS ; category
-	dw OmanyteWaterGunEffectCommands ; effect commands
-	db NONE ; flags 1
-	db ATTACHED_ENERGY_BOOST ; flags 2
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw EkansWrapEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
 	db NONE ; flags 3
-	db MAX_ENERGY_BOOST_IS_LIMITED
-	db ATK_ANIM_WATER_GUN ; animation
+	db 0
+	db ATK_ANIM_HIT ; animation
 
 	db 1 ; retreat cost
-	db WR_GRASS ; weakness
+	db WR_LIGHTNING ; weakness
 	db NONE ; resistance
 	tx SpiralName ; category
 	db 138 ; Pokedex number
@@ -4612,43 +4618,43 @@ OmastarCard:
 	db TYPE_PKMN_WATER ; type
 	gfx OmastarCardGfx ; gfx
 	tx OmastarName ; name
-	db DIAMOND ; rarity
-	db MYSTERY | FOSSIL ; sets
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
 	dw OMASTAR
-	db 70 ; hp
+	db 110 ; hp
 	db STAGE2 ; stage
 	tx OmanyteName ; pre-evo name
 
 	; attack 1
-	energy WATER, 1, COLORLESS, 1 ; energies
-	tx WaterGunName ; name
-	tx OmastarsWaterGunDescription ; description
+	energy COLORLESS, 1 ; energies
+	tx PullDownName ; name
+	tx PullDownDescription ; description
 	dw NONE ; description (cont)
-	db 20 ; damage
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw OmastarPullDownEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLWIND ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx HydrocannonName ; name
+	tx HydrocannonDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
 	db DAMAGE_PLUS ; category
-	dw OmastarWaterGunEffectCommands ; effect commands
+	dw OmastarHydrocannonEffectCommands ; effect commands
 	db NONE ; flags 1
 	db ATTACHED_ENERGY_BOOST ; flags 2
 	db NONE ; flags 3
 	db MAX_ENERGY_BOOST_IS_LIMITED
-	db ATK_ANIM_WATER_GUN ; animation
+	db ATK_ANIM_HYDRO_PUMP ; animation
 
-	; attack 2
-	energy WATER, 2 ; energies
-	tx SpikeCannonName ; name
-	tx DoubleAttackX30Description ; description
-	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_X ; category
-	dw OmastarSpikeCannonEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_NEEDLES ; animation
-
-	db 1 ; retreat cost
-	db WR_GRASS ; weakness
+	db 2 ; retreat cost
+	db WR_LIGHTNING ; weakness
 	db NONE ; resistance
 	tx SpiralName ; category
 	db 139 ; Pokedex number
@@ -6955,24 +6961,24 @@ RhydonCard:
 	db 0 ; AI info
 
 KabutoCard:
-	db TYPE_PKMN_FIGHTING ; type
+	db TYPE_PKMN_WATER ; type
 	gfx KabutoCardGfx ; gfx
 	tx KabutoName ; name
-	db CIRCLE ; rarity
-	db MYSTERY | FOSSIL ; sets
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
 	dw KABUTO
-	db 30 ; hp
+	db 60 ; hp
 	db STAGE1 ; stage
 	tx MysteriousFossilName ; pre-evo name
 
 	; attack 1
 	energy 0 ; energies
-	tx KabutoArmorName ; name
-	tx KabutoArmorDescription ; description
-	tx KabutoArmorDescriptionCont ; description (cont)
+	tx ExoskeletonName ; name
+	tx ExoskeletonDescription ; description
+	dw NONE ; description (cont)
 	db 0 ; damage
 	db POKEMON_POWER ; category
-	dw KabutoKabutoArmorEffectCommands ; effect commands
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -6981,100 +6987,100 @@ KabutoCard:
 
 	; attack 2
 	energy COLORLESS, 1 ; energies
-	tx ScratchName ; name
-	dw NONE ; description
+	tx TeamAssemblyName ; name
+	tx TeamAssemblyDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_NORMAL ; category
-	dw NONE ; effect commands
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw TeamAssemblyEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
-	db NONE ; flags 3
+	db SPECIAL_AI_HANDLING ; flags 3
 	db 0
-	db ATK_ANIM_SLASH ; animation
+	db ATK_ANIM_GLOW_EFFECT ; animation
 
-	db 1 ; retreat cost
+	db 2 ; retreat cost
 	db WR_GRASS ; weakness
 	db NONE ; resistance
 	tx ShellfishName ; category
 	db 140 ; Pokedex number
-	db 0
+	db EXTRA_ATTACKS_KABUTO ; extra attacks
 	db 9 ; level
 	db 1, 8 ; length
 	dw 25 * 10 ; weight
 	tx KabutoDescription ; description
 	db AI_INFO_UNK_03 | HAS_EVOLUTION ; AI info
 
-KabutopsCard:
-	db TYPE_PKMN_FIGHTING ; type
-	gfx KabutopsCardGfx ; gfx
-	tx KabutopsName ; name
+KabutopsExCard:
+	db TYPE_PKMN_WATER ; type
+	gfx KabutopsExCardGfx ; gfx
+	tx KabutopsExName ; name
 	db STAR ; rarity
-	db MYSTERY | FOSSIL ; sets
-	dw KABUTOPS
-	db 60 ; hp
+	db MYSTERY | NONE ; sets
+	dw KABUTOPS_EX
+	db 150 ; hp
 	db STAGE2 ; stage
 	tx KabutoName ; pre-evo name
 
 	; attack 1
-	energy FIGHTING, 2 ; energies
-	tx SharpSickleName ; name
-	dw NONE ; description
+	energy COLORLESS, 1 ; energies
+	tx HydrocutterName ; name
+	tx HydrocutterDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_NORMAL ; category
-	dw NONE ; effect commands
+	db 40 ; damage
+	db DAMAGE_X ; category
+	dw KabutopsExHydrocutterEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_SONICBOOM ; animation
+	db ATK_ANIM_WATER_JETS ; animation
 
 	; attack 2
-	energy FIGHTING, 4 ; energies
-	tx AbsorbName ; name
-	tx AbsorbDescription ; description
-	tx AbsorbDescriptionCont ; description (cont)
-	db 40 ; damage
+	energy FIGHTING, 2, COLORLESS, 2 ; energies
+	tx SpiralDrainName ; name
+	tx KabutopsExSpiralDrainDescription ; description
+	dw NONE ; description (cont)
+	db 70 ; damage
 	db DAMAGE_NORMAL ; category
-	dw KabutopsAbsorbEffectCommands ; effect commands
+	dw SpiralDrainEffectCommands ; effect commands
 	db NONE ; flags 1
 	db HEAL_USER ; flags 2
 	db NONE ; flags 3
-	db HEALING_EQUALS_HALF_DAMAGE_DEALT ; used to calculate the HEAL_USER attack score bonus
+	db 2
 	db ATK_ANIM_DRAIN ; animation
 
-	db 1 ; retreat cost
-	db WR_GRASS ; weakness
+	db 2 ; retreat cost
+	db WR_GRASS | WR_LIGHTNING ; weakness
 	db NONE ; resistance
 	tx ShellfishName ; category
 	db 141 ; Pokedex number
 	db 0
-	db 30 ; level
+	db 75 ; level
 	db 4, 3 ; length
 	dw 89 * 10 ; weight
-	tx KabutopsDescription ; description
+	tx PokemonExRuleDescription ; description
 	db 0 ; AI info
 
-AerodactylCard:
-	db TYPE_PKMN_FIGHTING ; type
-	gfx AerodactylCardGfx ; gfx
-	tx AerodactylName ; name
+AerodactylExCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx AerodactylExCardGfx ; gfx
+	tx AerodactylExName ; name
 	db STAR ; rarity
-	db MYSTERY | FOSSIL ; sets
-	dw AERODACTYL
-	db 60 ; hp
+	db MYSTERY | NONE ; sets
+	dw AERODACTYL_EX
+	db 100 ; hp
 	db STAGE1 ; stage
 	tx MysteriousFossilName ; pre-evo name
 
 	; attack 1
 	energy 0 ; energies
-	tx PrehistoricPowerName ; name
-	tx PrehistoricPowerDescription ; description
+	tx PrimalLockName ; name
+	tx PrimalLockDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
 	db POKEMON_POWER ; category
-	dw AerodactylPrehistoricPowerEffectCommands ; effect commands
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -7082,29 +7088,29 @@ AerodactylCard:
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
-	energy COLORLESS, 3 ; energies
-	tx WingAttackName ; name
-	dw NONE ; description
+	energy COLORLESS, 1 ; energies
+	tx SupersonicName ; name
+	tx InflictConfusionDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 10 ; damage
 	db DAMAGE_NORMAL ; category
-	dw NONE ; effect commands
-	db NONE ; flags 1
+	dw WeezingConfusionGasEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_HIT ; animation
+	db ATK_ANIM_SUPERSONIC ; animation
 
-	db 2 ; retreat cost
-	db WR_GRASS ; weakness
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
 	db WR_FIGHTING ; resistance
 	tx FossilName ; category
 	db 142 ; Pokedex number
-	db 0
-	db 28 ; level
+	db EXTRA_ATTACKS_AERODACTYL_EX ; extra attacks
+	db 50 ; level
 	db 5, 11 ; length
 	dw 130 * 10 ; weight
-	tx AerodactylDescription ; description
+	tx PokemonExRuleDescription ; description
 	db AI_INFO_BENCH_UTILITY ; AI info
 
 RaltsCard:
@@ -11423,3 +11429,309 @@ RootFossilCard:
 	tx RootFossilDescription ; description
 	tx RootFossilDescriptionCont ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
+
+AnorithLv24Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx AnorithLv24CardGfx ; gfx
+	tx AnorithName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw ANORITH_LV24
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx ClawFossilName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx FastEvolutionName ; name
+	tx FastEvolutionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw AnorithFastEvolutionEffectCommands ; effect commands
+	db DRAW_CARD ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx PierceName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx OldShrimpName ; category
+	db 127 ; Pokedex number (Hoenn)
+	db 0
+	db 24 ; level
+	db 2, 4 ; length
+	dw 28 * 10 ; weight
+	tx AnorithDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+AnorithLv26Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx AnorithLv26CardGfx ; gfx
+	tx AnorithName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw ANORITH_LV26
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx ClawFossilName ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1 ; energies
+	tx SlashName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx DoubleScratchName ; name
+	tx CombuskensDoubleKickDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_X ; category
+	dw CombuskenDoubleKickEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_MULTIPLE_SLASH ; animation
+
+	db 2 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx OldShrimpName ; category
+	db 127 ; Pokedex number (Hoenn)
+	db 0
+	db 26 ; level
+	db 2, 4 ; length
+	dw 28 * 10 ; weight
+	tx AnorithDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+ArmaldoCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx ArmaldoCardGfx ; gfx
+	tx ArmaldoName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw ARMALDO
+	db 120 ; hp
+	db STAGE2 ; stage
+	tx AnorithName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PrimalVeilName ; name
+	tx PrimalVeilDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx BladeArmsName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	db 3 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx PlateName ; category
+	db 128 ; Pokedex number (Hoenn)
+	db 0
+	db 52 ; level
+	db 4, 11 ; length
+	dw 150 * 10 ; weight
+	tx ArmaldoDescription ; description
+	db 0 ; AI info
+
+LileepLv22Card:
+	db TYPE_PKMN_GRASS ; type
+	gfx LileepLv22CardGfx ; gfx
+	tx LileepName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw LILEEP_LV22
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx RootFossilName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx InfluenceName ; name
+	tx InfluenceDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw LileepInfluenceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx TimeSpiralName ; name
+	tx TimeSpiralDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LileepTimeSpiralEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx SeaLilyName ; category
+	db 125 ; Pokedex number (Hoenn)
+	db 0
+	db 22 ; level
+	db 3, 3 ; length
+	dw 53 * 10 ; weight
+	tx LileepDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+LileepLv24Card:
+	db TYPE_PKMN_GRASS ; type
+	gfx LileepLv24CardGfx ; gfx
+	tx LileepName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw LILEEP_LV24
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx RootFossilName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx AmnesiaName ; name
+	tx AmnesiaDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw AmnesiaEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_AMNESIA ; animation
+
+	; attack 2
+	energy GRASS, 1, COLORLESS, 1 ; energies
+	tx HeadbuttName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx SeaLilyName ; category
+	db 125 ; Pokedex number (Hoenn)
+	db 0
+	db 24 ; level
+	db 3, 3 ; length
+	dw 53 * 10 ; weight
+	tx LileepDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+CradilyCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx CradilyCardGfx ; gfx
+	tx CradilyName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw CRADILY
+	db 100 ; hp
+	db STAGE2 ; stage
+	tx LileepName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx SuperSuctionCupsName ; name
+	tx SuperSuctionCupsDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx LurePoisonName ; name
+	tx LurePoisonDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CradilyLurePoisonEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db SWITCH_OPPONENT_POKEMON ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_LURE ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx BarnacleName ; category
+	db 126 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_CRADILY ; extra attacks
+	db 48 ; level
+	db 4, 11 ; length
+	dw 133 * 10 ; weight
+	tx CradilyDescription ; description
+	db 0 ; AI info

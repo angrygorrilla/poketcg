@@ -138,8 +138,8 @@
 	const RHYHORN                     ; $89
 	const RHYDON                      ; $8a
 	const KABUTO                      ; $8b
-	const KABUTOPS                    ; $8c
-	const AERODACTYL                  ; $8d
+	const KABUTOPS_EX                 ; $8c
+	const AERODACTYL_EX               ; $8d
 	const RALTS                        ; $8e
 	const KIRLIA                     ; $8f
 	const GARDEVOIR                    ; $90
@@ -242,8 +242,7 @@
 	const PROFESSOR_OAKS_RESEARCH                 ; $f0
 	const METAL_ENERGY                ; $f1
 	const DARKNESS_ENERGY             ; $f2
-; Pokemon-ex: the opponent takes 2 Prize cards when one is Knocked Out
-DEF FIRST_POKEMON_EX EQU const_value
+; Pokemon-ex have to be in PokemonExCardIDs too
 	const CHANSEY_EX                    ; $f3
 	const ELECTABUZZ_EX                 ; $f4
 	const HITMONCHAN_EX                 ; $f5
@@ -255,7 +254,6 @@ DEF FIRST_POKEMON_EX EQU const_value
 	const GARDEVOIR_EX                  ; $fb
 	const RAICHU_EX                     ; $fc
 	const MAGMAR_EX                     ; $fd
-DEF LAST_POKEMON_EX EQU const_value - 1
 	const RAINBOW_ENERGY                ; $fe
 	const MULTI_ENERGY                  ; $ff
 	const BOOST_ENERGY                  ; $100
@@ -263,6 +261,12 @@ DEF LAST_POKEMON_EX EQU const_value - 1
 	const HIGH_PRESSURE_SYSTEM          ; $102
 	const LOW_PRESSURE_SYSTEM           ; $103
 	const ROOT_FOSSIL                   ; $104
+	const ANORITH_LV24                  ; $105
+	const ANORITH_LV26                  ; $106
+	const ARMALDO                       ; $107
+	const LILEEP_LV22                   ; $108
+	const LILEEP_LV24                   ; $109
+	const CRADILY                       ; $10a
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

@@ -352,7 +352,7 @@ UnnamedDeck2:
 	card_item SHROOMISH,              4
 	card_item JIGGLYPUFF_LV14,    4
 	card_item SEEDOT,             4
-	card_item AERODACTYL,         4
+	card_item AERODACTYL_EX,         4
 	deck_list_end
 
 	deck_list_start
@@ -392,7 +392,7 @@ UnnamedDeck2:
 	card_item PSYDUCK,            4
 	card_item JIGGLYPUFF_LV14,    4
 	card_item SEEDOT,             4
-	card_item AERODACTYL,         4
+	card_item AERODACTYL_EX,         4
 	card_item TREECKO,          4
 	card_item GROVYLE,            4
 	card_item SCEPTILE_LV67,      4
@@ -420,7 +420,7 @@ UnnamedDeck2:
 	card_item LOTAD,            4
 	card_item MYSTERIOUS_FOSSIL,  4
 	card_item TENTACOOL,          4
-	card_item AERODACTYL,         4
+	card_item AERODACTYL_EX,         4
 	card_item RARE_CANDY,    4
 	deck_list_end
 
@@ -433,7 +433,7 @@ UnnamedDeck2:
 	card_item GOLDUCK,            4
 	card_item LOTAD,            4
 	card_item MYSTERIOUS_FOSSIL,  4
-	card_item AERODACTYL,         4
+	card_item AERODACTYL_EX,         4
 	card_item POTION,             4
 	deck_list_end
 
@@ -1346,8 +1346,8 @@ ExcavationDeck:
 	card_item MAROWAK_LV32,        1
 	card_item HITMONCHAN,          3
 	card_item KABUTO,              2
-	card_item KABUTOPS,            1
-	card_item AERODACTYL,          2
+	card_item KABUTOPS_EX,            1
+	card_item AERODACTYL_EX,          2
 	card_item STEVENS_ADVICE,       2
 	card_item TV_REPORTER,                2
 	card_item RARE_CANDY,     2
@@ -1441,7 +1441,7 @@ LonelyFriendsDeck:
 	card_item LOTAD,                 4
 	card_item OMANYTE,                 2
 	card_item OMASTAR,                 1
-	card_item AERODACTYL,              1
+	card_item AERODACTYL_EX,              1
 	card_item JIGGLYPUFF_LV13,         2
 	card_item JIGGLYPUFF_LV14,         2
 	card_item WIGGLYTUFF,              4

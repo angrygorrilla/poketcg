@@ -4,6 +4,11 @@
 
 ; return carry if every Pokemon in the turn holder's play area has a Pokemon Tool
 Tool_PlayAreaCheck:
+	call SwapTurn
+	call IsPrimalLockActive
+	call SwapTurn
+	ldtx hl, CantPlayToolsDueToPrimalLockText
+	ret c
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	call GetTurnDuelistVariable
 	ld d, a
@@ -632,7 +637,7 @@ AddChosenDeckCardsToHandEffect:
 	jr .loop
 .done
 	call ShowCardsToPlayer
-	jp ShuffleCardsInDeck
+	jp ShuffleDeckAfterSearch
 
 ; if it's the opponent's turn, show the cards in wDuelTempList, if any
 ShowCardsToPlayer:
@@ -732,8 +737,6 @@ FriendBall_AISelection:
 ; ---- Wally's Training: evolve the arena Pokemon with a card from the deck
 
 WallysTraining_Check:
-	call IsPrehistoricPowerActive
-	ret c
 	farcall EnergySearch_DeckCheck
 	ldtx hl, NoCardsLeftInTheDeckText
 	ret
@@ -762,7 +765,7 @@ WallysTraining_EvolveEffect:
 	ldh [hTempPlayAreaLocation_ffa1], a
 	farcall RareCandy_EvolveEffect
 .done
-	jp ShuffleCardsInDeck
+	jp ShuffleDeckAfterSearch
 
 ; ---- TV Reporter: draw 3 cards, then discard 1
 
@@ -1039,7 +1042,7 @@ Oracle_AISelection:
 
 Oracle_ReorderDeckEffect:
 	; shuffling before taking them out is the same as shuffling the rest
-	call ShuffleCardsInDeck
+	call ShuffleDeckAfterSearch
 	ld hl, hTempList
 	jr PutCardsOnTopOfDeck
 
@@ -1080,7 +1083,7 @@ TownVolunteers_ReturnToDeckEffect:
 	jr .loop
 .done
 	call ShowCardsToPlayer
-	jp ShuffleCardsInDeck
+	jp ShuffleDeckAfterSearch
 
 ; ---- Mr. Briney's Compassion: return a Pokemon that isn't an ex to the hand
 
@@ -1286,6 +1289,7 @@ UpdateHPBonuses::
 	push bc
 	push de
 	push hl
+	call HandlePrimalLock
 	bank1call GetStadiumCardID
 	cp16 LOW_PRESSURE_SYSTEM
 	ld b, 0
@@ -1537,3 +1541,582 @@ HandleFireVeil::
 	bank1call DrawDuelHUDs
 	ldtx hl, IsNowBurnedByFireVeilText
 	jp DrawWideTextBox_WaitForInput
+
+; ---- Primal Lock, Primal Veil and Super Suction Cups
+
+; return carry if the turn holder has Aerodactyl ex in play and its Primal Lock is on
+IsPrimalLockActive:
+	ld de, AERODACTYL_EX
+	call CountTurnDuelistPokemonWithID
+	ret nc
+	call IsToxicGasActive
+	ccf
+	ret
+
+; discard the Pokemon Tools attached to the Pokemon of the opponent of Aerodactyl ex
+HandlePrimalLock:
+	call .TurnHolder
+	call SwapTurn
+	call .TurnHolder
+	jp SwapTurn
+
+.TurnHolder
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	or a
+	ret z ; no Pokemon yet, during the duel setup
+	push af
+	call SwapTurn
+	call IsPrimalLockActive
+	call SwapTurn
+	pop de ; d = number of Pokemon in play. doesn't change carry
+	ret nc
+	ld e, PLAY_AREA_ARENA
+.loop
+	bank1call GetAttachedTool
+	jr nc, .next
+	push de
+	call PutCardInDiscardPile
+	pop de
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ret
+
+; return carry, with a message in hl, if any player's Active Pokemon is Armaldo
+; and its Primal Veil is on
+IsPrimalVeilActive::
+	push de
+	ld de, ARMALDO
+	call IsActivePokemon
+	jr c, .found
+	call SwapTurn
+	call IsActivePokemon
+	call SwapTurn
+.found
+	pop de
+	ret nc
+	call IsToxicGasActive
+	ccf
+	ldtx hl, CantPlaySupportersDueToPrimalVeilText
+	ret
+
+; return carry, with a message in hl, if the opponent's Active Pokemon is Cradily
+; and its Super Suction Cups are on
+IsSuperSuctionCupsActive::
+	push de
+	ld de, CRADILY
+	call SwapTurn
+	call IsActivePokemon
+	call SwapTurn
+	pop de
+	ret nc
+	call IsToxicGasActive
+	ccf
+	ldtx hl, UnableToRetreatDueToSuperSuctionCupsText
+	ret
+
+; return carry if the turn holder's Active Pokemon has the ID de. preserves de
+IsActivePokemon:
+	push bc
+	push de
+	ld b, d
+	ld c, e
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	call CompareDEtoBC
+	pop de
+	pop bc
+	scf
+	ret z
+	ccf
+	ret
+
+; ---- Pokemon-ex
+
+; returns carry if card ID de is a Pokemon-ex. preserves all other registers
+CheckPokemonExCardID::
+	push hl
+	push bc
+	ld hl, PokemonExCardIDs
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .done ; nc
+	call CompareDEtoBC
+	jr nz, .loop
+	scf
+.done
+	pop bc
+	pop hl
+	ret
+
+PokemonExCardIDs:
+	dw CHANSEY_EX
+	dw ELECTABUZZ_EX
+	dw HITMONCHAN_EX
+	dw LAPRAS_EX
+	dw MEWTWO_EX
+	dw SCYTHER_EX
+	dw SNEASEL_EX
+	dw AGGRON_EX
+	dw GARDEVOIR_EX
+	dw RAICHU_EX
+	dw MAGMAR_EX
+	dw KABUTOPS_EX
+	dw AERODACTYL_EX
+	dw 0 ; end
+
+; ---- Team Assembly and Influence: put Pokemon from the deck onto the Bench
+
+ShuffleDeckAfterSearch:
+	farcall ShuffleCardsInDeck
+	ret
+
+CheckDeckAndBenchSpace:
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	cp DECK_SIZE
+	ccf
+	ldtx hl, NoCardsLeftInTheDeckText
+	ret c
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp MAX_PLAY_AREA_POKEMON
+	ccf
+	ldtx hl, NoSpaceOnTheBenchText
+	ret
+
+; output: c = number of free spaces on the Bench
+GetBenchSpace:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld a, MAX_PLAY_AREA_POKEMON
+	sub [hl]
+	ld c, a
+	ret
+
+TeamAssembly_SetUp:
+	call CreateDeckCardList
+	card_choice TeamAssemblyFilter, ChoosePokemonForTheBenchText, DuelistDeckText, TRUE
+	jr GetBenchSpace
+
+TeamAssembly_PlayerSelection:
+	call TeamAssembly_SetUp
+	jp ChooseCards
+
+; the computer keeps one space free
+TeamAssembly_AISelection:
+	call TeamAssembly_SetUp
+	dec c
+	jp nz, AIChooseCards
+	inc c
+	jp AIChooseCards
+
+TeamAssemblyFilter:
+	call BasicPokemonFilter
+	ret c
+	ld hl, .IDs
+	jr LoadedCard2IDFilter
+
+.IDs
+	dw OMANYTE
+	dw KABUTO
+	dw 0 ; end
+
+Influence_SetUp:
+	call CreateDeckCardList
+	card_choice InfluenceFilter, ChooseUpTo2FossilPokemonText, DuelistDeckText, TRUE
+	call GetBenchSpace
+	cp 2
+	ret c
+	ld c, 2
+	ret
+
+Influence_PlayerSelection:
+	call Influence_SetUp
+	jp ChooseCards
+
+Influence_AISelection:
+	call Influence_SetUp
+	jp AIChooseCards
+
+InfluenceFilter:
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld hl, .IDs
+	jr LoadedCard2IDFilter
+
+.IDs
+	dw OMANYTE
+	dw KABUTO
+	dw LILEEP_LV22
+	dw LILEEP_LV24
+	dw ANORITH_LV24
+	dw ANORITH_LV26
+	dw 0 ; end
+
+; return carry if the ID of the card in buffer 2 is in the list at hl
+LoadedCard2IDFilter:
+	ld a, [wLoadedCard2ID + 0]
+	ld e, a
+	ld a, [wLoadedCard2ID + 1]
+	ld d, a
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	ret z ; nc
+	call CompareDEtoBC
+	jr nz, .loop
+	scf
+	ret
+
+; put the Pokemon in hTempList from the deck onto the Bench, as Basic Pokemon even if
+; they aren't, and shuffle the deck
+PutChosenCardsOnBenchEffect:
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	push hl
+	push af
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	call PutHandPokemonCardInPlayArea
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	ld [hl], BASIC
+	call IsPlayerTurn2
+	jr c, .skip_show_card
+	pop af
+	push af
+	ldtx hl, PlacedOnTheBenchText
+	bank1call DisplayCardDetailScreen
+.skip_show_card
+	pop af
+	pop hl
+	jr .loop
+.done
+	jp ShuffleDeckAfterSearch
+
+; ---- Anorith's Fast Evolution: any Evolution card
+
+FastEvolution_SetUp:
+	call CreateDeckCardList
+	card_choice EvolutionCardFilter, ChooseEvolutionCardText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+FastEvolution_PlayerSelection:
+	call FastEvolution_SetUp
+	jp ChooseCards
+
+; the computer looks for a card that evolves one of its Pokemon first
+FastEvolution_AISelection:
+	call FastEvolution_SetUp
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .any
+	push hl
+	push af
+	call .EvolvesAnyPokemon
+	pop bc
+	pop hl
+	jr nc, .loop
+	ld a, b
+	jp AddChosenCard
+.any
+	ld c, 1
+	jp AIChooseCards
+
+.EvolvesAnyPokemon
+	push af
+	call EvolutionCardFilter
+	pop bc
+	ret nc
+	ld d, b
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_ARENA
+.loop_play_area
+	push bc
+	push de
+	call CheckIfCanEvolveInto
+	pop de
+	pop bc
+	ccf
+	ret c
+	inc e
+	dec c
+	jr nz, .loop_play_area
+	ret ; nc
+
+EvolutionCardFilter:
+	call PokemonFilter
+	ret nc
+	ld a, [wLoadedCard2Stage]
+	cp STAGE1
+	ccf
+	ret
+
+; ---- Pull Down and Time Spiral: remove the highest Stage card of Evolved Pokemon
+
+CheckOpponentHasEvolvedPokemon:
+	call SwapTurn
+	farcall CheckIfTurnDuelistHasEvolvedCards
+	call SwapTurn
+	ldtx hl, ThereAreNoStage1PokemonText
+	ret
+
+; remove the highest Stage card of the turn holder's Pokemon at PLAY_AREA_* a.
+; output: e = deck index of that card, which still has to be put somewhere.
+;         carry if the Pokemon isn't Evolved or can't be affected
+DevolvePokemon:
+	ldh [hTempPlayAreaLocation_ff9d], a
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .can_affect
+	farcall HandleNoDamageOrEffect
+	ret c
+.can_affect
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	or a ; cp BASIC
+	scf
+	ret z
+	bank1call GetCardOneStageBelow
+	ld a, d
+	cp $ff
+	scf
+	ret z
+	farcall PrintDevolvedCardNameAndLevelText
+	ld a, d
+	farcall UpdateDevolvedCardHPAndStage
+	farcall ResetDevolvedCardStatus
+; a Pokemon put into play by Team Assembly or Influence is a Basic Pokemon again
+	push de
+	ld a, CARD_LOCATION_DISCARD_PILE
+	call .MoveRemovedCard ; so that it isn't counted
+	bank1call GetCardOneStageBelow
+	jr c, .got_stage
+	ld a, d
+	cp $ff
+	jr nz, .got_stage
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_STAGE
+	call GetTurnDuelistVariable
+	ld [hl], BASIC
+.got_stage
+	pop de
+	call UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	ret
+
+.MoveRemovedCard
+	ld b, a
+	ld a, e
+	call GetTurnDuelistVariable
+	ld [hl], b
+	ret
+
+PullDown_DevolveEffect:
+	call SwapTurn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+.loop
+	push bc
+	ld a, b
+	call DevolvePokemon
+	jr c, .next
+	ld a, e
+	call AddCardToHand
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call PrintPlayAreaCardKnockedOutIfNoHP
+.next
+	pop bc
+	inc b
+	dec c
+	jr nz, .loop
+	jp SwapTurn
+
+; choose an Evolved Pokemon of the opponent. return carry if cancelled
+TimeSpiral_PlayerSelection:
+	ldtx hl, ChooseEvolvedPokemonText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+	farcall HandleEvolvedCardSelection
+	call SwapTurn
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	ret
+
+TimeSpiral_AISelection:
+	call SwapTurn
+	farcall FindFirstNonBasicCardInPlayArea
+	call SwapTurn
+	ldh [hTemp_ffa0], a
+	ret
+
+TimeSpiral_DevolveEffect:
+	ldtx de, TimeSpiralCoinText
+	ld a, 1
+	farcall TossCoinATimes_BankB
+	or a
+	ret z ; tails
+	call SwapTurn
+	ldh a, [hTemp_ffa0]
+	call DevolvePokemon
+	jr c, .done
+	ld a, e
+	call ReturnCardToDeck
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	call PrintPlayAreaCardKnockedOutIfNoHP
+	call ShuffleDeckAfterSearch
+.done
+	jp SwapTurn
+
+; ---- damage and healing
+
+Hydrocannon_AIEffect:
+	call Hydrocannon_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +20 for each Water Energy that isn't needed to pay the cost (2 Colorless), up to +40
+Hydrocannon_DamageBoostEffect:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	sub 2
+	ret c
+	ld b, a ; Energy left after paying
+	ld a, [wAttachedEnergies + WATER]
+	cp b
+	jr c, .got_amount
+	ld a, b
+.got_amount
+	cp 2
+	jr c, .not_capped
+	ld a, 2
+.not_capped
+	add a
+	call ATimes10
+	jp AddToDamage
+
+Hydrocutter_GetNumberOfCoins:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 3
+	ret c
+	ld a, 3
+	ret
+
+Hydrocutter_AIEffect:
+	call Hydrocutter_GetNumberOfCoins
+	add a
+	add a
+	call ATimes10
+	ld e, a ; maximum
+	ld d, 0
+	srl a ; average
+	farcall SetExpectedAIDamage
+	ret
+
+Hydrocutter_MultiplierEffect:
+	ld hl, 40
+	call LoadTxRam3
+	call Hydrocutter_GetNumberOfCoins
+	ldtx de, DamageCheckIfHeadsXDamageText
+	farcall TossCoinATimes_BankB
+	add a
+	add a
+	call ATimes10
+	farcall SetDefiniteDamage
+	ret
+
+SpiralDrain_HealEffect:
+	ld de, 20
+	farcall ApplyAndAnimateHPRecovery
+	ret
+
+; ---- Cradily's Lure Poison
+
+; output: [hTemp_ffa0] = Benched Pokemon to switch the Defending Pokemon with, or $ff
+LurePoison_PlayerSelection:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	ccf
+	ret nc ; no Benched Pokemon
+	ldtx hl, MaySwitchDefendingPokemonText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+	bank1call HasAlivePokemonInBench
+	bank1call OpenPlayAreaScreenForSelection
+	call SwapTurn
+	ccf
+	ret nc ; B was pressed: don't switch
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; bring out the Benched Pokemon with the least HP if it has less than the Active one
+LurePoison_AISelection:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	ret c
+	farcall AIFindTargetForBenchAttack
+	ld b, a
+	add DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	ld c, a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp c
+	ret c
+	ret z
+	ld a, b
+	ldh [hTemp_ffa0], a
+	ret
+
+LurePoison_SwitchAndPoisonEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	jr z, .poison
+	ld e, a
+	call SwapTurn
+	call SwapArenaWithBenchPokemon
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld_var_de wTempNonTurnDuelistCardID
+	call SwapTurn
+	xor a
+	ld [wNoDamageOrEffect], a ; that was about the other Pokemon
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+.poison
+	farcall PoisonEffect
+	ret

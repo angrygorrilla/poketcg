@@ -13,6 +13,9 @@ ENDM
 	const EXTRA_ATTACKS_ZANGOOSE
 	const EXTRA_ATTACKS_ILLUMISE
 	const EXTRA_ATTACKS_VOLBEAT
+	const EXTRA_ATTACKS_KABUTO
+	const EXTRA_ATTACKS_AERODACTYL_EX
+	const EXTRA_ATTACKS_CRADILY
 
 ExtraAttackPointers::
 	dw NULL
@@ -21,6 +24,9 @@ ExtraAttackPointers::
 	dw ZangooseExtraAttacks
 	dw IllumiseExtraAttacks
 	dw VolbeatExtraAttacks
+	dw KabutoExtraAttacks
+	dw AerodactylExExtraAttacks
+	dw CradilyExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -108,6 +114,60 @@ VolbeatExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_HIT ; animation
+
+	; attack 4
+	no_attack
+
+KabutoExtraAttacks:
+	; attack 3
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx PierceName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 4
+	no_attack
+
+AerodactylExExtraAttacks:
+	; attack 3
+	energy COLORLESS, 3 ; energies
+	tx WingAttackName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 4
+	no_attack
+
+CradilyExtraAttacks:
+	; attack 3
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx SpiralDrainName ; name
+	tx CradilySpiralDrainDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SpiralDrainEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_DRAIN ; animation
 
 	; attack 4
 	no_attack

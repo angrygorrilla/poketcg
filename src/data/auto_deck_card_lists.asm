@@ -191,8 +191,8 @@ ExcavationCardList:
 	card_item MAROWAK_LV32,       1
 	card_item HITMONCHAN,         3
 	card_item KABUTO,             2
-	card_item KABUTOPS,           1
-	card_item AERODACTYL,         2
+	card_item KABUTOPS_EX,           1
+	card_item AERODACTYL_EX,         2
 	card_item STEVENS_ADVICE,      2
 	card_item TV_REPORTER,               2
 	card_item RARE_CANDY,    2

@@ -47,7 +47,10 @@ Use `TYPE_PKMN_DARKNESS` / `TYPE_PKMN_METAL` for the card type, `WR_DARKNESS` / 
 Weakness and Resistance, and `energy DARKNESS, 1, COLORLESS, 2` style costs. Energy card types are
 now $10-$18 and Trainers $20 (bits 4 and 5), and an attack's cost is `ENERGY_COST_LENGTH` (5) bytes.
 
-## Pokémon-ex art
+## Pokémon-ex
+
+Add the card's ID to `PokemonExCardIDs` in `src/engine/duel/effect_functions2.asm`, so that it gives 2 Prize cards.
+
 
 A Pokémon-ex card gets its own copy of the art with an "ex" badge in the corner, so it can be told apart
 at a glance. Make it with `python3 tools/add_ex_badge.py src/gfx/cards/<regular>.png src/gfx/cards/<name>ex.png`,
@@ -69,6 +72,8 @@ add a `<Name>ExCardGfx` entry at the end of `src/gfx.asm`, and point the card's 
 
 - Decks in save data are packed: 60 low bytes, then 60 high bits. `UnpackDeck` and `PackDeck` in
   `src/engine/card_ids.asm` convert them to and from a list of card IDs.
+- `python3 tools/check_bank_calls.py` finds calls to a routine in another ROM bank, which build fine but run the wrong
+  code. Run it after each build.
 - `python3 tools/convert_card_ids.py --check` lists every card that is still used as a single byte.
   Without `--check` it also converts the usual patterns of 1-byte code, so it's worth running after
   merging a branch that was made before this change.

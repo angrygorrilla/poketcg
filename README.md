@@ -83,7 +83,7 @@ rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison make
 and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
 - ex cards had no level printed; here the level is half their HP.
 - They use the art of the regular card with the badge added (Sneasel ex has a placeholder).
-- Aerodactyl ex, Kabutops ex, Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
+- Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
 - Gardevoir ex's Feedback puts damage counters, but Metal Energy still reduce them.
 - The computer doesn't yet value Knocking Out a Pokémon-ex more than another Pokémon.
 
@@ -148,8 +148,7 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 
 - **Fossils:** Claw Fossil and Root Fossil join Mysterious Fossil. All three are Trainers that you play as Colorless
   Basic Pokémon: they can't attack, retreat or get a Special Condition, and give no Prize when Knocked Out. You can
-  discard one on your turn from the Poké-Power menu. Clefairy Doll is gone. The Pokémon that evolve from the two new
-  Fossils aren't in the game yet.
+  discard one on your turn from the Poké-Power menu. Clefairy Doll is gone.
 
 | Fossil | HP | Poké-Body | Set |
 |---|---|---|---|
@@ -164,6 +163,15 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Fire Veil (Growlithe, Arcanine): whoever damages it with an attack while it's Active is Burned.
   - Intimidating Fang (Arbok): while it's Active, attacks do 10 less damage to all your Pokémon.
   - Chaos Flash (Golduck): once per turn, flip a coin to Confuse the Defending Pokémon.
+
+- **Fossil Pokémon:** Omanyte, Omastar and Kabuto now match EX Sandstorm, Kabutops and Aerodactyl are Pokémon-ex, and
+  there are two Anorith, Armaldo, two Lileep and Cradily, which evolve from the new Fossils.
+  - Primal Veil (Armaldo): while it's Active, nobody can play Supporters.
+  - Super Suction Cups (Cradily): while it's Active, the opponent's Pokémon can't retreat.
+  - Primal Lock (Aerodactyl ex): the opponent can't play Pokémon Tools, and loses the ones already attached.
+  - Exoskeleton (Kabuto): attacks do 20 less damage to it.
+  - Team Assembly and Influence put Pokémon from the deck onto the Bench, even Omanyte, Kabuto, Lileep and Anorith,
+    which count as Basic Pokémon then. Pull Down and Time Spiral take away the top Evolution card.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

@@ -292,10 +292,6 @@ HandleTurn:
 	jr z, .player_turn
 
 ; opponent's turn
-	call SwapTurn
-	call IsClairvoyanceActive
-	call SwapTurn
-	call c, DisplayPlayerDrawCardScreen
 	jr DuelMainInterface
 
 ; player's turn
@@ -721,8 +717,6 @@ PlayPokemonCard:
 .can_evolve
 	pop bc
 	pop de
-	call IsPrehistoricPowerActive
-	jr c, .prehistoric_power
 	call HasAlivePokemonInPlayArea
 .try_evolve_loop
 	call OpenPlayAreaScreenForSelection
@@ -742,10 +736,6 @@ PlayPokemonCard:
 	or a
 	ret
 
-.prehistoric_power
-	call DrawWideTextBox_WaitForInput
-	scf
-	ret
 
 ; triggered by selecting the "Check" item in the duel menu
 DuelMenu_Check:
@@ -8409,6 +8399,8 @@ CheckCantPlaySupporter::
 .not_stadium
 	cp TRAINER_SUPPORTER
 	jr nz, .can_play
+	farcall IsPrimalVeilActive
+	ret c
 	ldtx hl, NoSupporterOnFirstTurnText
 	ld a, [wDuelTurns]
 	or a
@@ -9862,10 +9854,7 @@ ApplyMetalEnergy::
 
 ; returns carry if card ID de is a Pokemon-ex
 IsPokemonExCardID::
-	cp16 FIRST_POKEMON_EX
-	ccf
-	ret nc
-	cp16 LAST_POKEMON_EX + 1
+	farcall CheckPokemonExCardID
 	ret
 
 ; Chansey ex's Healing Egg: removes up to 2 damage counters from each of

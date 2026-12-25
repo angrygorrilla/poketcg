@@ -257,10 +257,6 @@ OmastarSpikeCannonEffectCommands:
 	dbw EFFECTCMDTYPE_AI, OmastarSpikeCannon_AIEffect
 	db  $00
 
-OmanyteClairvoyanceEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ClairvoyanceEffect
-	db  $00
-
 OmanyteWaterGunEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OmanyteWaterGunEffect
 	dbw EFFECTCMDTYPE_AI, OmanyteWaterGunEffect
@@ -705,10 +701,6 @@ HitmonleeStretchKickEffectCommands:
 
 DugtrioEarthquakeEffectCommands:
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, EarthquakeEffect
-	db  $00
-
-AerodactylPrehistoricPowerEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PrehistoricPowerEffect
 	db  $00
 
 MarowakBoneAttackEffectCommands:
@@ -1888,4 +1880,57 @@ JolteonLightningStrikeEffectCommands:
 	db  $00
 
 VaporeonAquaSonicEffectCommands:
+	db  $00
+
+TeamAssemblyEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamAssembly_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamAssembly_AISelection
+	db  $00
+
+LileepInfluenceEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Influence_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Influence_AISelection
+	db  $00
+
+AnorithFastEvolutionEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, FastEvolution_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, FastEvolution_AISelection
+	db  $00
+
+OmastarPullDownEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckOpponentHasEvolvedPokemon
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PullDown_DevolveEffect
+	db  $00
+
+LileepTimeSpiralEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckOpponentHasEvolvedPokemon
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, TimeSpiral_PlayerSelection
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, TimeSpiral_DevolveEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TimeSpiral_AISelection
+	db  $00
+
+OmastarHydrocannonEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Hydrocannon_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI, Hydrocannon_AIEffect
+	db  $00
+
+KabutopsExHydrocutterEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Hydrocutter_MultiplierEffect
+	far_effect EFFECTCMDTYPE_AI, Hydrocutter_AIEffect
+	db  $00
+
+SpiralDrainEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SpiralDrain_HealEffect
+	db  $00
+
+CradilyLurePoisonEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LurePoison_SwitchAndPoisonEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LurePoison_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LurePoison_AISelection
 	db  $00
