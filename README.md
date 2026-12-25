@@ -30,7 +30,7 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 |---|---|---|---|
 | Oran Berry (Pokémon Tool) | Between turns, removes 2 damage counters once there are at least 2 | Evolution | ◆ |
 | Professor Birch (Supporter) | Draw until you have 6 cards in hand | Mystery | ◆ |
-| Lucky Coins | Flip 3 coins; draw a card for each heads | Mystery | ● |
+| Desert Ruins (Stadium) | Between turns, puts 1 damage counter on each Pokémon-ex with a maximum HP of at least 100 | Mystery | ● |
 | Professor Oak's Research (Supporter) | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
 
 ![Art for the four new Trainer cards](docs/new-trainers.png)
@@ -128,6 +128,9 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   replace Care Package and Fresh Start. Computer opponents can play them, but none has one in their deck yet.
 - **Pokémon Tools:** one per Pokémon. A Tool moves with its Pokémon and is discarded with it. The play area list
   shows a symbol beside the level of a Pokémon that has one. Oran Berry is the first, in place of Field Medic.
+- **Stadiums:** one per turn. A Stadium stays in play for both players until another one replaces it, then goes to
+  its owner's discard pile. "Stadium" shows on the duel screen while one is in play; hold B and press Select to
+  read it. Desert Ruins is the first, in place of Lucky Coins.
 
 The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
 and in link duels the extra cards for redraws are always drawn, without asking.

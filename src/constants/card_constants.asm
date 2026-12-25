@@ -238,7 +238,7 @@
 	const SNORLAX_LV35                ; $ec
 	const ORAN_BERRY                 ; $ed
 	const PROFESSOR_BIRCH                ; $ee
-	const LUCKY_COINS                 ; $ef
+	const DESERT_RUINS                 ; $ef
 	const PROFESSOR_OAKS_RESEARCH                 ; $f0
 	const METAL_ENERGY                ; $f1
 	const DARKNESS_ENERGY             ; $f2

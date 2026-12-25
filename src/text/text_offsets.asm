@@ -3014,8 +3014,8 @@ TextOffsets::
 	textpointer OranBerryDescription                              ; 0x0bc0
 	textpointer ProfessorBirchName                                    ; 0x0bc1
 	textpointer ProfessorBirchDescription                             ; 0x0bc2
-	textpointer LuckyCoinsName                                     ; 0x0bc3
-	textpointer LuckyCoinsDescription                              ; 0x0bc4
+	textpointer DesertRuinsName                                     ; 0x0bc3
+	textpointer DesertRuinsDescription                              ; 0x0bc4
 	textpointer ProfessorOaksResearchName                                     ; 0x0bc5
 	textpointer ProfessorOaksResearchDescription                              ; 0x0bc6
 	textpointer LuckyCoinsTossText                                 ; 0x0bc7
@@ -3167,3 +3167,6 @@ TextOffsets::
 	textpointer ChoosePokemonToAttachToolToText                    ; 0x0c59
 	textpointer AlreadyHasToolText                                 ; 0x0c5a
 	textpointer OranBerryHealText                                  ; 0x0c5b
+	textpointer OneStadiumPerTurnText                              ; 0x0c5c
+	textpointer StadiumInPlayText                                  ; 0x0c5d
+	textpointer DesertRuinsText                                    ; 0x0c5e

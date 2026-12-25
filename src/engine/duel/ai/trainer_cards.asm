@@ -634,6 +634,54 @@ AIDecide_OranBerry:
 	scf
 	ret
 
+; return carry if the player has more Pokemon-ex that Desert Ruins would hurt than
+; the computer does, and it isn't in play yet
+AIDecide_DesertRuins:
+	bank1call GetStadiumCardID
+	cp16 DESERT_RUINS
+	jr nz, .not_in_play
+	or a
+	ret
+.not_in_play
+	call .count
+	push bc
+	call SwapTurn
+	call .count
+	call SwapTurn
+	pop de
+	ld a, d
+	cp b ; carry if own count < player's count
+	ret
+
+; count the turn holder's Pokemon-ex with a maximum HP of at least 100 in b
+.count
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+	ld b, 0
+.loop
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	bank1call IsPokemonExCardID
+	pop de
+	jr nc, .next
+	push bc
+	call GetCardDamageAndMaxHP
+	ld a, c
+	pop bc
+	cp 100
+	jr c, .next
+	inc b
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ret
+
 AIPlay_Defender:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a

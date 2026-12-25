@@ -8905,14 +8905,6 @@ ProfessorBirchEffect:
 	add 6 + 1 + 1 ; a = 7 - hand size
 	jr DrawNCardsEffect
 
-LuckyCoinsEffect:
-	ldtx de, LuckyCoinsTossText
-	ld a, 3
-	call TossCoinATimes_BankB
-	or a
-	ret z
-	jr DrawNCardsEffect
-
 BillEffect:
 	ld a, 2
 ;	fallthrough

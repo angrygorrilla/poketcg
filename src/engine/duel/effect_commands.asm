@@ -1249,9 +1249,8 @@ ProfessorBirchEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ProfessorBirchEffect
 	db  $00
 
-LuckyCoinsEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokeBall_DeckCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LuckyCoinsEffect
+; a Stadium has no effect when played, only while it is in play
+DesertRuinsEffectCommands:
 	db  $00
 
 ProfessorOaksResearchEffectCommands:

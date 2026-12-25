@@ -740,6 +740,18 @@ wDuelTheme:: ; cc1a
 wPlayedSupporter::
 	ds $1
 
+; the Stadium card in play (its deck index + 1), or 0 if there is none
+wStadium::
+	ds $1
+
+; hWhoseTurn value of the player whose deck wStadium comes from
+wStadiumOwner::
+	ds $1
+
+; set to TRUE once the turn holder plays a Stadium. only one is allowed per turn
+wAlreadyPlayedStadium::
+	ds $1
+
 wDuelStatesEnd::
 
 ; number of times one player had to redraw their hand during the duel setup

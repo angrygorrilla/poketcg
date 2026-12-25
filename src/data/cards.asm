@@ -248,7 +248,7 @@ CardPointers::
 	card_pointer SnorlaxLv35Card
 	card_pointer OranBerryCard
 	card_pointer ProfessorBirchCard
-	card_pointer LuckyCoinsCard
+	card_pointer DesertRuinsCard
 	card_pointer ProfessorOaksResearchCard
 	card_pointer MetalEnergyCard
 	card_pointer DarknessEnergyCard
@@ -10730,17 +10730,17 @@ ProfessorBirchCard:
 	dw NONE ; description (cont)
 	db TRAINER_SUPPORTER ; Trainer kind
 
-LuckyCoinsCard:
+DesertRuinsCard:
 	db TYPE_TRAINER ; type
-	gfx LuckyCoinsCardGfx ; gfx
-	tx LuckyCoinsName ; name
+	gfx DesertRuinsCardGfx ; gfx
+	tx DesertRuinsName ; name
 	db CIRCLE ; rarity
 	db MYSTERY | NONE ; sets
-	dw LUCKY_COINS
-	dw LuckyCoinsEffectCommands ; effect commands
-	tx LuckyCoinsDescription ; description
+	dw DESERT_RUINS
+	dw DesertRuinsEffectCommands ; effect commands
+	tx DesertRuinsDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_STADIUM ; Trainer kind
 
 ProfessorOaksResearchCard:
 	db TYPE_TRAINER ; type

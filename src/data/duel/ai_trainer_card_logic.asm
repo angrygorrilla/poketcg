@@ -47,4 +47,5 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, PROFESSOR_OAKS_RESEARCH, AIDecide_ProfessorOaksResearch,         AIPlay_ProfessorOak
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, PROFESSOR_BIRCH,        AIDecide_ProfessorBirch,                 AIPlay_ProfessorOak
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, ORAN_BERRY,             AIDecide_OranBerry,                      AIPlay_Tool
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_13, DESERT_RUINS,           AIDecide_DesertRuins,                    AIPlay_Bill
 	db $ff

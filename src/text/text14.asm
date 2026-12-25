@@ -154,13 +154,17 @@ ProfessorBirchDescription:
 	line "in your hand."
 	done
 
-LuckyCoinsName:
-	text "Lucky Coins"
+DesertRuinsName:
+	text "Desert Ruins"
 	done
 
-LuckyCoinsDescription:
-	text "Flip 3 coins. For each heads,"
-	line "draw a card."
+DesertRuinsDescription:
+	text "STADIUM (one per turn)"
+	line "Stays in play until another Stadium"
+	line "comes into play. Between turns, each"
+	line "player puts 1 damage counter on his"
+	line "or her Pokémon-ex that have a"
+	line "maximum HP of at least 100."
 	done
 
 ProfessorOaksResearchName:
@@ -173,7 +177,7 @@ ProfessorOaksResearchDescription:
 	line "then draw 5 cards."
 	done
 
-LuckyCoinsTossText:
+LuckyCoinsTossText: ; Unused
 	text "Card check!"
 	line "Draw 1 card for each Heads!"
 	done
@@ -1627,4 +1631,18 @@ AlreadyHasToolText:
 OranBerryHealText:
 	text "Oran Berry removed"
 	line "2 damage counters!"
+	done
+
+OneStadiumPerTurnText:
+	text "You already played a Stadium"
+	line "this turn."
+	done
+
+StadiumInPlayText:
+	text "Stadium"
+	done
+
+DesertRuinsText:
+	text "Desert Ruins put a damage counter"
+	line "on each Pokémon-ex with 100+ HP."
 	done

@@ -363,6 +363,8 @@ PrintDuelMenuAndHandleInput:
 	jr nz, DuelMenuShortcut_PlayerDiscardPile
 	bit B_PAD_RIGHT, a
 	jr nz, DuelMenuShortcut_OpponentDiscardPile
+	bit B_PAD_SELECT, a
+	jp nz, DuelMenuShortcut_Stadium
 	bit B_PAD_START, a
 	jp nz, DuelMenuShortcut_OpponentActivePokemon
 
@@ -473,6 +475,16 @@ DuelMenuShortcut_OpponentActivePokemon:
 	jp DuelMainInterface
 
 ; triggered by pressing PAD_START in the duel menu
+; show the card page of the Stadium in play
+DuelMenuShortcut_Stadium:
+	call GetStadiumCardID
+	ld a, d
+	or e
+	jp z, PrintDuelMenuAndHandleInput
+	call LoadCardDataToBuffer1_FromCardID
+	call OpenCardPage_FromHand
+	jp DuelMainInterface
+
 DuelMenuShortcut_PlayerActivePokemon:
 	call OpenActivePokemonScreen
 	jp DuelMainInterface
@@ -2467,6 +2479,14 @@ DrawDuelMainScene::
 	call DrawDuelHorizontalSeparator
 	call DrawDuelHUDs
 	call DrawWideTextBox
+	ld a, [wStadium]
+	or a
+	jr z, .no_stadium
+	lb de, 0, 3
+	call InitTextPrinting
+	ldtx hl, StadiumInPlayText
+	call PrintTextNoDelay
+.no_stadium
 	call EnableLCD
 	ret
 
@@ -7057,6 +7077,8 @@ HandleBetweenTurnsEvents:
 .handle_events
 	call HandleRainDish
 	call HandleBerries
+	call HandleDesertRuins
+	jr c, .something_to_handle ; it may have Knocked Out a Pokemon
 	call IsArenaPokemonAsleepOrPoisoned
 	jr c, .something_to_handle
 	cp PARALYZED
@@ -7916,6 +7938,7 @@ InitVariablesToBeginDuel:
 	ld [wDuelFinished], a
 	ld [wDuelTurns], a
 	ld [wPlayedSupporter], a
+	ld [wStadium], a
 	ld a, $ff
 	ld [wPlayerAttackingCardIndex], a
 	ld [wPlayerAttackingAttackIndex], a
@@ -7943,24 +7966,35 @@ InitVariablesToBeginTurn:
 	xor a
 	ld [wAlreadyPlayedEnergy], a
 	ld [wAlreadyRetreated], a
+	ld [wAlreadyPlayedStadium], a
 	ld [wGotHeadsFromSandAttackOrSmokescreenCheck], a
 	ldh a, [hWhoseTurn]
 	ld [wWhoseTurn], a
 	ret
 
-; return z if the Trainer card in wLoadedCard1 is a Supporter
-IsLoadedCard1Supporter:
+; return the TRAINER_* kind of the card in wLoadedCard1 in a, or $ff if it's not a Trainer card
+GetLoadedCard1TrainerKind:
 	ld a, [wLoadedCard1Type]
 	cp TYPE_TRAINER
+	ld a, $ff
 	ret nz
 	ld a, [wLoadedCard1 + CARD_DATA_TRAINER_KIND]
-	cp TRAINER_SUPPORTER
 	ret
 
 ; return carry, with a message in hl, if the card in wLoadedCard1 is a Supporter that can't
 ; be played now: the turn holder already played one this turn, or it's the first turn of the duel.
+; or if it's a Stadium, and the turn holder already played one this turn.
 CheckCantPlaySupporter::
-	call IsLoadedCard1Supporter
+	call GetLoadedCard1TrainerKind
+	cp TRAINER_STADIUM
+	jr nz, .not_stadium
+	ldtx hl, OneStadiumPerTurnText
+	ld a, [wAlreadyPlayedStadium]
+	or a
+	jr nz, .cant_play
+	ret
+.not_stadium
+	cp TRAINER_SUPPORTER
 	jr nz, .can_play
 	ldtx hl, NoSupporterOnFirstTurnText
 	ld a, [wDuelTurns]
@@ -7978,7 +8012,8 @@ CheckCantPlaySupporter::
 	ret
 
 ; move the Trainer card being played (hTempCardIndex_ff9f) out of the turn holder's hand.
-; a Supporter stays in play until the turn ends. any other card goes to the discard pile.
+; a Supporter stays in play until the turn ends, and a Stadium until another one replaces it.
+; any other card goes to the discard pile.
 ; does nothing if the card already left the hand.
 PutPlayedTrainerAway::
 	ldh a, [hTempCardIndex_ff9f]
@@ -7989,14 +8024,130 @@ PutPlayedTrainerAway::
 	push hl
 	ld a, l
 	call LoadCardDataToBuffer1_FromDeckIndex
-	call IsLoadedCard1Supporter
+	call GetLoadedCard1TrainerKind
 	pop hl
+	cp TRAINER_STADIUM
+	jr z, .stadium
+	cp TRAINER_SUPPORTER
 	ld a, l
 	jp nz, MoveHandCardToDiscardPile
 	call RemoveCardFromHand
 	ld [hl], CARD_LOCATION_SUPPORTER
 	inc a
 	ld [wPlayedSupporter], a
+	ret
+.stadium
+	push hl
+	call DiscardStadium
+	pop hl
+	ld a, l
+	call RemoveCardFromHand
+	ld [hl], CARD_LOCATION_STADIUM
+	inc a
+	ld [wStadium], a
+	ldh a, [hWhoseTurn]
+	ld [wStadiumOwner], a
+	ld a, TRUE
+	ld [wAlreadyPlayedStadium], a
+	ret
+
+; put the Stadium in play, if any, in its owner's discard pile
+DiscardStadium::
+	ld a, [wStadium]
+	or a
+	ret z
+	dec a
+	ld b, a
+	ldh a, [hWhoseTurn]
+	push af
+	ld a, [wStadiumOwner]
+	ldh [hWhoseTurn], a
+	ld a, b
+	call PutCardInDiscardPile
+	pop af
+	ldh [hWhoseTurn], a
+	xor a
+	ld [wStadium], a
+	ret
+
+; return the card ID of the Stadium in play in de, or $0000 if there is none.
+; preserves bc and hl
+GetStadiumCardID::
+	ld de, 0
+	ld a, [wStadium]
+	or a
+	ret z
+	dec a
+	push bc
+	ld b, a
+	ldh a, [hWhoseTurn]
+	push af
+	ld a, [wStadiumOwner]
+	ldh [hWhoseTurn], a
+	ld a, b
+	call GetCardIDFromDeckIndex
+	pop af
+	ldh [hWhoseTurn], a
+	pop bc
+	ret
+
+; Desert Ruins: between turns, each player puts 1 damage counter on each of their
+; Pokemon-ex that has a maximum HP of at least 100. return carry if there were any
+HandleDesertRuins:
+	call GetStadiumCardID
+	cp16 DESERT_RUINS
+	jr z, .in_play
+	or a
+	ret
+.in_play
+	ld c, FALSE ; whether any damage counter was put
+	call .do_turn_holder
+	call SwapTurn
+	call .do_turn_holder
+	call SwapTurn
+	ld a, c
+	or a
+	ret z
+	push bc
+	call RedrawTurnDuelistsMainSceneOrDuelHUD
+	ldtx hl, DesertRuinsText
+	call DrawWideTextBox_WaitForInput
+	pop bc
+	scf
+	ret
+
+.do_turn_holder
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	call IsPokemonExCardID
+	pop de
+	jr nc, .next
+	push bc
+	call GetCardDamageAndMaxHP
+	ld a, c
+	pop bc
+	cp 100
+	jr c, .next
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	or a
+	jr z, .next ; already Knocked Out
+	sub 10
+	ld [hl], a
+	ld c, TRUE
+.next
+	inc e
+	dec b
+	jr nz, .loop
 	ret
 
 ; put the Supporter that the turn holder played this turn in the discard pile

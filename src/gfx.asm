@@ -2389,7 +2389,7 @@ ProfessorBirchCardGfx::
 	INCBIN "gfx/cards/carepackage.2bpp"
 	INCBIN "gfx/cards/carepackage.pal"
 
-LuckyCoinsCardGfx::
+DesertRuinsCardGfx::
 	INCBIN "gfx/cards/luckycoins.2bpp"
 	INCBIN "gfx/cards/luckycoins.pal"
 

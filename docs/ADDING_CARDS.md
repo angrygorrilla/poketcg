@@ -76,10 +76,11 @@ add a `<Name>ExCardGfx` entry at the end of `src/gfx.asm`, and point the card's 
 ## Trainer kinds
 
 Every Trainer card ends with a `db TRAINER_*` byte after its descriptions: `TRAINER_ITEM`, `TRAINER_SUPPORTER`
-for a card limited to one per turn, or `TRAINER_TOOL` for a card attached to a Pokémon. `CheckCantPlaySupporter` and `PutPlayedTrainerAway` in `src/engine/duel/core.asm`
+for a card limited to one per turn, `TRAINER_TOOL` for a card attached to a Pokémon, or `TRAINER_STADIUM`. `CheckCantPlaySupporter` and `PutPlayedTrainerAway` in `src/engine/duel/core.asm`
 handle the rule. An effect that moves the played card itself should call `PutPlayedTrainerAway`.
 
 Tools use the `Tool_*` functions to be attached. `GetAttachedTool` finds the Tool of a Pokémon by its card location.
+A Stadium's card has no effect commands: the code it changes checks `GetStadiumCardID`.
 
 ## More room for effects
 
