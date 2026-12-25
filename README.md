@@ -156,6 +156,20 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 | Copycat | Supporter | New hand, as big as the opponent's | Imposter Professor Oak |
 | Desert Shaman | Supporter | Both players get a new hand of up to 4 cards | Lass |
 | Prof. Elm's Training Method | Supporter | Searches the deck for an Evolution card | Pokémon Trader |
+| TV Reporter | Supporter | Draw 3 cards, then discard 1 | Bill |
+| Steven's Advice | Supporter | Draw 1 card for each of the opponent's Pokémon | Professor Oak |
+| Mr. Briney's Compassion | Supporter | Returns a Pokémon that isn't an ex, and its cards, to your hand | Mr. Fuji |
+| Oracle | Supporter | Puts 2 cards from the deck on top of it | Computer Search |
+| Town Volunteers | Supporter | Shuffles 5 Pokémon or basic Energy from the discard pile into the deck | Recycle |
+| Underground Expedition | Supporter | Take 2 of the bottom 4 cards of your deck | Maintenance |
+| Lady Outing | Supporter | Searches for up to 3 different basic Energy | Super Energy Retrieval |
+| Lanette's Net Search | Supporter | Searches for up to 3 Basic Pokémon of different types | Gambler |
+| Wally's Training | Supporter | Evolves your Active Pokémon with a card from the deck | Devolution Spray |
+| PokéNav | Item | Take a Pokémon or Energy from the top 3 cards | Pokédex |
+| Dual Ball | Item | 2 coins: a Basic Pokémon from the deck for each heads | Item Finder |
+| Friend Ball | Item | Searches for a Pokémon with the type of one of the opponent's | Pokémon Flute |
+| Warp Point | Item | Both players switch their Active Pokémon | Super Energy Removal |
+| Energy Switch | Item | Moves a basic Energy to another of your Pokémon | Super Potion |
 
 The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
 and in link duels the extra cards for redraws are always drawn, without asking.

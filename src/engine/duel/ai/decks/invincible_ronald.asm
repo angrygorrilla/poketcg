@@ -65,7 +65,7 @@ AIActionTable_InvincibleRonald:
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw NULL
 
 .store_list_pointers

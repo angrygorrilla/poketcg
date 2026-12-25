@@ -66,7 +66,7 @@ AIActionTable_LegendaryZapdos:
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw ZAPDOS_LV68
 	dw NULL
 

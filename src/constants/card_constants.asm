@@ -193,10 +193,10 @@
 	const DRAGONAIR                   ; $c0
 	const DRAGONITE_LV41              ; $c1
 	const DRAGONITE_LV45              ; $c2
-	const PROFESSOR_OAK               ; $c3
+	const STEVENS_ADVICE               ; $c3
 	const COPYCAT      ; $c4
-	const BILL                        ; $c5
-	const MR_FUJI                     ; $c6
+	const TV_REPORTER                        ; $c5
+	const MR_BRINEYS_COMPASSION                     ; $c6
 	const DESERT_SHAMAN                        ; $c7
 	const IMAKUNI_CARD                ; $c8
 	const ELMS_TRAINING_METHOD              ; $c9
@@ -204,29 +204,29 @@
 	const CLEFAIRY_DOLL               ; $cb
 	const MYSTERIOUS_FOSSIL           ; $cc
 	const ENERGY_RESTORE            ; $cd
-	const SUPER_ENERGY_RETRIEVAL      ; $ce
+	const LADY_OUTING      ; $ce
 	const ENERGY_SEARCH               ; $cf
 	const ENERGY_REMOVAL_2              ; $d0
-	const SUPER_ENERGY_REMOVAL        ; $d1
+	const WARP_POINT        ; $d1
 	const SWITCH                      ; $d2
 	const POKEMON_NURSE              ; $d3
 	const POKE_BALL                   ; $d4
 	const SUPER_SCOOP_UP                    ; $d5
-	const COMPUTER_SEARCH             ; $d6
-	const POKEDEX                     ; $d7
+	const ORACLE             ; $d6
+	const POKENAV                     ; $d7
 	const STRENGTH_CHARM                   ; $d8
 	const DEFENDER                    ; $d9
-	const ITEM_FINDER                 ; $da
+	const DUAL_BALL                 ; $da
 	const POKEMON_REVERSAL                ; $db
-	const DEVOLUTION_SPRAY            ; $dc
+	const WALLYS_TRAINING            ; $dc
 	const POTION                      ; $dd
-	const SUPER_POTION                ; $de
+	const ENERGY_SWITCH                ; $de
 	const DOUBLE_FULL_HEAL                   ; $df
 	const REVIVE                      ; $e0
-	const MAINTENANCE                 ; $e1
-	const POKEMON_FLUTE               ; $e2
-	const GAMBLER                     ; $e3
-	const RECYCLE                     ; $e4
+	const UNDERGROUND_EXPEDITION                 ; $e1
+	const FRIEND_BALL               ; $e2
+	const LANETTES_NET_SEARCH                     ; $e3
+	const TOWN_VOLUNTEERS                     ; $e4
 ; cards added by this hack
 	const SCYTHER_LV17                ; $e5
 	const GROWLITHE_LV12              ; $e6

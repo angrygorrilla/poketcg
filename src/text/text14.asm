@@ -1701,3 +1701,95 @@ ChooseABasicEnergyCardText:
 	text "Choose a basic"
 	line "Energy card."
 	done
+
+ChooseUpTo3EnergyText:
+	text "Choose up to 3"
+	line "different Energy."
+	done
+
+ChooseUpTo3BasicPokemonText:
+	text "Choose up to 3 Basic"
+	line "of different types."
+	done
+
+ChooseABasicPokemonText:
+	text "Choose a"
+	line "Basic Pokémon."
+	done
+
+DualBallCoinText:
+	text "Get 1 Basic Pokémon"
+	line "for each heads."
+	done
+
+ChooseOpponentsTypeText:
+	text "Choose a Pokémon of"
+	line "an opponent's type."
+	done
+
+DrewCardsDiscardOneText:
+	text "Drew 3 cards."
+	line "Discard 1 card."
+	done
+
+WasDiscardedText:
+	text "<RAMTEXT>"
+	line "was discarded."
+	done
+
+Choose2CardsForHandText:
+	text "Choose 2 cards"
+	line "for your hand."
+	done
+
+ChooseBottomCardText:
+	text "Choose the"
+	line "bottom card."
+	done
+
+ChoosePokemonOrEnergyText:
+	text "Choose a Pokémon"
+	line "or Energy card."
+	done
+
+ChooseCardForTopText:
+	text "Choose the card"
+	line "to put on top."
+	done
+
+Choose2CardsForTopText:
+	text "Choose 2 cards. The"
+	line "1st goes on top."
+	done
+
+Choose5PokemonOrEnergyText:
+	text "Choose 5 Pokémon or"
+	line "basic Energy cards."
+	done
+
+NoPokemonOrEnergyInDiscardPileText:
+	text "There are no Pokémon or basic"
+	line "Energy in the discard pile."
+	done
+
+CantChoosePokemonExText:
+	text "You can't choose a Pokémon-ex."
+	done
+
+NoBasicEnergyAttachedText:
+	text "There's no basic Energy attached."
+	done
+
+ChooseEnergyToMoveText:
+	text "Choose a Pokémon and the"
+	line "basic Energy to move."
+	done
+
+OnlyBasicEnergyText:
+	text "It has to be a basic Energy."
+	done
+
+ChoosePokemonToMoveEnergyToText:
+	text "Choose the Pokémon to"
+	line "move the Energy to."
+	done

@@ -66,7 +66,7 @@ AIActionTable_LegendaryDragonite:
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw DRAGONITE_LV41
 	dw KANGASKHAN
 	dw NULL

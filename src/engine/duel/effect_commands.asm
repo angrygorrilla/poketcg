@@ -1009,10 +1009,11 @@ FireEnergyEffectCommands:
 GrassEnergyEffectCommands:
 	db  $00
 
-SuperPotionEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SuperPotion_DamageEnergyCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SuperPotion_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SuperPotion_HealEffect
+EnergySwitchEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySwitch_Check
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergySwitch_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, EnergySwitch_MoveEnergyEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergySwitch_AISelection
 	db  $00
 
 ImakuniEffectCommands:
@@ -1038,8 +1039,9 @@ EnergySearchEffectCommands:
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, EnergySearch_PlayerSelection
 	db  $00
 
-ProfessorOakEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ProfessorOakEffect
+StevensAdviceEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, StevensAdvice_HandDeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, StevensAdvice_DrawEffect
 	db  $00
 
 PotionEffectCommands:
@@ -1048,14 +1050,18 @@ PotionEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Potion_HealEffect
 	db  $00
 
-GamblerEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, GamblerEffect
+LanettesNetSearchEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LanettesNetSearch_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LanettesNetSearch_AISelection
 	db  $00
 
-ItemFinderEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ItemFinder_HandDiscardPileCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, ItemFinder_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ItemFinder_DiscardAddToHandEffect
+DualBallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, DualBall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DualBall_AISelection
 	db  $00
 
 DefenderEffectCommands:
@@ -1077,11 +1083,11 @@ CopycatEffectCommands:
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CopycatEffect
 	db  $00
 
-ComputerSearchEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ComputerSearch_HandDeckCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, ComputerSearch_PlayerDiscardHandSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ComputerSearch_DiscardAddToHandEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, ComputerSearch_PlayerDeckSelection
+OracleEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Oracle_ReorderDeckEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Oracle_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Oracle_AISelection
 	db  $00
 
 ClefairyDollEffectCommands:
@@ -1089,10 +1095,10 @@ ClefairyDollEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ClefairyDoll_PlaceInPlayAreaEffect
 	db  $00
 
-MrFujiEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, MrFuji_BenchCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, MrFuji_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MrFuji_ReturnToDeckEffect
+MrBrineysCompassionEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ScoopUp_BenchCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, MrBriney_PlayerSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ReturnPokemonAndCardsToHandEffect
 	db  $00
 
 StrengthCharmEffectCommands:
@@ -1113,10 +1119,11 @@ PokemonNurseEffectCommands:
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonNurse_HealDiscardEnergyEffect
 	db  $00
 
-PokemonFluteEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonFlute_BenchCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, PokemonFlute_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonFlute_PlaceInPlayAreaText
+FriendBallEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, FriendBall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, FriendBall_AISelection
 	db  $00
 
 RareCandyEffectCommands:
@@ -1137,24 +1144,29 @@ ElmsTrainingMethodEffectCommands:
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, ElmsTrainingMethod_PlayerSelection
 	db  $00
 
-PokedexEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Pokedex_DeckCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Pokedex_OrderDeckCardsEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Pokedex_PlayerSelection
+PokenavEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Pokenav_ReorderDeckEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Pokenav_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Pokenav_AISelection
 	db  $00
 
-BillEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, BillEffect
+TvReporterEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, TvReporter_DrawDiscardEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TvReporter_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TvReporter_AISelection
 	db  $00
 
 DesertShamanEffectCommands:
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DesertShamanEffect
 	db  $00
 
-MaintenanceEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Maintenance_HandCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Maintenance_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Maintenance_ReturnToDeckAndDrawEffect
+UndergroundExpeditionEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, UndergroundExpedition_AddToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, UndergroundExpedition_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, UndergroundExpedition_AISelection
 	db  $00
 
 PokeBallEffectCommands:
@@ -1163,10 +1175,11 @@ PokeBallEffectCommands:
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, PokeBall_PlayerSelection
 	db  $00
 
-RecycleEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Recycle_DiscardPileCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Recycle_AddToHandEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Recycle_PlayerSelection
+TownVolunteersEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, TownVolunteers_DiscardPileCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, TownVolunteers_ReturnToDeckEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TownVolunteers_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, TownVolunteers_AISelection
 	db  $00
 
 ReviveEffectCommands:
@@ -1175,23 +1188,25 @@ ReviveEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Revive_PlaceInPlayAreaEffect
 	db  $00
 
-DevolutionSprayEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, DevolutionSpray_PlayAreaEvolutionCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, DevolutionSpray_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DevolutionSpray_DevolutionEffect
+WallysTrainingEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, WallysTraining_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, WallysTraining_EvolveEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, WallysTraining_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, WallysTraining_AISelection
 	db  $00
 
-SuperEnergyRemovalEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SuperEnergyRemoval_EnergyCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SuperEnergyRemoval_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SuperEnergyRemoval_DiscardEffect
+WarpPointEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, WarpPoint_BenchCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, WarpPoint_SwitchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, WarpPoint_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, WarpPoint_AISelection
 	db  $00
 
-SuperEnergyRetrievalEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SuperEnergyRetrieval_HandEnergyCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SuperEnergyRetrieval_PlayerHandSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SuperEnergyRetrieval_DiscardAndAddToHandEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, SuperEnergyRetrieval_PlayerDiscardPileSelection
+LadyOutingEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AddChosenDeckCardsToHandEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LadyOuting_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LadyOuting_AISelection
 	db  $00
 
 PokemonReversalEffectCommands:

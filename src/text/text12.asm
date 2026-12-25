@@ -921,13 +921,16 @@ DragoniteDescription:
 	line "to match that of humans."
 	done
 
-ProfessorOakName:
-	text "Professor Oak"
+StevensAdviceName:
+	text "Steven's Advice"
 	done
 
-ProfessorOakDescription:
-	text "Discard your hand, then draw 7"
-	line "cards."
+StevensAdviceDescription:
+	text "Draw a card for each Pokémon your"
+	line "opponent has in play. If you have"
+	line "more than 7 cards (including this"
+	line "one) in your hand, you can't play"
+	line "this card."
 	done
 
 CopycatName:
@@ -941,22 +944,24 @@ CopycatDescription:
 	line "cards."
 	done
 
-BillName:
-	text "Bill"
+TvReporterName:
+	text "TV Reporter"
 	done
 
-BillDescription:
-	text "Draw 2 cards."
+TvReporterDescription:
+	text "Draw 3 cards. Then discard any 1"
+	line "card from your hand."
 	done
 
-MrFujiName:
-	text "Mr.Fuji"
+MrBrineysCompassionName:
+	text "Mr. Briney's Compassion"
 	done
 
-MrFujiDescription:
-	text "Choose a Pokémon on your Bench."
-	line "Shuffle it and any cards attached"
-	line "to it into your deck."
+MrBrineysCompassionDescription:
+	text "Choose 1 of your Pokémon in play"
+	line "(excluding Pokémon-ex). Return that"
+	line "Pokémon and all cards attached to"
+	line "it to your hand."
 	done
 
 DesertShamanName:
@@ -1062,14 +1067,16 @@ EnergyRestoreDescription:
 	line "into your hand."
 	done
 
-SuperEnergyRetrievalName:
-	text "Super Energy Retrieval"
+LadyOutingName:
+	text "Lady Outing"
 	done
 
-SuperEnergyRetrievalDescription:
-	text "Trade 2 of the other cards in your"
-	line "hand for up to 4 basic Energy cards"
-	line "from your discard pile."
+LadyOutingDescription:
+	text "Search your deck for up to 3"
+	line "different types of basic Energy"
+	line "cards, show them to your opponent,"
+	line "and put them into your hand."
+	line "Shuffle your deck afterward."
 	done
 
 EnergySearchName:
@@ -1092,16 +1099,16 @@ EnergyRemoval2Description:
 	line "opponent's Pokémon and discard it."
 	done
 
-SuperEnergyRemovalName:
-	text "Super Energy Removal"
+WarpPointName:
+	text "Warp Point"
 	done
 
-SuperEnergyRemovalDescription:
-	text "Discard 1 Energy card attached to 1"
-	line "of your own Pokémon in order to"
-	line "choose 1 of your opponent's Pokémon"
-	line "and up to 2 Energy cards attached"
-	line "to it. Discard those Energy cards."
+WarpPointDescription:
+	text "Your opponent switches the"
+	line "Defending Pokémon with 1 of his or"
+	line "her Benched Pokémon, if any. Then"
+	line "you switch your Active Pokémon with"
+	line "1 of your Benched Pokémon, if any."
 	done
 
 SwitchName:

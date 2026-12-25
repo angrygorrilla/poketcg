@@ -291,10 +291,9 @@ PrehistoricPowerBookText:
 	text "Use Aerodactyl's Prehistoric Power"
 	line "to block your opponent's Pokémon"
 	line "from evolving. Your own Pokémon "
-	line "can't evolve? In that case, use"
-	line "Devolution Spray on Aerodactyl "
-	line "and turn it back into a "
-	line "Mysterious Fossil. Then you'll "
+	line "can't evolve? In that case, return"
+	line "Aerodactyl to your hand with"
+	line "Mr. Briney's Compassion. Then you'll"
 	line "be able to evolve your Pokémon!"
 	done
 
@@ -339,9 +338,9 @@ DrawingDesiredCardsBookName:
 	done
 
 DrawingDesiredCardsBookText:
-	text "The Trainer card, Computer Search,"
-	line "is useful when you want to draw a"
-	line "certain card! Item Finder and"
+	text "The Trainer card, Oracle, is"
+	line "useful when you want to draw a"
+	line "certain card! Dual Ball and"
 	line "Poké Ball will also help!"
 	done
 

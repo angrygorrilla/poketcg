@@ -185,6 +185,8 @@ ROMX $41
 ROMX $42
 	"Effect Functions 2"
 	"Auto Deck Machines"
+ROMX $43
+	"Text 1 Continued"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

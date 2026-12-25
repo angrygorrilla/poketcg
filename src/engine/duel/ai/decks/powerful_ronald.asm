@@ -78,7 +78,7 @@ AIActionTable_PowerfulRonald:
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw ENERGY_REMOVAL_2
 	dw NULL
 

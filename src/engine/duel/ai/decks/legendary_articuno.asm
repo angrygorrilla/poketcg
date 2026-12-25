@@ -64,7 +64,7 @@ AIActionTable_LegendaryArticuno:
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw ARTICUNO_LV37
 	dw NULL
 

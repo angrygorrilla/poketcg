@@ -204,10 +204,10 @@ CardPointers::
 	card_pointer DragonairCard
 	card_pointer DragoniteLv41Card
 	card_pointer DragoniteLv45Card
-	card_pointer ProfessorOakCard
+	card_pointer StevensAdviceCard
 	card_pointer CopycatCard
-	card_pointer BillCard
-	card_pointer MrFujiCard
+	card_pointer TvReporterCard
+	card_pointer MrBrineysCompassionCard
 	card_pointer DesertShamanCard
 	card_pointer ImakuniCard
 	card_pointer ElmsTrainingMethodCard
@@ -215,29 +215,29 @@ CardPointers::
 	card_pointer ClefairyDollCard
 	card_pointer MysteriousFossilCard
 	card_pointer EnergyRestoreCard
-	card_pointer SuperEnergyRetrievalCard
+	card_pointer LadyOutingCard
 	card_pointer EnergySearchCard
 	card_pointer EnergyRemoval2Card
-	card_pointer SuperEnergyRemovalCard
+	card_pointer WarpPointCard
 	card_pointer SwitchCard
 	card_pointer PokemonNurseCard
 	card_pointer PokeBallCard
 	card_pointer SuperScoopUpCard
-	card_pointer ComputerSearchCard
-	card_pointer PokedexCard
+	card_pointer OracleCard
+	card_pointer PokenavCard
 	card_pointer StrengthCharmCard
 	card_pointer DefenderCard
-	card_pointer ItemFinderCard
+	card_pointer DualBallCard
 	card_pointer PokemonReversalCard
-	card_pointer DevolutionSprayCard
+	card_pointer WallysTrainingCard
 	card_pointer PotionCard
-	card_pointer SuperPotionCard
+	card_pointer EnergySwitchCard
 	card_pointer DoubleFullHealCard
 	card_pointer ReviveCard
-	card_pointer MaintenanceCard
-	card_pointer PokemonFluteCard
-	card_pointer GamblerCard
-	card_pointer RecycleCard
+	card_pointer UndergroundExpeditionCard
+	card_pointer FriendBallCard
+	card_pointer LanettesNetSearchCard
+	card_pointer TownVolunteersCard
 	card_pointer ScytherLv17Card
 	card_pointer GrowlitheLv12Card
 	card_pointer LaprasLv27Card
@@ -9881,17 +9881,17 @@ DoubleColorlessEnergyCard:
 	tx DoubleColorlessEnergyDescription ; description
 	dw NONE ; description (cont)
 
-ProfessorOakCard:
+StevensAdviceCard:
 	db TYPE_TRAINER ; type
-	gfx ProfessorOakCardGfx ; gfx
-	tx ProfessorOakName ; name
+	gfx StevensAdviceCardGfx ; gfx
+	tx StevensAdviceName ; name
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
-	dw PROFESSOR_OAK
-	dw ProfessorOakEffectCommands ; effect commands
-	tx ProfessorOakDescription ; description
+	dw STEVENS_ADVICE
+	dw StevensAdviceEffectCommands ; effect commands
+	tx StevensAdviceDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
 CopycatCard:
 	db TYPE_TRAINER ; type
@@ -9905,29 +9905,29 @@ CopycatCard:
 	dw NONE ; description (cont)
 	db TRAINER_SUPPORTER ; Trainer kind
 
-BillCard:
+TvReporterCard:
 	db TYPE_TRAINER ; type
-	gfx BillCardGfx ; gfx
-	tx BillName ; name
+	gfx TvReporterCardGfx ; gfx
+	tx TvReporterName ; name
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
-	dw BILL
-	dw BillEffectCommands ; effect commands
-	tx BillDescription ; description
+	dw TV_REPORTER
+	dw TvReporterEffectCommands ; effect commands
+	tx TvReporterDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
-MrFujiCard:
+MrBrineysCompassionCard:
 	db TYPE_TRAINER ; type
-	gfx MrFujiCardGfx ; gfx
-	tx MrFujiName ; name
+	gfx MrBrineysCompassionCardGfx ; gfx
+	tx MrBrineysCompassionName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | FOSSIL ; sets
-	dw MR_FUJI
-	dw MrFujiEffectCommands ; effect commands
-	tx MrFujiDescription ; description
+	dw MR_BRINEYS_COMPASSION
+	dw MrBrineysCompassionEffectCommands ; effect commands
+	tx MrBrineysCompassionDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
 DesertShamanCard:
 	db TYPE_TRAINER ; type
@@ -10013,17 +10013,17 @@ EnergyRestoreCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-SuperEnergyRetrievalCard:
+LadyOutingCard:
 	db TYPE_TRAINER ; type
-	gfx SuperEnergyRetrievalCardGfx ; gfx
-	tx SuperEnergyRetrievalName ; name
+	gfx LadyOutingCardGfx ; gfx
+	tx LadyOutingName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
-	dw SUPER_ENERGY_RETRIEVAL
-	dw SuperEnergyRetrievalEffectCommands ; effect commands
-	tx SuperEnergyRetrievalDescription ; description
+	dw LADY_OUTING
+	dw LadyOutingEffectCommands ; effect commands
+	tx LadyOutingDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
 EnergySearchCard:
 	db TYPE_TRAINER ; type
@@ -10049,15 +10049,15 @@ EnergyRemoval2Card:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-SuperEnergyRemovalCard:
+WarpPointCard:
 	db TYPE_TRAINER ; type
-	gfx SuperEnergyRemovalCardGfx ; gfx
-	tx SuperEnergyRemovalName ; name
+	gfx WarpPointCardGfx ; gfx
+	tx WarpPointName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	dw SUPER_ENERGY_REMOVAL
-	dw SuperEnergyRemovalEffectCommands ; effect commands
-	tx SuperEnergyRemovalDescription ; description
+	dw WARP_POINT
+	dw WarpPointEffectCommands ; effect commands
+	tx WarpPointDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
@@ -10109,27 +10109,27 @@ SuperScoopUpCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-ComputerSearchCard:
+OracleCard:
 	db TYPE_TRAINER ; type
-	gfx ComputerSearchCardGfx ; gfx
-	tx ComputerSearchName ; name
+	gfx OracleCardGfx ; gfx
+	tx OracleName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	dw COMPUTER_SEARCH
-	dw ComputerSearchEffectCommands ; effect commands
-	tx ComputerSearchDescription ; description
+	dw ORACLE
+	dw OracleEffectCommands ; effect commands
+	tx OracleDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
-PokedexCard:
+PokenavCard:
 	db TYPE_TRAINER ; type
-	gfx PokedexCardGfx ; gfx
-	tx PokedexName ; name
+	gfx PokenavCardGfx ; gfx
+	tx PokenavName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | NONE ; sets
-	dw POKEDEX
-	dw PokedexEffectCommands ; effect commands
-	tx PokedexDescription ; description
+	dw POKENAV
+	dw PokenavEffectCommands ; effect commands
+	tx PokenavDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
@@ -10157,15 +10157,15 @@ DefenderCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-ItemFinderCard:
+DualBallCard:
 	db TYPE_TRAINER ; type
-	gfx ItemFinderCardGfx ; gfx
-	tx ItemFinderName ; name
+	gfx DualBallCardGfx ; gfx
+	tx DualBallName ; name
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
-	dw ITEM_FINDER
-	dw ItemFinderEffectCommands ; effect commands
-	tx ItemFinderDescription ; description
+	dw DUAL_BALL
+	dw DualBallEffectCommands ; effect commands
+	tx DualBallDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
@@ -10181,17 +10181,17 @@ PokemonReversalCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-DevolutionSprayCard:
+WallysTrainingCard:
 	db TYPE_TRAINER ; type
-	gfx DevolutionSprayCardGfx ; gfx
-	tx DevolutionSprayName ; name
+	gfx WallysTrainingCardGfx ; gfx
+	tx WallysTrainingName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	dw DEVOLUTION_SPRAY
-	dw DevolutionSprayEffectCommands ; effect commands
-	tx DevolutionSprayDescription ; description
+	dw WALLYS_TRAINING
+	dw WallysTrainingEffectCommands ; effect commands
+	tx WallysTrainingDescription ; description
 	tx DevolutionSprayDescriptionCont ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
 PotionCard:
 	db TYPE_TRAINER ; type
@@ -10205,15 +10205,15 @@ PotionCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-SuperPotionCard:
+EnergySwitchCard:
 	db TYPE_TRAINER ; type
-	gfx SuperPotionCardGfx ; gfx
-	tx SuperPotionName ; name
+	gfx EnergySwitchCardGfx ; gfx
+	tx EnergySwitchName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	dw SUPER_POTION
-	dw SuperPotionEffectCommands ; effect commands
-	tx SuperPotionDescription ; description
+	dw ENERGY_SWITCH
+	dw EnergySwitchEffectCommands ; effect commands
+	tx EnergySwitchDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
@@ -10241,53 +10241,53 @@ ReviveCard:
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-MaintenanceCard:
+UndergroundExpeditionCard:
 	db TYPE_TRAINER ; type
-	gfx MaintenanceCardGfx ; gfx
-	tx MaintenanceName ; name
+	gfx UndergroundExpeditionCardGfx ; gfx
+	tx UndergroundExpeditionName ; name
 	db DIAMOND ; rarity
 	db LABORATORY | NONE ; sets
-	dw MAINTENANCE
-	dw MaintenanceEffectCommands ; effect commands
-	tx MaintenanceDescription ; description
+	dw UNDERGROUND_EXPEDITION
+	dw UndergroundExpeditionEffectCommands ; effect commands
+	tx UndergroundExpeditionDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
-PokemonFluteCard:
+FriendBallCard:
 	db TYPE_TRAINER ; type
-	gfx PokemonFluteCardGfx ; gfx
-	tx PokemonFluteName ; name
+	gfx FriendBallCardGfx ; gfx
+	tx FriendBallName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	dw POKEMON_FLUTE
-	dw PokemonFluteEffectCommands ; effect commands
-	tx PokemonFluteDescription ; description
+	dw FRIEND_BALL
+	dw FriendBallEffectCommands ; effect commands
+	tx FriendBallDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
 
-GamblerCard:
+LanettesNetSearchCard:
 	db TYPE_TRAINER ; type
-	gfx GamblerCardGfx ; gfx
-	tx GamblerName ; name
+	gfx LanettesNetSearchCardGfx ; gfx
+	tx LanettesNetSearchName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	dw GAMBLER
-	dw GamblerEffectCommands ; effect commands
-	tx GamblerDescription ; description
+	dw LANETTES_NET_SEARCH
+	dw LanettesNetSearchEffectCommands ; effect commands
+	tx LanettesNetSearchDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
-RecycleCard:
+TownVolunteersCard:
 	db TYPE_TRAINER ; type
-	gfx RecycleCardGfx ; gfx
-	tx RecycleName ; name
+	gfx TownVolunteersCardGfx ; gfx
+	tx TownVolunteersName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | FOSSIL ; sets
-	dw RECYCLE
-	dw RecycleEffectCommands ; effect commands
-	tx RecycleDescription ; description
+	dw TOWN_VOLUNTEERS
+	dw TownVolunteersEffectCommands ; effect commands
+	tx TownVolunteersDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_SUPPORTER ; Trainer kind
 
 ; ---- cards added by this hack ----
 

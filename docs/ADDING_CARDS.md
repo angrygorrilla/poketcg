@@ -96,6 +96,13 @@ provides is in `SpecialEnergyTable` in `src/engine/duel/core.asm`: how much Ener
 `GetPlayAreaCardAttachedEnergies` counts Energy of any type once in the total and once in every colored type, so to
 check a cost with several colors use `PayForEnergyOfType`. To check one card, use `IsCardEnergyOfType`.
 
+## Choosing cards from a list
+
+Cards that search or reorder something use `ChooseCards` and `AIChooseCards` in `effect_functions2.asm`: fill
+`wDuelTempList`, call `card_choice` with a filter function, the text, the title and whether choosing is optional, and
+set `c` to the most cards that can be chosen. The result is in `hTempList`. Give the player's version the command
+`EFFECTCMDTYPE_REQUIRE_SELECTION` and the computer's `EFFECTCMDTYPE_AI_SELECTION`, and use `AIPlay_WithSelection`.
+
 ## More room for effects
 
 The main effect functions bank is full. New functions go in `src/engine/duel/effect_functions2.asm`, and are listed

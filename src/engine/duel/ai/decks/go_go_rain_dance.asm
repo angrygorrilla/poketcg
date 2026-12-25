@@ -63,9 +63,9 @@ AIActionTable_GoGoRainDance:
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw ENERGY_RESTORE
-	dw SUPER_ENERGY_RETRIEVAL
+	dw LADY_OUTING
 	dw SWAMPERT
 	dw NULL
 

@@ -1537,7 +1537,7 @@ ChallengeCupPrizeCards:
 	dw JIGGLYPUFF_LV12
 	tx JigglypuffTradeCardName
 
-	dw SUPER_ENERGY_RETRIEVAL
+	dw LADY_OUTING
 	tx SuperEnergyRetrievalTradeCardName
 
 	dw FLYING_PIKACHU

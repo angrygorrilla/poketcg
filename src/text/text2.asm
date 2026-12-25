@@ -551,7 +551,7 @@ ChooseBasicPokemonToEvolveText:
 
 ChoosePokemonToScoopUpText:
 	text "Choose a Pokémon to"
-	line "Scoop Up."
+	line "return to your hand."
 	done
 
 ChooseCardFromYourHandToSwitchText:

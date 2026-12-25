@@ -78,7 +78,7 @@ AIActionTable_LegendaryRonald:
 	dw ARTICUNO_LV37
 	dw ZAPDOS_LV68
 	dw DRAGONITE_LV41
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw NULL
 
 .store_list_pointers

@@ -24,8 +24,8 @@ AllFightingPokemonCardList:
 	card_item HITMONCHAN,       1
 	card_item RHYHORN,          2
 	card_item RHYDON,           1
-	card_item PROFESSOR_OAK,    1
-	card_item BILL,             2
+	card_item STEVENS_ADVICE,    1
+	card_item TV_REPORTER,             2
 	card_item SWITCH,           1
 	card_item POTION,           2
 	deck_list_end
@@ -40,17 +40,17 @@ BenchAttackCardList:
 	card_item HITMONLEE,         4
 	card_item HITMONCHAN,        2
 	card_item SKITTY_LV14,       4
-	card_item PROFESSOR_OAK,     1
-	card_item BILL,              2
-	card_item MR_FUJI,           1
+	card_item STEVENS_ADVICE,     1
+	card_item TV_REPORTER,              2
+	card_item MR_BRINEYS_COMPASSION,           1
 	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            2
 	card_item SUPER_SCOOP_UP,          1
 	card_item STRENGTH_CHARM,         2
 	card_item DEFENDER,          2
-	card_item ITEM_FINDER,       1
+	card_item DUAL_BALL,       1
 	card_item POKEMON_REVERSAL,      1
-	card_item MAINTENANCE,       1
+	card_item UNDERGROUND_EXPEDITION,       1
 	deck_list_end
 
 BattleContestCardList:
@@ -67,7 +67,7 @@ BattleContestCardList:
 	card_item DRATINI,                  3
 	card_item DRAGONAIR,                2
 	card_item DRAGONITE_LV45,           1
-	card_item PROFESSOR_OAK,            1
+	card_item STEVENS_ADVICE,            1
 	card_item STRENGTH_CHARM,                3
 	card_item DEFENDER,                 3
 	card_item POTION,                   2
@@ -108,7 +108,7 @@ FirstStrikeCardList:
 	card_item STRENGTH_CHARM,        2
 	card_item SWITCH,           2
 	card_item POKEMON_REVERSAL,     3
-	card_item BILL,             4
+	card_item TV_REPORTER,             4
 	deck_list_end
 
 SqueakingMouseCardList:
@@ -124,15 +124,15 @@ SqueakingMouseCardList:
 	card_item DONPHAN,                3
 	card_item RATTATA,                  4
 	card_item RATICATE,                 3
-	card_item PROFESSOR_OAK,            1
-	card_item BILL,                     2
+	card_item STEVENS_ADVICE,            1
+	card_item TV_REPORTER,                     2
 	card_item ELMS_TRAINING_METHOD,           1
 	card_item ENERGY_RESTORE,         2
-	card_item COMPUTER_SEARCH,          1
+	card_item ORACLE,          1
 	card_item STRENGTH_CHARM,                3
 	card_item DEFENDER,                 2
 	card_item POTION,                   2
-	card_item SUPER_POTION,             1
+	card_item ENERGY_SWITCH,             1
 	deck_list_end
 
 GreatQuakeCardList:
@@ -146,8 +146,8 @@ GreatQuakeCardList:
 	card_item KANGASKHAN,       2
 	card_item ZANGOOSE,           1
 	card_item SNORLAX,          1
-	card_item PROFESSOR_OAK,    1
-	card_item BILL,             2
+	card_item STEVENS_ADVICE,    1
+	card_item TV_REPORTER,             2
 	card_item ELMS_TRAINING_METHOD,   2
 	card_item SWITCH,           3
 	card_item DEFENDER,         4
@@ -169,12 +169,12 @@ BoneAttackCardList:
 	card_item MAROWAK_LV32,     2
 	card_item RHYHORN,          2
 	card_item RHYDON,           1
-	card_item BILL,             2
-	card_item MR_FUJI,          1
+	card_item TV_REPORTER,             2
+	card_item MR_BRINEYS_COMPASSION,          1
 	card_item POKE_BALL,        2
-	card_item POKEDEX,          1
+	card_item POKENAV,          1
 	card_item DEFENDER,         3
-	card_item POKEMON_FLUTE,    2
+	card_item FRIEND_BALL,    2
 	deck_list_end
 
 ExcavationCardList:
@@ -193,8 +193,8 @@ ExcavationCardList:
 	card_item KABUTO,             2
 	card_item KABUTOPS,           1
 	card_item AERODACTYL,         2
-	card_item PROFESSOR_OAK,      2
-	card_item BILL,               2
+	card_item STEVENS_ADVICE,      2
+	card_item TV_REPORTER,               2
 	card_item RARE_CANDY,    2
 	card_item MYSTERIOUS_FOSSIL,  4
 	deck_list_end
@@ -211,13 +211,13 @@ RockCrusherCardList:
 	card_item AGGRON,                    2
 	card_item ONIX,                     3
 	card_item RHYHORN,                  3
-	card_item PROFESSOR_OAK,            2
+	card_item STEVENS_ADVICE,            2
 	card_item RARE_CANDY,          1
 	card_item ENERGY_REMOVAL_2,           2
 	card_item SWITCH,                   2
-	card_item COMPUTER_SEARCH,          1
+	card_item ORACLE,          1
 	card_item DEFENDER,                 2
-	card_item SUPER_POTION,             1
+	card_item ENERGY_SWITCH,             1
 	card_item POTION,                   2
 	deck_list_end
 
@@ -243,14 +243,14 @@ BlueWaterCardList:
 	card_item OMANYTE,            1
 	card_item OMASTAR,            1
 	card_item ARTICUNO_LV35,      1
-	card_item PROFESSOR_OAK,      1
-	card_item BILL,               2
+	card_item STEVENS_ADVICE,      1
+	card_item TV_REPORTER,               2
 	card_item ELMS_TRAINING_METHOD,     1
 	card_item MYSTERIOUS_FOSSIL,  2
 	card_item ENERGY_SEARCH,      1
 	card_item POKE_BALL,          1
 	card_item POTION,             1
-	card_item SUPER_POTION,       1
+	card_item ENERGY_SWITCH,       1
 	deck_list_end
 
 OnTheBeachCardList:
@@ -267,7 +267,7 @@ OnTheBeachCardList:
 	card_item STARMIE,           2
 	card_item PHANPY,         3
 	card_item DONPHAN,         2
-	card_item BILL,              2
+	card_item TV_REPORTER,              2
 	card_item ENERGY_RESTORE,  2
 	card_item ENERGY_REMOVAL_2,    2
 	card_item POKEMON_REVERSAL,      2
@@ -287,8 +287,8 @@ ParalyzeCardList:
 	card_item CLOYSTER,                 2
 	card_item STARYU,                   4
 	card_item STARMIE,                  3
-	card_item PROFESSOR_OAK,            2
-	card_item BILL,                     2
+	card_item STEVENS_ADVICE,            2
+	card_item TV_REPORTER,                     2
 	card_item STRENGTH_CHARM,                2
 	card_item DEFENDER,                 2
 	card_item POTION,                   4
@@ -308,12 +308,12 @@ EnergyRemovalCardList:
 	card_item HAUNTER_LV17,             3
 	card_item DRATINI,                  3
 	card_item DRAGONAIR,                2
-	card_item PROFESSOR_OAK,            1
-	card_item BILL,                     1
+	card_item STEVENS_ADVICE,            1
+	card_item TV_REPORTER,                     1
 	card_item DESERT_SHAMAN,                     1
 	card_item ENERGY_SEARCH,            2
 	card_item ENERGY_REMOVAL_2,           2
-	card_item SUPER_ENERGY_REMOVAL,     1
+	card_item WARP_POINT,     1
 	deck_list_end
 
 RainDancerCardList:
@@ -327,15 +327,15 @@ RainDancerCardList:
 	card_item WAILMER,                  3
 	card_item WAILORD,                  2
 	card_item LAPRAS,                  2
-	card_item PROFESSOR_OAK,           2
+	card_item STEVENS_ADVICE,           2
 	card_item RARE_CANDY,         1
 	card_item ENERGY_RESTORE,        1
-	card_item SUPER_ENERGY_RETRIEVAL,  1
+	card_item LADY_OUTING,  1
 	card_item ENERGY_REMOVAL_2,          2
-	card_item SUPER_ENERGY_REMOVAL,    1
+	card_item WARP_POINT,    1
 	card_item SWITCH,                  2
 	card_item POTION,                  2
-	card_item GAMBLER,                 1
+	card_item LANETTES_NET_SEARCH,                 1
 	deck_list_end
 
 CutePokemonCardList:
@@ -363,11 +363,11 @@ CutePokemonCardList:
 	card_item JIGGLYPUFF_LV14,          1
 	card_item WIGGLYTUFF,               2
 	card_item EEVEE,                    4
-	card_item PROFESSOR_OAK,            2
-	card_item BILL,                     3
+	card_item STEVENS_ADVICE,            2
+	card_item TV_REPORTER,                     3
 	card_item CLEFAIRY_DOLL,            2
 	card_item SUPER_SCOOP_UP,                 2
-	card_item COMPUTER_SEARCH,          1
+	card_item ORACLE,          1
 	card_item STRENGTH_CHARM,                1
 	card_item DEFENDER,                 1
 	card_item POTION,                   3
@@ -385,14 +385,14 @@ PokemonFluteCardList:
 	card_item ELECTABUZZ_LV35,   3
 	card_item RATTATA,           2
 	card_item RATICATE,          1
-	card_item PROFESSOR_OAK,     2
-	card_item BILL,              4
+	card_item STEVENS_ADVICE,     2
+	card_item TV_REPORTER,              4
 	card_item ENERGY_REMOVAL_2,    3
-	card_item COMPUTER_SEARCH,   1
+	card_item ORACLE,   1
 	card_item STRENGTH_CHARM,         3
-	card_item ITEM_FINDER,       2
+	card_item DUAL_BALL,       2
 	card_item POKEMON_REVERSAL,      4
-	card_item POKEMON_FLUTE,     4
+	card_item FRIEND_BALL,     4
 	deck_list_end
 
 YellowFlashCardList:
@@ -442,7 +442,7 @@ ElectricShockCardList:
 	card_item ENERGY_RESTORE,         2
 	card_item STRENGTH_CHARM,                2
 	card_item DEFENDER,                 3
-	card_item ITEM_FINDER,              2
+	card_item DUAL_BALL,              2
 	card_item POKEMON_REVERSAL,             3
 	deck_list_end
 
@@ -457,8 +457,8 @@ ZappingSelfdestructCardList:
 	card_item ELECTABUZZ_LV35,          4
 	card_item KANGASKHAN,               2
 	card_item ZANGOOSE,                   1
-	card_item PROFESSOR_OAK,            1
-	card_item BILL,                     2
+	card_item STEVENS_ADVICE,            1
+	card_item TV_REPORTER,                     2
 	card_item SWITCH,                   2
 	card_item DEFENDER,                 4
 	card_item POKEMON_REVERSAL,             1
@@ -480,11 +480,11 @@ InsectCollectionCardList:
 	card_item VENOMOTH,         1
 	card_item SCYTHER,          1
 	card_item SEVIPER,           1
-	card_item BILL,             2
+	card_item TV_REPORTER,             2
 	card_item RARE_CANDY,  2
 	card_item SWITCH,           2
 	card_item POKE_BALL,        2
-	card_item POKEDEX,          2
+	card_item POKENAV,          2
 	card_item POTION,           2
 	deck_list_end
 
@@ -509,7 +509,7 @@ JungleCardList:
 	card_item SEVIPER,                   1
 	card_item LICKITUNG,                1
 	card_item KANGASKHAN,               1
-	card_item BILL,                     2
+	card_item TV_REPORTER,                     2
 	card_item SWITCH,                   1
 	card_item POKE_BALL,                1
 	card_item STRENGTH_CHARM,                2
@@ -560,8 +560,8 @@ KaleidoscopeCardList:
 	card_item DITTO,                    4
 	card_item EEVEE,                    4
 	card_item PORYGON,                  4
-	card_item BILL,                     2
-	card_item MR_FUJI,                  2
+	card_item TV_REPORTER,                     2
+	card_item MR_BRINEYS_COMPASSION,                  2
 	card_item ENERGY_SEARCH,            2
 	card_item SWITCH,                   4
 	card_item POKEMON_REVERSAL,             2
@@ -579,8 +579,8 @@ FlowerPowerCardList:
 	card_item VILEPLUME,         2
 	card_item EXEGGCUTE,         4
 	card_item EXEGGUTOR,         3
-	card_item PROFESSOR_OAK,     2
-	card_item BILL,              3
+	card_item STEVENS_ADVICE,     2
+	card_item TV_REPORTER,              3
 	card_item RARE_CANDY,   2
 	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            2
@@ -609,13 +609,13 @@ PsychicPowerCardList:
 	card_item ZIGZAGOON,          1
 	card_item LINOONE,          1
 	card_item SNORLAX,           1
-	card_item PROFESSOR_OAK,     2
+	card_item STEVENS_ADVICE,     2
 	card_item ELMS_TRAINING_METHOD,    1
 	card_item RARE_CANDY,   1
 	card_item SWITCH,            2
 	card_item POKEMON_NURSE,    1
 	card_item STRENGTH_CHARM,         2
-	card_item DEVOLUTION_SPRAY,  1
+	card_item WALLYS_TRAINING,  1
 	deck_list_end
 
 DreamEaterHaunterCardList:
@@ -632,12 +632,12 @@ DreamEaterHaunterCardList:
 	card_item HYPNO,                   2
 	card_item JIGGLYPUFF_LV14,         2
 	card_item SKITTY_LV15,             2
-	card_item PROFESSOR_OAK,           2
-	card_item BILL,                    2
+	card_item STEVENS_ADVICE,           2
+	card_item TV_REPORTER,                    2
 	card_item ENERGY_RESTORE,        2
-	card_item SUPER_ENERGY_RETRIEVAL,  1
+	card_item LADY_OUTING,  1
 	card_item SWITCH,                  2
-	card_item COMPUTER_SEARCH,         1
+	card_item ORACLE,         1
 	card_item REVIVE,                  3
 	deck_list_end
 
@@ -657,7 +657,7 @@ ScavengingDusclopsCardList:
 	card_item STRENGTH_CHARM,         2
 	card_item DEFENDER,          3
 	card_item POTION,            3
-	card_item RECYCLE,           4
+	card_item TOWN_VOLUNTEERS,           4
 	deck_list_end
 
 StrangePowerCardList:
@@ -677,9 +677,9 @@ StrangePowerCardList:
 	card_item ELMS_TRAINING_METHOD,           2
 	card_item ENERGY_RESTORE,         2
 	card_item ENERGY_REMOVAL_2,           2
-	card_item SUPER_ENERGY_REMOVAL,     1
+	card_item WARP_POINT,     1
 	card_item STRENGTH_CHARM,                2
-	card_item ITEM_FINDER,              1
+	card_item DUAL_BALL,              1
 	card_item POKEMON_REVERSAL,             1
 	card_item DOUBLE_FULL_HEAL,                1
 	deck_list_end
@@ -694,13 +694,13 @@ StrangePsyshockCardList:
 	card_item CHANSEY,         3
 	card_item KANGASKHAN,      3
 	card_item SNORLAX,         2
-	card_item PROFESSOR_OAK,   2
+	card_item STEVENS_ADVICE,   2
 	card_item POKEMON_NURSE,  2
 	card_item ENERGY_REMOVAL_2,  3
 	card_item POKEMON_REVERSAL,    3
 	card_item SUPER_SCOOP_UP,        4
 	card_item SWITCH,          4
-	card_item GAMBLER,         1
+	card_item LANETTES_NET_SEARCH,         1
 	deck_list_end
 
 LovelyNidoranCardList:
@@ -713,13 +713,13 @@ LovelyNidoranCardList:
 	card_item NIDORINO,          4
 	card_item NIDOKING,          4
 	card_item LICKITUNG,         3
-	card_item PROFESSOR_OAK,     2
+	card_item STEVENS_ADVICE,     2
 	card_item ELMS_TRAINING_METHOD,    3
 	card_item RARE_CANDY,   3
 	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            3
-	card_item COMPUTER_SEARCH,   1
-	card_item ITEM_FINDER,       2
+	card_item ORACLE,   1
+	card_item DUAL_BALL,       2
 	deck_list_end
 
 ScienceCorpsCardList:
@@ -741,15 +741,15 @@ ScienceCorpsCardList:
 	card_item WEEZING,          1
 	card_item SKITTY_LV15,      2
 	card_item DELCATTY,          1
-	card_item PROFESSOR_OAK,    1
-	card_item BILL,             1
+	card_item STEVENS_ADVICE,    1
+	card_item TV_REPORTER,             1
 	card_item ELMS_TRAINING_METHOD,   1
 	card_item RARE_CANDY,  1
 	card_item POTION,           1
 	card_item DOUBLE_FULL_HEAL,        1
-	card_item MAINTENANCE,      1
-	card_item GAMBLER,          1
-	card_item RECYCLE,          1
+	card_item UNDERGROUND_EXPEDITION,      1
+	card_item LANETTES_NET_SEARCH,          1
+	card_item TOWN_VOLUNTEERS,          1
 	deck_list_end
 
 FlyinPokemonCardList:
@@ -768,7 +768,7 @@ FlyinPokemonCardList:
 	card_item MIGHTYENA,                   3
 	card_item COPYCAT,   2
 	card_item DESERT_SHAMAN,                     2
-	card_item BILL,                     2
+	card_item TV_REPORTER,                     2
 	card_item POTION,                   4
 	deck_list_end
 
@@ -785,12 +785,12 @@ PoisonCardList:
 	card_item NIDOKING,                2
 	card_item KOFFING,                 3
 	card_item WEEZING,                 2
-	card_item PROFESSOR_OAK,           1
+	card_item STEVENS_ADVICE,           1
 	card_item COPYCAT,  2
 	card_item RARE_CANDY,         1
 	card_item POTION,                  2
 	card_item DOUBLE_FULL_HEAL,               2
-	card_item GAMBLER,                 1
+	card_item LANETTES_NET_SEARCH,                 1
 	deck_list_end
 
 WondersOfScienceCardList:
@@ -806,13 +806,13 @@ WondersOfScienceCardList:
 	card_item MEWTWO_LV60,             1
 	card_item PORYGON,                 2
 	card_item COPYCAT,  1
-	card_item PROFESSOR_OAK,           2
-	card_item BILL,                    2
+	card_item STEVENS_ADVICE,           2
+	card_item TV_REPORTER,                    2
 	card_item ENERGY_SEARCH,           2
 	card_item SWITCH,                  2
-	card_item COMPUTER_SEARCH,         2
-	card_item POKEDEX,                 2
-	card_item MAINTENANCE,             2
+	card_item ORACLE,         2
+	card_item POKENAV,                 2
+	card_item UNDERGROUND_EXPEDITION,             2
 	card_item DOUBLE_FULL_HEAL,               2
 	deck_list_end
 
@@ -830,7 +830,7 @@ ReplaceEmAllCardList:
 	card_item SLAKING,             2
 	card_item TAILLOW,                   3
 	card_item SWELLOW,                  2
-	card_item PROFESSOR_OAK,           2
+	card_item STEVENS_ADVICE,           2
 	card_item COPYCAT,  2
 	card_item DESERT_SHAMAN,                    2
 	card_item POKEMON_REVERSAL,            3
@@ -848,7 +848,7 @@ ChariSaurCardList:
 	card_item BLAZIKEN,         2
 	card_item FLAREON_LV22,      3
 	card_item EEVEE,             4
-	card_item BILL,              2
+	card_item TV_REPORTER,              2
 	card_item ELMS_TRAINING_METHOD,    3
 	card_item RARE_CANDY,   3
 	card_item ENERGY_RESTORE,  2
@@ -897,12 +897,12 @@ FirePokemonCardList:
 	card_item FLAREON_LV28,             1
 	card_item MOLTRES_LV35,             1
 	card_item EEVEE,                    3
-	card_item PROFESSOR_OAK,            1
-	card_item BILL,                     2
+	card_item STEVENS_ADVICE,            1
+	card_item TV_REPORTER,                     2
 	card_item ELMS_TRAINING_METHOD,           1
 	card_item RARE_CANDY,          1
 	card_item ENERGY_RESTORE,         1
-	card_item SUPER_ENERGY_RETRIEVAL,   1
+	card_item LADY_OUTING,   1
 	card_item SWITCH,                   1
 	card_item POKEMON_REVERSAL,             1
 	deck_list_end
@@ -919,16 +919,16 @@ FireChargeCardList:
 	card_item WIGGLYTUFF,               1
 	card_item CHANSEY,                  2
 	card_item ZANGOOSE,                   2
-	card_item PROFESSOR_OAK,            1
-	card_item BILL,                     2
+	card_item STEVENS_ADVICE,            1
+	card_item TV_REPORTER,                     2
 	card_item ENERGY_RESTORE,         2
 	card_item POKE_BALL,                1
-	card_item COMPUTER_SEARCH,          1
+	card_item ORACLE,          1
 	card_item DEFENDER,                 2
 	card_item POTION,                   3
 	card_item DOUBLE_FULL_HEAL,                1
-	card_item RECYCLE,                  3
-	card_item GAMBLER,                  1
+	card_item TOWN_VOLUNTEERS,                  3
+	card_item LANETTES_NET_SEARCH,                  1
 	deck_list_end
 
 TorchicAndFriendsCardList:
@@ -955,10 +955,10 @@ TorchicAndFriendsCardList:
 	card_item RATTATA,          2
 	card_item RATICATE,         1
 	card_item SKITTY_LV14,      1
-	card_item PROFESSOR_OAK,    1
-	card_item BILL,             2
+	card_item STEVENS_ADVICE,    1
+	card_item TV_REPORTER,             2
 	card_item SWITCH,           1
-	card_item COMPUTER_SEARCH,  1
+	card_item ORACLE,  1
 	card_item STRENGTH_CHARM,        1
 	card_item POTION,           2
 	card_item DOUBLE_FULL_HEAL,        2
@@ -993,12 +993,12 @@ MudkipAndFriendsCardList:
 	card_item RATTATA,           2
 	card_item RATICATE,          1
 	card_item SKITTY_LV14,       1
-	card_item PROFESSOR_OAK,     1
-	card_item BILL,              1
+	card_item STEVENS_ADVICE,     1
+	card_item TV_REPORTER,              1
 	card_item SWITCH,            1
 	card_item POKE_BALL,         1
 	card_item SUPER_SCOOP_UP,          1
-	card_item ITEM_FINDER,       1
+	card_item DUAL_BALL,       1
 	card_item POTION,            1
 	card_item DOUBLE_FULL_HEAL,         1
 	deck_list_end
@@ -1027,8 +1027,8 @@ TreeckoAndFriendsCardList:
 	card_item JIGGLYPUFF_LV14,  1
 	card_item SKITTY_LV14,      1
 	card_item KANGASKHAN,       1
-	card_item PROFESSOR_OAK,    1
-	card_item BILL,             1
+	card_item STEVENS_ADVICE,    1
+	card_item TV_REPORTER,             1
 	card_item SWITCH,           1
 	card_item POKE_BALL,        1
 	card_item STRENGTH_CHARM,        2
@@ -1064,8 +1064,8 @@ PsychicMachampCardList:
 	card_item SLAKING,     1
 	card_item RATTATA,          2
 	card_item RATICATE,         1
-	card_item PROFESSOR_OAK,    1
-	card_item BILL,             2
+	card_item STEVENS_ADVICE,    1
+	card_item TV_REPORTER,             2
 	card_item SWITCH,           1
 	card_item POKEMON_REVERSAL,     1
 	card_item POTION,           2
@@ -1098,8 +1098,8 @@ WaterBeetleCardList:
 	card_item LICKITUNG,         1
 	card_item KANGASKHAN,        1
 	card_item ZANGOOSE,            1
-	card_item PROFESSOR_OAK,     1
-	card_item BILL,              2
+	card_item STEVENS_ADVICE,     1
+	card_item TV_REPORTER,              2
 	card_item ENERGY_RESTORE,  1
 	card_item ENERGY_SEARCH,     1
 	card_item SWITCH,            1
@@ -1118,15 +1118,15 @@ LegendaryMoltresCardList:
 	card_item MAGMAR_LV31,             2
 	card_item MOLTRES_LV35,            2
 	card_item MOLTRES_LV37,            2
-	card_item BILL,                    3
+	card_item TV_REPORTER,                    3
 	card_item DESERT_SHAMAN,                    2
 	card_item ELMS_TRAINING_METHOD,          1
 	card_item ENERGY_RESTORE,        1
-	card_item SUPER_ENERGY_RETRIEVAL,  1
+	card_item LADY_OUTING,  1
 	card_item ENERGY_REMOVAL_2,          2
 	card_item SWITCH,                  2
 	card_item POTION,                  1
-	card_item SUPER_POTION,            1
+	card_item ENERGY_SWITCH,            1
 	deck_list_end
 
 LegendaryZapdosCardList:
@@ -1140,12 +1140,12 @@ LegendaryZapdosCardList:
 	card_item ZAPDOS_LV64,       1
 	card_item ZAPDOS_LV68,       2
 	card_item EEVEE,             3
-	card_item BILL,              4
+	card_item TV_REPORTER,              4
 	card_item ENERGY_RESTORE,  2
 	card_item SWITCH,            2
 	card_item STRENGTH_CHARM,         3
 	card_item POTION,            3
-	card_item GAMBLER,           1
+	card_item LANETTES_NET_SEARCH,           1
 	deck_list_end
 
 LegendaryArticunoCardList:
@@ -1158,12 +1158,12 @@ LegendaryArticunoCardList:
 	card_item ARTICUNO_LV35,     2
 	card_item CHANSEY,           3
 	card_item DITTO,             2
-	card_item PROFESSOR_OAK,     2
+	card_item STEVENS_ADVICE,     2
 	card_item ELMS_TRAINING_METHOD,    2
 	card_item ENERGY_RESTORE,  3
 	card_item SWITCH,            3
 	card_item SUPER_SCOOP_UP,          4
-	card_item GAMBLER,           1
+	card_item LANETTES_NET_SEARCH,           1
 	deck_list_end
 
 LegendaryDragoniteCardList:
@@ -1180,13 +1180,13 @@ LegendaryDragoniteCardList:
 	card_item DRATINI,                  4
 	card_item DRAGONAIR,                3
 	card_item DRAGONITE_LV41,           2
-	card_item PROFESSOR_OAK,            2
+	card_item STEVENS_ADVICE,            2
 	card_item ELMS_TRAINING_METHOD,           2
 	card_item RARE_CANDY,          2
 	card_item ENERGY_RESTORE,         1
-	card_item SUPER_ENERGY_RETRIEVAL,   1
+	card_item LADY_OUTING,   1
 	card_item SWITCH,                   2
-	card_item GAMBLER,                  1
+	card_item LANETTES_NET_SEARCH,                  1
 	deck_list_end
 
 MysteriousPokemonCardList:
@@ -1203,8 +1203,8 @@ MysteriousPokemonCardList:
 	card_item MR_MIME,          2
 	card_item MEW_LV8,          1
 	card_item MEW_LV15,         2
-	card_item PROFESSOR_OAK,    1
-	card_item BILL,             2
+	card_item STEVENS_ADVICE,    1
+	card_item TV_REPORTER,             2
 	card_item RARE_CANDY,  2
 	card_item ENERGY_REMOVAL_2,   1
 	card_item SWITCH,           2

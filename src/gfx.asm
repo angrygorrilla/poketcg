@@ -2240,21 +2240,21 @@ DragoniteLv45CardGfx::
 	INCBIN "gfx/cards/dragonite2.2bpp"
 	INCBIN "gfx/cards/dragonite2.pal"
 
-ProfessorOakCardGfx::
-	INCBIN "gfx/cards/professoroak.2bpp"
-	INCBIN "gfx/cards/professoroak.pal"
+StevensAdviceCardGfx::
+	INCBIN "gfx/cards/stevensadvice.2bpp"
+	INCBIN "gfx/cards/stevensadvice.pal"
 
 CopycatCardGfx::
 	INCBIN "gfx/cards/copycat.2bpp"
 	INCBIN "gfx/cards/copycat.pal"
 
-BillCardGfx::
-	INCBIN "gfx/cards/bill.2bpp"
-	INCBIN "gfx/cards/bill.pal"
+TvReporterCardGfx::
+	INCBIN "gfx/cards/tvreporter.2bpp"
+	INCBIN "gfx/cards/tvreporter.pal"
 
-MrFujiCardGfx::
-	INCBIN "gfx/cards/mrfuji.2bpp"
-	INCBIN "gfx/cards/mrfuji.pal"
+MrBrineysCompassionCardGfx::
+	INCBIN "gfx/cards/mrbriney.2bpp"
+	INCBIN "gfx/cards/mrbriney.pal"
 
 DesertShamanCardGfx::
 	INCBIN "gfx/cards/desertshaman.2bpp"
@@ -2284,9 +2284,9 @@ EnergyRestoreCardGfx::
 	INCBIN "gfx/cards/energyrestore.2bpp"
 	INCBIN "gfx/cards/energyrestore.pal"
 
-SuperEnergyRetrievalCardGfx::
-	INCBIN "gfx/cards/superenergyretrieval.2bpp"
-	INCBIN "gfx/cards/superenergyretrieval.pal"
+LadyOutingCardGfx::
+	INCBIN "gfx/cards/ladyouting.2bpp"
+	INCBIN "gfx/cards/ladyouting.pal"
 
 EnergySearchCardGfx::
 	INCBIN "gfx/cards/energysearch.2bpp"
@@ -2296,9 +2296,9 @@ EnergyRemoval2CardGfx::
 	INCBIN "gfx/cards/energyremoval2.2bpp"
 	INCBIN "gfx/cards/energyremoval2.pal"
 
-SuperEnergyRemovalCardGfx::
-	INCBIN "gfx/cards/superenergyremoval.2bpp"
-	INCBIN "gfx/cards/superenergyremoval.pal"
+WarpPointCardGfx::
+	INCBIN "gfx/cards/warppoint.2bpp"
+	INCBIN "gfx/cards/warppoint.pal"
 
 SwitchCardGfx::
 	INCBIN "gfx/cards/switch.2bpp"
@@ -2320,13 +2320,13 @@ SuperScoopUpCardGfx::
 	INCBIN "gfx/cards/superscoopup.2bpp"
 	INCBIN "gfx/cards/superscoopup.pal"
 
-ComputerSearchCardGfx::
-	INCBIN "gfx/cards/computersearch.2bpp"
-	INCBIN "gfx/cards/computersearch.pal"
+OracleCardGfx::
+	INCBIN "gfx/cards/oracle.2bpp"
+	INCBIN "gfx/cards/oracle.pal"
 
-PokedexCardGfx::
-	INCBIN "gfx/cards/pokedex.2bpp"
-	INCBIN "gfx/cards/pokedex.pal"
+PokenavCardGfx::
+	INCBIN "gfx/cards/pokenav.2bpp"
+	INCBIN "gfx/cards/pokenav.pal"
 
 StrengthCharmCardGfx::
 	INCBIN "gfx/cards/strengthcharm.2bpp"
@@ -2336,25 +2336,25 @@ DefenderCardGfx::
 	INCBIN "gfx/cards/defender.2bpp"
 	INCBIN "gfx/cards/defender.pal"
 
-ItemFinderCardGfx::
-	INCBIN "gfx/cards/itemfinder.2bpp"
-	INCBIN "gfx/cards/itemfinder.pal"
+DualBallCardGfx::
+	INCBIN "gfx/cards/dualball.2bpp"
+	INCBIN "gfx/cards/dualball.pal"
 
 PokemonReversalCardGfx::
 	INCBIN "gfx/cards/pokemonreversal.2bpp"
 	INCBIN "gfx/cards/pokemonreversal.pal"
 
-DevolutionSprayCardGfx::
-	INCBIN "gfx/cards/devolutionspray.2bpp"
-	INCBIN "gfx/cards/devolutionspray.pal"
+WallysTrainingCardGfx::
+	INCBIN "gfx/cards/wallystraining.2bpp"
+	INCBIN "gfx/cards/wallystraining.pal"
 
 PotionCardGfx::
 	INCBIN "gfx/cards/potion.2bpp"
 	INCBIN "gfx/cards/potion.pal"
 
-SuperPotionCardGfx::
-	INCBIN "gfx/cards/superpotion.2bpp"
-	INCBIN "gfx/cards/superpotion.pal"
+EnergySwitchCardGfx::
+	INCBIN "gfx/cards/energyswitch.2bpp"
+	INCBIN "gfx/cards/energyswitch.pal"
 
 DoubleFullHealCardGfx::
 	INCBIN "gfx/cards/doublefullheal.2bpp"
@@ -2364,21 +2364,21 @@ ReviveCardGfx::
 	INCBIN "gfx/cards/revive.2bpp"
 	INCBIN "gfx/cards/revive.pal"
 
-MaintenanceCardGfx::
-	INCBIN "gfx/cards/maintenance.2bpp"
-	INCBIN "gfx/cards/maintenance.pal"
+UndergroundExpeditionCardGfx::
+	INCBIN "gfx/cards/undergroundexp.2bpp"
+	INCBIN "gfx/cards/undergroundexp.pal"
 
-PokemonFluteCardGfx::
-	INCBIN "gfx/cards/pokemonflute.2bpp"
-	INCBIN "gfx/cards/pokemonflute.pal"
+FriendBallCardGfx::
+	INCBIN "gfx/cards/friendball.2bpp"
+	INCBIN "gfx/cards/friendball.pal"
 
-GamblerCardGfx::
-	INCBIN "gfx/cards/gambler.2bpp"
-	INCBIN "gfx/cards/gambler.pal"
+LanettesNetSearchCardGfx::
+	INCBIN "gfx/cards/lanettesnet.2bpp"
+	INCBIN "gfx/cards/lanettesnet.pal"
 
-RecycleCardGfx::
-	INCBIN "gfx/cards/recycle.2bpp"
-	INCBIN "gfx/cards/recycle.pal"
+TownVolunteersCardGfx::
+	INCBIN "gfx/cards/townvolunteers.2bpp"
+	INCBIN "gfx/cards/townvolunteers.pal"
 
 ; cards added by this hack
 SECTION "Card Gfx 12", ROMX

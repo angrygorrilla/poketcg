@@ -1913,7 +1913,7 @@ DragoniteLegendaryCardName:
 	done
 
 SuperEnergyRetrievalTradeCardName:
-	text "Super Energy Retrieval"
+	text "Lady Outing"
 	done
 
 FlyingPikachuTradeCardName:

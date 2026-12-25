@@ -766,6 +766,18 @@ wNumMulligans::
 wMulliganDrawer::
 	ds $1
 
+; used by ChooseCards and AIChooseCards
+wCardFilter:: ; function that returns carry if card a can be chosen
+	ds $2
+wCardChoiceText:: ; text shown under the list
+	ds $2
+wCardListTitle:: ; text shown above the list
+	ds $2
+wCardChoiceOptional:: ; TRUE if the player may choose fewer cards with the B button
+	ds $1
+wNumChosenCards::
+	ds $1
+
 ; holds the energies attached to a given pokemon card. 1 byte for each of the
 ; 8 energy types (includes the unused one that shares byte with the colorless energy)
 wAttachedEnergies:: ; cc1b

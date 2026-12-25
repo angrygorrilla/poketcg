@@ -210,18 +210,18 @@ CopycatEffect:
 	or a
 	ret z
 	ld c, a
-	farcall GamblerEffect.draw_cards
+	farcall DrawCardsFromDeck
 	ret
 
 ; both players shuffle their hands into their decks and draw 4 cards
 DesertShamanEffect:
 	farcall DiscardPlayedCardAndShuffleHandIntoDeck
 	ld c, 4
-	farcall GamblerEffect.draw_cards
+	farcall DrawCardsFromDeck
 	call SwapTurn
 	farcall ShuffleHandIntoDeck
 	ld c, 4
-	farcall GamblerEffect.draw_cards
+	farcall DrawCardsFromDeck
 	jp SwapTurn
 
 ; choose an Evolution card from the deck
@@ -273,4 +273,1005 @@ ElmsTrainingMethod_PlayerSelection:
 	or a
 	ret z
 	scf
+	ret
+
+; ---- choosing cards from a list
+; X_PlayerSelection and X_AISelection set up the same list and filter, so the computer
+; always follows the same rules. the chosen cards go to hTempList, which ends in $ff.
+
+; set up a choice of cards from wDuelTempList: filter, text, title, and optional or not
+MACRO? card_choice
+	ld hl, \1
+	ldtx de, \2
+	ldtx bc, \3
+	ld a, \4
+	call SetUpCardChoice
+ENDM
+
+SetUpCardChoice:
+	ld [wCardChoiceOptional], a
+	ld a, l
+	ld [wCardFilter + 0], a
+	ld a, h
+	ld [wCardFilter + 1], a
+	ld a, e
+	ld [wCardChoiceText + 0], a
+	ld a, d
+	ld [wCardChoiceText + 1], a
+	ld a, c
+	ld [wCardListTitle + 0], a
+	ld a, b
+	ld [wCardListTitle + 1], a
+	xor a
+	ld [wNumChosenCards], a
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+; return carry if the card with deck index a passes the filter. preserves all but af
+PassesCardFilter:
+	push hl
+	push de
+	push bc
+	ld hl, wCardFilter
+	ld c, [hl]
+	inc hl
+	ld h, [hl]
+	ld l, c
+	call .jump
+	pop bc
+	pop de
+	pop hl
+	ret
+.jump
+	jp hl
+
+; return carry if any card in wDuelTempList passes the filter
+AnyCardPassesFilter:
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z ; nc
+	call PassesCardFilter
+	jr nc, .loop
+	ret
+
+; move the card with deck index a from wDuelTempList to the end of hTempList
+AddChosenCard:
+	push hl
+	push de
+	push bc
+	push af
+	call RemoveCardFromDuelTempList
+	pop af
+	ld hl, wNumChosenCards
+	ld e, [hl]
+	inc [hl]
+	ld d, 0
+	ld hl, hTempList
+	add hl, de
+	ld [hli], a
+	ld [hl], $ff
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; let the player choose up to c cards. see card_choice.
+; if there's nothing to choose they can still look at the list, and leave with B
+ChooseCards:
+	ld a, [wDuelTempList]
+	cp $ff
+	jr z, .done
+.next_card
+	push bc
+	ld a, [wNumChosenCards]
+	or a
+	jr z, .show_list
+	call AnyCardPassesFilter
+	jr nc, .pop_done
+.show_list
+	bank1call InitAndDrawCardListScreenLayout_WithSelectCheckMenu
+	ld hl, wCardListTitle
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld hl, wCardChoiceText
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	bank1call SetCardListHeaderText
+.read_input
+	bank1call DisplayCardList
+	jr c, .cancel
+	ldh a, [hTempCardIndex_ff98]
+	call PassesCardFilter
+	jr nc, .invalid
+	ldh a, [hTempCardIndex_ff98]
+	call AddChosenCard
+	pop bc
+	dec c
+	jr nz, .next_card
+.done
+	or a
+	ret
+.invalid
+	farcall PlaySFX_InvalidChoice
+	jr .read_input
+.cancel
+	ld a, [wCardChoiceOptional]
+	or a
+	jr nz, .pop_done
+	call AnyCardPassesFilter
+	jr c, .read_input
+.pop_done
+	pop bc
+	or a
+	ret
+
+; choose the first cards that pass the filter, up to c
+AIChooseCards:
+	ld hl, wDuelTempList
+.loop
+	ld a, [hl]
+	cp $ff
+	ret z
+	call PassesCardFilter
+	jr nc, .next
+	ld a, [hl]
+	call AddChosenCard
+	dec c
+	ret z
+	jr .loop ; the list moved up by one
+.next
+	inc hl
+	jr .loop
+
+AnyCardFilter:
+	scf
+	ret
+
+; the filters below load the card in buffer 2
+PokemonFilter:
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2Type]
+	cp TYPE_ENERGY ; carry if Pokemon
+	ret
+
+BasicPokemonFilter:
+	call PokemonFilter
+	ret nc
+	ld a, [wLoadedCard2Stage]
+	cp BASIC + 1 ; carry if Basic
+	ret
+
+BasicEnergyFilter:
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2Type]
+	cp TYPE_ENERGY
+	ccf
+	ret nc
+	cp TYPE_ENERGY_FIRST_SPECIAL ; carry if basic Energy
+	ret
+
+PokemonOrEnergyFilter:
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2Type]
+	cp TYPE_TRAINER
+	ret
+
+PokemonOrBasicEnergyFilter:
+	push af
+	call BasicEnergyFilter
+	pop bc
+	ret c
+	ld a, b
+	jr PokemonFilter
+
+; a type that hasn't been chosen yet
+NewBasicEnergyFilter:
+	call BasicEnergyFilter
+	ret nc
+	jr CheckNewType
+
+NewBasicPokemonFilter:
+	call BasicPokemonFilter
+	ret nc
+;	fallthrough
+
+; return carry if no card in hTempList has the type of the card in buffer 2
+CheckNewType:
+	ld a, [wLoadedCard2Type]
+	ld b, a
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	scf
+	ret z
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	cp b
+	jr nz, .loop
+	or a
+	ret
+
+; a Pokemon of the same type as one of the opponent's Pokemon in play
+OpponentsTypeFilter:
+	call PokemonFilter
+	ret nc
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+	call SwapTurn
+.loop
+	ld a, b
+	call GetPlayAreaCardColor
+	ld hl, wLoadedCard2Type
+	cp [hl]
+	jr z, .found
+	inc b
+	dec c
+	jr nz, .loop
+	call SwapTurn
+	or a
+	ret
+.found
+	call SwapTurn
+	scf
+	ret
+
+; an Evolution card that evolves from one of the turn holder's Pokemon in play
+EvolvesFromAnyFilter:
+	ld d, a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	push de
+	push bc
+	call CheckEvolvesFrom
+	pop bc
+	pop de
+	ret c
+	inc e
+	dec c
+	jr nz, .loop
+	or a
+	ret
+
+EvolvesFromActiveFilter:
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+;	fallthrough
+
+; return carry if card with deck index d evolves from the turn holder's Pokemon at e
+CheckEvolvesFrom:
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer1_FromDeckIndex
+	pop de
+	ld a, d
+	call PokemonFilter
+	ret nc
+	ld a, [wLoadedCard2Stage]
+	or a
+	ret z
+	ld hl, wLoadedCard2PreEvoName
+	ld a, [wLoadedCard1Name + 0]
+	cp [hl]
+	jr nz, .no
+	inc hl
+	ld a, [wLoadedCard1Name + 1]
+	cp [hl]
+	scf
+	ret z
+.no
+	or a
+	ret
+
+; put the first c cards of the list at hl in wDuelTempList, starting at de
+CopyCardsToList:
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, CopyCardsToList
+	ld a, $ff
+	ld [de], a
+	ret
+
+; return in a and c the number of cards left in the deck, but at most c.
+; hl = pointer to the top card
+GetCardsAtTopOfDeck:
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	call GetTurnDuelistVariable
+	ld b, a
+	ld a, DECK_SIZE
+	sub b
+	cp c
+	jr nc, .got_number
+	ld c, a
+.got_number
+	ld a, b
+	add DUELVARS_DECK_CARDS
+	ld l, a
+	ld a, c
+	ret
+
+; return carry if the turn holder is a player on this Game Boy
+IsPlayerTurn2:
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr z, .player
+	or a
+	ret
+.player
+	scf
+	ret
+
+; add the cards in hTempList from the deck to the hand, show them to the player
+; if the opponent chose them, and shuffle the deck
+AddChosenDeckCardsToHandEffect:
+	ld hl, hTempList
+	ld de, wDuelTempList
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	cp $ff
+	jr z, .done
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	jr .loop
+.done
+	call ShowCardsToPlayer
+	jp ShuffleCardsInDeck
+
+; if it's the opponent's turn, show the cards in wDuelTempList, if any
+ShowCardsToPlayer:
+	call IsPlayerTurn2
+	ret c
+	ld a, [wDuelTempList]
+	cp $ff
+	ret z
+	bank1call DisplayCardListDetails
+	ret
+
+; ---- Lady Outing: up to 3 different types of basic Energy
+
+LadyOuting_SetUp:
+	call CreateDeckCardList
+	card_choice NewBasicEnergyFilter, ChooseUpTo3EnergyText, DuelistDeckText, TRUE
+	ld c, 3
+	ret
+
+LadyOuting_PlayerSelection:
+	call LadyOuting_SetUp
+	jp ChooseCards
+
+LadyOuting_AISelection:
+	call LadyOuting_SetUp
+	jp AIChooseCards
+
+; ---- Lanette's Net Search: up to 3 different types of Basic Pokemon
+
+LanettesNetSearch_SetUp:
+	call CreateDeckCardList
+	card_choice NewBasicPokemonFilter, ChooseUpTo3BasicPokemonText, DuelistDeckText, TRUE
+	ld c, 3
+	ret
+
+LanettesNetSearch_PlayerSelection:
+	call LanettesNetSearch_SetUp
+	jp ChooseCards
+
+LanettesNetSearch_AISelection:
+	call LanettesNetSearch_SetUp
+	jp AIChooseCards
+
+; ---- Dual Ball: a Basic Pokemon for each heads
+
+DualBall_SetUp:
+	push af
+	call CreateDeckCardList
+	card_choice BasicPokemonFilter, ChooseABasicPokemonText, DuelistDeckText, TRUE
+	pop af
+	ld c, a
+	or a
+	ret
+
+DualBall_PlayerSelection:
+	ldtx de, DualBallCoinText
+	ld a, 2
+	farcall Serial_TossCoinATimes
+	call DualBall_SetUp
+	ret z ; no heads
+	jp ChooseCards
+
+DualBall_AISelection:
+	ldtx de, DualBallCoinText
+	ld a, 2
+	call TossCoinATimes
+	call DualBall_SetUp
+	ret z
+	jp AIChooseCards
+
+; ---- Friend Ball: a Pokemon with the type of one of the opponent's Pokemon
+
+FriendBall_PlayerSelection:
+	call CreateDeckCardList
+	card_choice OpponentsTypeFilter, ChooseOpponentsTypeText, DuelistDeckText, TRUE
+	ld c, 1
+	jp ChooseCards
+
+FriendBall_AISelection:
+	call CreateDeckCardList
+	card_choice .Filter, ChooseOpponentsTypeText, DuelistDeckText, TRUE
+	ld c, 1
+	jp AIChooseCards
+
+; the computer only wants Pokemon that it can play
+.Filter
+	push af
+	call OpponentsTypeFilter
+	pop bc
+	ret nc
+	ld a, [wLoadedCard2Stage]
+	cp BASIC + 1
+	ret c
+	ld a, b
+	jp EvolvesFromAnyFilter
+
+; ---- Wally's Training: evolve the arena Pokemon with a card from the deck
+
+WallysTraining_Check:
+	call IsPrehistoricPowerActive
+	ret c
+	farcall EnergySearch_DeckCheck
+	ldtx hl, NoCardsLeftInTheDeckText
+	ret
+
+WallysTraining_SetUp:
+	call CreateDeckCardList
+	card_choice EvolvesFromActiveFilter, ChooseEvolutionCardText, DuelistDeckText, TRUE
+	ld c, 1
+	ret
+
+WallysTraining_PlayerSelection:
+	call WallysTraining_SetUp
+	jp ChooseCards
+
+WallysTraining_AISelection:
+	call WallysTraining_SetUp
+	jp AIChooseCards
+
+WallysTraining_EvolveEffect:
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .done
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ffa1], a
+	farcall RareCandy_EvolveEffect
+.done
+	jp ShuffleCardsInDeck
+
+; ---- TV Reporter: draw 3 cards, then discard 1
+
+; the 3 cards are only drawn by the effect, but the player already sees them here
+; because nothing can be chosen after that in a link duel
+TvReporter_SetUp:
+	call CreateHandCardList
+	ldh a, [hTempCardIndex_ff9f]
+	call RemoveCardFromDuelTempList
+	; find the end of the list
+	ld de, wDuelTempList
+.find_end
+	ld a, [de]
+	cp $ff
+	jr z, .found_end
+	inc de
+	jr .find_end
+.found_end
+	push de
+	ld c, 3
+	call GetCardsAtTopOfDeck
+	pop de
+	call CopyCardsToList
+	card_choice AnyCardFilter, DrewCardsDiscardOneText, DuelistHandText, FALSE
+	ld c, 1
+	ret
+
+TvReporter_PlayerSelection:
+	call TvReporter_SetUp
+	jp ChooseCards
+
+TvReporter_AISelection:
+	call TvReporter_SetUp
+	ld hl, wDuelTempList
+	farcall FindDuplicateCards
+	jp nc, AddChosenCard
+	ld c, 1
+	jp AIChooseCards
+
+TvReporter_DrawDiscardEffect:
+	ld c, 3
+	farcall DrawCardsFromDeck
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	call IsPlayerTurn2
+	ret c
+	ldh a, [hTempList]
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	ret
+
+; ---- Steven's Advice: draw a card for each of the opponent's Pokemon
+
+StevensAdvice_HandDeckCheck:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	ldtx hl, TooManyCardsInHandText
+	cp 7 + 1
+	ccf
+	ret c
+	farcall EnergySearch_DeckCheck
+	ldtx hl, NoCardsLeftInTheDeckText
+	ret
+
+StevensAdvice_DrawEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	farcall DrawNCardsEffect
+	ret
+
+; ---- Underground Expedition: 2 of the 4 cards at the bottom of the deck
+
+UndergroundExpedition_SetUp:
+	ld c, 4
+	call GetCardsAtTopOfDeck
+	; the bottom cards are the last ones of the deck
+	ld a, DUELVARS_DECK_CARDS + DECK_SIZE
+	sub c
+	ld l, a
+	ld de, wDuelTempList
+	call CopyCardsToList
+	card_choice AnyCardFilter, Choose2CardsForHandText, DuelistDeckText, FALSE
+	ld c, 2
+	ret
+
+UndergroundExpedition_PlayerSelection:
+	call UndergroundExpedition_SetUp
+	call ChooseCards
+	; choose the order of the other 2, if there are 2
+	ld a, [wDuelTempList]
+	cp $ff
+	ret z
+	ld a, [wDuelTempList + 1]
+	cp $ff
+	ret z
+	ldtx hl, ChooseBottomCardText
+	ld a, l
+	ld [wCardChoiceText + 0], a
+	ld a, h
+	ld [wCardChoiceText + 1], a
+	ld c, 1
+	jp ChooseCards
+
+UndergroundExpedition_AISelection:
+	call UndergroundExpedition_SetUp
+	; Pokemon and Energy cards first
+	ld hl, PokemonOrEnergyFilter
+	call SetCardFilter
+	call AIChooseCards
+	ld a, [wNumChosenCards]
+	ld c, a
+	ld a, 2
+	sub c
+	ret z
+	ld c, a
+	ld hl, AnyCardFilter
+	call SetCardFilter
+	jp AIChooseCards
+
+SetCardFilter:
+	ld a, l
+	ld [wCardFilter + 0], a
+	ld a, h
+	ld [wCardFilter + 1], a
+	ret
+
+UndergroundExpedition_AddToHandEffect:
+	ld hl, hTempList
+	ld c, 2
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	dec c
+	jr nz, .loop
+	ld a, [hl]
+	cp $ff
+	ret z
+	; card a goes to the bottom, below the other one
+	ld b, a
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld l, DUELVARS_DECK_CARDS + DECK_SIZE - 2
+	ld a, [hli]
+	cp b
+	ret nz ; it's already there
+	ld a, [hl]
+	ld [hl], b
+	dec l
+	ld [hl], a
+	ret
+
+; ---- PokeNav: one of the 3 cards at the top of the deck, and the order of the others
+
+; hTempList: the card to take (or $fe if none), then the others from the top down
+Pokenav_SetUp:
+	ld c, 3
+	call GetCardsAtTopOfDeck
+	ld de, wDuelTempList
+	call CopyCardsToList
+	card_choice PokemonOrEnergyFilter, ChoosePokemonOrEnergyText, DuelistDeckText, FALSE
+	ld c, 1
+	ret
+
+; if no card was taken, fill its place in hTempList
+Pokenav_FillFirstPlace:
+	ld a, [wNumChosenCards]
+	or a
+	ret nz
+	inc a
+	ld [wNumChosenCards], a
+	ld a, $fe
+	ldh [hTempList + 0], a
+	ld a, $ff
+	ldh [hTempList + 1], a
+	ret
+
+Pokenav_PlayerSelection:
+	call Pokenav_SetUp
+	call ChooseCards
+	call Pokenav_FillFirstPlace
+	ld hl, AnyCardFilter
+	call SetCardFilter
+	ldtx hl, ChooseCardForTopText
+	ld a, l
+	ld [wCardChoiceText + 0], a
+	ld a, h
+	ld [wCardChoiceText + 1], a
+.order
+	ld a, [wDuelTempList]
+	cp $ff
+	ret z
+	ld a, [wDuelTempList + 1]
+	cp $ff
+	jr z, .last_card
+	ld c, 1
+	call ChooseCards
+	jr .order
+.last_card
+	ld a, [wDuelTempList]
+	call AddChosenCard
+	or a
+	ret
+
+Pokenav_AISelection:
+	call Pokenav_SetUp
+	call AIChooseCards
+	call Pokenav_FillFirstPlace
+	ld hl, AnyCardFilter
+	call SetCardFilter
+	ld c, 3
+	jp AIChooseCards
+
+Pokenav_ReorderDeckEffect:
+	ldh a, [hTempList]
+	ld [wDuelTempList + 0], a
+	cp $fe
+	jr z, .others
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	ld a, $ff
+	ld [wDuelTempList + 1], a
+	call ShowCardsToPlayer
+.others
+	ld hl, hTempList + 1
+;	fallthrough
+
+; put the cards of the list at hl on top of the deck. the first one ends up at the top
+PutCardsOnTopOfDeck:
+	ld c, 0
+.take
+	ld a, [hli]
+	cp $ff
+	jr z, .taken
+	call SearchCardInDeckAndAddToHand
+	inc c
+	jr .take
+.taken
+	dec hl
+	ld a, c
+	or a
+	ret z
+.put_back
+	dec hl
+	ld a, [hl]
+	call ReturnCardToDeck
+	dec c
+	jr nz, .put_back
+	ret
+
+; ---- Oracle: put 2 cards of the deck on top of it
+
+Oracle_PlayerSelection:
+	call CreateDeckCardList
+	card_choice AnyCardFilter, Choose2CardsForTopText, DuelistDeckText, FALSE
+	ld c, 2
+	jp ChooseCards
+
+; an Evolution card that it can use, then a basic Energy
+Oracle_AISelection:
+	call CreateDeckCardList
+	card_choice EvolvesFromAnyFilter, Choose2CardsForTopText, DuelistDeckText, FALSE
+	ld c, 1
+	call AIChooseCards
+	ld hl, BasicEnergyFilter
+	call SetCardFilter
+	ld c, 1
+	jp AIChooseCards
+
+Oracle_ReorderDeckEffect:
+	; shuffling before taking them out is the same as shuffling the rest
+	call ShuffleCardsInDeck
+	ld hl, hTempList
+	jr PutCardsOnTopOfDeck
+
+; ---- Town Volunteers: 5 Pokemon and basic Energy from the discard pile to the deck
+
+TownVolunteers_SetUp:
+	call CreateDiscardPileCardList
+	card_choice PokemonOrBasicEnergyFilter, Choose5PokemonOrEnergyText, PlayerDiscardPileText, FALSE
+	ld c, 5
+	ret
+
+TownVolunteers_DiscardPileCheck:
+	call TownVolunteers_SetUp
+	call AnyCardPassesFilter
+	ccf
+	ldtx hl, NoPokemonOrEnergyInDiscardPileText
+	ret
+
+TownVolunteers_PlayerSelection:
+	call TownVolunteers_SetUp
+	jp ChooseCards
+
+TownVolunteers_AISelection:
+	call TownVolunteers_SetUp
+	jp AIChooseCards
+
+TownVolunteers_ReturnToDeckEffect:
+	ld hl, hTempList
+	ld de, wDuelTempList
+.loop
+	ld a, [hli]
+	ld [de], a
+	inc de
+	cp $ff
+	jr z, .done
+	call MoveDiscardPileCardToHand
+	call ReturnCardToDeck
+	jr .loop
+.done
+	call ShowCardsToPlayer
+	jp ShuffleCardsInDeck
+
+; ---- Mr. Briney's Compassion: return a Pokemon that isn't an ex to the hand
+
+MrBriney_PlayerSelection:
+	farcall ScoopUp_PlayerSelection
+	ret c
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	bank1call IsPokemonExCardID
+	ret nc
+	ldtx hl, CantChoosePokemonExText
+	call DrawWideTextBox_WaitForInput
+	jr MrBriney_PlayerSelection
+
+; ---- Warp Point: the opponent switches, then the turn holder
+
+; return carry if there are no Benched Pokemon at all
+WarpPoint_BenchCheck:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	or b
+	cp 2 ; 1 | 1 = 1
+	ldtx hl, EffectNoPokemonOnTheBenchText
+	ret
+
+; output:
+;	[hTemp_ffa0] = the turn holder's choice, or $ff if they have no Bench
+;	[hTempPlayAreaLocation_ffa1] = the opponent's choice, or $ff
+WarpPoint_PlayerSelection:
+	call WarpPoint_OpponentSelection
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	cp 2
+	jr c, .done
+	ldtx hl, SelectPkmnOnBenchToSwitchWithActiveText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInBench
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select ; must choose
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+.done
+	or a
+	ret
+
+WarpPoint_AISelection:
+	call WarpPoint_OpponentSelection
+	ld a, [wAITrainerCardParameter]
+	ldh [hTemp_ffa0], a
+	ret
+
+WarpPoint_OpponentSelection:
+	ld a, $ff
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	ret c
+	ldh a, [hTempCardIndex_ff9f]
+	push af
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetNonTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr z, .player_or_link
+	cp DUELIST_TYPE_LINK_OPP
+	jr z, .player_or_link
+	call SwapTurn
+	bank1call AIDoAction_ForcedSwitch
+	call SwapTurn
+	jr .done
+.player_or_link
+	farcall DuelistSelectForcedSwitch
+.done
+	pop af
+	ldh [hTempCardIndex_ff9f], a
+	; the computer's decision overwrote the effect commands of Warp Point
+	call LoadNonPokemonCardEffectCommands
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ret
+
+WarpPoint_SwitchEffect:
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	cp $ff
+	jr z, .turn_holder
+	ld e, a
+	call SwapTurn
+	call SwapArenaWithBenchPokemon
+	call SwapTurn
+.turn_holder
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	jr z, .done
+	ld e, a
+	call SwapArenaWithBenchPokemon
+.done
+	call ClearDamageReductionSubstatus2
+	xor a
+	ld [wDuelDisplayedScreen], a
+	ret
+
+; ---- Energy Switch: move a basic Energy to another Pokemon
+
+; return carry if there's a single Pokemon, or no basic Energy attached
+EnergySwitch_Check:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ldtx hl, EffectNoPokemonOnTheBenchText
+	cp 2
+	ret c
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop
+	bit CARD_LOCATION_PLAY_AREA_F, [hl]
+	jr z, .next
+	ld a, l
+	push hl
+	call BasicEnergyFilter
+	pop hl
+	ccf
+	ret nc
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ldtx hl, NoBasicEnergyAttachedText
+	scf
+	ret
+
+; output:
+;	[hTemp_ffa0] = where it comes from
+;	[hTempPlayAreaLocation_ffa1] = deck index of the Energy card
+;	[hPlayAreaEffectTarget] = where it goes
+EnergySwitch_PlayerSelection:
+	ldtx hl, ChooseEnergyToMoveText
+	call DrawWideTextBox_WaitForInput
+.choose_energy
+	farcall HandlePokemonAndEnergySelectionScreen
+	ret c
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	call BasicEnergyFilter
+	jr c, .choose_target
+	ldtx hl, OnlyBasicEnergyText
+	call DrawWideTextBox_WaitForInput
+	jr .choose_energy
+.choose_target
+	call EmptyScreen
+	ldtx hl, ChoosePokemonToMoveEnergyToText
+	call DrawWideTextBox_WaitForInput
+.read_input
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ldh a, [hTemp_ffa0]
+	cp b
+	jr z, .read_input ; it has to be another Pokemon
+	ld a, b
+	ldh [hPlayAreaEffectTarget], a
+	or a
+	ret
+
+; AIDecide_EnergySwitch already chose the card. it goes to the arena Pokemon
+EnergySwitch_AISelection:
+	ld a, [wAITrainerCardParameter]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	call GetTurnDuelistVariable
+	and $ff ^ CARD_LOCATION_PLAY_AREA
+	ldh [hTemp_ffa0], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hPlayAreaEffectTarget], a
+	ret
+
+EnergySwitch_MoveEnergyEffect:
+	ldh a, [hPlayAreaEffectTarget]
+	ld e, a
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	call AddCardToHand
+	call PutHandCardInPlayArea
+	call IsPlayerTurn2
+	ret c
+	ldh a, [hPlayAreaEffectTarget]
+	farcall DrawPlayAreaScreenToShowChanges
 	ret

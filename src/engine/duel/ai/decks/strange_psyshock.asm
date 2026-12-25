@@ -65,7 +65,7 @@ AIActionTable_StrangePsyshock:
 	dw NULL
 
 .list_prize
-	dw GAMBLER
+	dw LANETTES_NET_SEARCH
 	dw MR_MIME
 	dw GARDEVOIR
 	dw SWITCH

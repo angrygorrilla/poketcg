@@ -4,26 +4,28 @@ SuperScoopUpDescription:
 	line "to it to your hand."
 	done
 
-ComputerSearchName:
-	text "Computer Search"
+OracleName:
+	text "Oracle"
 	done
 
-ComputerSearchDescription:
-	text "Discard 2 of the other cards from"
-	line "your hand in order to search your"
-	line "deck for any card and put it into"
-	line "your hand. Shuffle your deck"
-	line "afterward."
+OracleDescription:
+	text "Choose 2 cards from your deck and"
+	line "shuffle the rest of your deck. Put"
+	line "the chosen cards on top of your"
+	line "deck in any order."
 	done
 
-PokedexName:
-	text "Pokédex"
+PokenavName:
+	text "PokéNav"
 	done
 
-PokedexDescription:
-	text "Look at up to 5 cards from the top"
-	line "of your deck and rearrange them as"
-	line "you like."
+PokenavDescription:
+	text "Look at the top 3 cards of your"
+	line "deck, and choose a Pokémon or"
+	line "Energy card. Show it to your"
+	line "opponent and put it into your hand."
+	line "Put the others back on top of your"
+	line "deck in any order."
 	done
 
 StrengthCharmName:
@@ -54,15 +56,16 @@ DefenderDescription:
 	line "Resistance)."
 	done
 
-ItemFinderName:
-	text "Item Finder"
+DualBallName:
+	text "Dual Ball"
 	done
 
-ItemFinderDescription:
-	text "Discard 2 of the other cards from"
-	line "your hand in order to put a Trainer"
-	line "card from your discard pile into"
-	line "your hand."
+DualBallDescription:
+	text "Flip 2 coins. For each heads,"
+	line "search your deck for a Basic"
+	line "Pokémon, show it to your opponent,"
+	line "and put it into your hand. Shuffle"
+	line "your deck afterward."
 	done
 
 PokemonReversalName:
@@ -76,15 +79,17 @@ PokemonReversalDescription:
 	line "Defending Pokémon."
 	done
 
-DevolutionSprayName:
-	text "Devolution Spray"
+WallysTrainingName:
+	text "Wally's Training"
 	done
 
-DevolutionSprayDescription:
-	text "Choose 1 of your own Pokémon in play"
-	line "and a Stage of Evolution. Discard"
-	line "all Evolution cards of that Stage or"
-	line "higher attached to that Pokémon."
+WallysTrainingDescription:
+	text "Search your deck for a card that"
+	line "evolves from your Active Pokémon"
+	line "and put it on your Active Pokémon."
+	line "(This counts as evolving that"
+	line "Pokémon.) Shuffle your deck"
+	line "afterward."
 	done
 
 DevolutionSprayDescriptionCont:
@@ -106,17 +111,14 @@ PotionDescription:
 	line "remove all of them."
 	done
 
-SuperPotionName:
-	text "Super Potion"
+EnergySwitchName:
+	text "Energy Switch"
 	done
 
-SuperPotionDescription:
-	text "Discard 1 Energy card attached to 1"
-	line "of your own Pokémon in order to"
-	line "remove 4 damage counters from that"
-	line "Pokémon. If the Pokémon has fewer"
-	line "damage counters than that, remove"
-	line "all of them."
+EnergySwitchDescription:
+	text "Move a basic Energy card attached"
+	line "to 1 of your Pokémon to another of"
+	line "your Pokémon."
 	done
 
 DoubleFullHealName:
@@ -141,44 +143,50 @@ ReviveDescription:
 	line "Revive if your Bench is full.)"
 	done
 
-MaintenanceName:
-	text "Maintenance"
+UndergroundExpeditionName:
+	text "Underground Expedition"
 	done
 
-MaintenanceDescription:
-	text "Shuffle 2 of the other cards from"
-	line "your hand into your deck in order"
-	line "to draw a card."
+UndergroundExpeditionDescription:
+	text "Look at the bottom 4 cards of your"
+	line "deck. Put 2 of those cards into"
+	line "your hand, and return the others to"
+	line "the bottom of your deck in any"
+	line "order."
 	done
 
-PokemonFluteName:
-	text "Pokémon Flute"
+FriendBallName:
+	text "Friend Ball"
 	done
 
-PokemonFluteDescription:
-	text "Choose 1 Basic Pokémon card from"
-	line "your opponent's discard pile and put"
-	line "it onto his or her Bench. (You can't"
-	line "play Pokémon Flute if your"
-	line "opponent's Bench is full.)"
+FriendBallDescription:
+	text "Choose 1 of your opponent's"
+	line "Pokémon. Search your deck for a"
+	line "Pokémon of the same type, show it"
+	line "to your opponent, and put it into"
+	line "your hand. Shuffle your deck"
+	line "afterward."
 	done
 
-GamblerName:
-	text "Gambler"
+LanettesNetSearchName:
+	text "Lanette's Net Search"
 	done
 
-GamblerDescription:
-	text "Shuffle your hand into your deck."
-	line "Flip a coin. If heads, draw 8 cards."
-	line "If tails, draw 1 card."
+LanettesNetSearchDescription:
+	text "Search your deck for up to 3"
+	line "different types of Basic Pokémon,"
+	line "show them to your opponent, and put"
+	line "them into your hand. Shuffle your"
+	line "deck afterward."
 	done
 
-RecycleName:
-	text "Recycle"
+TownVolunteersName:
+	text "Town Volunteers"
 	done
 
-RecycleDescription:
-	text "Flip a coin. If heads, put a card"
-	line "in your discard pile on top of your"
-	line "deck."
+TownVolunteersDescription:
+	text "Take 5 Pokémon and/or basic Energy"
+	line "cards from your discard pile, show"
+	line "them to your opponent, and shuffle"
+	line "them into your deck."
 	done
