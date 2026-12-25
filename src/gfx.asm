@@ -2507,3 +2507,81 @@ TeamMagmaConspiratorCardGfx::
 MagmaEnergyCardGfx::
 	INCBIN "gfx/cards/magmaenergy.2bpp"
 	INCBIN "gfx/cards/magmaenergy.pal"
+
+MagnetonLv32CardGfx::
+	INCBIN "gfx/cards/magnetonlv32.2bpp"
+	INCBIN "gfx/cards/magnetonlv32.pal"
+
+GrimerCardGfx::
+	INCBIN "gfx/cards/grimer.2bpp"
+	INCBIN "gfx/cards/grimer.pal"
+
+MukExCardGfx::
+	INCBIN "gfx/cards/mukex.2bpp"
+	INCBIN "gfx/cards/mukex.pal"
+
+ShuppetLv15CardGfx::
+	INCBIN "gfx/cards/shuppetlv15.2bpp"
+	INCBIN "gfx/cards/shuppetlv15.pal"
+
+ShuppetLv12CardGfx::
+	INCBIN "gfx/cards/shuppetlv12.2bpp"
+	INCBIN "gfx/cards/shuppetlv12.pal"
+
+BanetteCardGfx::
+	INCBIN "gfx/cards/banette.2bpp"
+	INCBIN "gfx/cards/banette.pal"
+
+ZubatCardGfx::
+	INCBIN "gfx/cards/zubat.2bpp"
+	INCBIN "gfx/cards/zubat.pal"
+
+GolbatCardGfx::
+	INCBIN "gfx/cards/golbat.2bpp"
+	INCBIN "gfx/cards/golbat.pal"
+
+CrobatCardGfx::
+	INCBIN "gfx/cards/crobat.2bpp"
+	INCBIN "gfx/cards/crobat.pal"
+
+WhismurCardGfx::
+	INCBIN "gfx/cards/whismur.2bpp"
+	INCBIN "gfx/cards/whismur.pal"
+
+LoudredCardGfx::
+	INCBIN "gfx/cards/loudred.2bpp"
+	INCBIN "gfx/cards/loudred.pal"
+
+ExploudCardGfx::
+	INCBIN "gfx/cards/exploud.2bpp"
+	INCBIN "gfx/cards/exploud.pal"
+
+MedititeLv11CardGfx::
+	INCBIN "gfx/cards/medititelv11.2bpp"
+	INCBIN "gfx/cards/medititelv11.pal"
+
+MedititeLv13CardGfx::
+	INCBIN "gfx/cards/medititelv13.2bpp"
+	INCBIN "gfx/cards/medititelv13.pal"
+
+SECTION "Card Gfx 19", ROMX
+
+MedichamLv32CardGfx::
+	INCBIN "gfx/cards/medichamlv32.2bpp"
+	INCBIN "gfx/cards/medichamlv32.pal"
+
+MedichamLv38CardGfx::
+	INCBIN "gfx/cards/medichamlv38.2bpp"
+	INCBIN "gfx/cards/medichamlv38.pal"
+
+ChinchouLv12CardGfx::
+	INCBIN "gfx/cards/chinchoulv12.2bpp"
+	INCBIN "gfx/cards/chinchoulv12.pal"
+
+ChinchouLv14CardGfx::
+	INCBIN "gfx/cards/chinchoulv14.2bpp"
+	INCBIN "gfx/cards/chinchoulv14.pal"
+
+LanturnCardGfx::
+	INCBIN "gfx/cards/lanturn.2bpp"
+	INCBIN "gfx/cards/lanturn.pal"

@@ -180,6 +180,9 @@ CalculateDamage_VersusDefendingPokemon:
 	call GetTurnDuelistVariable
 	and DOUBLE_POISONED
 	jr z, .not_poisoned
+	bit TRIPLE_POISONED_F, [hl]
+	ld c, 30
+	jr nz, .add_poison
 	ld c, 20
 	and DOUBLE_POISONED & (POISONED ^ $ff)
 	jr nz, .add_poison
@@ -421,6 +424,9 @@ CalculateDamage_FromDefendingPokemon:
 	call GetTurnDuelistVariable
 	and DOUBLE_POISONED
 	jr z, .done
+	bit TRIPLE_POISONED_F, [hl]
+	ld c, 60
+	jr nz, .add_poison
 	ld c, 40
 	and DOUBLE_POISONED & (POISONED ^ $ff)
 	jr nz, .add_poison

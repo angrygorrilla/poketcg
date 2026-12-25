@@ -24,6 +24,8 @@ ENDM
 	const EXTRA_ATTACKS_SCEPTILE_EX
 	const EXTRA_ATTACKS_BELLOSSOM
 	const EXTRA_ATTACKS_TEAM_MAGMAS_GROUDON
+	const EXTRA_ATTACKS_MUK_EX
+	const EXTRA_ATTACKS_EXPLOUD
 
 ExtraAttackPointers::
 	dw NULL
@@ -43,6 +45,8 @@ ExtraAttackPointers::
 	dw SceptileExExtraAttacks
 	dw BellossomExtraAttacks
 	dw TeamMagmasGroudonExtraAttacks
+	dw MukExExtraAttacks
+	dw ExploudExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -331,3 +335,50 @@ TeamMagmasGroudonExtraAttacks:
 
 	; attack 4
 	no_attack
+
+MukExExtraAttacks:
+	; attack 3
+	energy GRASS, 2, COLORLESS, 1 ; energies
+	tx SlimyWaterName ; name
+	tx SlimyWaterDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_PLUS ; category
+	dw MukExSlimyWaterEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GOO ; animation
+
+	; attack 4
+	no_attack
+
+ExploudExtraAttacks:
+	; attack 3
+	energy COLORLESS, 3 ; energies
+	tx ThunderousRoarName ; name
+	tx InflictConfusionDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw WeezingConfusionGasEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SUPERSONIC ; animation
+
+	; attack 4
+	energy COLORLESS, 4 ; energies
+	tx HyperVoiceName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_CRY ; animation

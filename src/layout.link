@@ -203,6 +203,8 @@ ROMX $49
 	"Card Gfx 17"
 ROMX $4a
 	"Card Gfx 18"
+ROMX $4b
+	"Card Gfx 19"
 ROMX $51
 	"Text 16"
 ROMX $52

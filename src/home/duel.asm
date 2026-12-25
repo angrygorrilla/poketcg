@@ -1644,6 +1644,8 @@ HandleAfterDamageEffects::
 	bank1call ApplyStatusConditionQueue
 	call Func_1bb4
 	bank1call UpdateArenaCardLastTurnDamage
+	ld a, TRUE
+	ld [wAttackKnockOuts], a
 	call HandleDestinyBondAndBetweenTurnKnockOuts
 	or a
 	ret

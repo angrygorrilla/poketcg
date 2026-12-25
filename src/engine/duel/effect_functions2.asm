@@ -1672,6 +1672,7 @@ CheckPokemonExCardID::
 
 PokemonExCardIDs:
 	dw CHANSEY_EX
+	dw MUK_EX
 	dw ELECTABUZZ_EX
 	dw HITMONCHAN_EX
 	dw LAPRAS_EX
@@ -2922,6 +2923,15 @@ PutDamageCounterOnOpponentsPokemon:
 ; put 1 damage counter on the turn holder's Pokemon at e (PLAY_AREA_*).
 ; these are damage counters, not damage, so nothing modifies them
 PutDamageCounterOnPokemon:
+	ld c, 1
+; same, with c damage counters
+PutDamageCountersOnPokemon:
+	push bc
+	call .TryPutCounters
+	pop bc
+	ret
+
+.TryPutCounters
 	ld a, ATK_ANIM_BENCH_HIT
 	ld [wLoadedAttackAnimation], a
 	ld a, e
@@ -2943,8 +2953,14 @@ PutDamageCounterOnPokemon:
 	call IsToxicGasActive
 	ret nc
 .put_counter
+	push hl
+	ld hl, sp+4 ; the saved bc
+	ld a, [hl]
+	pop hl
+	call ATimes10
+	ld e, a
+	ld d, 0
 	ld c, 0
-	ld de, 10
 	push hl
 	bank1call PlayAttackAnimation_DealAttackDamageSimple
 	pop hl
@@ -4661,6 +4677,10 @@ CrushingWave_AfterDamageEffect:
 	ldtx de, CrushingWaveCoinText
 	call TossCoin
 	ret nc
+;	fallthrough
+
+; the opponent of the turn holder discards an Energy card from their Pokemon at [hTemp_ffa0]
+OpponentDiscardsEnergy:
 	call SwapTurn
 	ldh a, [hTemp_ffa0]
 	call CreateArenaOrBenchEnergyCardList
@@ -6319,3 +6339,482 @@ TeamMagmaConspirator_AISelection:
 	call SetCardFilter
 .choose
 	jp AIChooseCards
+
+; ---- wave 1: tournament decks
+
+TripleSmash_AIEffect:
+	ld a, 50
+	lb de, 20, 80
+	farcall SetExpectedAIDamage
+	ret
+
+TripleSmash_DamageEffect:
+	ldtx de, SmashCoinText
+	ld a, 3
+	call TossCoinATimes
+	call ATimes10
+	add a
+	jp AddToDamage
+
+; output: [hTemp_ffa0] = Grass Energy card to discard. carry if there's none
+PoisonSpurt_FindEnergy:
+	ld b, CARD_LOCATION_ARENA
+	ld de, GRASS_ENERGY
+	farcall FindCardOrRainbowEnergyInLocation
+	ldh [hTemp_ffa0], a
+	ldtx hl, NotEnoughEnergyCardsText
+	ret
+
+SlimyWater_AIEffect:
+	call SlimyWater_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+SlimyWater_DamageEffect:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	push af
+	call SwapTurn
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	call GetPlayAreaCardRetreatCost
+	call SwapTurn
+	ld e, a
+	pop af
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ld a, e
+	call ATimes10
+	jp AddToDamage
+
+NightAttack_DamageCounterEffect:
+	ldh a, [hTemp_ffa0]
+	ld e, a
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .put_counter
+	push de
+	farcall HandleNoDamageOrEffect
+	pop de
+	ret c
+.put_counter
+	call SwapTurn
+	call PutDamageCounterOnPokemon
+	jp SwapTurn
+
+ShadowCrush_FindEnergy:
+	ld b, CARD_LOCATION_ARENA
+	ld de, PSYCHIC_ENERGY
+	farcall FindCardOrRainbowEnergyInLocation
+	jr nc, .found
+	ld a, $ff
+.found
+	ldh [hTemp_ffa0], a
+	ret
+
+ShadowCrush_PlayerSelection:
+	call ShadowCrush_FindEnergy
+	ccf
+	ret nc
+	ldtx hl, DiscardPsychicEnergyText
+	call YesOrNoMenuWithText
+	ret nc ; Yes
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; discard if there's Energy to spare, and the Defending Pokemon has some and will still be there
+ShadowCrush_AISelection:
+	call ShadowCrush_FindEnergy
+	ret c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 10 + 1
+	jr c, .dont_discard
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	call SwapTurn
+	ld a, [wTotalAttachedEnergies]
+	or a
+	jr z, .dont_discard
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	cp 2
+	ret nc
+.dont_discard
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ret
+
+ShadowCrush_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	call PutCardInDiscardPile
+	farcall HandleNoDamageOrEffect
+	ret c
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTemp_ffa0], a
+	jp OpponentDiscardsEnergy
+
+ShadowSteal_AIEffect:
+	call ShadowSteal_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+ShadowSteal_DamageEffect:
+	call SwapTurn
+	lb bc, TYPE_ENERGY_FIRST_SPECIAL, TYPE_TRAINER
+	call CountCardsInDiscardPile
+	call SwapTurn
+	cp 12
+	jr c, .got_count
+	ld a, 12
+.got_count
+	add a
+	call ATimes10
+	jp AddToDamage
+
+; input: b = first type, c = last type + 1
+; output: a = how many cards in the turn holder's discard pile have a type in that range
+CountCardsInDiscardPile:
+	push bc
+	call CreateDiscardPileCardList
+	pop bc
+	ld hl, wDuelTempList
+	ld d, 0
+.loop
+	ld a, [hli]
+	cp $ff
+	ld a, d
+	ret z
+	dec hl
+	ld a, [hli]
+	push de
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop de
+	cp b
+	jr c, .loop
+	cp c
+	jr nc, .loop
+	inc d
+	jr .loop
+
+DarknessChant_CountPokemon:
+	lb bc, 0, TYPE_ENERGY
+	call CountCardsInDiscardPile
+	cp 6
+	ret c
+	ld a, 6
+	ret
+
+DarknessChant_AIEffect:
+	call DarknessChant_CountPokemon
+	call ATimes10
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+DarknessChant_DamageCountersEffect:
+	call DarknessChant_CountPokemon
+	or a
+	ret z
+	ld c, a
+	push bc
+	farcall HandleNoDamageOrEffect
+	pop bc
+	ret c
+	ld e, PLAY_AREA_ARENA
+	call SwapTurn
+	call PutDamageCountersOnPokemon
+	jp SwapTurn
+
+FlutterTrick_DiscardEffect:
+	call CheckOpponentHasHand
+	ret c
+	ldtx de, FlutterTrickCoinText
+	call TossCoin
+	ret nc
+	call CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	call SwapTurn
+	call CreateHandCardList
+	card_choice AnyCardFilter, ChooseHandCardToDiscardText, DuelistHandText, FALSE
+	ld c, 1
+	call ChooseCards
+	call SwapTurn
+	call SendTempList
+	jr .discard
+.link_opp
+	call RecvTempList
+	jr .discard
+; a Supporter if there's one, or else any card
+.computer
+	call SwapTurn
+	call OpponentsSupporter_SetUp
+	call AIChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	jr nz, .chosen
+	call CreateHandCardList
+	ld a, [wDuelTempList]
+	ldh [hTempList], a
+.chosen
+	call SwapTurn
+.discard
+	call SwapTurn
+	ldh a, [hTempList]
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	ldh a, [hTempList]
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	xor a
+	ld [wDuelDisplayedScreen], a
+	jp SwapTurn
+
+TriplePoison_AIEffect:
+	ld a, 10
+	lb de, 10, 40
+	farcall SetExpectedAIDamage
+	ret
+
+; the attacking Pokemon stays, and the opponent chooses the new Defending Pokemon
+Wail_Selection:
+	call RapidSpin_OpponentSelection
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+BreakingSound_DamageEffect:
+	ld a, 10
+	farcall SetDefiniteDamage
+	ret
+
+BassControl_ArenaDamageEffect:
+	ld a, 30
+	farcall DamageIfArenaPokemonChosen
+	ret
+
+BassControl_BenchDamageEffect:
+	ld de, 30
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+BassControl_AIEffect:
+	ld a, 30
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+BassControl_AISelection:
+	ld c, 30
+	jp AIChooseTarget
+
+PowerHeal_AIEffect:
+	call PowerHeal_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+PowerHeal_DamageEffect:
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	jp AddToDamage
+
+PowerHeal_HealEffect:
+	ld de, 10
+	farcall ApplyAndAnimateHPRecovery
+	ret
+
+Meditate_AIEffect:
+	call Meditate_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+Meditate_DamageEffect:
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetCardDamageAndMaxHP
+	call SwapTurn
+	jp AddToDamage
+
+ChakraPoints_AIEffect:
+	call ChakraPoints_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+ChakraPoints_DamageEffect:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetNonTurnDuelistVariable
+	cp 24
+	jr c, .got_count
+	ld a, 24
+.got_count
+	call ATimes10
+	jp AddToDamage
+
+LightningStrike90_PlayerSelection:
+	ldtx hl, DiscardAllLightning90Text
+	call YesOrNoMenuWithText
+	ld a, FALSE
+	jr c, .got_choice
+	inc a ; TRUE
+.got_choice
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+LightningStrike90_DamageEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	ld a, 90
+	farcall SetDefiniteDamage
+	ret
+
+; only discard to Knock Out the Defending Pokemon
+LightningStrike90_AISelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 50 + 1
+	ret c
+	cp 90 + 1
+	ret nc
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	ret
+
+LightningStrike90_AIEffect:
+	ld a, 50
+	lb de, 50, 90
+	farcall SetExpectedAIDamage
+	ret
+
+; Lanturn's Energy Grounding: called with the Knocked Out Pokemon still in play.
+; the turn holder is the attacking player
+HandleEnergyGrounding::
+	ld hl, wAttackKnockOuts
+	ld a, [hl]
+	ld [hl], FALSE
+	or a
+	ret z
+	ld a, [wDuelFinished]
+	or a
+	ret nz
+	call SwapTurn
+	call .TryToUse
+	jp SwapTurn
+
+.TryToUse
+	call IsToxicGasActive
+	ret c
+	call CheckLazyPower
+	ret c
+; look for a Lanturn that isn't Knocked Out
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+.loop_lanturn
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	jr z, .next_lanturn
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 LANTURN
+	jr z, .found
+.next_lanturn
+	inc b
+	dec c
+	jr nz, .loop_lanturn
+	ret
+
+.found
+	push bc
+	call .CreateEnergyList
+	pop bc
+	ld a, [wDuelTempList]
+	cp $ff
+	ret z ; no basic Energy on them
+	push bc
+	call .Choose
+	pop bc
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call GetTurnDuelistVariable ; a = DUELVARS_CARD_LOCATIONS + deck index
+	ld a, b
+	or CARD_LOCATION_PLAY_AREA
+	ld [hl], a
+	ldh a, [hTempList]
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	xor a
+	ld [wDuelDisplayedScreen], a
+	ret
+
+.Choose
+	card_choice AnyCardFilter, ChooseEnergyForLanturnText, EnergyGroundingName, TRUE
+	call CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	ldtx hl, UseEnergyGroundingText
+	call YesOrNoMenuWithText
+	jr c, .send
+	ld c, 1
+	call ChooseCards
+.send
+	jp SendTempList
+.link_opp
+	jp RecvTempList
+.computer
+	ld a, [wDuelTempList]
+	ldh [hTempList], a
+	ret
+
+; [wDuelTempList] = basic Energy cards attached to the turn holder's Knocked Out Pokemon
+.CreateEnergyList
+	ld de, wDuelTempList
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.loop_cards
+	ld a, [hl]
+	bit CARD_LOCATION_PLAY_AREA_F, a
+	jr z, .next_card
+	push hl
+	and CARD_LOCATION_PLAY_AREA - 1
+	add DUELVARS_ARENA_CARD_HP
+	ld l, a
+	ld a, [hl]
+	pop hl
+	or a
+	jr nz, .next_card
+	push de
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop de
+	cp TYPE_ENERGY
+	jr c, .next_card
+	cp TYPE_ENERGY_FIRST_SPECIAL
+	jr nc, .next_card
+	ld a, l
+	ld [de], a
+	inc de
+.next_card
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop_cards
+	ld a, $ff
+	ld [de], a
+	ret

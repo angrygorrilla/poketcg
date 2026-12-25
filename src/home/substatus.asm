@@ -418,10 +418,32 @@ CheckIsIncapableOfUsingPkmnPower::
 .done
 	ret
 
-; return carry if a Poke-Body like Toxic Gas, which turns off all the others, is active.
-; no card in the game has one now.
+; return carry if Muk ex is either player's Active Pokemon: its Toxic Gas turns off all the
+; other Poke-Powers and Poke-Bodies.
 ; preserves all registers except a
 IsToxicGasActive::
+	push hl
+	push de
+	call .CheckArenaCard
+	jr c, .done
+	call SwapTurn
+	call .CheckArenaCard
+	call SwapTurn
+.done
+	pop de
+	pop hl
+	ret
+
+.CheckArenaCard
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	inc a ; cp -1
+	ret z ; no Active Pokemon. also nc
+	dec a
+	call GetCardIDFromDeckIndex
+	cp16_small MUK_EX
+	scf
+	ret z
 	or a
 	ret
 

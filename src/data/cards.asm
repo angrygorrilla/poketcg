@@ -265,6 +265,25 @@ CardPointers::
 	card_pointer MaxieCard
 	card_pointer TeamMagmaBallCard
 	card_pointer TeamMagmaConspiratorCard
+	card_pointer MagnetonLv32Card
+	card_pointer GrimerCard
+	card_pointer MukExCard
+	card_pointer ShuppetLv15Card
+	card_pointer ShuppetLv12Card
+	card_pointer BanetteCard
+	card_pointer ZubatCard
+	card_pointer GolbatCard
+	card_pointer CrobatCard
+	card_pointer WhismurCard
+	card_pointer LoudredCard
+	card_pointer ExploudCard
+	card_pointer MedititeLv11Card
+	card_pointer MedititeLv13Card
+	card_pointer MedichamLv32Card
+	card_pointer MedichamLv38Card
+	card_pointer ChinchouLv12Card
+	card_pointer ChinchouLv14Card
+	card_pointer LanturnCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

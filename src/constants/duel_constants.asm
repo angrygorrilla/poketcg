@@ -138,9 +138,11 @@ DEF PARALYZED       EQU $03
 DEF BURNED          EQU $20 ; can be combined with the others
 DEF POISONED        EQU $80
 DEF DOUBLE_POISONED EQU $c0
+DEF TRIPLE_POISONED EQU $d0 ; also counts as double poisoned where the damage doesn't matter
 
 
 DEF DOUBLE_POISONED_F EQU 6
+DEF TRIPLE_POISONED_F EQU 4
 DEF POISONED_F        EQU 7
 DEF BURNED_F          EQU 5
 

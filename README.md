@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**255 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**274 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -53,11 +53,11 @@ Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless i
 mark is now only loaded during duels, like Poisoned.
 
 **Pokémon-ex:** when a Pokémon-ex is Knocked Out, the opponent takes 2 Prize cards (1 if only 1 is
-left). Twenty ex cards are in. From EX Ruby & Sapphire and EX Sandstorm: Chansey ex, Electabuzz ex,
+left). Twenty-one ex cards are in. From EX Ruby & Sapphire and EX Sandstorm: Chansey ex, Electabuzz ex,
 Hitmonchan ex, Lapras ex, Magmar ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
 Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossil), Wailord ex
 (evolves from Wailmer), and Aggron ex, Gardevoir ex and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). From later
-sets: Suicune ex and Rayquaza ex (Basic), and Blaziken ex, Swampert ex and Sceptile ex. Their card text shows the ex
+sets: Suicune ex and Rayquaza ex (Basic), Muk ex (evolves from Grimer), and Blaziken ex, Swampert ex and Sceptile ex. Their card text shows the ex
 rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
 and Poisoned. They're star-rarity cards, most of them in booster packs, and many opponents' decks run one or two. Limits:
 - ex cards had no level printed; here the level is half their HP (99 for Wailord ex).
@@ -231,11 +231,20 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   Blaziken ex for Linoone, Kecleon and Wobbuffet.
 
 - **Older cards removed:** 111 cards from before the Ruby & Sapphire era are gone, and with them Double Colorless Energy,
-  Imakuni?'s card and the 12 custom Quickstart cards. That leaves 255. Gloom is the only older Pokémon left, because
+  Imakuni?'s card and the 12 custom Quickstart cards. That left 255. Gloom is the only older Pokémon left, because
   Bellossom evolves from it.
   - Booster packs only hold cards from this era. The four Legendary Cards moved to the Promotional set.
   - Two Promotional cards, Sceptile Lv64 and Sneasel ex, only come from Card Pop!.
   - Sam's practice duel is gone until it's rewritten for the new cards and rules.
+
+- **Extra cards, wave 1 (tournament decks), part 1:** 19 more Pokémon from EX Dragon and EX Hidden Legends: the
+  Crobat, Exploud, Medicham, Banette and Lanturn lines, Grimer and Muk ex, and a second Magneton. They're in booster packs,
+  but no opponent plays them yet. They have placeholder art.
+  - Toxic Gas (Muk ex): while Muk ex is Active on either side, no other Poké-Power or Poké-Body works.
+  - Triple Poison (Crobat): 3 damage counters between turns. The screen shows it like double poison.
+  - Energy Grounding (Lanturn): when an attack Knocks Out one of your Pokémon, you're asked if you want to move one of its
+    basic Energy cards to Lanturn.
+  - The Card Album can now count and number sets of 100 cards or more. From card 100, the number has no letter.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

@@ -775,6 +775,10 @@ wBabyEvolutionName::
 wUsingSupernatural::
 	ds $1
 
+; TRUE while handling the Knock Outs right after an attack, for Lanturn's Energy Grounding
+wAttackKnockOuts::
+	ds $1
+
 ; deck index of that Supporter in the opponent's deck
 wSupernaturalCard::
 	ds $1

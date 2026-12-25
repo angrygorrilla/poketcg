@@ -4942,3 +4942,972 @@ MagmaEnergyCard:
 	dw DoubleColorlessEnergyEffectCommands ; effect commands
 	tx MagmaEnergyDescription ; description
 	dw NONE ; description (cont)
+
+MagnetonLv32Card:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx MagnetonLv32CardGfx ; gfx
+	tx MagnetonName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw MAGNETON_LV32
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx MagnemiteName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx RamName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 2 ; energies
+	tx TripleSmashName ; name
+	tx TripleSmashDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw MagnetonTripleSmashEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx MagnetName ; category
+	db 83 ; Pokedex number (Hoenn)
+	db 0
+	db 32 ; level
+	db 3, 3 ; length
+	dw 132 * 10 ; weight
+	tx MagnetonDescription ; description
+	db 0 ; AI info
+
+GrimerCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx GrimerCardGfx ; gfx
+	tx GrimerName ; name
+	db CIRCLE ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw GRIMER
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx PoundName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy GRASS, 1 ; energies
+	tx PoisonSpurtName ; name
+	tx PoisonSpurtDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw GrimerPoisonSpurtEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_SPIT_POISON ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx SludgeName ; category
+	db 106 ; Pokedex number (Hoenn)
+	db 0
+	db 14 ; level
+	db 2, 11 ; length
+	dw 66 * 10 ; weight
+	tx GrimerDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+MukExCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx MukExCardGfx ; gfx
+	tx MukexName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw MUK_EX
+	db 100 ; hp
+	db STAGE1 ; stage
+	tx GrimerName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ToxicGasName ; name
+	tx ToxicGasDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy GRASS, 1 ; energies
+	tx PoisonBreathName ; name
+	tx InflictPoisonDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw GrovylePoisonBreathEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_POISON_POWDER ; animation
+
+	db 2 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx SludgeName ; category
+	db 107 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_MUK_EX ; extra attacks
+	db 50 ; level
+	db 3, 11 ; length
+	dw 66 * 10 ; weight
+	tx MukexDescription ; description
+	db 0 ; AI info
+
+ShuppetLv15Card:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx ShuppetLv15CardGfx ; gfx
+	tx ShuppetName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw SHUPPET_LV15
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx HypnosisName ; name
+	tx InflictSleepDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ExeggcuteHypnosisEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYPNOSIS ; animation
+
+	; attack 2
+	energy PSYCHIC, 1 ; energies
+	tx NightAttackName ; name
+	tx NightAttackDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ShuppetNightAttackEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_DARKNESS ; weakness
+	db WR_FIGHTING ; resistance
+	tx PuppetName ; category
+	db 146 ; Pokedex number (Hoenn)
+	db 0
+	db 15 ; level
+	db 2, 0 ; length
+	dw 5 * 10 ; weight
+	tx ShuppetDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+ShuppetLv12Card:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx ShuppetLv12CardGfx ; gfx
+	tx ShuppetName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw SHUPPET_LV12
+	db 40 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy PSYCHIC, 1 ; energies
+	tx ShadowCrushName ; name
+	tx ShadowCrushDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ShuppetShadowCrushEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_DARK_MIND ; animation
+
+	; attack 2
+	energy 0 ; energies
+	dw NONE ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 1 ; retreat cost
+	db WR_DARKNESS ; weakness
+	db WR_FIGHTING ; resistance
+	tx PuppetName ; category
+	db 146 ; Pokedex number (Hoenn)
+	db 0
+	db 12 ; level
+	db 2, 0 ; length
+	dw 5 * 10 ; weight
+	tx ShuppetDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+BanetteCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx BanetteCardGfx ; gfx
+	tx BanetteName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw BANETTE
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx ShuppetName ; pre-evo name
+
+	; attack 1
+	energy PSYCHIC, 1 ; energies
+	tx ShadowStealName ; name
+	tx ShadowStealDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw BanetteShadowStealEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_DARK_MIND ; animation
+
+	; attack 2
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
+	tx DarknessChantName ; name
+	tx DarknessChantDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw BanetteDarknessChantEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	db 1 ; retreat cost
+	db WR_DARKNESS ; weakness
+	db WR_FIGHTING ; resistance
+	tx MarionetteName ; category
+	db 147 ; Pokedex number (Hoenn)
+	db 0
+	db 37 ; level
+	db 3, 7 ; length
+	dw 28 * 10 ; weight
+	tx BanetteDescription ; description
+	db 0 ; AI info
+
+ZubatCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx ZubatCardGfx ; gfx
+	tx ZubatName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw ZUBAT
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx QuickTurnName ; name
+	tx Flip2CoinsX10Description ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw SneaselExDoubleScratchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	; attack 2
+	energy GRASS, 1 ; energies
+	tx SurpriseName ; name
+	tx ZubatsSurpriseDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw LombreSurpriseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SUPERSONIC ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx BatName ; category
+	db 63 ; Pokedex number (Hoenn)
+	db 0
+	db 12 ; level
+	db 2, 7 ; length
+	dw 17 * 10 ; weight
+	tx ZubatDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+GolbatCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx GolbatCardGfx ; gfx
+	tx GolbatName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw GOLBAT
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx ZubatName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx SupersonicName ; name
+	tx InflictConfusionDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw WeezingConfusionGasEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SUPERSONIC ; animation
+
+	; attack 2
+	energy GRASS, 1, COLORLESS, 1 ; energies
+	tx SharpFangName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx BatName ; category
+	db 64 ; Pokedex number (Hoenn)
+	db 0
+	db 28 ; level
+	db 5, 3 ; length
+	dw 121 * 10 ; weight
+	tx GolbatDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+CrobatCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx CrobatCardGfx ; gfx
+	tx CrobatName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw CROBAT
+	db 90 ; hp
+	db STAGE2 ; stage
+	tx GolbatName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx FlutterTrickName ; name
+	tx FlutterTrickDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CrobatFlutterTrickEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLWIND ; animation
+
+	; attack 2
+	energy GRASS, 1, COLORLESS, 1 ; energies
+	tx TriplePoisonName ; name
+	tx TriplePoisonDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CrobatTriplePoisonEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db ENCOURAGE_THIS_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_POISON_FANG ; animation
+
+	db 0 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx BatName ; category
+	db 65 ; Pokedex number (Hoenn)
+	db 0
+	db 45 ; level
+	db 5, 11 ; length
+	dw 165 * 10 ; weight
+	tx CrobatDescription ; description
+	db 0 ; AI info
+
+WhismurCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx WhismurCardGfx ; gfx
+	tx WhismurName ; name
+	db CIRCLE ; rarity
+	db EVOLUTION | NONE ; sets
+	dw WHISMUR
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx WailName ; name
+	tx WailDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw WhismurWailEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_CRY ; animation
+
+	; attack 2
+	energy 0 ; energies
+	dw NONE ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx WhisperName ; category
+	db 45 ; Pokedex number (Hoenn)
+	db 0
+	db 11 ; level
+	db 2, 0 ; length
+	dw 36 * 10 ; weight
+	tx WhismurDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+LoudredCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx LoudredCardGfx ; gfx
+	tx LoudredName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw LOUDRED
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx WhismurName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 2 ; energies
+	tx CrackingVoiceName ; name
+	tx MayInflictConfusionDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LaprasConfuseRayEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_CRY ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx LightPunchName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	db 2 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx BigVoiceName ; category
+	db 46 ; Pokedex number (Hoenn)
+	db 0
+	db 27 ; level
+	db 3, 3 ; length
+	dw 89 * 10 ; weight
+	tx LoudredDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+ExploudCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx ExploudCardGfx ; gfx
+	tx ExploudName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw EXPLOUD
+	db 120 ; hp
+	db STAGE2 ; stage
+	tx LoudredName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx BreakingSoundName ; name
+	tx BreakingSoundDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ExploudBreakingSoundEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_CRY ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx BassControlName ; name
+	tx BassControlDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ExploudBassControlEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 30
+	db ATK_ANIM_SONICBOOM ; animation
+
+	db 2 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx LoudNoiseName ; category
+	db 47 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_EXPLOUD ; extra attacks
+	db 46 ; level
+	db 4, 11 ; length
+	dw 185 * 10 ; weight
+	tx ExploudDescription ; description
+	db 0 ; AI info
+
+MedititeLv11Card:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx MedititeLv11CardGfx ; gfx
+	tx MedititeName ; name
+	db CIRCLE ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw MEDITITE_LV11
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx DoubleChopName ; name
+	tx Flip2CoinsX10Description ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw SneaselExDoubleScratchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy PSYCHIC, 1 ; energies
+	tx CalmMindName ; name
+	tx CalmMindDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw MedititeCalmMindEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_RECOVER ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx MeditateName ; category
+	db 76 ; Pokedex number (Hoenn)
+	db 0
+	db 11 ; level
+	db 2, 0 ; length
+	dw 25 * 10 ; weight
+	tx MedititeDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+MedititeLv13Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx MedititeLv13CardGfx ; gfx
+	tx MedititeName ; name
+	db CIRCLE ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw MEDITITE_LV13
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1 ; energies
+	tx JabName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx SteadyPunchName ; name
+	tx FlipPlus10Description ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw NuzleafSteadyPunchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx MeditateName ; category
+	db 76 ; Pokedex number (Hoenn)
+	db 0
+	db 13 ; level
+	db 2, 0 ; length
+	dw 25 * 10 ; weight
+	tx MedititeDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+MedichamLv32Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx MedichamLv32CardGfx ; gfx
+	tx MedichamName ; name
+	db DIAMOND ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw MEDICHAM_LV32
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx MedititeName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx SteadyPunchName ; name
+	tx FlipPlus10Description ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw NuzleafSteadyPunchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	; attack 2
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx PowerHealName ; name
+	tx PowerHealDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw MedichamPowerHealEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db BOOST_IF_TAKEN_DAMAGE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx MeditateName ; category
+	db 77 ; Pokedex number (Hoenn)
+	db 0
+	db 32 ; level
+	db 4, 3 ; length
+	dw 69 * 10 ; weight
+	tx MedichamDescription ; description
+	db 0 ; AI info
+
+MedichamLv38Card:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx MedichamLv38CardGfx ; gfx
+	tx MedichamName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw MEDICHAM_LV38
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx MedititeName ; pre-evo name
+
+	; attack 1
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
+	tx MeditateName ; name
+	tx MeditateDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw MedichamMeditateEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 1, COLORLESS, 2 ; energies
+	tx ChakraPointsName ; name
+	tx ChakraPointsDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw MedichamChakraPointsEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_STRETCH_KICK ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx MeditateName ; category
+	db 77 ; Pokedex number (Hoenn)
+	db 0
+	db 38 ; level
+	db 4, 3 ; length
+	dw 69 * 10 ; weight
+	tx MedichamDescription ; description
+	db 0 ; AI info
+
+ChinchouLv12Card:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx ChinchouLv12CardGfx ; gfx
+	tx ChinchouName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw CHINCHOU_LV12
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx PoundName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 1 ; energies
+	tx SparkName ; name
+	tx ChinchousSparkDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ManectricGigashockEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx AnglerName ; category
+	db 181 ; Pokedex number (Hoenn)
+	db 0
+	db 12 ; level
+	db 1, 8 ; length
+	dw 26 * 10 ; weight
+	tx ChinchouDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+ChinchouLv14Card:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx ChinchouLv14CardGfx ; gfx
+	tx ChinchouName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw CHINCHOU_LV14
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx RandomSparkName ; name
+	tx RandomSparkDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RandomSparkEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 1 ; energies
+	tx LightningBallName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx AnglerName ; category
+	db 181 ; Pokedex number (Hoenn)
+	db 0
+	db 14 ; level
+	db 1, 8 ; length
+	dw 26 * 10 ; weight
+	tx ChinchouDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+LanturnCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx LanturnCardGfx ; gfx
+	tx LanturnName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw LANTURN
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx ChinchouName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx EnergyGroundingName ; name
+	tx EnergyGroundingDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy LIGHTNING, 2, COLORLESS, 1 ; energies
+	tx LightningStrikeName ; name
+	tx LanturnsLightningStrikeDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LanturnLightningStrikeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERBOLT ; animation
+
+	db 2 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db NONE ; resistance
+	tx LightName ; category
+	db 182 ; Pokedex number (Hoenn)
+	db 0
+	db 34 ; level
+	db 3, 11 ; length
+	dw 50 * 10 ; weight
+	tx LanturnDescription ; description
+	db 0 ; AI info

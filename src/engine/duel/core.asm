@@ -7005,7 +7005,7 @@ HandleBetweenTurnsEvents:
 	cp PARALYZED
 	jr nz, .discard_pluspower
 	; heal paralysis
-	ld a, DOUBLE_POISONED | BURNED
+	ld a, PSN_DBLPSN
 	and [hl]
 	ld [hl], a
 	call RedrawTurnDuelistsMainSceneOrDuelHUD
@@ -7349,7 +7349,7 @@ HandleSleepCheck:
 ; coin toss was heads, cure sleep status
 	pop hl
 	push hl
-	ld a, DOUBLE_POISONED | BURNED
+	ld a, PSN_DBLPSN
 	and [hl]
 	ld [hl], a
 	ld a, DUEL_ANIM_HEAL
@@ -7379,7 +7379,15 @@ HandlePoisonDamage:
 	ldtx hl, Received10DamageDueToPoisonText
 	jr z, .not_double_poisoned
 	ld a, DBLPSN_DAMAGE
+	pop bc
+	push bc
+	ld a, [bc]
+	bit TRIPLE_POISONED_F, a
+	ld a, DBLPSN_DAMAGE
 	ldtx hl, Received20DamageDueToPoisonText
+	jr z, .not_double_poisoned
+	ld a, 30
+	ldtx hl, Received30DamageDueToPoisonText
 
 .not_double_poisoned
 .burned
@@ -7609,6 +7617,7 @@ HandleBetweenTurnKnockOuts:
 	xor a
 .asm_6eb2
 	push af
+	farcall HandleEnergyGrounding
 	call MoveAllTurnHolderKnockedOutPokemonToDiscardPile
 	call SwapTurn
 	call MoveAllTurnHolderKnockedOutPokemonToDiscardPile
@@ -8843,6 +8852,8 @@ PlayStatusConditionQueueAnimations::
 	jr z, .got_anim
 	ld e, ATK_ANIM_POISON
 	cp DOUBLE_POISONED
+	jr z, .got_anim
+	cp TRIPLE_POISONED
 	jr z, .got_anim
 	ld e, ATK_ANIM_SMALL_FLAME
 	cp BURNED

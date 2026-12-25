@@ -1562,3 +1562,102 @@ TeamMagmaConspiratorEffectCommands:
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamMagmaConspirator_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamMagmaConspirator_AISelection
 	db  $00
+
+MagnetonTripleSmashEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, TripleSmash_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, TripleSmash_AIEffect
+	db  $00
+
+GrimerPoisonSpurtEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, PoisonSpurt_FindEnergy
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonEffect
+	far_effect EFFECTCMDTYPE_DISCARD_ENERGY, DarkSlash_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, PoisonSpurt_FindEnergy
+	db  $00
+
+MukExSlimyWaterEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SlimyWater_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, SlimyWater_AIEffect
+	db  $00
+
+ShuppetNightAttackEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, NightAttack_DamageCounterEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, RandomSpark_AISelection
+	far_effect EFFECTCMDTYPE_AI, Psyimpact_AIEffect
+	db  $00
+
+ShuppetShadowCrushEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, ShadowCrush_PlayerSelection
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, ShadowCrush_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, ShadowCrush_AISelection
+	db  $00
+
+BanetteShadowStealEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, ShadowSteal_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, ShadowSteal_AIEffect
+	db  $00
+
+BanetteDarknessChantEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DarknessChant_DamageCountersEffect
+	far_effect EFFECTCMDTYPE_AI, DarknessChant_AIEffect
+	db  $00
+
+CrobatFlutterTrickEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, FlutterTrick_DiscardEffect
+	db  $00
+
+CrobatTriplePoisonEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TriplePoisonEffect
+	far_effect EFFECTCMDTYPE_AI, TriplePoison_AIEffect
+	db  $00
+
+WhismurWailEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, RapidSpin_SwitchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Wail_Selection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, Wail_Selection
+	far_effect EFFECTCMDTYPE_AI_SWITCH_DEFENDING_PKMN, RapidSpin_OpponentSelection
+	db  $00
+
+ExploudBreakingSoundEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, BreakingSound_DamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FireStream_BenchDamageEffect
+	far_effect EFFECTCMDTYPE_AI, RandomSpark_AIEffect
+	db  $00
+
+ExploudBassControlEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, BassControl_ArenaDamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, BassControl_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, BassControl_AISelection
+	far_effect EFFECTCMDTYPE_AI, BassControl_AIEffect
+	db  $00
+
+MedititeCalmMindEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SlackOff_CheckDamage
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SpiralDrain_HealEffect
+	db  $00
+
+MedichamPowerHealEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PowerHeal_DamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PowerHeal_HealEffect
+	far_effect EFFECTCMDTYPE_AI, PowerHeal_AIEffect
+	db  $00
+
+MedichamMeditateEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Meditate_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, Meditate_AIEffect
+	db  $00
+
+MedichamChakraPointsEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, ChakraPoints_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, ChakraPoints_AIEffect
+	db  $00
+
+LanturnLightningStrikeEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, LightningStrike90_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LightningStrike90_DamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, LightningStrike_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, LightningStrike90_AISelection
+	far_effect EFFECTCMDTYPE_AI, LightningStrike90_AIEffect
+	db  $00

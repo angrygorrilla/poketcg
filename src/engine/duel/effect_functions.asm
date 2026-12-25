@@ -11,6 +11,10 @@ DoublePoisonEffect:
 	lb bc, CNF_SLP_PRZ | BURNED, DOUBLE_POISONED
 	jr QueueStatusCondition
 
+TriplePoisonEffect:
+	lb bc, CNF_SLP_PRZ | BURNED, TRIPLE_POISONED
+	jr QueueStatusCondition
+
 Paralysis50PercentEffect:
 	ldtx de, ParalysisCheckText
 	call TossCoin_BankB

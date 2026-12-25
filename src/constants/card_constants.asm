@@ -254,6 +254,25 @@
 	const MAXIE                         ; $fd
 	const TEAM_MAGMA_BALL               ; $fe
 	const TEAM_MAGMA_CONSPIRATOR        ; $ff
+	const MAGNETON_LV32                 ; $100
+	const GRIMER                        ; $101
+	const MUK_EX                        ; $102
+	const SHUPPET_LV15                  ; $103
+	const SHUPPET_LV12                  ; $104
+	const BANETTE                       ; $105
+	const ZUBAT                         ; $106
+	const GOLBAT                        ; $107
+	const CROBAT                        ; $108
+	const WHISMUR                       ; $109
+	const LOUDRED                       ; $10a
+	const EXPLOUD                       ; $10b
+	const MEDITITE_LV11                 ; $10c
+	const MEDITITE_LV13                 ; $10d
+	const MEDICHAM_LV32                 ; $10e
+	const MEDICHAM_LV38                 ; $10f
+	const CHINCHOU_LV12                 ; $110
+	const CHINCHOU_LV14                 ; $111
+	const LANTURN                       ; $112
 DEF NUM_CARDS EQU const_value - 1
 
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery
