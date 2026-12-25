@@ -1625,7 +1625,7 @@ ClearNonTurnTemporaryDuelvars_ResetCarry::
 	ret
 
 ; called when attacker deals damage to itself due to confusion
-; display the corresponding animation and deal 20 damage to self
+; display the corresponding animation and put 3 damage counters on self
 HandleConfusionDamageToSelf::
 	bank1call DrawDuelMainScene
 	ld a, 1
@@ -1634,8 +1634,7 @@ HandleConfusionDamageToSelf::
 	call DrawWideTextBox_PrintText
 	ld a, ATK_ANIM_CONFUSION_HIT
 	ld [wLoadedAttackAnimation], a
-	ld a, 20 ; damage
-	call DealConfusionDamageToSelf
+	bank1call PutConfusionDamageCountersOnSelf
 	call Func_1bb4
 	call HandleDestinyBondAndBetweenTurnKnockOuts
 	bank1call ClearNonTurnTemporaryDuelvars
@@ -1808,11 +1807,6 @@ DealRecoilDamageToSelf::
 	ld a, ATK_ANIM_RECOIL_HIT
 	ld [wLoadedAttackAnimation], a
 	pop af
-;	fallthrough
-
-; Make turn holder deal A damage to self due to confusion
-; display animation at wLoadedAttackAnimation
-DealConfusionDamageToSelf::
 	ld hl, wDamage
 	ld [hli], a
 	ld [hl], 0

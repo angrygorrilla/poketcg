@@ -357,6 +357,7 @@ RetreatingBookText:
 	line "Pelipper, can retreat for free."
 	line "If you retreat right away,"
 	line "your Pokémon won't get knocked out!"
+	line "You can retreat once per turn."
 	done
 
 FightingPokemonBookName:
@@ -633,8 +634,9 @@ ConfusionBookText:
 	line "attack, you must flip a coin!"
 	line "If it's heads, the attack is "
 	line "successful, but if it's tails,"
-	line "the Pokémon will attack itself"
-	line "for 20 damage!"
+	line "you must put 3 damage counters"
+	line "on that Pokémon! It can still"
+	line "retreat as usual."
 	done
 
 UsefulButtonsBookName:

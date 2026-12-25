@@ -13,9 +13,9 @@ ConfusionCheckDamageText:
 	line "If Tails, damage to yourself!"
 	done
 
-ConfusionCheckRetreatText:
-	text "Confusion check!"
-	line "If Tails, unable to Retreat."
+AlreadyRetreatedThisTurnText:
+	text "You can Retreat only"
+	line "once per turn."
 	done
 
 PokemonsSleepCheckText:

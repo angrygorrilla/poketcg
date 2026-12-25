@@ -261,6 +261,21 @@ HandleTurn:
 	call SetAllPlayAreaPokemonCanEvolve
 .skip_let_evolve
 	call InitVariablesToBeginTurn
+	ld a, [wDuelTurns]
+	or a
+	jr nz, .draw_card
+	; the player who goes first doesn't draw a card on their first turn (EX-era rule).
+	; the practice duel is scripted around drawing one, so it's left alone.
+	ld a, [wDuelType]
+	cp DUELTYPE_PRACTICE
+	jr z, .draw_card
+	ld a, [wDuelistType]
+	cp DUELIST_TYPE_PLAYER
+	jr nz, DuelMainInterface
+	ldtx hl, NoDrawOnFirstTurnText
+	call DrawWideTextBox_WaitForInput
+	jr .save_duel_state
+.draw_card
 	call DisplayDrawOneCardScreen
 	call DrawCardFromDeck
 	jr nc, .deck_not_empty
@@ -285,6 +300,7 @@ HandleTurn:
 ; player's turn
 .player_turn
 	call DisplayPlayerDrawCardScreen
+.save_duel_state
 	call SaveDuelStateToSRAM
 ;	fallthrough
 
@@ -495,44 +511,10 @@ DuelMenu_Done:
 
 ; triggered by selecting the "Retreat" item in the duel menu
 DuelMenu_Retreat:
-	ld a, DUELVARS_ARENA_CARD_STATUS
-	call GetTurnDuelistVariable
-	and CNF_SLP_PRZ
-	cp CONFUSED
-	ldh [hTemp_ffa0], a
-	jr nz, .not_confused
-	ld a, [wConfusionRetreatCheckWasUnsuccessful]
-	or a
-	jr nz, .unable_due_to_confusion
-	call CheckAbleToRetreat
-	jr c, .unable_to_retreat
-	call DisplayRetreatScreen
-	jr c, .done
-	ldtx hl, SelectPkmnOnBenchToSwitchWithActiveText
-	call DrawWideTextBox_WaitForInput
-	call OpenPlayAreaScreenForSelection
-	jr c, .done
-	ld [wBenchSelectedPokemon], a
-	ld a, [wBenchSelectedPokemon] ; unnecessary
-	ldh [hTempPlayAreaLocation_ffa1], a
-	ld a, OPPACTION_ATTEMPT_RETREAT
-	call SetOppAction_SerialSendDuelData
-	call AttemptRetreat
-	jr nc, .done
-	call DrawDuelMainScene
-
-.unable_due_to_confusion
-	ldtx hl, UnableToRetreatText
-	call DrawWideTextBox_WaitForInput
-	jp PrintDuelMenuAndHandleInput
-
-.not_confused
 	; note that the energy cards are discarded (DiscardRetreatCostCards), then returned
 	; (ReturnRetreatCostCardsToArena), then discarded again for good (AttemptRetreat).
 	; It's done this way so that the retreating Pokemon is listed with its energies updated
-	; when the Play Area screen is shown to select the Pokemon to switch to. The reason why
-	; AttemptRetreat is responsible for discarding the energy cards is because, if the
-	; Pokemon is confused, it may not be able to retreat, so they cannot be discarded earlier.
+	; when the Play Area screen is shown to select the Pokemon to switch to.
 	call CheckAbleToRetreat
 	jr c, .unable_to_retreat
 	call DisplayRetreatScreen
@@ -774,9 +756,14 @@ OpenVariousPlayAreaScreens_FromSelectPresses:
 	ret
 
 ; check if the turn holder's arena Pokemon is unable to retreat due to
-; some status condition or due the bench containing no alive Pokemon.
+; some status condition or due the bench containing no alive Pokemon,
+; or because the turn holder already retreated this turn.
 ; return carry if unable, nc if able.
 CheckAbleToRetreat:
+	ldtx hl, AlreadyRetreatedThisTurnText
+	ld a, [wAlreadyRetreated]
+	or a
+	jr nz, .done
 	call CheckUnableToRetreatDueToEffect
 	ret c
 	call CheckIfActiveCardParalyzedOrAsleep
@@ -1709,8 +1696,11 @@ DisplayCardListDetails:
 ; - drawing starting hand and placing the Basic Pokemon cards
 ; - placing the appropriate number of prize cards
 ; - tossing coin to determine first player to go
+; - letting a player draw extra cards for the other's mulligans
 HandleDuelSetup:
 ; init variables and shuffle cards
+	xor a
+	ld [wNumMulligans], a
 	call InitializeDuelVariables
 	call SwapTurn
 	call InitializeDuelVariables
@@ -1736,7 +1726,11 @@ HandleDuelSetup:
 	jr nz, .opp_drew_no_basic_pkmn
 
 ;.player_drew_no_basic_pkmn
+	call SwapTurn
+	call SetMulliganDrawer
+	call SwapTurn
 .ensure_player_basic_pkmn_loop
+	call CountMulligan
 	call DisplayNoBasicPokemonInHandScreenAndText
 	call InitializeDuelVariables
 	call PlayShuffleAndDrawCardsAnimation_TurnDuelist
@@ -1745,8 +1739,10 @@ HandleDuelSetup:
 	jr .hand_cards_ok
 
 .opp_drew_no_basic_pkmn
+	call SetMulliganDrawer
 	call SwapTurn
 .ensure_opp_basic_pkmn_loop
+	call CountMulligan
 	call DisplayNoBasicPokemonInHandScreenAndText
 	call InitializeDuelVariables
 	call PlayShuffleAndDrawCardsAnimation_TurnDuelist
@@ -1798,6 +1794,7 @@ HandleDuelSetup:
 	call SwapTurn
 	call InitTurnDuelistPrizes
 	call SwapTurn
+	call HandleMulliganDraws
 	call EmptyScreen
 	ld a, BOXMSG_COIN_TOSS
 	call DrawDuelBoxMessage
@@ -2085,6 +2082,71 @@ IsLoadedCard1BasicPokemon:
 	ld a, $01
 	or a
 	ret ; nz
+
+; the turn holder is who may draw extra cards for the other player's mulligans
+SetMulliganDrawer:
+	ldh a, [hWhoseTurn]
+	ld [wMulliganDrawer], a
+	ret
+
+CountMulligan:
+	ld hl, wNumMulligans
+	inc [hl]
+	ret nz
+	dec [hl] ; cap at 255
+	ret
+
+; if only one player had to redraw their hand, the other player may draw one card
+; for each time it happened, after the Prizes are placed (EX-era rule).
+; if both players had no Basic Pokemon, the setup starts over and nobody draws.
+; the player is asked first. computer opponents always draw, and so do both
+; sides of a link duel, because the answer isn't sent to the other Game Boy.
+HandleMulliganDraws:
+	ld a, [wNumMulligans]
+	or a
+	ret z
+	ldh a, [hWhoseTurn]
+	push af
+	ld a, [wMulliganDrawer]
+	ldh [hWhoseTurn], a
+	call EmptyScreen
+	call DrawDuelistPortraitsAndNames
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr nz, .draw
+	ld a, [wDuelType]
+	cp DUELTYPE_LINK
+	jr z, .draw
+	ld a, [wNumMulligans]
+	ld l, a
+	ld h, 0
+	call LoadTxRam3
+	ldtx hl, DrawExtraCardsForMulligansText
+	call YesOrNoMenuWithText_SetCursorToYes
+	jr c, .done
+.draw
+	ld a, [wNumMulligans]
+	call DisplayDrawNCardsScreen
+	ld a, [wNumMulligans]
+	ld c, a
+.draw_loop
+	call DrawCardFromDeck
+	jr c, .done
+	ldh [hTempCardIndex_ff98], a
+	call AddCardToHand
+	push bc
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	call z, DisplayPlayerDrawCardScreen
+	pop bc
+	dec c
+	jr nz, .draw_loop
+.done
+	pop af
+	ldh [hWhoseTurn], a
+	ret
 
 DisplayNoBasicPokemonInHandScreenAndText:
 	ldtx hl, ThereAreNoBasicPokemonInHand
@@ -5976,28 +6038,17 @@ ReturnRetreatCostCardsToArena:
 	pop hl
 	jr .loop
 
-; discard retreat cost energy cards and attempt retreat of the arena card.
-; return carry if unable to retreat this turn due to unsuccessful confusion check
-; if successful, the retreated card is replaced with a bench Pokemon card
+; discard retreat cost energy cards and retreat the arena card, replacing it
+; with a bench Pokemon card. this can only be done once per turn.
+; Confusion doesn't affect retreating (EX-era rule).
 AttemptRetreat:
 	call DiscardRetreatCostCards
-	ldh a, [hTemp_ffa0]
-	and CNF_SLP_PRZ
-	cp CONFUSED
-	jr nz, .success
-	ldtx de, ConfusionCheckRetreatText
-	call TossCoin
-	jr c, .success
-	ld a, TRUE
-	ld [wConfusionRetreatCheckWasUnsuccessful], a
-	scf
-	ret
-.success
 	ldh a, [hTempPlayAreaLocation_ffa1]
 	ld e, a
 	call SwapArenaWithBenchPokemon
-	xor a ; FALSE
-	ld [wConfusionRetreatCheckWasUnsuccessful], a
+	ld a, TRUE
+	ld [wAlreadyRetreated], a
+	or a
 	ret
 
 ; convert one-byte number in a to TX_SYMBOL format,
@@ -6755,12 +6806,9 @@ OppAction_AttemptRetreat:
 	call GetTurnDuelistVariable
 	push af
 	call AttemptRetreat
-	ldtx hl, RetreatWasUnsuccessfulText
-	jr c, .failed
 	xor a
 	ld [wDuelDisplayedScreen], a
 	ldtx hl, RetreatedToTheBenchText
-.failed
 	push hl
 	call DrawDuelMainScene
 	pop hl
@@ -7908,7 +7956,7 @@ InitVariablesToBeginDuel:
 InitVariablesToBeginTurn:
 	xor a
 	ld [wAlreadyPlayedEnergy], a
-	ld [wConfusionRetreatCheckWasUnsuccessful], a
+	ld [wAlreadyRetreated], a
 	ld [wGotHeadsFromSandAttackOrSmokescreenCheck], a
 	ldh a, [hWhoseTurn]
 	ld [wWhoseTurn], a
@@ -8569,6 +8617,37 @@ PlayAttackAnimation_DealAttackDamageSimple::
 	call DrawDuelHUDs
 	pop de
 	pop hl
+	ret
+
+; put 3 damage counters on the turn holder's arena Pokemon due to Confusion (EX-era rule).
+; these are damage counters, not damage, so nothing modifies them: not Weakness,
+; Resistance, PlusPower, Defender or Metal Energy.
+; display animation at wLoadedAttackAnimation
+PutConfusionDamageCountersOnSelf::
+	ld a, [wNoDamageOrEffect]
+	push af
+	xor a
+	ld [wNoDamageOrEffect], a
+	ld [wDamageEffectiveness], a
+	call ResetAttackAnimationIsPlaying
+	ld a, [wTempNonTurnDuelistCardID]
+	push af
+	ld a, [wTempTurnDuelistCardID]
+	ld [wTempNonTurnDuelistCardID], a
+	ld de, 30
+	ld hl, wDamage
+	ld [hl], e
+	inc hl
+	ld [hl], d
+	lb bc, PLAY_AREA_ARENA, 0
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	call PlayAttackAnimation_DealAttackDamageSimple
+	call PrintKnockedOutIfHLZero
+	pop af
+	ld [wTempNonTurnDuelistCardID], a
+	pop af
+	ld [wNoDamageOrEffect], a
 	ret
 
 ; if [wLoadedAttackAnimation] != 0, wait until the animation is over

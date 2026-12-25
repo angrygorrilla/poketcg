@@ -1150,7 +1150,7 @@ Text05d8:
 	line "the Retreat command. If the "
 	line "Active Pokémon is in danger,"
 	line "move it back to your Bench."
-	line "Energy is required in order"
+	line "Once a turn, use Energy"
 	line "to Retreat. The number of "
 	line "Energy cards required varies,"
 	line "depending on the Pokémon."

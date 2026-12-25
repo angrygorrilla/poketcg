@@ -1,7 +1,7 @@
 ; determine AI score for retreating
 ; return carry if AI decides to retreat
 AIDecideWhetherToRetreat:
-	ld a, [wConfusionRetreatCheckWasUnsuccessful]
+	ld a, [wAlreadyRetreated]
 	or a
 	jp nz, .no_carry
 	xor a

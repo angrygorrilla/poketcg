@@ -104,6 +104,20 @@ Energy Search and so on).
 - The computer's own damage estimate doesn't count its Darkness Energy bonus yet (it does count the
   player's, and Metal Energy on both sides).
 
+## EX-era rules (this branch, work in progress)
+
+The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 rules.
+
+- **First turn:** whoever goes first doesn't draw a card on that turn.
+- **Redrawn hands:** if only one player had no Basic Pokémon, the other may draw 1 card for each redraw,
+  after the Prizes are placed. You're asked first; computer opponents always draw.
+- **Retreating:** once per turn. Switch and similar cards don't count.
+- **Confusion:** a Confused Pokémon retreats normally. When it attacks, tails puts 3 damage counters on it,
+  which Weakness, Resistance, PlusPower, Defender and Metal Energy don't change.
+
+The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
+and in link duels the extra cards for redraws are always drawn, without asking.
+
 ## Speed-up
 
 This branch includes everything from the `speedup` branch, for less waiting:

@@ -1584,3 +1584,12 @@ ExtraPoisonDescription:
 	line "Pokémon-ex, the Defending Pokémon"
 	line "is now Asleep and Poisoned."
 	done
+
+NoDrawOnFirstTurnText:
+	text "You go first, so you don't"
+	line "draw a card this turn."
+	done
+
+DrawExtraCardsForMulligansText:
+	text "Opponent redrew. Draw <RAMNUM> card(s)?"
+	done

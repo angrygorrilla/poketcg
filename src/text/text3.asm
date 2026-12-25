@@ -719,8 +719,8 @@ AboutRetreatingText:
 DeckDescriptionText:
 	text "The Deck is the pile of cards"
 	line "you will be drawing from."
-	line "At the beginning of your turn, you"
-	line "will draw 1 card from your Deck."
+	line "You draw 1 card at the start of each"
+	line "turn, except the first of the duel."
 	line "If there are no cards to draw"
 	line "from the Deck, you lose the game."
 	done
@@ -898,9 +898,9 @@ RetreatingDescriptionText:
 	line "your Active Pokémon."
 	line "The amount of Energy required to"
 	line "Retreat differs for each Pokémon."
-	line "To Retreat, you must discard"
-	line "Energy equal to the Retreat Cost"
-	line "of the retreating Pokémon."
+	line "Once per turn, you can Retreat by"
+	line "discarding Energy equal to its"
+	line "Retreat Cost."
 	done
 
 UnusedText031e: ; Unused

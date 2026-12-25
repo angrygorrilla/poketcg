@@ -249,7 +249,7 @@ TextOffsets::
 	textpointer AcidCheckText                                      ; 0x00f5
 	textpointer TransparencyCheckText                              ; 0x00f6
 	textpointer ConfusionCheckDamageText                           ; 0x00f7
-	textpointer ConfusionCheckRetreatText                          ; 0x00f8
+	textpointer AlreadyRetreatedThisTurnText                       ; 0x00f8
 	textpointer PokemonsSleepCheckText                             ; 0x00f9
 	textpointer PoisonedIfHeadsConfusedIfTailsText                 ; 0x00fa
 	textpointer IfHeadsDoNotReceiveDamageOrEffectText              ; 0x00fb
@@ -3159,3 +3159,5 @@ TextOffsets::
 	textpointer SuperSingeName                                     ; 0x0c51
 	textpointer MagmarExName                                       ; 0x0c52
 	textpointer ExtraPoisonDescription                             ; 0x0c53
+	textpointer NoDrawOnFirstTurnText                              ; 0x0c54
+	textpointer DrawExtraCardsForMulligansText                     ; 0x0c55

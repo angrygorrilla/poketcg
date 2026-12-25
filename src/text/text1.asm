@@ -336,7 +336,8 @@ KnockOutText:
 	done
 
 DamageToSelfDueToConfusionText:
-	text "20 damage to Self due to Confusion."
+	text "Put 3 damage counters on itself"
+	line "due to Confusion."
 	done
 
 ChooseEnergyCardToDiscardText:
@@ -391,7 +392,7 @@ RetreatedToTheBenchText:
 	line "Retreated to the Bench."
 	done
 
-RetreatWasUnsuccessfulText:
+RetreatWasUnsuccessfulText: ; Unused
 	text "<RAMTEXT>'s"
 	line "Retreat was unsuccessful."
 	done

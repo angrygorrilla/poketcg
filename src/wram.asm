@@ -665,8 +665,8 @@ wGotHeadsFromSandAttackOrSmokescreenCheck:: ; cc0a
 wAlreadyPlayedEnergy:: ; cc0b
 	ds $1
 
-; set to TRUE if the confusion check coin toss in AttemptRetreat is tails
-wConfusionRetreatCheckWasUnsuccessful:: ; cc0c
+; set to TRUE once the turn holder retreats. only one retreat is allowed per turn
+wAlreadyRetreated:: ; cc0c
 	ds $1
 
 ; DUELIST_TYPE_* of the turn holder
@@ -722,6 +722,14 @@ wDuelTheme:: ; cc1a
 	ds $1
 
 wDuelStatesEnd::
+
+; number of times one player had to redraw their hand during the duel setup
+wNumMulligans::
+	ds $1
+
+; hWhoseTurn value of the player who may draw a card for each of wNumMulligans
+wMulliganDrawer::
+	ds $1
 
 ; holds the energies attached to a given pokemon card. 1 byte for each of the
 ; 8 energy types (includes the unused one that shares byte with the colorless energy)
