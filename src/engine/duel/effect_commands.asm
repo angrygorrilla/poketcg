@@ -178,8 +178,8 @@ GrassEnergyEffectCommands:
 	db  $00
 
 EnergySwitchEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySwitch_Check
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergySwitch_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySwitch_Check
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergySwitch_PlayerSelection
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, EnergySwitch_MoveEnergyEffect
 	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergySwitch_AISelection
 	db  $00
@@ -196,8 +196,8 @@ EnergyRemoval2EffectCommands:
 
 EnergyRestoreEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRestore_AddToHandEffect
-	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRestore_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRestore_PlayerSelection
 	db  $00
 
 EnergySearchEffectCommands:
@@ -232,7 +232,7 @@ DualBallEffectCommands:
 	db  $00
 
 LumBerryEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
@@ -253,7 +253,7 @@ CopycatEffectCommands:
 
 OracleEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Oracle_ReorderDeckEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Oracle_ReorderDeckEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Oracle_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Oracle_AISelection
 	db  $00
@@ -265,7 +265,7 @@ MrBrineysCompassionEffectCommands:
 	db  $00
 
 StrengthCharmEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
@@ -279,7 +279,7 @@ SwitchEffectCommands:
 PokemonNurseEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonNurse_DamageCheck
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, PokemonNurse_PlayerSelection
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonNurse_HealDiscardEnergyEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonNurse_HealDiscardEnergyEffect
 	db  $00
 
 FriendBallEffectCommands:
@@ -309,7 +309,7 @@ ElmsTrainingMethodEffectCommands:
 
 PokenavEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Pokenav_ReorderDeckEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Pokenav_ReorderDeckEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Pokenav_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Pokenav_AISelection
 	db  $00
@@ -327,7 +327,7 @@ DesertShamanEffectCommands:
 
 UndergroundExpeditionEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySearch_DeckCheck
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, UndergroundExpedition_AddToHandEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, UndergroundExpedition_AddToHandEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, UndergroundExpedition_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, UndergroundExpedition_AISelection
 	db  $00
@@ -346,7 +346,7 @@ TownVolunteersEffectCommands:
 	db  $00
 
 CrystalShardEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
@@ -361,7 +361,7 @@ WallysTrainingEffectCommands:
 WarpPointEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, WarpPoint_BenchCheck
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, WarpPoint_SwitchEffect
-	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, WarpPoint_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, WarpPoint_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, WarpPoint_AISelection
 	db  $00
 
@@ -381,7 +381,7 @@ PokemonReversalEffectCommands:
 ; ---- effects for cards added by this hack ----
 
 OranBerryEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
@@ -1023,14 +1023,14 @@ VaporeonAquaSonicEffectCommands:
 
 TeamAssemblyEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, TeamAssembly_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, TeamAssembly_AISelection
 	db  $00
 
 LileepInfluenceEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Influence_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Influence_AISelection
 	db  $00
@@ -1039,7 +1039,7 @@ AnorithFastEvolutionEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
 	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, AddChosenDeckCardsToHandEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, FastEvolution_PlayerSelection
-	far_effect EFFECTCMDTYPE_AI_SELECTION, FastEvolution_AISelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, FastEvolution_AISelection
 	db  $00
 
 OmastarPullDownEffectCommands:
@@ -1069,7 +1069,7 @@ SpiralDrainEffectCommands:
 	db  $00
 
 CradilyLurePoisonEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LurePoison_SwitchAndPoisonEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LurePoison_SwitchAndPoisonEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LurePoison_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, LurePoison_AISelection
 	db  $00
@@ -1085,7 +1085,7 @@ HariyamaMegaThrowEffectCommands:
 	db  $00
 
 DiscardFromHandEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DiscardRandomCardFromHandEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, DiscardRandomCardFromHandEffect
 	db  $00
 
 CantRetreatEffectCommands:
@@ -1141,7 +1141,7 @@ AronTearyEyesEffectCommands:
 	db  $00
 
 LinkBlastEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LinkBlast_DamageEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LinkBlast_DamageEffect
 	far_effect EFFECTCMDTYPE_AI, LinkBlast_AIEffect
 	db  $00
 
@@ -1160,7 +1160,7 @@ QuilavaBurningClawEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, BurningClaw_PlayerSelection
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, BurningClaw_BurnEffect
 	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DarkSlash_DiscardEffect
-	far_effect EFFECTCMDTYPE_AI_SELECTION, BurningClaw_AISelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, BurningClaw_AISelection
 	db  $00
 
 TyphlosionExRingOfFireEffectCommands:
@@ -1174,9 +1174,9 @@ TyphlosionExSplitBlastEffectCommands:
 	db  $00
 
 BaltoyRapidSpinEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, RapidSpin_SwitchEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, RapidSpin_SwitchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, RapidSpin_PlayerSelection
-	far_effect EFFECTCMDTYPE_AI_SELECTION, RapidSpin_AISelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, RapidSpin_AISelection
 	far_effect EFFECTCMDTYPE_AI_SWITCH_DEFENDING_PKMN, RapidSpin_OpponentSelection
 	db  $00
 
@@ -1192,7 +1192,7 @@ NuzleafRazorWindEffectCommands:
 
 ShiftryFanAwayEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, FanAway_Check
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FanAway_ReturnEnergyEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, FanAway_ReturnEnergyEffect
 	db  $00
 
 ShiftryLightTouchThrowEffectCommands:
@@ -1206,7 +1206,7 @@ XatuHealingWindEffectCommands:
 	db  $00
 
 XatuPsyimpactEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Psyimpact_DamageCountersEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, Psyimpact_DamageCountersEffect
 	far_effect EFFECTCMDTYPE_AI, Psyimpact_AIEffect
 	db  $00
 
@@ -1221,7 +1221,7 @@ FearowRendEffectCommands:
 	db  $00
 
 EspeonEnergyCrushEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyCrush_DamageEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyCrush_DamageEffect
 	far_effect EFFECTCMDTYPE_AI, EnergyCrush_AIEffect
 	db  $00
 
@@ -1231,7 +1231,7 @@ DelcattyUltraEnergySourceEffectCommands:
 	db  $00
 
 KirliaLinkBlastEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LinkBlast30_DamageEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LinkBlast30_DamageEffect
 	far_effect EFFECTCMDTYPE_AI, LinkBlast30_AIEffect
 	db  $00
 
@@ -1277,20 +1277,20 @@ SlakothLazyPunchEffectCommands:
 
 LinooneSniffOutEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, SniffOut_CheckDiscardPile
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, SniffOut_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, SniffOut_AISelection
 	db  $00
 
 SkittyEnergyCatchEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRestore_AddToHandEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyCatch_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergyCatch_AISelection
 	db  $00
 
 DunsparceStrikeAndRunEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, StrikeAndRunEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, StrikeAndRunEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, StrikeAndRun_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, StrikeAndRun_AISelection
 	db  $00
@@ -1306,17 +1306,17 @@ WailordExSuperDeepDiveEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Teleport_CheckBench
 	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SuperDeepDiveEffect
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Teleport_PlayerSelectEffect
-	far_effect EFFECTCMDTYPE_AI_SELECTION, RapidSpin_AISelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, RapidSpin_AISelection
 	db  $00
 
 LunarEclipseEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, LunarEclipse_Check
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LunarEclipse_ChangeTypeEffect
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, LunarEclipse_Check
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LunarEclipse_ChangeTypeEffect
 	db  $00
 
 SolarEclipseEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, SolarEclipse_Check
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SolarEclipse_ChangeTypeEffect
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, SolarEclipse_Check
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SolarEclipse_ChangeTypeEffect
 	db  $00
 
 CosmicDrawEffectCommands:
@@ -1332,14 +1332,14 @@ MawileScamEffectCommands:
 	db  $00
 
 MawileMetalHookEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MetalHook_SwitchEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MetalHook_SwitchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LurePoison_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, LurePoison_AISelection
 	db  $00
 
 SableyeSupernaturalEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckOpponentHasHand
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SupernaturalEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, SupernaturalEffect
 	db  $00
 
 SableyeDarkBindEffectCommands:
@@ -1360,14 +1360,14 @@ WobbuffetFlipOverEffectCommands:
 
 BabyEvolutionEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, BabyEvolution_Check
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, BabyEvolution_EvolveEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, BabyEvolution_EvolveEffect
 	db  $00
 
 PichuEnergyRetrievalEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRetrieval_AttachEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, EnergyRetrieval_AttachEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyRetrieval_PlayerSelection
-	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergyRetrieval_AISelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, EnergyRetrieval_AISelection
 	db  $00
 
 AzurillJumpCatchEffectCommands:
@@ -1406,20 +1406,20 @@ BlazikenExVolcanicAshEffectCommands:
 	db  $00
 
 SwampertExHyperPumpEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, HyperPump_DamageBoostEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, HyperPump_DamageBoostEffect
 	far_effect EFFECTCMDTYPE_AI, HyperPump_AIEffect
 	db  $00
 
 SwampertExCrushingWaveEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ThunderSpear_ArenaDamageEffect
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, CrushingWave_AfterDamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, CrushingWave_AfterDamageEffect
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, FeintAttack_AISelectEffect
 	dbw EFFECTCMDTYPE_AI, ThunderSpear_AIEffect
 	db  $00
 
 SceptileExGreenHealEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, GreenHeal_HealEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, GreenHeal_HealEffect
 	db  $00
 
 SceptileExPoisonRingEffectCommands:
@@ -1472,28 +1472,28 @@ MagnetonMagneticFieldEffectCommands:
 	db  $00
 
 MagnetonMagneticForceEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MagneticForce_DamageEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MagneticForce_DamageEffect
 	far_effect EFFECTCMDTYPE_AI, MagneticForce_AIEffect
 	db  $00
 
 BellossomHealDanceEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, HealDance_Check
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, HealDance_HealEffect
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, HealDance_Check
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, HealDance_HealEffect
 	db  $00
 
 BellossomMiraclePowderEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MiraclePowder_StatusEffect
-	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, MiraclePowder_PlayerSelection
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MiraclePowder_StatusEffect
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, MiraclePowder_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, MiraclePowder_AISelection
 	db  $00
 
 AquaManectricPowerShiftEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, PowerShift_Check
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PowerShift_MoveEffect
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, PowerShift_Check
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PowerShift_MoveEffect
 	db  $00
 
 AquaManectricThundersparkEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Thunderspark_BenchDamageEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, Thunderspark_BenchDamageEffect
 	db  $00
 
 MagmaGroudonPulverizeEffectCommands:
@@ -1503,7 +1503,7 @@ MagmaGroudonPulverizeEffectCommands:
 
 MagmaZangooseCallForFamilyEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, MagmaCallForFamily_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, MagmaCallForFamily_AISelection
 	db  $00
@@ -1514,11 +1514,11 @@ MagmaZangooseTeamPlayEffectCommands:
 	db  $00
 
 MagmaBaltoyPsymistEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Psymist_DamageCountersEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, Psymist_DamageCountersEffect
 	db  $00
 
 MagmaBaltoyPainAmplifierEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PainAmplifier_DamageCountersEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PainAmplifier_DamageCountersEffect
 	db  $00
 
 MagmaClaydolMagmaSwitchEffectCommands:
@@ -1544,7 +1544,7 @@ MagmaCameruptFlameBallEffectCommands:
 
 MaxieEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Maxie_Check
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Maxie_PutOnBenchEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, Maxie_PutOnBenchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Maxie_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Maxie_AISelection
 	db  $00
@@ -1590,7 +1590,7 @@ ShuppetNightAttackEffectCommands:
 ShuppetShadowCrushEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, ShadowCrush_PlayerSelection
 	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, ShadowCrush_DiscardEffect
-	far_effect EFFECTCMDTYPE_AI_SELECTION, ShadowCrush_AISelection
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, ShadowCrush_AISelection
 	db  $00
 
 BanetteShadowStealEffectCommands:
@@ -1613,7 +1613,7 @@ CrobatTriplePoisonEffectCommands:
 	db  $00
 
 WhismurWailEffectCommands:
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, RapidSpin_SwitchEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, RapidSpin_SwitchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Wail_Selection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Wail_Selection
 	far_effect EFFECTCMDTYPE_AI_SWITCH_DEFENDING_PKMN, RapidSpin_OpponentSelection
@@ -1682,7 +1682,7 @@ MetangMetalBallEffectCommands:
 	db  $00
 
 MetagrossMetalJunctureEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, MetalJuncture_Check
+	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_2, MetalJuncture_Check
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MetalJunctureEffect
 	db  $00
 
@@ -1692,7 +1692,7 @@ MetagrossSquaredAttackEffectCommands:
 	db  $00
 
 GorebyssMysticWaterEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MysticWater_DamageEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, MysticWater_DamageEffect
 	far_effect EFFECTCMDTYPE_AI, MysticWater_AIEffect
 	db  $00
 
@@ -1713,7 +1713,7 @@ MiloticDistortedWaveEffectCommands:
 	db  $00
 
 SphealFreezingBreathEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FreezingBreathEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, FreezingBreathEffect
 	db  $00
 
 SealeoSuperIcyWindEffectCommands:
@@ -1732,7 +1732,7 @@ WalreinSheerColdEffectCommands:
 	db  $00
 
 VileplumePoisonScentEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonScentEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonScentEffect
 	db  $00
 
 VileplumeAddictivePollenEffectCommands:
@@ -1740,7 +1740,7 @@ VileplumeAddictivePollenEffectCommands:
 	db  $00
 
 AquaKyogreAquaTripEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AquaTripEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, AquaTripEffect
 	db  $00
 
 AquaKyogreAquaSmashEffectCommands:
@@ -1750,13 +1750,13 @@ AquaKyogreAquaSmashEffectCommands:
 
 AquaSeviperCallForFamilyEffectCommands:
 	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckDeckAndBenchSpace
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
+	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, PutChosenCardsOnBenchEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, AquaCallForFamily_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, AquaCallForFamily_AISelection
 	db  $00
 
 AquaSeviperThickPoisonEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, ThickPoisonEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ThickPoisonEffect
 	db  $00
 
 AquaElectrikeSelfChargeEffectCommands:
@@ -1767,7 +1767,7 @@ AquaElectrikeSelfChargeEffectCommands:
 	db  $00
 
 AquaManectricAquaBeamEffectCommands:
-	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, AquaBeamEffect
+	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, AquaBeamEffect
 	db  $00
 
 AquaManectricChaosCrushEffectCommands:
@@ -1846,8 +1846,8 @@ JugglerEffectCommands:
 FastBallEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckIfDeckIsEmpty
 	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FastBallEffect
-	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, FastBall_FindCard
-	far_effect EFFECTCMDTYPE_AI_SELECTION, FastBall_FindCard
+	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, FastBall_FindCard
+	far_effect3 EFFECTCMDTYPE_AI_SELECTION, FastBall_FindCard
 	db  $00
 
 IslandCaveEffectCommands:
