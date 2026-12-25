@@ -204,7 +204,7 @@ HandleStrikesBack_AgainstDamagingAttack::
 	ld a, [wIsDamageToSelf]
 	or a
 	ret nz
-	farcall GetStrikeBackDamage
+	farcall GetStrikeBackDamage_PlayArea
 	or a
 	ret z
 	call IsToxicGasActive

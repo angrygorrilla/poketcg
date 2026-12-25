@@ -64,6 +64,8 @@ HandleSpecialAIAttacks:
 	jp z, .Stockpile
 	cp16 SKITTY_LV12
 	jp z, .PlusEnergy
+	cp16 SHROOMISH_LV12
+	jp z, .GrowthSpurt
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -415,6 +417,12 @@ HandleSpecialAIAttacks:
 	cp 30 + 1
 	jp c, .zero_score
 	ld a, $82
+	ret
+
+.GrowthSpurt:
+	farcall GrowthSpurt_CheckHand
+	jp c, .zero_score
+	ld a, $84
 	ret
 
 .PlusEnergy:

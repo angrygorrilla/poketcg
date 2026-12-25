@@ -2619,3 +2619,93 @@ TorchicLv12CardGfx::
 TreeckoLv11CardGfx::
 	INCBIN "gfx/cards/treeckolv11.2bpp"
 	INCBIN "gfx/cards/treeckolv11.pal"
+
+CacneaLv12CardGfx::
+	INCBIN "gfx/cards/cacnealv12.2bpp"
+	INCBIN "gfx/cards/cacnealv12.pal"
+
+CacneaLv14CardGfx::
+	INCBIN "gfx/cards/cacnealv14.2bpp"
+	INCBIN "gfx/cards/cacnealv14.pal"
+
+SECTION "Card Gfx 15", ROMX
+
+CacturneCardGfx::
+	INCBIN "gfx/cards/cacturne.2bpp"
+	INCBIN "gfx/cards/cacturne.pal"
+
+CyndaquilCardGfx::
+	INCBIN "gfx/cards/cyndaquil.2bpp"
+	INCBIN "gfx/cards/cyndaquil.pal"
+
+QuilavaCardGfx::
+	INCBIN "gfx/cards/quilava.2bpp"
+	INCBIN "gfx/cards/quilava.pal"
+
+TyphlosionExCardGfx::
+	INCBIN "gfx/cards/typhlosionex.2bpp"
+	INCBIN "gfx/cards/typhlosionex.pal"
+
+BaltoyCardGfx::
+	INCBIN "gfx/cards/baltoy.2bpp"
+	INCBIN "gfx/cards/baltoy.pal"
+
+BreloomLv30CardGfx::
+	INCBIN "gfx/cards/breloomlv30.2bpp"
+	INCBIN "gfx/cards/breloomlv30.pal"
+
+ShroomishLv12CardGfx::
+	INCBIN "gfx/cards/shroomishlv12.2bpp"
+	INCBIN "gfx/cards/shroomishlv12.pal"
+
+SeedotLv10CardGfx::
+	INCBIN "gfx/cards/seedotlv10.2bpp"
+	INCBIN "gfx/cards/seedotlv10.pal"
+
+NuzleafLv26CardGfx::
+	INCBIN "gfx/cards/nuzleaflv26.2bpp"
+	INCBIN "gfx/cards/nuzleaflv26.pal"
+
+ShiftryLv45CardGfx::
+	INCBIN "gfx/cards/shiftrylv45.2bpp"
+	INCBIN "gfx/cards/shiftrylv45.pal"
+
+LotadLv11CardGfx::
+	INCBIN "gfx/cards/lotadlv11.2bpp"
+	INCBIN "gfx/cards/lotadlv11.pal"
+
+LombreLv24CardGfx::
+	INCBIN "gfx/cards/lombrelv24.2bpp"
+	INCBIN "gfx/cards/lombrelv24.pal"
+
+NatuCardGfx::
+	INCBIN "gfx/cards/natu.2bpp"
+	INCBIN "gfx/cards/natu.pal"
+
+XatuCardGfx::
+	INCBIN "gfx/cards/xatu.2bpp"
+	INCBIN "gfx/cards/xatu.pal"
+
+SandshrewCardGfx::
+	INCBIN "gfx/cards/sandshrew.2bpp"
+	INCBIN "gfx/cards/sandshrew.pal"
+
+SandslashCardGfx::
+	INCBIN "gfx/cards/sandslash.2bpp"
+	INCBIN "gfx/cards/sandslash.pal"
+
+SpearowCardGfx::
+	INCBIN "gfx/cards/spearow.2bpp"
+	INCBIN "gfx/cards/spearow.pal"
+
+FearowCardGfx::
+	INCBIN "gfx/cards/fearow.2bpp"
+	INCBIN "gfx/cards/fearow.pal"
+
+TrapinchCardGfx::
+	INCBIN "gfx/cards/trapinch.2bpp"
+	INCBIN "gfx/cards/trapinch.pal"
+
+WingullLv10CardGfx::
+	INCBIN "gfx/cards/wingulllv10.2bpp"
+	INCBIN "gfx/cards/wingulllv10.pal"

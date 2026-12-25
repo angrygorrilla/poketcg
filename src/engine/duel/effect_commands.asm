@@ -2016,3 +2016,67 @@ SkittyPlusEnergyEffectCommands:
 PoisonBreath50EffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Poison50PercentEffect
 	db  $00
+
+QuilavaBurningClawEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, BurningClaw_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, BurningClaw_BurnEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DarkSlash_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, BurningClaw_AISelection
+	db  $00
+
+TyphlosionExRingOfFireEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, RingOfFireEffect
+	db  $00
+
+TyphlosionExSplitBlastEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, DiscardAnyEnergy_PlayerSelection
+	far_effect EFFECTCMDTYPE_DISCARD_ENERGY, DarkSlash_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DiscardAnyEnergy_AISelection
+	db  $00
+
+BaltoyRapidSpinEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, RapidSpin_SwitchEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, RapidSpin_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, RapidSpin_AISelection
+	far_effect EFFECTCMDTYPE_AI_SWITCH_DEFENDING_PKMN, RapidSpin_OpponentSelection
+	db  $00
+
+ShroomishGrowthSpurtEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, GrowthSpurt_CheckHand
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, GrowthSpurt_AttachEffect
+	db  $00
+
+NuzleafRazorWindEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
+	far_effect EFFECTCMDTYPE_AI, RazorWind60_AIEffect
+	db  $00
+
+ShiftryFanAwayEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, FanAway_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FanAway_ReturnEnergyEffect
+	db  $00
+
+ShiftryLightTouchThrowEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LightTouchThrow_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, LightTouchThrow_AIEffect
+	db  $00
+
+XatuHealingWindEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, XatuHealingWind_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, XatuHealingWind_HealEffect
+	db  $00
+
+XatuPsyimpactEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Psyimpact_DamageCountersEffect
+	far_effect EFFECTCMDTYPE_AI, Psyimpact_AIEffect
+	db  $00
+
+SandslashSandSwirlEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SandSwirlEffect
+	dbw EFFECTCMDTYPE_AI, Damage20_AIEffect
+	db  $00
+
+FearowRendEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, FearowRend_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI, FearowRend_AIEffect
+	db  $00

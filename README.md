@@ -76,9 +76,10 @@ Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless i
 mark is now only loaded during duels, like Poisoned.
 
 **Pokémon-ex:** when a Pokémon-ex is Knocked Out, the opponent takes 2 Prize cards (1 if only 1 is
-left). Eleven ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
+left). Fourteen ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
 Hitmonchan ex, Lapras ex, Magmar ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
-Pikachu), and Aggron ex and Gardevoir ex (evolve from Lairon and Kirlia). Their card text shows the ex
+Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossil), and Aggron ex, Gardevoir ex
+and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). Their card text shows the ex
 rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
 and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
 - ex cards had no level printed; here the level is half their HP.
@@ -181,6 +182,17 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Natural Cure (Grovyle, Combusken, Marshtomp): attaching Energy of its type from your hand removes its Special
     Conditions. Natural Remedy (Swampert) removes 1 damage counter instead.
   - Stockpile (Pelipper): its other two attacks do 40 more damage on your next turn.
+
+- **EX Sandstorm Pokémon, part 1:** 22 extra cards: two Cacnea, Cacturne, Cyndaquil, Quilava, Typhlosion ex, Baltoy,
+  Natu, Xatu, Sandshrew, Sandslash, Spearow, Fearow, Trapinch, and new versions of Shroomish, Breloom, Seedot, Nuzleaf,
+  Shiftry, Lotad, Lombre and Wingull. Nobody has them in a deck yet. Sandshrew, Sandslash, Spearow and Fearow have
+  their art from the original game; the others have placeholder art.
+  - Poison Payback (Cacnea, Cacturne): whoever damages it with an attack while it's Active is Poisoned.
+  - Rain Dish (Lotad, Lombre, as on Ludicolo): between turns, removes 1 damage counter from it.
+  - Fan Away (Shiftry): once per turn, flip a coin to return an Energy from the Defending Pokémon to the hand.
+  - Healing Wind (Xatu): once per turn, removes 1 damage counter from your Active Pokémon.
+  - Rapid Spin (Baltoy): after the damage, both players switch their Active Pokémon.
+  - Split Blast (Typhlosion ex): the part about two Defending Pokémon is left out, since there are only single duels.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

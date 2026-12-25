@@ -304,6 +304,28 @@ CardPointers::
 	card_pointer SkittyLv12Card
 	card_pointer TorchicLv12Card
 	card_pointer TreeckoLv11Card
+	card_pointer CacneaLv12Card
+	card_pointer CacneaLv14Card
+	card_pointer CacturneCard
+	card_pointer CyndaquilCard
+	card_pointer QuilavaCard
+	card_pointer TyphlosionExCard
+	card_pointer BaltoyCard
+	card_pointer BreloomLv30Card
+	card_pointer ShroomishLv12Card
+	card_pointer SeedotLv10Card
+	card_pointer NuzleafLv26Card
+	card_pointer ShiftryLv45Card
+	card_pointer LotadLv11Card
+	card_pointer LombreLv24Card
+	card_pointer NatuCard
+	card_pointer XatuCard
+	card_pointer SandshrewCard
+	card_pointer SandslashCard
+	card_pointer SpearowCard
+	card_pointer FearowCard
+	card_pointer TrapinchCard
+	card_pointer WingullLv10Card
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

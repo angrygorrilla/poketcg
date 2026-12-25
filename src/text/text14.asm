@@ -1177,7 +1177,7 @@ BeckonName:
 
 RainDishHealText:
 	text "Rain Dish removed 1 damage counter"
-	line "from Ludicolo."
+	line "from <RAMTEXT>."
 	done
 
 ChooseOpponentsPokemonToDamageText:

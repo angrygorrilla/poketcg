@@ -295,6 +295,28 @@
 	const SKITTY_LV12                   ; $124
 	const TORCHIC_LV12                  ; $125
 	const TREECKO_LV11                  ; $126
+	const CACNEA_LV12                   ; $127
+	const CACNEA_LV14                   ; $128
+	const CACTURNE                      ; $129
+	const CYNDAQUIL                     ; $12a
+	const QUILAVA                       ; $12b
+	const TYPHLOSION_EX                 ; $12c
+	const BALTOY                        ; $12d
+	const BRELOOM_LV30                  ; $12e
+	const SHROOMISH_LV12                ; $12f
+	const SEEDOT_LV10                   ; $130
+	const NUZLEAF_LV26                  ; $131
+	const SHIFTRY_LV45                  ; $132
+	const LOTAD_LV11                    ; $133
+	const LOMBRE_LV24                   ; $134
+	const NATU                          ; $135
+	const XATU                          ; $136
+	const SANDSHREW                     ; $137
+	const SANDSLASH                     ; $138
+	const SPEAROW                       ; $139
+	const FEAROW                        ; $13a
+	const TRAPINCH                      ; $13b
+	const WINGULL_LV10                  ; $13c
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

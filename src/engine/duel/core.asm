@@ -9650,7 +9650,7 @@ HandleBerries:
 	pop de
 	jr .next
 
-; remove 1 damage counter from every Ludicolo and Root Fossil in play
+; remove 1 damage counter from every Pokemon with Rain Dish and Root Fossil in play
 HandleHealingPokeBodies:
 	call IsToxicGasActive
 	ret c
@@ -9671,6 +9671,10 @@ HandleHealingPokeBodies:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	cp16 LUDICOLO
+	jr z, .has_body
+	cp16 LOTAD_LV11
+	jr z, .has_body
+	cp16 LOMBRE_LV24
 	jr z, .has_body
 	cp16 ROOT_FOSSIL
 .has_body
@@ -9702,6 +9706,12 @@ HandleHealingPokeBodies:
 	pop hl
 	cp16 ROOT_FOSSIL
 	jr z, .got_text
+	call LoadCardDataToBuffer2_FromCardID
+	ld a, [wLoadedCard2Name]
+	ld l, a
+	ld a, [wLoadedCard2Name + 1]
+	ld h, a
+	call LoadTxRam2
 	ldtx hl, RainDishHealText
 .got_text
 	call DrawWideTextBox_WaitForInput
@@ -9709,7 +9719,7 @@ HandleHealingPokeBodies:
 .next
 	inc e
 	dec d
-	jr nz, .loop
+	jp nz, .loop
 	ret
 
 ; loads the Power of a played Pokemon card (deck index d) into wLoadedAttack:

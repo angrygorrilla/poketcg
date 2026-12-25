@@ -961,3 +961,417 @@ NaturalRemedyText:
 	text "Natural Remedy removed 1 damage"
 	line "counter from Swampert."
 	done
+
+CacneaPoisonPaybackDescription:
+	text "If Cacnea is your Active Pokémon"
+	line "and is damaged by an opponent's"
+	line "attack (even if Cacnea is Knocked"
+	line "Out), the Attacking Pokémon is now"
+	line "Poisoned."
+	done
+
+PoisonPaybackName:
+	text "Poison Payback"
+	done
+
+LightPunchName:
+	text "Light Punch"
+	done
+
+CactusName:
+	text "Cactus"
+	done
+
+CacneaDescription:
+	text "It lives in dry places and stores"
+	line "water in its body. Its flower lures"
+	line "prey closer."
+	done
+
+CacneaName:
+	text "Cacnea"
+	done
+
+PoisonStingName:
+	text "Poison Sting"
+	done
+
+CacturnePoisonPaybackDescription:
+	text "If Cacturne is your Active Pokémon"
+	line "and is damaged by an opponent's"
+	line "attack (even if Cacturne is Knocked"
+	line "Out), the Attacking Pokémon is now"
+	line "Poisoned."
+	done
+
+ScarecrowName:
+	text "Scarecrow"
+	done
+
+CacturneDescription:
+	text "It stands still all day in the"
+	line "desert. After dark, it follows"
+	line "travelers and waits for them to"
+	line "tire."
+	done
+
+CacturneName:
+	text "Cacturne"
+	done
+
+FireMouseName:
+	text "Fire Mouse"
+	done
+
+CyndaquilDescription:
+	text "It's timid and curls up when"
+	line "startled. The fire on its back"
+	line "flares up to protect it."
+	done
+
+CyndaquilName:
+	text "Cyndaquil"
+	done
+
+BurningClawDescription:
+	text "You may discard a Fire Energy card"
+	line "attached to Quilava. If you do, the"
+	line "Defending Pokémon is now Burned."
+	done
+
+BurningClawName:
+	text "Burning Claw"
+	done
+
+VolcanoName:
+	text "Volcano"
+	done
+
+QuilavaDescription:
+	text "It keeps foes away with the"
+	line "strength of its flames. Before a"
+	line "fight it burns even hotter."
+	done
+
+QuilavaName:
+	text "Quilava"
+	done
+
+RingOfFireDescription:
+	text "The Defending Pokémon is now"
+	line "Burned, and can't retreat until the"
+	line "end of your opponent's next turn."
+	done
+
+RingofFireName:
+	text "Ring of Fire"
+	done
+
+SplitBlastDescription:
+	text "Discard 1 Energy card attached to"
+	line "Typhlosion ex."
+	done
+
+SplitBlastName:
+	text "Split Blast"
+	done
+
+TyphlosionexDescription:
+	text "It hides behind a shimmering haze"
+	line "of heat that it makes with its own"
+	line "flames."
+	done
+
+TyphlosionexName:
+	text "Typhlosion ex"
+	done
+
+RapidSpinDescription:
+	text "Your opponent switches the"
+	line "Defending Pokémon with 1 of their"
+	line "Benched Pokémon, if any. You switch"
+	line "Baltoy with 1 of your Benched"
+	line "Pokémon, if any."
+	done
+
+RapidSpinName:
+	text "Rapid Spin"
+	done
+
+ClayDollName:
+	text "Clay Doll"
+	done
+
+BaltoyDescription:
+	text "It moves by spinning on its single"
+	line "foot. Old wall paintings show it"
+	line "living beside people."
+	done
+
+BaltoyName:
+	text "Baltoy"
+	done
+
+SuperPoisonBreathName:
+	text "Super Poison Breath"
+	done
+
+GrowthSpurtDescription:
+	text "Attach a Grass Energy card from"
+	line "your hand to Shroomish."
+	done
+
+GrowthSpurtName:
+	text "Growth Spurt"
+	done
+
+PoisonpowderName:
+	text "Poisonpowder"
+	done
+
+RazorWindName:
+	text "Razor Wind"
+	done
+
+FanAwayDescription:
+	text "Once during your turn (before your"
+	line "attack), you may flip a coin. If"
+	line "heads, return 1 Energy card"
+	line "attached to the Defending Pokémon"
+	line "to your opponent's hand. This power"
+	line "can't be used if Shiftry is"
+	line "affected by a Special Condition."
+	done
+
+FanAwayName:
+	text "Fan Away"
+	done
+
+LightTouchThrowDescription:
+	text "Does 80 damage minus 10 damage for"
+	line "each Energy attached to the"
+	line "Defending Pokémon."
+	done
+
+LightTouchThrowName:
+	text "Light Touch Throw"
+	done
+
+LotadRainDishDescription:
+	text "At any time between turns, remove 1"
+	line "damage counter from Lotad."
+	done
+
+LombreRainDishDescription:
+	text "At any time between turns, remove 1"
+	line "damage counter from Lombre."
+	done
+
+DoubleScratch30Description:
+	text "Flip 2 coins. This attack does 30"
+	line "damage times the number of heads."
+	done
+
+SoothingWaveName:
+	text "Soothing Wave"
+	done
+
+LittleBirdName:
+	text "Little Bird"
+	done
+
+NatuDescription:
+	text "Its wings are too small to fly, so"
+	line "it hops from branch to branch and"
+	line "stares at people."
+	done
+
+NatuName:
+	text "Natu"
+	done
+
+XatuHealingWindDescription:
+	text "Once during your turn (before your"
+	line "attack), you may remove 1 damage"
+	line "counter from your Active Pokémon."
+	line "This power can't be used if Xatu is"
+	line "affected by a Special Condition."
+	done
+
+PsyimpactDescription:
+	text "Put 1 damage counter on each of"
+	line "your opponent's Pokémon."
+	done
+
+PsyimpactName:
+	text "Psyimpact"
+	done
+
+MysticName:
+	text "Mystic"
+	done
+
+XatuDescription:
+	text "It stands without moving from"
+	line "morning to night. People say it can"
+	line "see what is yet to come."
+	done
+
+XatuName:
+	text "Xatu"
+	done
+
+PoisonNeedleName:
+	text "Poison Needle"
+	done
+
+SandshrewDescription:
+	text "It digs its burrow in dry sand."
+	line "When it's in danger, it rolls into"
+	line "a tight ball."
+	done
+
+SandshrewName:
+	text "Sandshrew"
+	done
+
+SandSwirlDescription:
+	text "Does 20 damage to the Defending"
+	line "Pokémon. The Defending Pokémon"
+	line "can't retreat until the end of your"
+	line "opponent's next turn."
+	done
+
+SandSwirlName:
+	text "Sand Swirl"
+	done
+
+SandslashDescription:
+	text "It rolls up to attack with the"
+	line "sharp spikes on its back, which"
+	line "grow again if they break."
+	done
+
+SandslashName:
+	text "Sandslash"
+	done
+
+SuperSpeedDescription:
+	text "Flip a coin. If heads, during your"
+	line "opponent's next turn, prevent all"
+	line "effects of attacks, including"
+	line "damage, done to Spearow."
+	done
+
+SuperSpeedName:
+	text "Super Speed"
+	done
+
+TinyBirdName:
+	text "Tiny Bird"
+	done
+
+SpearowDescription:
+	text "It flaps its short wings very fast"
+	line "to stay in the air, and loudly"
+	line "guards its territory."
+	done
+
+SpearowName:
+	text "Spearow"
+	done
+
+DoubleWingAttackName:
+	text "Double Wing Attack"
+	done
+
+FearowRendDescription:
+	text "If the Defending Pokémon has any"
+	line "damage counters on it, this attack"
+	line "does 30 damage plus 20 more damage."
+	done
+
+BeakName:
+	text "Beak"
+	done
+
+FearowDescription:
+	text "It can glide all day long without"
+	line "landing. Its long beak catches prey"
+	line "on land and in water."
+	done
+
+FearowName:
+	text "Fearow"
+	done
+
+SandPitName:
+	text "Sand Pit"
+	done
+
+IrongripName:
+	text "Irongrip"
+	done
+
+AntPitName:
+	text "Ant Pit"
+	done
+
+TrapinchDescription:
+	text "It digs a pit in the sand that is"
+	line "hard to climb out of, and waits at"
+	line "the bottom for prey."
+	done
+
+TrapinchName:
+	text "Trapinch"
+	done
+
+DiscardFireEnergyToBurnText:
+	text "Discard a Fire Energy to make"
+	line "it Burned?"
+	done
+
+ChooseEnergyToDiscardText:
+	text "Choose an Energy"
+	line "card to discard."
+	done
+
+EnergyCardsText:
+	text "Attached Energy"
+	done
+
+NoGrassEnergyInHandText:
+	text "There's no Grass Energy card"
+	line "in your hand."
+	done
+
+NoEnergyOnDefendingPokemonText:
+	text "The Defending Pokémon has no"
+	line "Energy attached."
+	done
+
+IfHeadsReturnEnergyText:
+	text "If heads, return 1 Energy card"
+	line "to the opponent's hand."
+	done
+
+WasReturnedToHandText:
+	text "<RAMTEXT> was returned"
+	line "to the hand."
+	done
+
+NoDamageCountersOnActiveText:
+	text "Your Active Pokémon has no"
+	line "damage counters."
+	done
+
+HealingWindHealText:
+	text "Healing Wind removed 1 damage"
+	line "counter."
+	done
+
+PoisonPaybackText:
+	text "Poison Payback: the Attacking"
+	line "Pokémon is now Poisoned."
+	done

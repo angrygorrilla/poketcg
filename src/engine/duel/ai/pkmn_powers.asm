@@ -454,6 +454,18 @@ HandleAIPkmnPowers:
 	push bc
 
 ; heal
+	cp16 SHIFTRY_LV45
+	jr nz, .healing_wind
+	call HandleAIFanAway
+	jr .next_slot
+
+.healing_wind
+	cp16 XATU
+	jr nz, .heal
+	call HandleAIEnergyPowers.use_power
+	jr .next_slot
+
+.heal
 	cp16 VILEPLUME
 	jr nz, .shift
 	call HandleAIHeal
@@ -998,6 +1010,18 @@ HandleAIEnergyPowers:
 	ld a, OPPACTION_DUEL_MAIN_SCENE
 	bank1call AIMakeDecision
 	ret
+
+; AI logic for Shiftry's Fan Away
+; input:
+;	c = Play Area location (PLAY_AREA_*) of Shiftry
+HandleAIFanAway:
+	push bc
+	farcall AIPickEnergyCardToDiscardFromDefendingPokemon
+	pop bc
+	ld e, a
+	cp $ff
+	ret z ; no Energy
+	jp HandleAIEnergyPowers.use_power ; e = card to return
 
 ; AI logic for Golduck's Chaos Flash
 ; input:
