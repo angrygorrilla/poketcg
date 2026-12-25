@@ -736,6 +736,10 @@ wNPCDuelDeckID:: ; cc19
 wDuelTheme:: ; cc1a
 	ds $1
 
+; the Supporter card the turn holder played this turn (its deck index + 1), or 0 if none
+wPlayedSupporter::
+	ds $1
+
 wDuelStatesEnd::
 
 ; number of times one player had to redraw their hand during the duel setup

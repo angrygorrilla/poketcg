@@ -237,9 +237,9 @@
 	const EEVEE_LV15                  ; $eb
 	const SNORLAX_LV35                ; $ec
 	const FIELD_MEDIC                 ; $ed
-	const CARE_PACKAGE                ; $ee
+	const PROFESSOR_BIRCH                ; $ee
 	const LUCKY_COINS                 ; $ef
-	const FRESH_START                 ; $f0
+	const PROFESSOR_OAKS_RESEARCH                 ; $f0
 	const METAL_ENERGY                ; $f1
 	const DARKNESS_ENERGY             ; $f2
 ; Pokemon-ex: the opponent takes 2 Prize cards when one is Knocked Out

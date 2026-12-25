@@ -29,9 +29,9 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 | Trainer | Effect | Set | Rarity |
 |---|---|---|---|
 | Field Medic | Remove 1 damage counter from each of your damaged Pokémon | Evolution | ◆ |
-| Care Package | Draw until you have 5 cards in hand | Mystery | ◆ |
+| Professor Birch (Supporter) | Draw until you have 6 cards in hand | Mystery | ◆ |
 | Lucky Coins | Flip 3 coins; draw a card for each heads | Mystery | ● |
-| Fresh Start | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
+| Professor Oak's Research (Supporter) | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
 
 ![Art for the four new Trainer cards](docs/new-trainers.png)
 
@@ -122,6 +122,10 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Retreating:** once per turn. Switch and similar cards don't count.
 - **Confusion:** a Confused Pokémon retreats normally. When it attacks, tails puts 3 damage counters on it,
   which Weakness, Resistance, PlusPower, Defender and Metal Energy don't change.
+
+- **Supporters:** one per turn, and none on the first turn of the duel. A Supporter stays in play until the turn
+  ends, then goes to the discard pile. Professor Birch and Professor Oak's Research are the first two; they
+  replace Care Package and Fresh Start. Computer opponents can play them, but none has one in their deck yet.
 
 The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
 and in link duels the extra cards for redraws are always drawn, without asking.

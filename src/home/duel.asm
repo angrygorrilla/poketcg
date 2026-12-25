@@ -1781,8 +1781,7 @@ PlayTrainerCard::
 	call SetOppAction_SerialSendDuelData
 	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
 	call TryExecuteEffectCommandFunction
-	ldh a, [hTempCardIndex_ff9f]
-	call MoveHandCardToDiscardPile
+	bank1call PutPlayedTrainerAway
 	call ExchangeRNG
 .done
 	or a

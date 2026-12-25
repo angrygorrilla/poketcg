@@ -1243,9 +1243,9 @@ FieldMedicEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FieldMedicEffect
 	db  $00
 
-CarePackageEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CarePackage_HandDeckCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, CarePackageEffect
+ProfessorBirchEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ProfessorBirch_HandDeckCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ProfessorBirchEffect
 	db  $00
 
 LuckyCoinsEffectCommands:
@@ -1253,8 +1253,8 @@ LuckyCoinsEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LuckyCoinsEffect
 	db  $00
 
-FreshStartEffectCommands:
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FreshStartEffect
+ProfessorOaksResearchEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ProfessorOaksResearchEffect
 	db  $00
 
 ; ---- Hoenn cards ----

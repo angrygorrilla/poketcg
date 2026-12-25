@@ -7840,16 +7840,14 @@ GamblerEffect:
 .done
 	ret
 
-FreshStartEffect:
+ProfessorOaksResearchEffect:
 	call DiscardPlayedCardAndShuffleHandIntoDeck
 	ld c, 5
 	jr GamblerEffect.draw_cards
 
-; shared by Gambler and Fresh Start
+; shared by Gambler and Professor Oak's Research
 DiscardPlayedCardAndShuffleHandIntoDeck:
-	ldh a, [hTempCardIndex_ff9f]
-	call RemoveCardFromHand
-	call PutCardInDiscardPile
+	bank1call PutPlayedTrainerAway
 	call CreateHandCardList
 	call SortCardsInDuelTempListByID
 	ld hl, wDuelTempList
@@ -8890,21 +8888,21 @@ FieldMedicEffect:
 
 ; return carry if the deck is empty, or if there are already
 ; 5 cards in hand (not counting the Care Package being played)
-CarePackage_HandDeckCheck:
+ProfessorBirch_HandDeckCheck:
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
 	call GetTurnDuelistVariable
 	ldtx hl, TooManyCardsInHandText
-	cp 5 + 1
+	cp 6 + 1
 	ccf
 	ret c
 	jp PokeBall_DeckCheck
 
-CarePackageEffect:
+ProfessorBirchEffect:
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
 	call GetTurnDuelistVariable
 	; the played card is still in hand at this point
 	cpl
-	add 5 + 1 + 1 ; a = 6 - hand size
+	add 6 + 1 + 1 ; a = 7 - hand size
 	jr DrawNCardsEffect
 
 LuckyCoinsEffect:

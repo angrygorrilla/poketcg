@@ -1433,6 +1433,16 @@ AIDecide_Bill:
 	cp DECK_SIZE - 9
 	ret
 
+; return carry if there are at most 3 other cards in hand, so that at least 3 cards
+; are drawn, and enough cards in the deck.
+AIDecide_ProfessorBirch:
+AIDecide_ProfessorOaksResearch:
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 3 + 1 + 1
+	ret nc
+	jr AIDecide_Bill
+
 AIPlay_EnergyRemoval:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a

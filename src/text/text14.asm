@@ -141,12 +141,13 @@ FieldMedicDescription:
 	line "of your Pokémon that has any."
 	done
 
-CarePackageName:
-	text "Care Package"
+ProfessorBirchName:
+	text "Professor Birch"
 	done
 
-CarePackageDescription:
-	text "Draw cards until you have 5 cards"
+ProfessorBirchDescription:
+	text "SUPPORTER (one per turn)"
+	line "Draw cards until you have 6 cards"
 	line "in your hand."
 	done
 
@@ -159,12 +160,13 @@ LuckyCoinsDescription:
 	line "draw a card."
 	done
 
-FreshStartName:
-	text "Fresh Start"
+ProfessorOaksResearchName:
+	text "Prof. Oak's Research"
 	done
 
-FreshStartDescription:
-	text "Shuffle your hand into your deck,"
+ProfessorOaksResearchDescription:
+	text "SUPPORTER (one per turn)"
+	line "Shuffle your hand into your deck,"
 	line "then draw 5 cards."
 	done
 
@@ -1592,4 +1594,14 @@ NoDrawOnFirstTurnText:
 
 DrawExtraCardsForMulligansText:
 	text "Opponent redrew. Draw <RAMNUM> card(s)?"
+	done
+
+NoSupporterOnFirstTurnText:
+	text "Whoever goes first can't play a"
+	line "Supporter on their first turn."
+	done
+
+OneSupporterPerTurnText:
+	text "You already played a Supporter"
+	line "this turn."
 	done

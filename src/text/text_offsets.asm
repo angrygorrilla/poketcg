@@ -3012,12 +3012,12 @@ TextOffsets::
 	textpointer DreamNibbleDescription                             ; 0x0bbe
 	textpointer FieldMedicName                                     ; 0x0bbf
 	textpointer FieldMedicDescription                              ; 0x0bc0
-	textpointer CarePackageName                                    ; 0x0bc1
-	textpointer CarePackageDescription                             ; 0x0bc2
+	textpointer ProfessorBirchName                                    ; 0x0bc1
+	textpointer ProfessorBirchDescription                             ; 0x0bc2
 	textpointer LuckyCoinsName                                     ; 0x0bc3
 	textpointer LuckyCoinsDescription                              ; 0x0bc4
-	textpointer FreshStartName                                     ; 0x0bc5
-	textpointer FreshStartDescription                              ; 0x0bc6
+	textpointer ProfessorOaksResearchName                                     ; 0x0bc5
+	textpointer ProfessorOaksResearchDescription                              ; 0x0bc6
 	textpointer LuckyCoinsTossText                                 ; 0x0bc7
 	textpointer TooManyCardsInHandText                             ; 0x0bc8
 	textpointer MasonQuickStartText                                ; 0x0bc9
@@ -3161,3 +3161,5 @@ TextOffsets::
 	textpointer ExtraPoisonDescription                             ; 0x0c53
 	textpointer NoDrawOnFirstTurnText                              ; 0x0c54
 	textpointer DrawExtraCardsForMulligansText                     ; 0x0c55
+	textpointer NoSupporterOnFirstTurnText                         ; 0x0c56
+	textpointer OneSupporterPerTurnText                            ; 0x0c57

@@ -72,3 +72,9 @@ add a `<Name>ExCardGfx` entry at the end of `src/gfx.asm`, and point the card's 
 - `python3 tools/convert_card_ids.py --check` lists every card that is still used as a single byte.
   Without `--check` it also converts the usual patterns of 1-byte code, so it's worth running after
   merging a branch that was made before this change.
+
+## Trainer kinds
+
+Every Trainer card ends with a `db TRAINER_*` byte after its descriptions: `TRAINER_ITEM`, or `TRAINER_SUPPORTER`
+for a card limited to one per turn. `CheckCantPlaySupporter` and `PutPlayedTrainerAway` in `src/engine/duel/core.asm`
+handle the rule. An effect that moves the played card itself should call `PutPlayedTrainerAway`.

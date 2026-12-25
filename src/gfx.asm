@@ -2385,7 +2385,7 @@ FieldMedicCardGfx::
 	INCBIN "gfx/cards/fieldmedic.2bpp"
 	INCBIN "gfx/cards/fieldmedic.pal"
 
-CarePackageCardGfx::
+ProfessorBirchCardGfx::
 	INCBIN "gfx/cards/carepackage.2bpp"
 	INCBIN "gfx/cards/carepackage.pal"
 
@@ -2393,7 +2393,7 @@ LuckyCoinsCardGfx::
 	INCBIN "gfx/cards/luckycoins.2bpp"
 	INCBIN "gfx/cards/luckycoins.pal"
 
-FreshStartCardGfx::
+ProfessorOaksResearchCardGfx::
 	INCBIN "gfx/cards/freshstart.2bpp"
 	INCBIN "gfx/cards/freshstart.pal"
 

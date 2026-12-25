@@ -82,6 +82,7 @@ MainDuelLoop:
 	ld a, [wDuelFinished]
 	or a
 	jr nz, .duel_finished
+	call DiscardPlayedSupporter
 	call UpdateSubstatusConditions_EndOfTurn
 	call HandleBetweenTurnsEvents
 	call FinishQueuedAnimations
@@ -6820,8 +6821,7 @@ OppAction_ExecuteTrainerCardEffectCommands:
 	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
 	call TryExecuteEffectCommandFunction
 	call DrawDuelMainScene
-	ldh a, [hTempCardIndex_ff9f]
-	call MoveHandCardToDiscardPile
+	call PutPlayedTrainerAway
 	call ExchangeRNG
 	call DrawDuelMainScene
 	ret
@@ -7898,6 +7898,7 @@ InitVariablesToBeginDuel:
 	xor a
 	ld [wDuelFinished], a
 	ld [wDuelTurns], a
+	ld [wPlayedSupporter], a
 	ld a, $ff
 	ld [wPlayerAttackingCardIndex], a
 	ld [wPlayerAttackingAttackIndex], a
@@ -7928,6 +7929,68 @@ InitVariablesToBeginTurn:
 	ld [wGotHeadsFromSandAttackOrSmokescreenCheck], a
 	ldh a, [hWhoseTurn]
 	ld [wWhoseTurn], a
+	ret
+
+; return z if the Trainer card in wLoadedCard1 is a Supporter
+IsLoadedCard1Supporter:
+	ld a, [wLoadedCard1Type]
+	cp TYPE_TRAINER
+	ret nz
+	ld a, [wLoadedCard1 + CARD_DATA_TRAINER_KIND]
+	cp TRAINER_SUPPORTER
+	ret
+
+; return carry, with a message in hl, if the card in wLoadedCard1 is a Supporter that can't
+; be played now: the turn holder already played one this turn, or it's the first turn of the duel.
+CheckCantPlaySupporter::
+	call IsLoadedCard1Supporter
+	jr nz, .can_play
+	ldtx hl, NoSupporterOnFirstTurnText
+	ld a, [wDuelTurns]
+	or a
+	jr z, .cant_play
+	ldtx hl, OneSupporterPerTurnText
+	ld a, [wPlayedSupporter]
+	or a
+	jr nz, .cant_play
+.can_play
+	or a
+	ret
+.cant_play
+	scf
+	ret
+
+; move the Trainer card being played (hTempCardIndex_ff9f) out of the turn holder's hand.
+; a Supporter stays in play until the turn ends. any other card goes to the discard pile.
+; does nothing if the card already left the hand.
+PutPlayedTrainerAway::
+	ldh a, [hTempCardIndex_ff9f]
+	call GetTurnDuelistVariable
+	and $ff ^ CARD_LOCATION_JUST_DRAWN
+	cp CARD_LOCATION_HAND
+	ret nz
+	push hl
+	ld a, l
+	call LoadCardDataToBuffer1_FromDeckIndex
+	call IsLoadedCard1Supporter
+	pop hl
+	ld a, l
+	jp nz, MoveHandCardToDiscardPile
+	call RemoveCardFromHand
+	ld [hl], CARD_LOCATION_SUPPORTER
+	inc a
+	ld [wPlayedSupporter], a
+	ret
+
+; put the Supporter that the turn holder played this turn in the discard pile
+DiscardPlayedSupporter:
+	ld a, [wPlayedSupporter]
+	or a
+	ret z
+	dec a
+	call PutCardInDiscardPile
+	xor a
+	ld [wPlayedSupporter], a
 	ret
 
 ; make all Pokemon in the turn holder's play area able to evolve. called from the

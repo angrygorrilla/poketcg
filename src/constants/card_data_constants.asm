@@ -162,6 +162,12 @@ DEF TYPE_PKMN      EQU %1111 ; extracts the color from an Energy card type
 DEF TYPE_ENERGY_F  EQU 4
 DEF TYPE_TRAINER_F EQU 5
 
+; what kind of Trainer card it is. stored right after the card's descriptions
+DEF CARD_DATA_TRAINER_KIND EQU 15 ; offset in a Trainer card's data
+	const_def
+	const TRAINER_ITEM
+	const TRAINER_SUPPORTER ; only one per turn, and not on the first turn of the duel
+
 ; CARD_DATA_RARITY constants
 DEF CIRCLE    EQU $0
 DEF DIAMOND   EQU $1

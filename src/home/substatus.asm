@@ -669,9 +669,12 @@ CheckCantUseTrainerDueToEffect::
 	call GetTurnDuelistVariable
 	or a
 	bit SUBSTATUS3_HEADACHE_F, [hl]
-	ret z
+	jr z, .no_headache
 	ldtx hl, UnableToUseTrainerDueToHeadacheText
 	scf
+	ret
+.no_headache
+	bank1call CheckCantPlaySupporter
 	ret
 
 ; return carry if any duelist has Aerodactyl and its Prehistoric Power Pkmn Power is active

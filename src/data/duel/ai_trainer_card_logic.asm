@@ -44,4 +44,6 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, POKE_BALL,              AIDecide_Pokeball,                       AIPlay_Pokeball
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, COMPUTER_SEARCH,        AIDecide_ComputerSearch,                 AIPlay_ComputerSearch
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, POKEMON_TRADER,         AIDecide_PokemonTrader,                  AIPlay_PokemonTrader
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, PROFESSOR_OAKS_RESEARCH, AIDecide_ProfessorOaksResearch,         AIPlay_ProfessorOak
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, PROFESSOR_BIRCH,        AIDecide_ProfessorBirch,                 AIPlay_ProfessorOak
 	db $ff

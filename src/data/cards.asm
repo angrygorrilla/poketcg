@@ -247,9 +247,9 @@ CardPointers::
 	card_pointer EeveeLv15Card
 	card_pointer SnorlaxLv35Card
 	card_pointer FieldMedicCard
-	card_pointer CarePackageCard
+	card_pointer ProfessorBirchCard
 	card_pointer LuckyCoinsCard
-	card_pointer FreshStartCard
+	card_pointer ProfessorOaksResearchCard
 	card_pointer MetalEnergyCard
 	card_pointer DarknessEnergyCard
 	card_pointer ChanseyExCard
@@ -9890,6 +9890,7 @@ ProfessorOakCard:
 	dw ProfessorOakEffectCommands ; effect commands
 	tx ProfessorOakDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ImposterProfessorOakCard:
 	db TYPE_TRAINER ; type
@@ -9901,6 +9902,7 @@ ImposterProfessorOakCard:
 	dw ImposterProfessorOakEffectCommands ; effect commands
 	tx ImposterProfessorOakDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 BillCard:
 	db TYPE_TRAINER ; type
@@ -9912,6 +9914,7 @@ BillCard:
 	dw BillEffectCommands ; effect commands
 	tx BillDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 MrFujiCard:
 	db TYPE_TRAINER ; type
@@ -9923,6 +9926,7 @@ MrFujiCard:
 	dw MrFujiEffectCommands ; effect commands
 	tx MrFujiDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 LassCard:
 	db TYPE_TRAINER ; type
@@ -9934,6 +9938,7 @@ LassCard:
 	dw LassEffectCommands ; effect commands
 	tx LassDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ImakuniCard:
 	db TYPE_TRAINER ; type
@@ -9945,6 +9950,7 @@ ImakuniCard:
 	dw ImakuniEffectCommands ; effect commands
 	tx ImakuniDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PokemonTraderCard:
 	db TYPE_TRAINER ; type
@@ -9956,6 +9962,7 @@ PokemonTraderCard:
 	dw PokemonTraderEffectCommands ; effect commands
 	tx PokemonTraderDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PokemonBreederCard:
 	db TYPE_TRAINER ; type
@@ -9967,6 +9974,7 @@ PokemonBreederCard:
 	dw PokemonBreederEffectCommands ; effect commands
 	tx PokemonBreederDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ClefairyDollCard:
 	db TYPE_TRAINER ; type
@@ -9978,6 +9986,7 @@ ClefairyDollCard:
 	dw ClefairyDollEffectCommands ; effect commands
 	tx ClefairyDollDescription ; description
 	tx ClefairyDollDescriptionCont ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 MysteriousFossilCard:
 	db TYPE_TRAINER ; type
@@ -9989,6 +9998,7 @@ MysteriousFossilCard:
 	dw MysteriousFossilEffectCommands ; effect commands
 	tx MysteriousFossilDescription ; description
 	tx MysteriousFossilDescriptionCont ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 EnergyRetrievalCard:
 	db TYPE_TRAINER ; type
@@ -10000,6 +10010,7 @@ EnergyRetrievalCard:
 	dw EnergyRetrievalEffectCommands ; effect commands
 	tx EnergyRetrievalDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 SuperEnergyRetrievalCard:
 	db TYPE_TRAINER ; type
@@ -10011,6 +10022,7 @@ SuperEnergyRetrievalCard:
 	dw SuperEnergyRetrievalEffectCommands ; effect commands
 	tx SuperEnergyRetrievalDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 EnergySearchCard:
 	db TYPE_TRAINER ; type
@@ -10022,6 +10034,7 @@ EnergySearchCard:
 	dw EnergySearchEffectCommands ; effect commands
 	tx EnergySearchDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 EnergyRemovalCard:
 	db TYPE_TRAINER ; type
@@ -10033,6 +10046,7 @@ EnergyRemovalCard:
 	dw EnergyRemovalEffectCommands ; effect commands
 	tx EnergyRemovalDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 SuperEnergyRemovalCard:
 	db TYPE_TRAINER ; type
@@ -10044,6 +10058,7 @@ SuperEnergyRemovalCard:
 	dw SuperEnergyRemovalEffectCommands ; effect commands
 	tx SuperEnergyRemovalDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 SwitchCard:
 	db TYPE_TRAINER ; type
@@ -10055,6 +10070,7 @@ SwitchCard:
 	dw SwitchEffectCommands ; effect commands
 	tx SwitchDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PokemonCenterCard:
 	db TYPE_TRAINER ; type
@@ -10066,6 +10082,7 @@ PokemonCenterCard:
 	dw PokemonCenterEffectCommands ; effect commands
 	tx PokemonCenterDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PokeBallCard:
 	db TYPE_TRAINER ; type
@@ -10077,6 +10094,7 @@ PokeBallCard:
 	dw PokeBallEffectCommands ; effect commands
 	tx PokeBallDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ScoopUpCard:
 	db TYPE_TRAINER ; type
@@ -10088,6 +10106,7 @@ ScoopUpCard:
 	dw ScoopUpEffectCommands ; effect commands
 	tx ScoopUpDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ComputerSearchCard:
 	db TYPE_TRAINER ; type
@@ -10099,6 +10118,7 @@ ComputerSearchCard:
 	dw ComputerSearchEffectCommands ; effect commands
 	tx ComputerSearchDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PokedexCard:
 	db TYPE_TRAINER ; type
@@ -10110,6 +10130,7 @@ PokedexCard:
 	dw PokedexEffectCommands ; effect commands
 	tx PokedexDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PlusPowerCard:
 	db TYPE_TRAINER ; type
@@ -10121,6 +10142,7 @@ PlusPowerCard:
 	dw PlusPowerEffectCommands ; effect commands
 	tx PlusPowerDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 DefenderCard:
 	db TYPE_TRAINER ; type
@@ -10132,6 +10154,7 @@ DefenderCard:
 	dw DefenderEffectCommands ; effect commands
 	tx DefenderDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ItemFinderCard:
 	db TYPE_TRAINER ; type
@@ -10143,6 +10166,7 @@ ItemFinderCard:
 	dw ItemFinderEffectCommands ; effect commands
 	tx ItemFinderDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 GustOfWindCard:
 	db TYPE_TRAINER ; type
@@ -10154,6 +10178,7 @@ GustOfWindCard:
 	dw GustOfWindEffectCommands ; effect commands
 	tx GustOfWindDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 DevolutionSprayCard:
 	db TYPE_TRAINER ; type
@@ -10165,6 +10190,7 @@ DevolutionSprayCard:
 	dw DevolutionSprayEffectCommands ; effect commands
 	tx DevolutionSprayDescription ; description
 	tx DevolutionSprayDescriptionCont ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PotionCard:
 	db TYPE_TRAINER ; type
@@ -10176,6 +10202,7 @@ PotionCard:
 	dw PotionEffectCommands ; effect commands
 	tx PotionDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 SuperPotionCard:
 	db TYPE_TRAINER ; type
@@ -10187,6 +10214,7 @@ SuperPotionCard:
 	dw SuperPotionEffectCommands ; effect commands
 	tx SuperPotionDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 FullHealCard:
 	db TYPE_TRAINER ; type
@@ -10198,6 +10226,7 @@ FullHealCard:
 	dw FullHealEffectCommands ; effect commands
 	tx FullHealDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ReviveCard:
 	db TYPE_TRAINER ; type
@@ -10209,6 +10238,7 @@ ReviveCard:
 	dw ReviveEffectCommands ; effect commands
 	tx ReviveDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 MaintenanceCard:
 	db TYPE_TRAINER ; type
@@ -10220,6 +10250,7 @@ MaintenanceCard:
 	dw MaintenanceEffectCommands ; effect commands
 	tx MaintenanceDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 PokemonFluteCard:
 	db TYPE_TRAINER ; type
@@ -10231,6 +10262,7 @@ PokemonFluteCard:
 	dw PokemonFluteEffectCommands ; effect commands
 	tx PokemonFluteDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 GamblerCard:
 	db TYPE_TRAINER ; type
@@ -10242,6 +10274,7 @@ GamblerCard:
 	dw GamblerEffectCommands ; effect commands
 	tx GamblerDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 RecycleCard:
 	db TYPE_TRAINER ; type
@@ -10253,6 +10286,7 @@ RecycleCard:
 	dw RecycleEffectCommands ; effect commands
 	tx RecycleDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
 ; ---- cards added by this hack ----
 
@@ -10682,17 +10716,19 @@ FieldMedicCard:
 	dw FieldMedicEffectCommands ; effect commands
 	tx FieldMedicDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
-CarePackageCard:
+ProfessorBirchCard:
 	db TYPE_TRAINER ; type
-	gfx CarePackageCardGfx ; gfx
-	tx CarePackageName ; name
+	gfx ProfessorBirchCardGfx ; gfx
+	tx ProfessorBirchName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
-	dw CARE_PACKAGE
-	dw CarePackageEffectCommands ; effect commands
-	tx CarePackageDescription ; description
+	dw PROFESSOR_BIRCH
+	dw ProfessorBirchEffectCommands ; effect commands
+	tx ProfessorBirchDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
 
 LuckyCoinsCard:
 	db TYPE_TRAINER ; type
@@ -10704,17 +10740,19 @@ LuckyCoinsCard:
 	dw LuckyCoinsEffectCommands ; effect commands
 	tx LuckyCoinsDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_ITEM ; Trainer kind
 
-FreshStartCard:
+ProfessorOaksResearchCard:
 	db TYPE_TRAINER ; type
-	gfx FreshStartCardGfx ; gfx
-	tx FreshStartName ; name
+	gfx ProfessorOaksResearchCardGfx ; gfx
+	tx ProfessorOaksResearchName ; name
 	db CIRCLE ; rarity
 	db LABORATORY | NONE ; sets
-	dw FRESH_START
-	dw FreshStartEffectCommands ; effect commands
-	tx FreshStartDescription ; description
+	dw PROFESSOR_OAKS_RESEARCH
+	dw ProfessorOaksResearchEffectCommands ; effect commands
+	tx ProfessorOaksResearchDescription ; description
 	dw NONE ; description (cont)
+	db TRAINER_SUPPORTER ; Trainer kind
 
 MetalEnergyCard:
 	db TYPE_ENERGY_METAL ; type
