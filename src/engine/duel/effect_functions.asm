@@ -1391,6 +1391,9 @@ CheckIfCardHasGrassEnergyAttached:
 	or a
 	ret
 
+; +10 damage for each Water Energy that isn't needed to pay the attack's cost, up to +20.
+; other Energy pays the Colorless part of the cost first.
+; input: b = Water Energy in the cost, c = Colorless Energy in the cost
 ApplyExtraWaterEnergyDamageBonus:
 	ld a, [wMetronomeEnergyCost]
 	or a
@@ -1405,31 +1408,21 @@ ApplyExtraWaterEnergyDamageBonus:
 	call GetPlayAreaCardAttachedEnergies
 	pop bc
 
-	ld hl, wAttachedEnergies + WATER
-	ld a, c
-	or a
-	jr z, .check_bonus ; is Energy cost all water energy?
-
-	; it's not, so we need to remove the
-	; Water energy cards from calculations
-	; if they pay for colorless instead.
-	ld a, [wTotalAttachedEnergies]
-	cp [hl]
-	jr nz, .check_bonus ; skip if at least 1 non-Water energy attached
-
-	; Water is the only energy color attached
-	ld a, c
-	add b
-	ld b, a
-	; b += c
-
-.check_bonus
-	ld a, [hl]
+	ld a, [wAttachedEnergies + WATER]
 	sub b
-	jr c, .skip_bonus ; is water energy <  b?
-	jr z, .skip_bonus ; is water energy == b?
-
-; a holds number of water energy not payed for energy cost
+	jr c, .skip_bonus
+	ld d, a ; Water Energy left after paying the Water part
+	ld a, [wTotalAttachedEnergies]
+	sub b
+	sub c
+	jr c, .skip_bonus
+	jr z, .skip_bonus
+	; the bonus can't be more than all the Energy left, because
+	; Energy that provides every type also counts as Water Energy
+	cp d
+	jr c, .got_amount
+	ld a, d
+.got_amount
 	cp 3
 	jr c, .less_than_3
 	ld a, 2 ; cap this to 2 for bonus effect
