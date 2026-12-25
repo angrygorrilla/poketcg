@@ -353,8 +353,11 @@ AddBoosterEnergyToDrawnEnergies:
 
 ; generates a random energy card
 GenerateRandomEnergy:
-	ld a, NUM_COLORED_TYPES
+	ld a, NUM_COLORED_TYPES + 1 ; and Rainbow Energy
 	call Random
+	cp NUM_COLORED_TYPES
+	ld de, RAINBOW_ENERGY
+	jr z, AddBoosterEnergyToDrawnEnergies
 	ld hl, GRASS_ENERGY
 	ld e, a
 	ld d, 0

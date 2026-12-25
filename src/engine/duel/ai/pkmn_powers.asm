@@ -343,11 +343,9 @@ AIEnergyTransTransferEnergyToBench:
 	jr nz, .next_card
 
 	ld a, e
-	push de
-	call GetCardIDFromDeckIndex
-	cp16 GRASS_ENERGY
-	pop de
-	jr nz, .next_card
+	ld b, TYPE_ENERGY_GRASS
+	bank1call IsCardEnergyOfType
+	jr nc, .next_card
 
 	; store the deck index of energy card
 	ld a, e

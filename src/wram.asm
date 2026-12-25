@@ -771,6 +771,15 @@ wAttachedEnergies:: ; cc1b
 wTotalAttachedEnergies:: ; cc23
 	ds $1
 
+; how much of wTotalAttachedEnergies can be of any type, such as from Rainbow Energy.
+; it's also included in the amount of each colored type in wAttachedEnergies
+wAttachedAnyTypeEnergies::
+	ds $1
+
+; how much of wAttachedAnyTypeEnergies wasn't used yet to pay for an attack's cost
+wAnyTypeEnergiesLeft::
+	ds $1
+
 ; Used as temporary storage for a card's data
 wLoadedCard1:: ; cc24
 	card_data_struct wLoadedCard1

@@ -263,6 +263,7 @@ CardPointers::
 	card_pointer GardevoirExCard
 	card_pointer RaichuExCard
 	card_pointer MagmarExCard
+	card_pointer RainbowEnergyCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
@@ -11336,3 +11337,14 @@ MagmarExCard:
 	dw 98 * 10 ; weight
 	tx PokemonExRuleDescription ; description
 	db 0 ; AI info
+
+RainbowEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type (what it provides is in SpecialEnergyTable)
+	gfx RainbowEnergyCardGfx ; gfx
+	tx RainbowEnergyName ; name
+	db STAR ; rarity
+	db ENERGY | NONE ; sets
+	dw RAINBOW_ENERGY
+	dw DoubleColorlessEnergyEffectCommands ; effect commands
+	tx RainbowEnergyDescription ; description
+	dw NONE ; description (cont)

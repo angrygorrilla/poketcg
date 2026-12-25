@@ -63,6 +63,8 @@ CreateCardSetList:
 ; places double colorless energy card in wFilteredCardList
 	ld de, DOUBLE_COLORLESS_ENERGY
 	call .AddCardToList
+	ld de, RAINBOW_ENERGY
+	call .AddCardToList
 
 .skip_energy_cards
 	ld a, [wOwnedPhantomCardFlags]
@@ -355,6 +357,8 @@ PrintCardSetListEntries:
 	jr z, .metal_energy_card
 	cp16 DARKNESS_ENERGY
 	jr z, .darkness_energy_card
+	cp16 RAINBOW_ENERGY
+	jr z, .rainbow_energy_card
 	cp16 SCEPTILE_LV64
 	jp z, .phantom_card
 	cp16 MEW_LV15
@@ -395,6 +399,9 @@ PrintCardSetListEntries:
 	pop bc
 	ret
 
+.rainbow_energy_card
+	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 3) ; show it as E10
+	jr .energy_card
 .darkness_energy_card
 	ld a, LOW(DOUBLE_COLORLESS_ENERGY + 2) ; show it as E09
 	jr .energy_card
@@ -405,6 +412,12 @@ PrintCardSetListEntries:
 	ld hl, wDecimalDigitsSymbols
 	ld a, [hli]
 	ld b, a
+	ld a, [hl]
+	or a
+	jr nz, .got_energy_tens
+	ld a, SYM_0
+.got_energy_tens
+	ld c, a
 	ld hl, wCurDeckName + 2
 	ldfw de, "E"
 	ld [hl], d
@@ -413,7 +426,7 @@ PrintCardSetListEntries:
 	inc hl
 	ld [hl], TX_SYMBOL
 	inc hl
-	ld a, SYM_0
+	ld a, c
 	ld [hli], a
 	ld [hl], TX_SYMBOL
 	inc hl

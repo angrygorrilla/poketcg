@@ -385,11 +385,9 @@ CreateListOfEnergyAttachedToArena:
 	jr nz, .next
 	push de
 	ld a, l
-	call GetCardIDFromDeckIndex
-	call GetCardType
+	bank1call IsCardEnergyOfType
 	pop de
-	cp b
-	jr nz, .next ; is same as input type?
+	jr nc, .next ; is same as input type?
 	ld a, l
 	ld [de], a
 	inc de
@@ -2101,13 +2099,11 @@ EnergyTrans_CheckPlayArea:
 	ld a, [hl]
 	and CARD_LOCATION_PLAY_AREA
 	jr z, .next
-	push hl
 	ld a, l
-	call GetCardIDFromDeckIndex
-	call GetCardType
-	pop hl
-	cp TYPE_ENERGY_GRASS
-	ret z
+	ld b, TYPE_ENERGY_GRASS
+	bank1call IsCardEnergyOfType
+	ccf
+	ret nc
 .next
 	inc l
 	ld a, l
@@ -2233,15 +2229,10 @@ CheckIfCardHasGrassEnergyAttached:
 	ld a, [hl]
 	cp e
 	jr nz, .next
-	push de
-	push hl
 	ld a, l
-	call GetCardIDFromDeckIndex
-	call GetCardType
-	pop hl
-	pop de
-	cp TYPE_ENERGY_GRASS
-	jr z, .no_carry
+	ld b, TYPE_ENERGY_GRASS
+	bank1call IsCardEnergyOfType
+	jr c, .no_carry
 .next
 	inc l
 	ld a, l
@@ -9881,7 +9872,7 @@ Fireworks_DiscardEffect:
 	ret nz ; heads
 	ld b, CARD_LOCATION_ARENA
 	ld de, FIRE_ENERGY
-	call FindCardInLocation
+	call FindCardOrRainbowEnergyInLocation
 	ret c
 	jp PutCardInDiscardPile
 
@@ -9939,6 +9930,13 @@ EnergyBurst_MultiplierEffect:
 	ld a, h
 	ld [wDamage + 1], a
 	ret
+
+; same as FindCardInLocation, but if there's no such card then look for Rainbow Energy
+FindCardOrRainbowEnergyInLocation:
+	call FindCardInLocation
+	ret nc
+	ld de, RAINBOW_ENERGY
+	jr FindCardInLocation
 
 ; looks for a card in the turn duelist's deck. always finds the same one
 ; on both sides of a link duel, so no data has to be exchanged.
@@ -11036,7 +11034,7 @@ DeadlyPoison_AISelectEffect:
 DeadlyPoison_FindEnergy:
 	ld b, CARD_LOCATION_ARENA
 	ld de, GRASS_ENERGY
-	call FindCardInLocation
+	call FindCardOrRainbowEnergyInLocation
 	jr nc, .found
 	ld a, $ff
 .found

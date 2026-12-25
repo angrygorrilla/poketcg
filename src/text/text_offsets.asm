@@ -3170,3 +3170,6 @@ TextOffsets::
 	textpointer OneStadiumPerTurnText                              ; 0x0c5c
 	textpointer StadiumInPlayText                                  ; 0x0c5d
 	textpointer DesertRuinsText                                    ; 0x0c5e
+	textpointer RainbowEnergyName                                  ; 0x0c5f
+	textpointer RainbowEnergyDescription                           ; 0x0c60
+	textpointer RainbowEnergyDamageText                            ; 0x0c61

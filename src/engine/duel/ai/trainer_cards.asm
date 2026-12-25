@@ -1917,20 +1917,8 @@ AIDecide_SuperEnergyRemoval:
 	cp 2
 	ret c ; return if fewer than 2 attached cards
 
-; count all energy attached
-; i.e. colored energy card = 1
-; and double colorless energy card = 2
-	xor a
-	ld b, NUM_COLORED_TYPES
-	ld hl, wAttachedEnergies
-.loop_5
-	add [hl]
-	inc hl
-	dec b
-	jr nz, .loop_5
-	ld b, [hl] ; colorless
-	srl b
-	add b
+; count the cards
+	farcall CountNumberOfEnergyCardsAttached
 	cp 2
 	ret
 

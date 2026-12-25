@@ -31,6 +31,7 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 | Oran Berry (Pokémon Tool) | Between turns, removes 2 damage counters once there are at least 2 | Evolution | ◆ |
 | Professor Birch (Supporter) | Draw until you have 6 cards in hand | Mystery | ◆ |
 | Desert Ruins (Stadium) | Between turns, puts 1 damage counter on each Pokémon-ex with a maximum HP of at least 100 | Mystery | ● |
+| Rainbow Energy (Special Energy) | Provides every type, 1 Energy at a time; puts 1 damage counter when attached from the hand | Mystery | ★ |
 | Professor Oak's Research (Supporter) | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
 
 ![Art for the four new Trainer cards](docs/new-trainers.png)
@@ -131,6 +132,9 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Stadiums:** one per turn. A Stadium stays in play for both players until another one replaces it, then goes to
   its owner's discard pile. "Stadium" shows on the duel screen while one is in play; hold B and press Select to
   read it. Desert Ruins is the first, in place of Lucky Coins.
+- **Special Energy:** Rainbow Energy is a new card. It counts as every type, but only 1 Energy at a time, and puts
+  1 damage counter on the Pokémon when it's attached from the hand. It can turn up wherever a pack gives a random
+  Energy, and a deck can have 4. Computer opponents can use it, but none has one in their deck yet.
 
 The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
 and in link duels the extra cards for redraws are always drawn, without asking.

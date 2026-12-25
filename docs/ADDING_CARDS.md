@@ -82,6 +82,13 @@ handle the rule. An effect that moves the played card itself should call `PutPla
 Tools use the `Tool_*` functions to be attached. `GetAttachedTool` finds the Tool of a Pokémon by its card location.
 A Stadium's card has no effect commands: the code it changes checks `GetStadiumCardID`.
 
+## Special Energy
+
+Special Energy cards that aren't Metal or Darkness all have the type `TYPE_ENERGY_DOUBLE_COLORLESS`. What each one
+provides is in `SpecialEnergyTable` in `src/engine/duel/core.asm`: how much Energy of any type, and how much Colorless.
+`GetPlayAreaCardAttachedEnergies` counts Energy of any type once in the total and once in every colored type, so to
+check a cost with several colors use `PayForEnergyOfType`. To check one card, use `IsCardEnergyOfType`.
+
 ## More room for effects
 
 The main effect functions bank is full. New functions go in `src/engine/duel/effect_functions2.asm`, and are listed

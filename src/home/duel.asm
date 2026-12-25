@@ -1225,6 +1225,7 @@ GetPlayAreaCardAttachedEnergies::
 	push de
 	push bc
 	xor a
+	ld [wAttachedAnyTypeEnergies], a
 	ld c, NUM_TYPES
 	ld hl, wAttachedEnergies
 .zero_energies_loop
@@ -1252,16 +1253,26 @@ GetPlayAreaCardAttachedEnergies::
 	bit TYPE_ENERGY_F, a
 	jr z, .not_an_energy_card
 	and TYPE_PKMN ; zero bit 3 to extract the type
+	cp COLORLESS
+	jr z, .special_energy
 	ld e, a
 	ld d, $0
 	ld hl, wAttachedEnergies
 	add hl, de
 	inc [hl] ; increment the number of energy cards of this type
-	cp COLORLESS
-	jr nz, .not_colorless
-	inc [hl] ; each colorless energy counts as two
+	jr .not_an_energy_card
+.special_energy
+	ld_de_var wLoadedCard2ID
+	bank1call GetSpecialEnergyAmounts
+	ld hl, wAttachedEnergies + COLORLESS
+	ld a, [hl]
+	add c
+	ld [hl], a
+	ld hl, wAttachedAnyTypeEnergies
+	ld a, [hl]
+	add b
+	ld [hl], a
 .not_an_energy_card
-.not_colorless
 	pop bc
 	pop de
 	pop hl
@@ -1280,6 +1291,7 @@ GetPlayAreaCardAttachedEnergies::
 	dec c
 	jr nz, .sum_attached_energies_loop
 	ld [hl], a ; save to wTotalAttachedEnergies
+	bank1call AddAnyTypeEnergies
 	pop bc
 	pop de
 	pop hl

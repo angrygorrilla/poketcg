@@ -256,6 +256,7 @@ DEF FIRST_POKEMON_EX EQU const_value
 	const RAICHU_EX                     ; $fc
 	const MAGMAR_EX                     ; $fd
 DEF LAST_POKEMON_EX EQU const_value - 1
+	const RAINBOW_ENERGY                ; $fe
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

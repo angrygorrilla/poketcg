@@ -1646,3 +1646,20 @@ DesertRuinsText:
 	text "Desert Ruins put a damage counter"
 	line "on each Pokémon-ex with 100+ HP."
 	done
+
+RainbowEnergyName:
+	text "Rainbow Energy"
+	done
+
+RainbowEnergyDescription:
+	text "Provides every type of Energy, but"
+	line "only 1 Energy at a time. When you"
+	line "attach it from your hand, put 1"
+	line "damage counter on that Pokémon."
+	line "Doesn't count as basic Energy."
+	done
+
+RainbowEnergyDamageText:
+	text "Rainbow Energy put a damage"
+	line "counter on the Pokémon."
+	done

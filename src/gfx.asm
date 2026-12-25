@@ -47,6 +47,8 @@ AsleepSymbolGraphics:: ; right after PoisonedSymbolGraphics
 INCBIN "gfx/duel/asleep_symbol.2bpp"
 BurnedSymbolGraphics:: ; right after AsleepSymbolGraphics
 INCBIN "gfx/duel/burned_symbol.2bpp"
+RainbowSymbolGraphics:: ; right after BurnedSymbolGraphics
+INCBIN "gfx/duel/rainbow_symbol.2bpp"
 
 CgbDarknessIconGraphics::
 INCBIN "gfx/duel/cgb_darkness_icon.2bpp"
@@ -2448,3 +2450,7 @@ RaichuExCardGfx::
 MagmarExCardGfx::
 	INCBIN "gfx/cards/magmarex.2bpp"
 	INCBIN "gfx/cards/magmarex.pal"
+
+RainbowEnergyCardGfx::
+	INCBIN "gfx/cards/rainbowenergy.2bpp"
+	INCBIN "gfx/cards/rainbowenergy.pal"

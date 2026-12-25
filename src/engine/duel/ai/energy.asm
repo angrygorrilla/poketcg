@@ -890,6 +890,16 @@ AITryToPlayEnergyCard:
 	call LookForCardIDInHand
 	ldh [hTemp_ffa0], a
 	jr nc, .play_energy_card
+; if there's none, Rainbow Energy will do, unless its damage counter would be a Knock Out
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 10 + 1
+	jr c, .colorless_energy
+	ld de, RAINBOW_ENERGY
+	call LookForCardIDInHand
+	ldh [hTemp_ffa0], a
+	jr nc, .play_energy_card
 
 ; in this case Pokémon just needs colorless (any basic energy card).
 ; if active card, check if it needs 2 colorless.
@@ -927,6 +937,17 @@ AITryToPlayEnergyCard:
 	ld a, [hli]
 	cp $ff
 	jr z, .check_if_done
+	push af
+	push hl
+	call GetCardIDFromDeckIndex
+	cp16 RAINBOW_ENERGY
+	pop hl
+	jr nz, .not_rainbow
+	; don't use Rainbow Energy only for its Colorless Energy
+	pop af
+	jr .loop_2
+.not_rainbow
+	pop af
 	call CheckIfOpponentHasBossDeckID
 	jr nc, .load_card
 	push af

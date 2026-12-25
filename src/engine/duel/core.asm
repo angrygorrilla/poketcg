@@ -240,7 +240,7 @@ SetupDuel:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call SetDefaultConsolePalettes
@@ -617,6 +617,11 @@ PlayEnergyCard:
 	ld a, OPPACTION_PLAY_ENERGY
 	call SetOppAction_SerialSendDuelData
 	call PrintAttachedEnergyToPokemon
+	ldh a, [hTemp_ffa0]
+	call HandleEnergyAttachedFromHand
+	ld a, [wDuelFinished]
+	or a
+	ret nz
 	jp DuelMainInterface
 
 .already_played_energy
@@ -864,9 +869,13 @@ DisplayRetreatScreen:
 	ld c, 1
 	ld a, [wLoadedCard2Type]
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
-	jr nz, .not_double
-	inc c
-.not_double
+	jr nz, .got_amount
+	ld_de_var wLoadedCard2ID
+	call GetSpecialEnergyAmounts
+	ld a, b
+	add c
+	ld c, a
+.got_amount
 	ld hl, wNumRetreatEnergiesSelected
 	ld a, [hl]
 	add c
@@ -1316,6 +1325,8 @@ CheckIfEnoughEnergiesForGivenAttack:
 	jr z, .not_usable_or_not_enough_energies
 	xor a
 	ld [wAttachedEnergiesAccum], a
+	ld a, [wAttachedAnyTypeEnergies]
+	ld [wAnyTypeEnergiesLeft], a
 	ld hl, wAttachedEnergies
 	ld c, (NUM_COLORED_TYPES) / 2
 
@@ -1349,6 +1360,164 @@ CheckIfEnoughEnergiesForGivenAttack:
 	scf
 	jr .done
 
+; what each card of type TYPE_ENERGY_DOUBLE_COLORLESS provides
+SpecialEnergyTable:
+	; card ID, Energy that can be of any type, Colorless Energy
+MACRO? special_energy
+	dw \1
+	db \2, \3
+ENDM
+	special_energy DOUBLE_COLORLESS_ENERGY, 0, 2
+	special_energy RAINBOW_ENERGY,          1, 0
+	dw 0 ; end
+
+; input: de = ID of a card of type TYPE_ENERGY_DOUBLE_COLORLESS
+; output: b = how much Energy of any type it provides, c = how much Colorless Energy
+GetSpecialEnergyAmounts::
+	push hl
+	ld hl, SpecialEnergyTable
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .not_found
+	ld a, c
+	cp e
+	jr nz, .next
+	ld a, b
+	cp d
+	jr nz, .next
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	pop hl
+	ret
+.next
+	inc hl
+	inc hl
+	jr .loop
+.not_found
+	lb bc, 0, 1
+	pop hl
+	ret
+
+; the last step of GetPlayAreaCardAttachedEnergies: count wAttachedAnyTypeEnergies
+; once in the total, and also as every colored type
+AddAnyTypeEnergies::
+	ld a, [wAttachedAnyTypeEnergies]
+	ld [wAnyTypeEnergiesLeft], a
+	or a
+	ret z
+	ld b, a
+	ld hl, wTotalAttachedEnergies
+	add [hl]
+	ld [hl], a
+	ld hl, wAttachedEnergies
+	ld c, NUM_COLORED_TYPES
+.loop
+	ld a, [hl]
+	add b
+	ld [hli], a
+	dec c
+	jr nz, .loop
+	ret
+
+; pay for some Energy of one colored type, first with Energy of that type, then
+; with what is left of the Energy that can be of any type (wAnyTypeEnergiesLeft)
+; input:
+;	a = amount needed (not 0)
+;	hl = that type's amount in wAttachedEnergies
+; output:
+;	a = amount that's missing. sets the z flag if it's 0
+PayForEnergyOfType::
+	push bc
+	ld b, a
+	ld a, [wAttachedAnyTypeEnergies]
+	ld c, a
+	ld a, [hl]
+	sub c
+	ld c, a ; only that type
+	ld a, b
+	sub c
+	jr z, .paid
+	jr c, .paid
+	ld b, a
+	ld a, [wAnyTypeEnergiesLeft]
+	sub b
+	jr nc, .paid_with_any
+	cpl
+	inc a
+	ld b, a ; still missing
+	xor a
+	ld [wAnyTypeEnergiesLeft], a
+	ld a, b
+	or a
+	pop bc
+	ret
+.paid_with_any
+	ld [wAnyTypeEnergiesLeft], a
+.paid
+	xor a
+	pop bc
+	ret
+
+; return carry if the card with deck index a provides Energy of type b (TYPE_ENERGY_*).
+; preserves bc, de and hl
+IsCardEnergyOfType::
+	push hl
+	push de
+	push bc
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	cp b
+	jr z, .yes
+	cp TYPE_ENERGY_DOUBLE_COLORLESS
+	jr nz, .no
+	call GetSpecialEnergyAmounts
+	ld a, b
+	or a
+	jr z, .no
+.yes
+	scf
+	jr .done
+.no
+	or a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; called after an Energy card is attached from the hand.
+; Rainbow Energy puts 1 damage counter on the Pokemon.
+; input:
+;	a = deck index of the Energy card
+;	[hTempPlayAreaLocation_ff9d] = PLAY_AREA_* of the Pokemon
+HandleEnergyAttachedFromHand:
+	call GetCardIDFromDeckIndex
+	cp16 RAINBOW_ENERGY
+	ret nz
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	or a
+	ret z
+	sub 10
+	ld [hl], a
+	push af
+	xor a
+	ld [wDuelDisplayedScreen], a
+	call DrawDuelMainScene
+	ldtx hl, RainbowEnergyDamageText
+	call DrawWideTextBox_WaitForInput
+	pop af
+	ret nz
+	; Knocked Out: the opponent takes a Prize and the Pokemon is replaced
+	call HandleDestinyBondAndBetweenTurnKnockOuts
+	ret
+
 ; given the amount of energies of a specific type required for an attack in the
 ; lower nybble of register a, test if the pokemon card has enough energies of that type
 ; to use the attack. Return carry if not enough energy, nc if enough energy.
@@ -1362,10 +1531,8 @@ CheckIfEnoughEnergiesOfType:
 	pop hl
 	pop af
 	jr z, .enough_energies ; jump if no energies of this type are required
-	cp [hl]
-	; jump if the energies required of this type are not more than the amount attached
+	call PayForEnergyOfType
 	jr z, .enough_energies
-	jr c, .enough_energies
 	inc hl
 	scf
 	ret
@@ -5731,7 +5898,16 @@ PrintPlayAreaCardAttachedEnergies:
 	ld de, wAttachedEnergies
 	lb bc, SYM_FIRE, NUM_TYPES
 .next_color
+	push bc
+	ld a, [wAttachedAnyTypeEnergies]
+	ld b, a
+	ld a, c
+	cp 1 ; is it Colorless?
 	ld a, [de] ; energy count of current color
+	jr z, .got_amount
+	sub b ; Energy of any type has its own symbol
+.got_amount
+	pop bc
 	inc de
 	inc a
 	jr .check_amount
@@ -5744,6 +5920,16 @@ PrintPlayAreaCardAttachedEnergies:
 	inc b
 	dec c
 	jr nz, .next_color
+	ld a, [wAttachedAnyTypeEnergies]
+	or a
+	jr z, .no_any_type
+	ld c, a
+	ld a, SYM_RAINBOW
+.any_type_loop
+	ld [hli], a
+	dec c
+	jr nz, .any_type_loop
+.no_any_type
 	ld a, [wTotalAttachedEnergies]
 	cp 9
 	jr c, .place_tiles
@@ -6697,7 +6883,7 @@ DoLinkOpponentTurn:
 	ld a, [wDuelDisplayedScreen]
 	cp CHECK_PLAY_AREA
 	jr nz, .asm_6932
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 .asm_6932
 	call ResetDoFrameFunction_Bank1
@@ -6779,6 +6965,8 @@ OppAction_PlayEnergyCard:
 	ld a, TRUE
 	ld [wAlreadyPlayedEnergy], a
 	call DrawDuelMainScene
+	ldh a, [hTemp_ffa0]
+	call HandleEnergyAttachedFromHand
 	ret
 
 ; evolve a Pokemon card in the arena or in the bench
@@ -8632,7 +8820,7 @@ Func_7364:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $3b, $9f
+	lb de, $3c, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call DrawWideTextBox
@@ -9041,7 +9229,10 @@ ApplyHardCocoon::
 LoadDuelSymbolsFont:
 	call LoadSymbolsFont
 	ld a, [wFirstTextTile]
-	ld b, 3 ; Poisoned, Asleep and Burned
+	ld b, 4 ; Poisoned, Asleep, Burned and Rainbow
+	cp SYM_RAINBOW + 1
+	jr nc, .load
+	dec b ; Poisoned, Asleep and Burned
 	cp SYM_BURNED + 1
 	jr nc, .load
 	dec b ; Poisoned and Asleep

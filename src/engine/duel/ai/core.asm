@@ -199,6 +199,8 @@ CheckIfEnergyIsUseful:
 	call GetCardIDFromDeckIndex
 	cp16 DOUBLE_COLORLESS_ENERGY
 	jp z, .set_carry
+	cp16 RAINBOW_ENERGY
+	jp z, .set_carry
 	ld a, [wTempCardType]
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
 	jp z, .set_carry
@@ -513,9 +515,9 @@ CheckIfEnoughParticularAttachedEnergy:
 
 .check
 	ld [wTempLoadedAttackEnergyCost], a
-	sub [hl]
+	bank1call PayForEnergyOfType
+	or a
 	jr z, .has_enough
-	jr c, .has_enough
 
 	; not enough energy
 	ld [wTempLoadedAttackEnergyNeededAmount], a
@@ -879,8 +881,9 @@ CheckEnergyNeededForAttackAfterDiscard:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	farcall AIPickEnergyCardToDiscard
 	call LoadCardDataToBuffer1_FromDeckIndex
-	cp16_var wLoadedCard1ID, DOUBLE_COLORLESS_ENERGY
-	jr z, .double_colorless
+	ld a, [wLoadedCard1Type]
+	cp TYPE_ENERGY_DOUBLE_COLORLESS
+	jr z, .special_energy
 
 ; color energy
 ; decrease respective attached energy by 1.
@@ -896,16 +899,32 @@ CheckEnergyNeededForAttackAfterDiscard:
 	dec [hl]
 	jr .decremented_energy
 
-.double_colorless
-; decrease attached colorless by 2.
-	ld hl, wAttachedEnergies + COLORLESS
-	dec [hl]
-	dec [hl]
-	ld hl, wTotalAttachedEnergies
-	dec [hl]
-	dec [hl]
+.special_energy
+; decrease what this card provides
+	ld_de_var wLoadedCard1ID
+	bank1call GetSpecialEnergyAmounts
+	ld a, [wAttachedEnergies + COLORLESS]
+	sub c
+	ld [wAttachedEnergies + COLORLESS], a
+	ld a, [wTotalAttachedEnergies]
+	sub c
+	sub b
+	ld [wTotalAttachedEnergies], a
+	ld a, [wAttachedAnyTypeEnergies]
+	sub b
+	ld [wAttachedAnyTypeEnergies], a
+	ld hl, wAttachedEnergies
+	ld c, NUM_COLORED_TYPES
+.any_type_loop
+	ld a, [hl]
+	sub b
+	ld [hli], a
+	dec c
+	jr nz, .any_type_loop
 
 .decremented_energy
+	ld a, [wAttachedAnyTypeEnergies]
+	ld [wAnyTypeEnergiesLeft], a
 	xor a
 	ld [wTempLoadedAttackEnergyCost], a
 	ld [wTempLoadedAttackEnergyNeededAmount], a
@@ -1021,36 +1040,40 @@ CalculateBDividedByA_Bank5:
 
 ; returns in a the number of energy cards attached
 ; to Pokémon in location held by e
-; this assumes that colorless are paired so
-; that one colorless energy card provides 2 colorless energy
 ; input:
 ;	e = location to check, i.e. PLAY_AREA_*
 ; output:
 ;	a = number of energy cards attached
 CountNumberOfEnergyCardsAttached:
-	call GetPlayAreaCardAttachedEnergies
-	ld a, [wTotalAttachedEnergies]
-	or a
-	ret z
-
-	xor a
 	push hl
+	push de
 	push bc
-	ld b, NUM_COLORED_TYPES
-	ld hl, wAttachedEnergies
-; sum all the attached energies
+	ld a, e
+	or CARD_LOCATION_PLAY_AREA
+	ld b, a
+	ld c, 0
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
 .loop
-	add [hl]
-	inc hl
-	dec b
-	jr nz, .loop
-
-	ld b, [hl]
-	srl b
-; counts colorless ad halves it
-	add b
+	ld a, [hl]
+	cp b
+	jr nz, .next
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	bit TYPE_ENERGY_F, a
+	jr z, .next
+	inc c
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	ld a, c
 	pop bc
+	pop de
 	pop hl
+	or a
 	ret
 
 ; returns carry if any card with ID in de is found
@@ -1621,7 +1644,7 @@ CheckEnergyFlagsNeededInList:
 .loop_cards
 	ld a, [hli]
 	cp $ff
-	jr z, .no_carry
+	jp z, .no_carry
 	push de
 	call GetCardIDFromDeckIndex
 	ld b, FIRE_F
@@ -1648,13 +1671,18 @@ CheckEnergyFlagsNeededInList:
 	ld b, DARKNESS_F
 	cp16 DARKNESS_ENERGY
 	jr z, .check_energy
+	cp16 RAINBOW_ENERGY
+	jr nz, .not_rainbow
+	pop de
+	jr .set_carry
+.not_rainbow
 	; there's no Colorless bit: a Colorless cost sets them all
 	cp16 DOUBLE_COLORLESS_ENERGY
 	pop de
-	jr nz, .loop_cards
+	jp nz, .loop_cards
 	ld a, e
 	inc a
-	jr nz, .loop_cards
+	jp nz, .loop_cards
 .set_carry
 	pop bc
 	scf
@@ -1665,7 +1693,7 @@ CheckEnergyFlagsNeededInList:
 	pop de
 	ld a, e
 	and b
-	jr z, .loop_cards
+	jp z, .loop_cards
 	jr .set_carry
 .no_carry
 	pop bc
