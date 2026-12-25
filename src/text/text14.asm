@@ -132,13 +132,16 @@ DreamNibbleDescription:
 	line "counter from this Pokémon."
 	done
 
-FieldMedicName:
-	text "Field Medic"
+OranBerryName:
+	text "Oran Berry"
 	done
 
-FieldMedicDescription:
-	text "Remove 1 damage counter from each"
-	line "of your Pokémon that has any."
+OranBerryDescription:
+	text "POKéMON TOOL (one per Pokémon)"
+	line "Between turns, if the Pokémon this"
+	line "is attached to has at least 2 damage"
+	line "counters, remove 2 of them. Then"
+	line "discard Oran Berry."
 	done
 
 ProfessorBirchName:
@@ -1604,4 +1607,24 @@ NoSupporterOnFirstTurnText:
 OneSupporterPerTurnText:
 	text "You already played a Supporter"
 	line "this turn."
+	done
+
+AllPokemonHaveToolText:
+	text "All of your Pokémon already"
+	line "have a Pokémon Tool."
+	done
+
+ChoosePokemonToAttachToolToText:
+	text "Choose a Pokémon to attach"
+	line "the Pokémon Tool to."
+	done
+
+AlreadyHasToolText:
+	text "That Pokémon already has"
+	line "a Pokémon Tool."
+	done
+
+OranBerryHealText:
+	text "Oran Berry removed"
+	line "2 damage counters!"
 	done

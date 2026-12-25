@@ -167,6 +167,7 @@ DEF CARD_DATA_TRAINER_KIND EQU 15 ; offset in a Trainer card's data
 	const_def
 	const TRAINER_ITEM
 	const TRAINER_SUPPORTER ; only one per turn, and not on the first turn of the duel
+	const TRAINER_TOOL      ; attached to a Pokemon that has no other Pokemon Tool
 
 ; CARD_DATA_RARITY constants
 DEF CIRCLE    EQU $0

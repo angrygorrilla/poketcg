@@ -236,7 +236,7 @@
 	const DROWZEE_LV18                ; $ea
 	const EEVEE_LV15                  ; $eb
 	const SNORLAX_LV35                ; $ec
-	const FIELD_MEDIC                 ; $ed
+	const ORAN_BERRY                 ; $ed
 	const PROFESSOR_BIRCH                ; $ee
 	const LUCKY_COINS                 ; $ef
 	const PROFESSOR_OAKS_RESEARCH                 ; $f0

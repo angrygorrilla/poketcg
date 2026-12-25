@@ -3010,8 +3010,8 @@ TextOffsets::
 	textpointer RazorEdgeDescription                               ; 0x0bbc
 	textpointer DrawACardDescription                               ; 0x0bbd
 	textpointer DreamNibbleDescription                             ; 0x0bbe
-	textpointer FieldMedicName                                     ; 0x0bbf
-	textpointer FieldMedicDescription                              ; 0x0bc0
+	textpointer OranBerryName                                     ; 0x0bbf
+	textpointer OranBerryDescription                              ; 0x0bc0
 	textpointer ProfessorBirchName                                    ; 0x0bc1
 	textpointer ProfessorBirchDescription                             ; 0x0bc2
 	textpointer LuckyCoinsName                                     ; 0x0bc3
@@ -3163,3 +3163,7 @@ TextOffsets::
 	textpointer DrawExtraCardsForMulligansText                     ; 0x0c55
 	textpointer NoSupporterOnFirstTurnText                         ; 0x0c56
 	textpointer OneSupporterPerTurnText                            ; 0x0c57
+	textpointer AllPokemonHaveToolText                             ; 0x0c58
+	textpointer ChoosePokemonToAttachToolToText                    ; 0x0c59
+	textpointer AlreadyHasToolText                                 ; 0x0c5a
+	textpointer OranBerryHealText                                  ; 0x0c5b

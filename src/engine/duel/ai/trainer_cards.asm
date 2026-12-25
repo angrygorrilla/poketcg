@@ -598,6 +598,42 @@ AIDecide_SuperPotion_Phase11:
 	scf
 	ret
 
+; attach the Pokemon Tool to the Pokemon in [wAITrainerCardParameter]
+AIPlay_Tool:
+	ld a, [wAITrainerCardToPlay]
+	ldh [hTempCardIndex_ff9f], a
+	ld a, [wAITrainerCardParameter]
+	ldh [hTemp_ffa0], a
+	ld a, OPPACTION_EXECUTE_TRAINER_EFFECTS
+	bank1call AIMakeDecision
+	ret
+
+; attach it to the first Pokemon, starting from the Active one, that has no
+; Pokemon Tool and at least 30 HP left. return carry with its PLAY_AREA_* in a
+AIDecide_OranBerry:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	cp 30
+	jr c, .next
+	bank1call GetAttachedTool
+	jr nc, .found
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	or a
+	ret
+.found
+	ld a, e
+	scf
+	ret
+
 AIPlay_Defender:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a

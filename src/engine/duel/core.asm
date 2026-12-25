@@ -5619,7 +5619,16 @@ PrintPlayAreaCardHeader:
 	add SYM_0
 	call WriteByteToBGMap0
 .not_defender
-	ret
+	; and a symbol for an attached Pokemon Tool
+	ld a, [wCurPlayAreaSlot]
+	ld e, a
+	call GetAttachedTool
+	ret nc
+	ld a, [wCurPlayAreaY]
+	ld c, a
+	ld b, 17 ; between the level and the type
+	ld a, SYM_DEFENDER
+	jp WriteByteToBGMap0
 
 FaceDownCardTileNumbers:
 ; starting tile number, cgb palette (grey, yellow/red, green/blue, pink/orange)
@@ -7039,7 +7048,15 @@ Func_6ba2:
 
 ; apply and/or refresh status conditions and other events that trigger between turns
 HandleBetweenTurnsEvents:
+	call .handle_events
+	call IsAnyArenaPokemonKnockedOut
+	ret c
+	; damage counters may have been added since the first check
+	jp HandleBerries
+
+.handle_events
 	call HandleRainDish
+	call HandleBerries
 	call IsArenaPokemonAsleepOrPoisoned
 	jr c, .something_to_handle
 	cp PARALYZED
@@ -8899,6 +8916,115 @@ LoadDarknessIconTiles::
 	ld b, 4
 	call CopyFontsOrDuelGraphicsTiles
 	jp BankswitchVRAM0
+
+; return carry if either Active Pokemon has no HP left
+IsAnyArenaPokemonKnockedOut:
+	call .check
+	ret c
+	call SwapTurn
+	call .check
+	jp SwapTurn
+.check
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	cp 1
+	ret
+
+; look for a Pokemon Tool attached to the turn holder's Pokemon in PLAY_AREA_* e.
+; return carry if there is one, with its deck index in a. preserves bc, de and hl.
+; Tools are found by location, so they move and get discarded with the Pokemon.
+GetAttachedTool::
+	push hl
+	push de
+	push bc
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ld l, DUELVARS_CARD_LOCATIONS
+	ld a, e
+	or CARD_LOCATION_PLAY_AREA
+	ld b, a
+.loop
+	ld a, [hl]
+	cp b
+	jr nz, .next
+	push hl
+	push bc
+	ld a, l
+	call LoadCardDataToBuffer2_FromDeckIndex
+	pop bc
+	pop hl
+	ld a, [wLoadedCard2Type]
+	cp TYPE_TRAINER
+	jr nz, .next
+	ld a, [wLoadedCard2 + CARD_DATA_TRAINER_KIND]
+	cp TRAINER_TOOL
+	jr z, .found
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop
+	or a
+	jr .done
+.found
+	ld a, l
+	scf
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; Oran Berry: between turns, if the Pokemon it's attached to has at least 2 damage counters,
+; remove 2 of them and discard the berry.
+HandleBerries:
+	call .handle
+	call SwapTurn
+	call .handle
+	jp SwapTurn
+
+.handle
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	ld e, PLAY_AREA_ARENA
+.loop
+	call GetAttachedTool
+	jr nc, .next
+	push de
+	push af
+	call GetCardIDFromDeckIndex
+	cp16 ORAN_BERRY
+	pop bc ; b = deck index
+	pop de
+	jr nz, .next
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	or a
+	jr z, .next ; Knocked Out
+	push bc
+	call GetCardDamageAndMaxHP
+	pop bc
+	cp 20
+	jr c, .next
+	ld a, DUELVARS_ARENA_CARD_HP
+	add e
+	call GetTurnDuelistVariable
+	add 20
+	ld [hl], a
+	ld a, b
+	call PutCardInDiscardPile
+	push de
+	bank1call RedrawTurnDuelistsMainSceneOrDuelHUD
+	ldtx hl, OranBerryHealText
+	call DrawWideTextBox_WaitForInput
+	pop de
+.next
+	inc e
+	dec d
+	jr nz, .loop
+	ret
 
 ; remove 1 damage counter from every Ludicolo in play
 HandleRainDish:

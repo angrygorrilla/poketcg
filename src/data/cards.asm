@@ -246,7 +246,7 @@ CardPointers::
 	card_pointer DrowzeeLv18Card
 	card_pointer EeveeLv15Card
 	card_pointer SnorlaxLv35Card
-	card_pointer FieldMedicCard
+	card_pointer OranBerryCard
 	card_pointer ProfessorBirchCard
 	card_pointer LuckyCoinsCard
 	card_pointer ProfessorOaksResearchCard
@@ -10706,17 +10706,17 @@ SnorlaxLv35Card:
 	tx SnorlaxDescription ; description
 	db 0 ; AI info
 
-FieldMedicCard:
+OranBerryCard:
 	db TYPE_TRAINER ; type
-	gfx FieldMedicCardGfx ; gfx
-	tx FieldMedicName ; name
+	gfx OranBerryCardGfx ; gfx
+	tx OranBerryName ; name
 	db DIAMOND ; rarity
 	db EVOLUTION | NONE ; sets
-	dw FIELD_MEDIC
-	dw FieldMedicEffectCommands ; effect commands
-	tx FieldMedicDescription ; description
+	dw ORAN_BERRY
+	dw OranBerryEffectCommands ; effect commands
+	tx OranBerryDescription ; description
 	dw NONE ; description (cont)
-	db TRAINER_ITEM ; Trainer kind
+	db TRAINER_TOOL ; Trainer kind
 
 ProfessorBirchCard:
 	db TYPE_TRAINER ; type

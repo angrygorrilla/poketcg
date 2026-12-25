@@ -182,6 +182,8 @@ ROMX $40
 	"Extra Attacks"
 ROMX $41
 	"Card IDs"
+ROMX $42
+	"Effect Functions 2"
 	"Auto Deck Machines"
 WRAM0
 	"WRAM"

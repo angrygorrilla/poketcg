@@ -133,3 +133,10 @@ MACRO? ld_var_var
 	ld a, [\2 + 1]
 	ld [\1 + 1], a
 ENDM
+
+; an entry in a list of effect commands, for a function in "Effect Functions 2"
+; (engine/duel/effect_functions2.asm) instead of the main effect functions bank
+MACRO? far_effect ; EFFECTCMDTYPE_* constant, function
+	db \1
+	dw \2 | $8000
+ENDM

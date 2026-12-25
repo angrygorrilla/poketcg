@@ -1238,9 +1238,10 @@ SnorlaxContagiousYawnEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SleepEffect
 	db  $00
 
-FieldMedicEffectCommands:
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, PokemonCenter_DamageCheck
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FieldMedicEffect
+OranBerryEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, Tool_PlayAreaCheck
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, Tool_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Tool_AttachEffect
 	db  $00
 
 ProfessorBirchEffectCommands:

@@ -71,6 +71,13 @@ CheckMatchingCommand::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+	; far_effect pointers have the top bit set, and are in the second bank
+	bit 7, h
+	jr z, .got_function
+	res 7, h
+	ld a, BANK("Effect Functions 2")
+	ld [wEffectFunctionsBank], a
+.got_function
 	; restore bank and return nc
 	pop af
 	call BankswitchROM

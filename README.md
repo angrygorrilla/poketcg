@@ -28,7 +28,7 @@ lecture and the forced practice duel are gone. Sam still offers both if you talk
 
 | Trainer | Effect | Set | Rarity |
 |---|---|---|---|
-| Field Medic | Remove 1 damage counter from each of your damaged Pokémon | Evolution | ◆ |
+| Oran Berry (Pokémon Tool) | Between turns, removes 2 damage counters once there are at least 2 | Evolution | ◆ |
 | Professor Birch (Supporter) | Draw until you have 6 cards in hand | Mystery | ◆ |
 | Lucky Coins | Flip 3 coins; draw a card for each heads | Mystery | ● |
 | Professor Oak's Research (Supporter) | Shuffle your hand into your deck, then draw 5 cards | Laboratory | ● |
@@ -126,6 +126,8 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **Supporters:** one per turn, and none on the first turn of the duel. A Supporter stays in play until the turn
   ends, then goes to the discard pile. Professor Birch and Professor Oak's Research are the first two; they
   replace Care Package and Fresh Start. Computer opponents can play them, but none has one in their deck yet.
+- **Pokémon Tools:** one per Pokémon. A Tool moves with its Pokémon and is discarded with it. The play area list
+  shows a symbol beside the level of a Pokémon that has one. Oran Berry is the first, in place of Field Medic.
 
 The in-game books and help text match. Limits: Sam's scripted practice duel still draws on the first turn,
 and in link duels the extra cards for redraws are always drawn, without asking.

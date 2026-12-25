@@ -2381,7 +2381,7 @@ RecycleCardGfx::
 ; cards added by this hack
 SECTION "Card Gfx 12", ROMX
 
-FieldMedicCardGfx::
+OranBerryCardGfx::
 	INCBIN "gfx/cards/fieldmedic.2bpp"
 	INCBIN "gfx/cards/fieldmedic.pal"
 
