@@ -77,6 +77,8 @@ ROMX $08
 	"AI Logic 2"
 ROMX $09
 	"Decks"
+ROMX $0a
+	"Cards 2"
 ROMX $0b
 	"Effect Functions"
 ROMX $0c
@@ -191,6 +193,8 @@ ROMX $44
 	"Text 15"
 ROMX $45
 	"Card Gfx 13"
+ROMX $46
+	"Card Gfx 14"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

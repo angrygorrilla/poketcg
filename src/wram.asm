@@ -758,6 +758,10 @@ wUsedTool::
 
 wDuelStatesEnd::
 
+; damage done by Strikes Back or a similar Poke-Body
+wStrikeBackDamage::
+	ds $1
+
 ; number of times one player had to redraw their hand during the duel setup
 wNumMulligans::
 	ds $1

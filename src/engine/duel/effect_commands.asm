@@ -1934,3 +1934,85 @@ CradilyLurePoisonEffectCommands:
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LurePoison_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, LurePoison_AISelection
 	db  $00
+
+HariyamaSuperSlapPushEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Damage20Effect
+	dbw EFFECTCMDTYPE_AI, Damage20_AIEffect
+	db  $00
+
+HariyamaMegaThrowEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MegaThrow_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI, MegaThrow_AIEffect
+	db  $00
+
+DiscardFromHandEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DiscardRandomCardFromHandEffect
+	db  $00
+
+CantRetreatEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, CantRetreatEffect
+	db  $00
+
+PelipperStockpileEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, StockpileEffect
+	db  $00
+
+PelipperSpitUpEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, SpitUp_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, SpitUp_AIEffect
+	db  $00
+
+PelipperSwallowEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Swallow_DamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Swallow_HealEffect
+	far_effect EFFECTCMDTYPE_AI, Swallow_AIEffect
+	db  $00
+
+SharpedoDarkSlashEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, DarkSlash_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DarkSlash_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DarkSlash_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DarkSlash_AISelection
+	db  $00
+
+CombuskenLungeEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HornHazard_NoDamage50PercentEffect
+	far_effect EFFECTCMDTYPE_AI, Lunge50_AIEffect
+	db  $00
+
+DelcattyEnergyCallEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyCall_AttachEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyCall_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergyCall_AISelection
+	db  $00
+
+DelcattyCannonballEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, Cannonball_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI, Cannonball_AIEffect
+	db  $00
+
+KirliaRemovalBeamEffectCommands:
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GolduckHyperBeam_DiscardEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, RemovalBeam_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, RemovalBeam_AISelection
+	db  $00
+
+AronTearyEyesEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, TearyEyesEffect
+	db  $00
+
+LinkBlastEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, LinkBlast_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, LinkBlast_AIEffect
+	db  $00
+
+SkittyPlusEnergyEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, PlusEnergy_CheckHand
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, PlusEnergy_PlayerSelection
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PlusEnergy_AttachEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, PlusEnergy_AISelection
+	db  $00
+
+PoisonBreath50EffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Poison50PercentEffect
+	db  $00

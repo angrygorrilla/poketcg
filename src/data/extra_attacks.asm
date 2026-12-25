@@ -16,6 +16,9 @@ ENDM
 	const EXTRA_ATTACKS_KABUTO
 	const EXTRA_ATTACKS_AERODACTYL_EX
 	const EXTRA_ATTACKS_CRADILY
+	const EXTRA_ATTACKS_DUSTOX
+	const EXTRA_ATTACKS_PELIPPER_LV30
+	const EXTRA_ATTACKS_SWAMPERT_LV46
 
 ExtraAttackPointers::
 	dw NULL
@@ -27,6 +30,9 @@ ExtraAttackPointers::
 	dw KabutoExtraAttacks
 	dw AerodactylExExtraAttacks
 	dw CradilyExtraAttacks
+	dw DustoxExtraAttacks
+	dw PelipperLv30ExtraAttacks
+	dw SwampertLv46ExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -168,6 +174,60 @@ CradilyExtraAttacks:
 	db NONE ; flags 3
 	db 2
 	db ATK_ANIM_DRAIN ; animation
+
+	; attack 4
+	no_attack
+
+DustoxExtraAttacks:
+	; attack 3
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx GustName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLWIND ; animation
+
+	; attack 4
+	no_attack
+
+PelipperLv30ExtraAttacks:
+	; attack 3
+	energy WATER, 1, COLORLESS, 2 ; energies
+	tx SwallowName ; name
+	tx SwallowDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw PelipperSwallowEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_DRAIN ; animation
+
+	; attack 4
+	no_attack
+
+SwampertLv46ExtraAttacks:
+	; attack 3
+	energy WATER, 1, COLORLESS, 2 ; energies
+	tx WaterfallName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WATER_JETS ; animation
 
 	; attack 4
 	no_attack

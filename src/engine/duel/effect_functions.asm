@@ -9932,3 +9932,11 @@ WaterArrow_AISelectEffect:
 	ld a, b
 	ldh [hTemp_ffa0], a
 	ret
+
+Damage20_AIEffect:
+	call Damage20Effect
+	jp SetDefiniteAIDamage
+
+Damage20Effect:
+	ld a, 20
+	jp SetDefiniteDamage

@@ -986,7 +986,7 @@ MagneticStormDescription:
 	done
 
 ElmsTrainingMethodName:
-	text "Prof. Elm's Training Method"
+	text "Prof Elm's Training Method"
 	done
 
 ElmsTrainingMethodDescription:

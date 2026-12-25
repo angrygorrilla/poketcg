@@ -13,6 +13,7 @@ save data refers to cards by ID.
 4. **Effect:** add a command list to `src/engine/duel/effect_commands.asm`. Reuse functions from
    `effect_functions.asm` where you can: its ROM bank is nearly full.
 5. **Album total:** raise the matching `NUM_CARDS_*` in `src/constants/menu_constants.asm`.
+   Keep card names to 26 characters including the level, or the album cuts them off.
    Keep each set under 100 cards (the album shows two digits), and each tab of the deck builder
    under 160 (`MAX_CARDS_IN_CARD_LIST`).
 6. **Art:** add a 64×48 indexed PNG with exactly 4 colors, ordered light to dark, to
@@ -46,6 +47,12 @@ There are 9 types: Fire, Grass, Lightning, Water, Fighting, Psychic, Metal, Dark
 Use `TYPE_PKMN_DARKNESS` / `TYPE_PKMN_METAL` for the card type, `WR_DARKNESS` / `WR_METAL` for
 Weakness and Resistance, and `energy DARKNESS, 1, COLORLESS, 2` style costs. Energy card types are
 now $10-$18 and Trainers $20 (bits 4 and 5), and an attack's cost is `ENERGY_COST_LENGTH` (5) bytes.
+
+## Where new cards go
+
+`src/data/cards.asm` has the list of all cards (`CardPointers`), but its bank is almost full, so the data of new cards
+goes in `src/data/cards2.asm`. Update the number of cards per set in `src/constants/menu_constants.asm` too, or the album
+shows the wrong total.
 
 ## Pokémon-ex
 

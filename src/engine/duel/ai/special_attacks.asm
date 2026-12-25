@@ -60,6 +60,10 @@ HandleSpecialAIAttacks:
 	jp z, .Lileep
 	cp16 OMASTAR
 	jp z, .Devolve
+	cp16 PELIPPER_LV30
+	jp z, .Stockpile
+	cp16 SKITTY_LV12
+	jp z, .PlusEnergy
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -398,6 +402,25 @@ HandleSpecialAIAttacks:
 	call AIProcessButDontPlayEnergy_SkipEvolution
 	jp nc, .zero_score
 	ld a, $83
+	ret
+
+; use it unless it was already used last turn, or Spit Up would be a Knock Out
+.Stockpile:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	jp nz, .zero_score
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 30 + 1
+	jp c, .zero_score
+	ld a, $82
+	ret
+
+.PlusEnergy:
+	farcall PlusEnergy_CheckHand
+	jp c, .zero_score
+	ld a, $84
 	ret
 
 ; Influence is the first attack, and Time Spiral the second

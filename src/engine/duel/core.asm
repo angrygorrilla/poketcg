@@ -1574,6 +1574,9 @@ IsCardEnergyOfType::
 ;	a = deck index of the Energy card
 ;	[hTempPlayAreaLocation_ff9d] = PLAY_AREA_* of the Pokemon
 HandleEnergyAttachedFromHand:
+	push af
+	farcall HandleNaturalCureAndRemedy
+	pop af
 	call GetCardIDFromDeckIndex
 	cp16 WARP_ENERGY
 	jr z, .warp_energy
@@ -9439,7 +9442,10 @@ DecideLinkDuelVariables:
 ;	de = damage
 ApplyHardCocoon::
 	cp16_var wTempNonTurnDuelistCardID, SILCOON
+	jr z, .hard_cocoon
+	cp16_var wTempNonTurnDuelistCardID, CASCOON
 	ret nz
+.hard_cocoon
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
 	ret nz
@@ -9743,7 +9749,7 @@ LoadPlayedCardPower::
 .copy
 	jp CopyAttackDataAndDamage_FromDeckIndex
 
-; Arbok's Intimidating Fang: if it's the turn holder's Active Pokemon, damage done by the
+; Intimidating Fang (Arbok and Mightyena): if it's the turn holder's Active Pokemon, damage done by the
 ; opponent's attacks (de) to the turn holder's Pokemon is reduced by 10.
 ; preserves all registers but af and de
 ApplyIntimidatingFang:
@@ -9756,7 +9762,10 @@ ApplyIntimidatingFang:
 	call GetTurnDuelistVariable
 	call GetCardIDFromDeckIndex
 	cp16 ARBOK
+	jr z, .intimidating_fang
+	cp16 MIGHTYENA_LV32
 	jr nz, .done
+.intimidating_fang
 	call IsToxicGasActive
 	jr c, .done
 	pop de

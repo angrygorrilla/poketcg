@@ -50,8 +50,7 @@ HandleDamageReduction::
 ; reduces the damage dealt to it this turn. (SUBSTATUS1 or Pkmn Powers)
 ; damage is given in de as input and the possibly updated damage is also returned in de.
 HandleDamageReductionExceptSubstatus2::
-	ld a, [wNoDamageOrEffect]
-	or a
+	call IsDamagePrevented
 	jp nz, .no_damage
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
 	call GetTurnDuelistVariable
@@ -194,16 +193,8 @@ HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	ld de, 0
 	ret
 
-; return z if the defending Pokemon is Machamp (Strikes Back) or Claw Fossil (Jagged Stone)
-DoesDefendingPokemonStrikeBack:
-	ld_de_var_hl wTempNonTurnDuelistCardID
-	cp16_small MACHAMP
-	ret z
-	cp16_small CLAW_FOSSIL
-	ret
-
-; when MACHAMP or CLAW_FOSSIL is damaged, if its Poke-Body is active, the
-; attacking Pokemon (turn holder's arena Pokemon) takes 10 damage.
+; when a Pokemon with Strikes Back or similar is damaged, the attacking
+; Pokemon (turn holder's arena Pokemon) takes damage. see GetStrikeBackDamage.
 ; ignore if damage taken at de is 0.
 ; used to bounce back a damaging attack.
 HandleStrikesBack_AgainstDamagingAttack::
@@ -213,10 +204,9 @@ HandleStrikesBack_AgainstDamagingAttack::
 	ld a, [wIsDamageToSelf]
 	or a
 	ret nz
-	push de
-	call DoesDefendingPokemonStrikeBack
-	pop de
-	ret nz
+	farcall GetStrikeBackDamage
+	or a
+	ret z
 	call IsToxicGasActive
 	ret c
 	ld a, [wLoadedAttackCategory] ; category of attack used
@@ -233,10 +223,13 @@ HandleStrikesBack_AgainstDamagingAttack::
 	call GetTurnDuelistVariable
 	push af
 	push hl
-	ld de, 10
+	ld a, [wStrikeBackDamage]
+	ld e, a
+	ld d, 0
+	push de
 	call SubtractHP
 	ld_var_var wTempNonTurnDuelistCardID, wLoadedCard2ID
-	ld hl, 10
+	pop hl
 	call LoadTxRam3
 	ld hl, wLoadedCard2Name
 	ld a, [hli]
@@ -409,6 +402,13 @@ HandleNoDamageOrEffectSubstatus::
 	call IsToxicGasActive
 	ccf
 	ret nc
+	; Dustox's Protective Dust only prevents effects
+	cp16_var wTempNonTurnDuelistCardID, DUSTOX
+	jr nz, .pkmn_power
+	ld a, NO_EFFECT_PROTECTIVE_DUST
+	ld [wNoDamageOrEffect], a
+	or a
+	ret
 .pkmn_power
 	ld_de_var wTempNonTurnDuelistCardID
 	cp16_small MEW_LV8
@@ -495,6 +495,15 @@ NoDamageOrEffectTextIDTable::
 	tx NoDamageOrEffectDueToFlyText          ; NO_DAMAGE_OR_EFFECT_FLY
 	tx NoDamageOrEffectDueToTransparencyText ; NO_DAMAGE_OR_EFFECT_TRANSPARENCY
 	tx NoDamageOrEffectDueToNShieldText      ; NO_DAMAGE_OR_EFFECT_NSHIELD
+	tx NoEffectDueToProtectiveDustText       ; NO_EFFECT_PROTECTIVE_DUST
+
+; return z if damage can be done to the defending Pokemon, going by wNoDamageOrEffect
+IsDamagePrevented::
+	ld a, [wNoDamageOrEffect]
+	and $7f
+	ret z
+	cp NO_EFFECT_PROTECTIVE_DUST
+	ret
 
 ; returns carry if Pokemon in turn holder's Play Area location in register a
 ; cannot use its Poke-Power: if it has any Special Condition, if the opponent has
@@ -703,10 +712,14 @@ UpdateSubstatusConditions_StartOfTurn::
 	ld [hl], $0
 	or a
 	ret z
+	ld l, DUELVARS_ARENA_CARD_SUBSTATUS3
 	cp SUBSTATUS1_NEXT_TURN_DOUBLE_DAMAGE
+	jr z, .double_damage
+	cp SUBSTATUS1_NEXT_TURN_STOCKPILE
 	ret nz
-	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
-	call GetTurnDuelistVariable
+	set SUBSTATUS3_STOCKPILE_F, [hl]
+	ret
+.double_damage
 	set SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F, [hl]
 	ret
 
@@ -715,6 +728,7 @@ UpdateSubstatusConditions_EndOfTurn::
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
 	call GetTurnDuelistVariable
 	res SUBSTATUS3_HEADACHE_F, [hl]
+	res SUBSTATUS3_STOCKPILE_F, [hl]
 	push hl
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS2
 	call GetTurnDuelistVariable
@@ -770,12 +784,13 @@ HandleDestinyBondSubstatus::
 	call DrawWideTextBox_WaitForInput
 	ret
 
-; when MACHAMP or CLAW_FOSSIL is damaged, if its Poke-Body is active, the
-; attacking Pokemon (turn holder's arena Pokemon) takes 10 damage.
+; when a Pokemon with Strikes Back or similar is damaged, the attacking
+; Pokemon (turn holder's arena Pokemon) takes damage. see GetStrikeBackDamage.
 ; used to bounce back an attack of the RESIDUAL category
 HandleStrikesBack_AgainstResidualAttack::
-	call DoesDefendingPokemonStrikeBack
-	ret nz
+	farcall GetStrikeBackDamage
+	or a
+	ret z
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
 	ret nz
@@ -784,7 +799,9 @@ HandleStrikesBack_AgainstResidualAttack::
 	ret z
 	call IsToxicGasActive
 	ret c
-	ld hl, 10 ; damage to be dealt to attacker
+	ld a, [wStrikeBackDamage] ; damage to be dealt to attacker
+	ld l, a
+	ld h, 0
 	call ApplyStrikesBack_AgainstResidualAttack
 	call nc, WaitForWideTextBoxInput
 	ret

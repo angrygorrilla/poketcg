@@ -2106,6 +2106,10 @@ LurePoison_SwitchAndPoisonEffect:
 	cp $ff
 	jr z, .poison
 	ld e, a
+	push de
+	farcall HandleNoDamageOrEffect
+	pop de
+	ret c
 	call SwapTurn
 	call SwapArenaWithBenchPokemon
 	ld a, DUELVARS_ARENA_CARD
@@ -2120,3 +2124,437 @@ LurePoison_SwitchAndPoisonEffect:
 .poison
 	farcall PoisonEffect
 	ret
+
+; ---- the rest of EX Ruby & Sapphire
+
+MegaThrow_AIEffect:
+	call MegaThrow_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +40 against a Pokemon-ex
+MegaThrow_DamageBoostEffect:
+	ld_de_var wTempNonTurnDuelistCardID
+	call CheckPokemonExCardID
+	ret nc
+	ld a, 40
+	jp AddToDamage
+
+CantRetreatEffect:
+	ld a, SUBSTATUS2_ACID
+	farcall ApplySubstatus2ToDefendingCard
+	ret
+
+TearyEyesEffect:
+	ld a, SUBSTATUS1_REDUCE_BY_10
+	farcall ApplySubstatus1ToAttackingCard
+	ret
+
+; on heads, discard a card at random from the opponent's hand
+DiscardRandomCardFromHandEffect:
+	ldtx de, IfHeadsDiscardFromHandText
+	ld a, 1
+	farcall TossCoinATimes_BankB
+	or a
+	ret z ; tails
+	call SwapTurn
+	call CreateHandCardList
+	jr c, .done ; no cards in hand
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	call Random
+	ld e, a
+	ld d, 0
+	ld hl, wDuelTempList
+	add hl, de
+	ld a, [hl]
+	push af
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	pop af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+.done
+	jp SwapTurn
+
+; ---- Pelipper: Stockpile makes Spit Up and Swallow do 40 more damage next turn
+
+StockpileEffect:
+	ld a, SUBSTATUS1_NEXT_TURN_STOCKPILE
+	farcall ApplySubstatus1ToAttackingCard
+	ret
+
+SpitUp_AIEffect:
+	call SpitUp_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+Swallow_AIEffect:
+	call Swallow_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+SpitUp_DamageEffect:
+Swallow_DamageEffect:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	ret z
+	ld a, 40
+	jp AddToDamage
+
+Swallow_HealEffect:
+	ld hl, wDealtDamage
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	or d
+	ret z
+	farcall ApplyAndAnimateHPRecovery
+	ret
+
+; ---- Sharpedo's Dark Slash
+
+; output: [hTemp_ffa0] = a Darkness Energy attached to the turn holder's Active Pokemon, or $ff.
+;         carry if there's none
+DarkSlash_FindEnergy:
+	ld b, CARD_LOCATION_ARENA
+	ld de, DARKNESS_ENERGY
+	farcall FindCardOrRainbowEnergyInLocation
+	jr nc, .found
+	ld a, $ff
+.found
+	ldh [hTemp_ffa0], a
+	ret
+
+DarkSlash_PlayerSelection:
+	call DarkSlash_FindEnergy
+	ccf
+	ret nc ; no Darkness Energy
+	ldtx hl, DiscardDarknessEnergyText
+	call YesOrNoMenuWithText
+	ret nc ; Yes
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; only discard to Knock Out the Defending Pokemon
+DarkSlash_AISelection:
+	call DarkSlash_FindEnergy
+	ret c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 40 + 1
+	jr c, .dont_discard
+	cp 70 + 1
+	ret c
+.dont_discard
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ret
+
+DarkSlash_DamageBoostEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	ld a, 30
+	jp AddToDamage
+
+DarkSlash_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	jp PutCardInDiscardPile
+
+Lunge50_AIEffect:
+	ld a, 50 / 2
+	lb de, 0, 50
+	farcall SetExpectedAIDamage
+	ret
+
+; ---- Delcatty
+
+EnergyCall_SetUp:
+	farcall CreateEnergyCardListFromDiscardPile_AllEnergy
+	jr nc, .got_list
+	ld a, $ff
+	ldh [hTempList], a
+	scf
+	ret
+.got_list
+	card_choice AnyCardFilter, ChooseEnergyToAttachText, DuelistDiscardPileText, FALSE
+	ld c, 1
+	or a
+	ret
+
+EnergyCall_PlayerSelection:
+	call EnergyCall_SetUp
+	ccf
+	ret nc ; no Energy in the discard pile
+	jp ChooseCards
+
+EnergyCall_AISelection:
+	call EnergyCall_SetUp
+	ret c
+	jp AIChooseCards
+
+EnergyCall_AttachEffect:
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+	ld e, PLAY_AREA_ARENA
+	call PutHandCardInPlayArea
+	ldh a, [hTempList]
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	ret
+
+Cannonball_AIEffect:
+	call Cannonball_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +10 for each Energy that isn't needed to pay the cost (2 Colorless)
+Cannonball_DamageBoostEffect:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	sub 2
+	ret c
+	call ATimes10
+	jp AddToDamage
+
+; ---- Kirlia's Removal Beam. output: [hTemp_ffa0] = Energy to discard, or $ff
+
+RemovalBeam_PlayerSelection:
+	call RemovalBeam_TossCoin
+	ret nc
+	farcall GolduckHyperBeam_PlayerSelectEffect
+	ret
+
+RemovalBeam_AISelection:
+	call RemovalBeam_TossCoin
+	ret nc
+	farcall GolduckHyperBeam_AISelectEffect
+	ret
+
+; return carry if heads
+RemovalBeam_TossCoin:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ldtx de, IfHeadsDiscardEnergyText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	cp 1
+	ccf
+	ret
+
+; ---- Link Blast
+
+LinkBlast_AIEffect:
+	call LinkBlast_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; 10 damage if the amounts of Energy of the two Active Pokemon are different
+LinkBlast_DamageEffect:
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	push af
+	call SwapTurn
+	ld e, PLAY_AREA_ARENA
+	call GetPlayAreaCardAttachedEnergies
+	call SwapTurn
+	pop af
+	ld hl, wTotalAttachedEnergies
+	cp [hl]
+	ret z
+	ld a, 10
+	farcall SetDefiniteDamage
+	ret
+
+; ---- Skitty's Plus Energy
+
+PlusEnergy_SetUp:
+	call CreateHandCardList
+	card_choice BasicEnergyFilter, ChooseBasicEnergyText, DuelistHandText, TRUE
+	ld c, 1
+	ret
+
+; return carry if there's no basic Energy in hand
+PlusEnergy_CheckHand::
+	call CreateHandCardList
+	ldtx hl, NoBasicEnergyInHandText
+	ret c
+	call PlusEnergy_SetUp
+	call AnyCardPassesFilter
+	ldtx hl, NoBasicEnergyInHandText
+	ccf
+	ret
+
+; output: [hTemp_ffa0] = Energy, [hTempPlayAreaLocation_ffa1] = Pokemon. carry if cancelled
+PlusEnergy_PlayerSelection:
+	call PlusEnergy_SetUp
+	call ChooseCards
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	scf
+	ret z
+	ldtx hl, ChoosePokemonToAttachEnergyCardText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	or a
+	ret
+
+PlusEnergy_AISelection:
+	ld a, [wSelectedAttack]
+	push af
+	farcall AIProcessButDontPlayEnergy_SkipEvolution
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	jr c, .got_pokemon
+	xor a ; PLAY_AREA_ARENA
+.got_pokemon
+	ld b, a
+	pop af
+	ld [wSelectedAttack], a
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ld a, b
+	push af
+	call PlusEnergy_SetUp
+	call AIChooseCards
+	pop af
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ret
+
+PlusEnergy_AttachEffect:
+	ldh a, [hTemp_ffa0]
+	cp $ff
+	ret z
+	ld b, a
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	ld e, a
+	ld a, b
+	call PutHandCardInPlayArea
+	ldh a, [hTemp_ffa0]
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	ret
+
+; ---- Poke-Bodies
+
+; output: a = damage that the defending Pokemon does back when it's damaged by an attack,
+;         also in [wStrikeBackDamage], or 0
+GetStrikeBackDamage::
+	push hl
+	push de
+	push bc
+	ld_de_var wTempNonTurnDuelistCardID
+	ld hl, .StrikeBackCards
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jr z, .got_damage
+	call CompareDEtoBC
+	ld a, [hli]
+	jr nz, .loop
+.got_damage
+	ld [wStrikeBackDamage], a
+	pop bc
+	pop de
+	pop hl
+	ret
+
+.StrikeBackCards
+	dwb MACHAMP, 10
+	dwb CLAW_FOSSIL, 10
+	dwb CARVANHA, 10
+	dwb SHARPEDO, 20
+	dw 0 ; end
+
+; a Pokemon got an Energy card from the hand: Natural Cure removes its Special Conditions,
+; and Natural Remedy 1 damage counter
+; input: a = deck index of the Energy, [hTempPlayAreaLocation_ff9d] = the Pokemon
+HandleNaturalCureAndRemedy::
+	call GetCardIDFromDeckIndex
+	ld b, d
+	ld c, e ; bc = ID of the Energy
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld hl, .Pokemon
+.loop
+	ld a, [hli]
+	or [hl]
+	ret z ; end of the list
+	dec hl
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
+	ld a, [hli]
+	cp c
+	ret nz ; another type of Energy
+	ld a, [hl]
+	cp b
+	ret nz
+	call IsToxicGasActive
+	ret c
+	cp16 SWAMPERT_LV46
+	jr z, .natural_remedy
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a ; cp PLAY_AREA_ARENA
+	ret nz
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	or a
+	ret z
+	ld [hl], NO_STATUS
+	ldtx hl, NaturalCureText
+.print
+	push hl
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	pop hl
+	jp DrawWideTextBox_WaitForInput
+.next
+	inc hl
+	inc hl
+	jr .loop
+
+.natural_remedy
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetCardDamageAndMaxHP
+	or a
+	ret z ; not damaged
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	add 10
+	ld [hl], a
+	ldtx hl, NaturalRemedyText
+	jr .print
+
+.Pokemon ; and the type of Energy it needs
+	dw COMBUSKEN_LV29, FIRE_ENERGY
+	dw GROVYLE_LV27, GRASS_ENERGY
+	dw MARSHTOMP_LV28, WATER_ENERGY
+	dw SWAMPERT_LV46, WATER_ENERGY
+	dw 0 ; end

@@ -231,10 +231,34 @@ CreateCardSetListAndInitListCoords:
 	pop af
 	ret
 
+; prints the name of the selected Card Set in the heading
+; this is done again for each page of cards: a long list can go through
+; all the text tiles, and the least recently printed ones are used again
+PrintCardSetTitle:
+	lb de, 1, 1
+	call InitTextPrinting
+	ld a, [wSelectedCardSet]
+	ldtx hl, Item1ColosseumText
+	cp CARD_SET_COLOSSEUM
+	jr z, .print
+	ldtx hl, Item2EvolutionText
+	cp CARD_SET_EVOLUTION
+	jr z, .print
+	ldtx hl, Item3MysteryText
+	cp CARD_SET_MYSTERY
+	jr z, .print
+	ldtx hl, Item4LaboratoryText
+	cp CARD_SET_LABORATORY
+	jr z, .print
+	ldtx hl, Item5PromotionalCardText
+.print
+	jp ProcessTextFromID
+
 ; prints the cards being shown in the Card Album screen
 ; for the corresponding Card Set
 PrintCardSetListEntries:
 	push bc
+	call PrintCardSetTitle
 	ld hl, wCardListCoords
 	ld e, [hl]
 	inc hl
@@ -809,15 +833,13 @@ CardAlbum:
 	bank1call SetDefaultConsolePalettes
 	lb de, $3c, $ff
 	call SetupText
-	lb de, 1, 1
-	call InitTextPrinting
+	call PrintCardSetTitle
 
 ; print the total number of cards that are in the Card Set
 	ld a, [wSelectedCardSet]
 	cp CARD_SET_PROMOTIONAL
 	jr nz, .check_laboratory
 ; promotional
-	ldtx hl, Item5PromotionalCardText
 	ld e, NUM_CARDS_PROMOTIONAL - 2 ; minus the phantom cards
 	ld a, [wOwnedPhantomCardFlags]
 	bit SCEPTILE_OWNED_PHANTOM_F, a
@@ -831,28 +853,23 @@ CardAlbum:
 .check_laboratory
 	cp CARD_SET_LABORATORY
 	jr nz, .check_mystery
-	ldtx hl, Item4LaboratoryText
 	ld e, NUM_CARDS_LABORATORY
 	jr .has_card_set_count
 .check_mystery
 	cp CARD_SET_MYSTERY
 	jr nz, .check_evolution
-	ldtx hl, Item3MysteryText
 	ld e, NUM_CARDS_MYSTERY
 	jr .has_card_set_count
 .check_evolution
 	cp CARD_SET_EVOLUTION
 	jr nz, .colosseum
-	ldtx hl, Item2EvolutionText
 	ld e, NUM_CARDS_EVOLUTION
 	jr .has_card_set_count
 .colosseum
-	ldtx hl, Item1ColosseumText
 	ld e, NUM_CARDS_COLOSSEUM
 
 .has_card_set_count
 	push de
-	call ProcessTextFromID
 	call .CountOwnedCardsInSet
 	lb de, 14, 1
 	call InitTextPrinting

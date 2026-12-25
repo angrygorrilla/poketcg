@@ -267,6 +267,34 @@
 	const LILEEP_LV22                   ; $108
 	const LILEEP_LV24                   ; $109
 	const CRADILY                       ; $10a
+	const DUSTOX                        ; $10b
+	const HARIYAMA_LV36                 ; $10c
+	const MIGHTYENA_LV32                ; $10d
+	const BLAZIKEN_LV50                 ; $10e
+	const PELIPPER_LV30                 ; $10f
+	const SHARPEDO                      ; $110
+	const SWAMPERT_LV46                 ; $111
+	const CASCOON                       ; $112
+	const COMBUSKEN_LV29                ; $113
+	const DELCATTY_LV31                 ; $114
+	const GROVYLE_LV27                  ; $115
+	const KIRLIA_LV26                   ; $116
+	const LAIRON_LV34                   ; $117
+	const MARSHTOMP_LV28                ; $118
+	const ARON_LV13                     ; $119
+	const ARON_LV16                     ; $11a
+	const CARVANHA                      ; $11b
+	const ELECTRIKE_LV12                ; $11c
+	const MAKUHITA_LV14                 ; $11d
+	const MAKUHITA_LV16                 ; $11e
+	const MUDKIP_LV12                   ; $11f
+	const POOCHYENA_LV10                ; $120
+	const POOCHYENA_LV14                ; $121
+	const RALTS_LV11                    ; $122
+	const RALTS_LV14                    ; $123
+	const SKITTY_LV12                   ; $124
+	const TORCHIC_LV12                  ; $125
+	const TREECKO_LV11                  ; $126
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

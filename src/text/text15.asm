@@ -605,3 +605,359 @@ MaySwitchDefendingPokemonText:
 	text "You may choose a Benched Pokémon"
 	line "to switch in. Press B to skip."
 	done
+
+MightyenaFangDescription:
+	text "As long as Mightyena is your Active"
+	line "Pokémon, any damage done to your"
+	line "Pokémon by an opponent's attack is"
+	line "reduced by 10 (before applying"
+	line "Weakness and Resistance)."
+	done
+
+CantRetreatNextTurnDescription:
+	text "The Defending Pokémon can't retreat"
+	line "until the end of your opponent's"
+	line "next turn."
+	done
+
+DiscardFromHandDescription:
+	text "Flip a coin. If heads, choose 1"
+	line "card from your opponent's hand"
+	line "without looking and discard it."
+	done
+
+ProtectiveDustDescription:
+	text "Prevent all effects of attacks,"
+	line "except damage, done to Dustox by"
+	line "the Attacking Pokémon."
+	done
+
+ProtectiveDustName:
+	text "Protective Dust"
+	done
+
+GustName:
+	text "Gust"
+	done
+
+PoisonMothName:
+	text "Poison Moth"
+	done
+
+DustoxDescription:
+	text "It flies toward lights at night."
+	line "The dust from its wings makes"
+	line "attackers feel ill."
+	done
+
+CascoonName:
+	text "Cascoon"
+	done
+
+DustoxName:
+	text "Dustox"
+	done
+
+SuperSlapPushDescription:
+	text "Does 20 damage to the Defending"
+	line "Pokémon."
+	done
+
+SuperSlapPushName:
+	text "Super Slap Push"
+	done
+
+MegaThrowDescription:
+	text "If the Defending Pokémon is a"
+	line "Pokémon-ex, this attack does 40"
+	line "damage plus 40 more damage."
+	done
+
+MegaThrowName:
+	text "Mega Throw"
+	done
+
+ShakedownName:
+	text "Shakedown"
+	done
+
+ClutchName:
+	text "Clutch"
+	done
+
+StockpileDescription:
+	text "During your next turn, Spit Up's"
+	line "base damage is 70 instead of 30,"
+	line "and Swallow's base damage is 60"
+	line "instead of 20."
+	done
+
+StockpileName:
+	text "Stockpile"
+	done
+
+SpitUpName:
+	text "Spit Up"
+	done
+
+SwallowDescription:
+	text "After your attack, remove from"
+	line "Pelipper the number of damage"
+	line "counters equal to the damage you"
+	line "did to the Defending Pokémon. If"
+	line "Pelipper has fewer damage counters"
+	line "than that, remove all of them."
+	done
+
+SharpedoRoughSkinDescription:
+	text "If Sharpedo is your Active Pokémon"
+	line "and is damaged by an opponent's"
+	line "attack (even if Sharpedo is Knocked"
+	line "Out), put 2 damage counters on the"
+	line "Attacking Pokémon."
+	done
+
+RoughSkinName:
+	text "Rough Skin"
+	done
+
+DarkSlashDescription:
+	text "You may discard a Darkness Energy"
+	line "card attached to Sharpedo. If you"
+	line "do, this attack does 40 damage plus"
+	line "30 more damage."
+	done
+
+DarkSlashName:
+	text "Dark Slash"
+	done
+
+BrutalName:
+	text "Brutal"
+	done
+
+SharpedoDescription:
+	text "The bully of the sea. It can swim"
+	line "at great speed, but gets tired over"
+	line "long distances."
+	done
+
+CarvanhaName:
+	text "Carvanha"
+	done
+
+SharpedoName:
+	text "Sharpedo"
+	done
+
+NaturalRemedyDescription:
+	text "Once during your turn (before your"
+	line "attack), when you attach a Water"
+	line "Energy card from your hand to"
+	line "Swampert, remove 1 damage counter"
+	line "from Swampert."
+	done
+
+NaturalRemedyName:
+	text "Natural Remedy"
+	done
+
+PoisonThreadName:
+	text "Poison Thread"
+	done
+
+CascoonDescription:
+	text "It hangs from a branch by its silk"
+	line "and stays still while it waits to"
+	line "evolve."
+	done
+
+CombuskenNaturalCureDescription:
+	text "When you attach a Fire Energy card"
+	line "from your hand to Combusken, remove"
+	line "all Special Conditions from"
+	line "Combusken."
+	done
+
+NaturalCureName:
+	text "Natural Cure"
+	done
+
+CombuskensLungeDescription:
+	text "Flip a coin. If tails, this attack"
+	line "does nothing."
+	done
+
+EnergyCallDescription:
+	text "Attach 1 Energy card from your"
+	line "discard pile to your Active"
+	line "Pokémon."
+	done
+
+EnergyCallName:
+	text "Energy Call"
+	done
+
+CannonballDescription:
+	text "Does 30 damage plus 10 more damage"
+	line "for each Energy attached to"
+	line "Delcatty but not used to pay for"
+	line "this attack's Energy cost."
+	done
+
+CannonballName:
+	text "Cannonball"
+	done
+
+GrovyleNaturalCureDescription:
+	text "When you attach a Grass Energy card"
+	line "from your hand to Grovyle, remove"
+	line "all Special Conditions from"
+	line "Grovyle."
+	done
+
+RemovalBeamDescription:
+	text "Flip a coin. If heads, discard 1"
+	line "Energy card attached to the"
+	line "Defending Pokémon."
+	done
+
+RemovalBeamName:
+	text "Removal Beam"
+	done
+
+SuperPsyName:
+	text "Super Psy"
+	done
+
+MetalClawName:
+	text "Metal Claw"
+	done
+
+MarshtompNaturalCureDescription:
+	text "When you attach a Water Energy card"
+	line "from your hand to Marshtomp, remove"
+	line "all Special Conditions from"
+	line "Marshtomp."
+	done
+
+TearyEyesDescription:
+	text "During your opponent's next turn,"
+	line "any damage done to Aron by attacks"
+	line "is reduced by 10."
+	done
+
+TearyEyesName:
+	text "Teary Eyes"
+	done
+
+CarvanhaRoughSkinDescription:
+	text "If Carvanha is your Active Pokémon"
+	line "and is damaged by an opponent's"
+	line "attack (even if Carvanha is Knocked"
+	line "Out), put 1 damage counter on the"
+	line "Attacking Pokémon."
+	done
+
+BigBiteName:
+	text "Big Bite"
+	done
+
+SavageName:
+	text "Savage"
+	done
+
+CarvanhaDescription:
+	text "It hunts in packs and bites"
+	line "anything that enters its water."
+	line "Alone, it's quite timid."
+	done
+
+SlapPushName:
+	text "Slap Push"
+	done
+
+LungeOutName:
+	text "Lunge Out"
+	done
+
+FakeOutName:
+	text "Fake Out"
+	done
+
+KnockOffName:
+	text "Knock Off"
+	done
+
+RearKickName:
+	text "Rear Kick"
+	done
+
+RaltsLinkBlastDescription:
+	text "If Ralts and the Defending Pokémon"
+	line "have a different amount of Energy"
+	line "attached to them, this attack's"
+	line "base damage is 10 instead of 40."
+	done
+
+LinkBlastName:
+	text "Link Blast"
+	done
+
+PlusEnergyDescription:
+	text "Attach a basic Energy card from"
+	line "your hand to 1 of your Pokémon."
+	done
+
+PlusEnergyName:
+	text "Plus Energy"
+	done
+
+SingeName:
+	text "Singe"
+	done
+
+NoEffectDueToProtectiveDustText:
+	text "No effect due to"
+	line "Protective Dust."
+	done
+
+IfHeadsDiscardFromHandText:
+	text "If heads, discard a card from"
+	line "the opponent's hand."
+	done
+
+DiscardDarknessEnergyText:
+	text "Discard a Darkness Energy for"
+	line "30 more?"
+	done
+
+ChooseEnergyToAttachText:
+	text "Choose an Energy"
+	line "card to attach."
+	done
+
+IfHeadsDiscardEnergyText:
+	text "If heads, discard 1 Energy from"
+	line "the Defending Pokémon."
+	done
+
+ChooseBasicEnergyText:
+	text "Choose a basic"
+	line "Energy card."
+	done
+
+NoBasicEnergyInHandText:
+	text "There's no basic Energy card"
+	line "in your hand."
+	done
+
+NaturalCureText:
+	text "Natural Cure removed all"
+	line "Special Conditions."
+	done
+
+NaturalRemedyText:
+	text "Natural Remedy removed 1 damage"
+	line "counter from Swampert."
+	done

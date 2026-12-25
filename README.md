@@ -173,6 +173,15 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Team Assembly and Influence put Pokémon from the deck onto the Bench, even Omanyte, Kabuto, Lileep and Anorith,
     which count as Basic Pokémon then. Pull Down and Time Spiral take away the top Evolution card.
 
+- **More EX Ruby & Sapphire Pokémon:** the last 28 cards of that set, as extra cards. Cascoon, Dustox, Carvanha and
+  Sharpedo are new; the others are second or third versions of Pokémon that were already in the game. Nobody has them
+  in a deck yet. They have placeholder art.
+  - Protective Dust (Dustox): attacks still damage it, but their other effects don't work on it.
+  - Rough Skin (Carvanha, Sharpedo): puts 1 or 2 damage counters on whoever damages it with an attack.
+  - Natural Cure (Grovyle, Combusken, Marshtomp): attaching Energy of its type from your hand removes its Special
+    Conditions. Natural Remedy (Swampert) removes 1 damage counter instead.
+  - Stockpile (Pelipper): its other two attacks do 40 more damage on your next turn.
+
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.
 

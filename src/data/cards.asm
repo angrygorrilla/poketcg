@@ -276,6 +276,34 @@ CardPointers::
 	card_pointer LileepLv22Card
 	card_pointer LileepLv24Card
 	card_pointer CradilyCard
+	card_pointer DustoxCard
+	card_pointer HariyamaLv36Card
+	card_pointer MightyenaLv32Card
+	card_pointer BlazikenLv50Card
+	card_pointer PelipperLv30Card
+	card_pointer SharpedoCard
+	card_pointer SwampertLv46Card
+	card_pointer CascoonCard
+	card_pointer CombuskenLv29Card
+	card_pointer DelcattyLv31Card
+	card_pointer GrovyleLv27Card
+	card_pointer KirliaLv26Card
+	card_pointer LaironLv34Card
+	card_pointer MarshtompLv28Card
+	card_pointer AronLv13Card
+	card_pointer AronLv16Card
+	card_pointer CarvanhaCard
+	card_pointer ElectrikeLv12Card
+	card_pointer MakuhitaLv14Card
+	card_pointer MakuhitaLv16Card
+	card_pointer MudkipLv12Card
+	card_pointer PoochyenaLv10Card
+	card_pointer PoochyenaLv14Card
+	card_pointer RaltsLv11Card
+	card_pointer RaltsLv14Card
+	card_pointer SkittyLv12Card
+	card_pointer TorchicLv12Card
+	card_pointer TreeckoLv11Card
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

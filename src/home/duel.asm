@@ -993,6 +993,7 @@ ClearAllStatusConditions::
 	ld [hl], a
 	ld l, DUELVARS_ARENA_CARD_SUBSTATUS3
 	res SUBSTATUS3_THIS_TURN_DOUBLE_DAMAGE_F, [hl]
+	res SUBSTATUS3_STOCKPILE_F, [hl]
 	ld l, DUELVARS_ARENA_CARD_DISABLED_ATTACK_INDEX
 	ld [hli], a
 	ld [hli], a
@@ -2099,8 +2100,7 @@ DealDamageToPlayAreaPokemon::
 	ld [wTempPlayAreaLocation_cceb], a
 	or a ; cp PLAY_AREA_ARENA
 	jr nz, .skip_no_damage_or_effect_check
-	ld a, [wNoDamageOrEffect]
-	or a
+	call IsDamagePrevented
 	ret nz
 .skip_no_damage_or_effect_check
 	push hl
