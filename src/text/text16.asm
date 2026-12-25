@@ -736,3 +736,392 @@ NoDamageOrEffectDueToSafeguardText:
 	text "No damage or effect due to"
 	line "Safeguard."
 	done
+
+BlazeKickDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does 30 damage plus 20 more damage."
+	line "If tails, this attack does 30"
+	line "damage and the Defending Pokémon is"
+	line "now Burned."
+	done
+
+BlazeKickName:
+	text "Blaze Kick"
+	done
+
+VolcanicAshDescription:
+	text "Discard 2 Fire Energy attached to"
+	line "Blaziken ex and then choose 1 of"
+	line "your opponent's Pokémon. This"
+	line "attack does 100 damage to that"
+	line "Pokémon. (Don't apply Weakness and"
+	line "Resistance for Benched Pokémon.)"
+	done
+
+VolcanicAshName:
+	text "Volcanic Ash"
+	done
+
+BlazikenexName:
+	text "Blaziken ex"
+	done
+
+HyperPumpDescription:
+	text "Does 20 damage plus 20 more damage"
+	line "for each basic Energy attached to"
+	line "Swampert ex but not used to pay for"
+	line "this attack's Energy cost. You"
+	line "can't add more than 80 damage in"
+	line "this way."
+	done
+
+HyperPumpName:
+	text "Hyper Pump"
+	done
+
+CrushingWaveDescription:
+	text "Choose 1 of your opponent's"
+	line "Pokémon. This attack does 40 damage"
+	line "to it. Then flip a coin. If heads,"
+	line "your opponent discards an Energy"
+	line "card attached to it. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+CrushingWaveName:
+	text "Crushing Wave"
+	done
+
+SwampertexName:
+	text "Swampert ex"
+	done
+
+GreenHealDescription:
+	text "Remove 4 damage counters from each"
+	line "of your Pokémon that has Grass"
+	line "Energy attached. If that Pokémon"
+	line "has less than 4 damage counters,"
+	line "remove all of them."
+	done
+
+GreenHealName:
+	text "Green Heal"
+	done
+
+PoisonRingDescription:
+	text "The Defending Pokémon is now"
+	line "Poisoned. The Defending Pokémon"
+	line "can't retreat until the end of your"
+	line "opponent's next turn."
+	done
+
+PoisonRingName:
+	text "Poison Ring"
+	done
+
+SlashingStrikeDescription:
+	text "Sceptile ex can't use Slashing"
+	line "Strike during your next turn."
+	done
+
+SlashingStrikeName:
+	text "Slashing Strike"
+	done
+
+SceptileexName:
+	text "Sceptile ex"
+	done
+
+EnergyFlipDescription:
+	text "Choose 1 of your opponent's Benched"
+	line "Pokémon. This attack does 10 damage"
+	line "to it. You may move an Energy card"
+	line "attached to it to another of your"
+	line "opponent's Pokémon. (Don't apply"
+	line "Weakness and Resistance.)"
+	done
+
+EnergyFlipName:
+	text "Energy Flip"
+	done
+
+ReverseStreamDescription:
+	text "You may return all basic Energy"
+	line "cards attached to Suicune ex to"
+	line "your hand. If you do, this attack"
+	line "does 50 damage plus 10 more damage"
+	line "for each basic Energy card you"
+	line "returned."
+	done
+
+ReverseStreamName:
+	text "Reverse Stream"
+	done
+
+AuroraName:
+	text "Aurora"
+	done
+
+SuicuneexDescription:
+	text "It races across the land with the"
+	line "north wind, and makes dirty water"
+	line "clear again."
+	done
+
+SuicuneexName:
+	text "Suicune ex"
+	done
+
+SpiralGrowthDescription:
+	text "Flip a coin until you get tails."
+	line "For each heads, search your discard"
+	line "pile for a basic Energy card and"
+	line "attach it to Rayquaza ex."
+	done
+
+SpiralGrowthName:
+	text "Spiral Growth"
+	done
+
+DragonBurstDescription:
+	text "Discard either all Fire Energy or"
+	line "all Lightning Energy attached to"
+	line "Rayquaza ex. This attack does 40"
+	line "damage times the amount of Fire or"
+	line "Lightning Energy discarded."
+	done
+
+DragonBurstName:
+	text "Dragon Burst"
+	done
+
+SkyHighName:
+	text "Sky High"
+	done
+
+RayquazaexDescription:
+	text "It has lived for ages high above"
+	line "the clouds, in the ozone layer. Few"
+	line "have ever seen it."
+	done
+
+RayquazaexName:
+	text "Rayquaza ex"
+	done
+
+RandomSparkDescription:
+	text "Choose 1 of your opponent's"
+	line "Pokémon. This attack does 10 damage"
+	line "to that Pokémon. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+RandomSparkName:
+	text "Random Spark"
+	done
+
+MagnetName:
+	text "Magnet"
+	done
+
+MagnemiteDescription:
+	text "It floats by using magnetism, and"
+	line "is drawn to power lines when it's"
+	line "hungry."
+	done
+
+MagnemiteName:
+	text "Magnemite"
+	done
+
+MagneticFieldDescription:
+	text "Once during your turn (before your"
+	line "attack), you may discard 1 card"
+	line "from your hand to put up to 2 other"
+	line "basic Energy from your discard pile"
+	line "into your hand. This power can't be"
+	line "used with a Special Condition."
+	done
+
+MagneticFieldName:
+	text "Magnetic Field"
+	done
+
+MagneticForceDescription:
+	text "Does 10 damage times the amount of"
+	line "Energy attached to all of your"
+	line "Pokémon (including Magneton)."
+	done
+
+MagneticForceName:
+	text "Magnetic Force"
+	done
+
+MagnetonDescription:
+	text "Three Magnemite linked by their"
+	line "magnetism. Machines break down when"
+	line "they come near."
+	done
+
+MagnetonName:
+	text "Magneton"
+	done
+
+HealDanceDescription:
+	text "Once during your turn (before your"
+	line "attack), you may remove 2 damage"
+	line "counters from 1 of your Pokémon."
+	line "You can't use more than 1 Heal"
+	line "Dance each turn. This power can't"
+	line "be used if Bellossom is affected by"
+	line "a Special Condition."
+	done
+
+HealDanceName:
+	text "Heal Dance"
+	done
+
+MiraclePowderDescription:
+	text "Flip a coin. If heads, choose 1"
+	line "Special Condition. The Defending"
+	line "Pokémon is now affected by that"
+	line "Special Condition."
+	done
+
+MiraclePowderName:
+	text "Miracle Powder"
+	done
+
+SolarbeamName:
+	text "Solarbeam"
+	done
+
+BellossomDescription:
+	text "When the rainy season ends, groups"
+	line "of them come out to dance in the"
+	line "sun."
+	done
+
+BellossomName:
+	text "Bellossom"
+	done
+
+AquaPlasmaDescription:
+	text "Flip a coin. If heads, search your"
+	line "discard pile for a Lightning Energy"
+	line "card and attach it to Team Aqua's"
+	line "Electrike."
+	done
+
+TeamAquasElectrikeName:
+	text "Team Aqua's Electrike"
+	done
+
+PowerShiftDescription:
+	text "Once during your turn (before your"
+	line "attack), you may move any number of"
+	line "basic Energy from 1 of your Team"
+	line "Aqua Pokémon to another of your"
+	line "Pokémon. This power can't be used"
+	line "with a Special Condition."
+	done
+
+PowerShiftName:
+	text "Power Shift"
+	done
+
+ThundersparkDescription:
+	text "Does 10 damage to each Benched"
+	line "Pokémon (both yours and your"
+	line "opponent's) that has Energy cards"
+	line "attached to it. (Don't apply"
+	line "Weakness and Resistance for Benched"
+	line "Pokémon.)"
+	done
+
+ThundersparkName:
+	text "Thunderspark"
+	done
+
+TeamAquasManectricName:
+	text "Team Aqua's Manectric"
+	done
+
+SpiralGrowthCoinText:
+	text "Flip until tails appears."
+	line "1 Energy for each heads!"
+	done
+
+BlazeKickCoinText:
+	text "Heads: 20 more damage."
+	line "Tails: Burned."
+	done
+
+CrushingWaveCoinText:
+	text "If heads, the opponent discards"
+	line "an Energy card from it."
+	done
+
+GreenHealText:
+	text "Green Heal removed up to 4 damage"
+	line "counters from each Pokémon."
+	done
+
+SlashingStrikeNotNowText:
+	text "Sceptile ex can't use Slashing"
+	line "Strike this turn."
+	done
+
+ChooseBenchedPokemonToDamageText:
+	text "Choose a Benched Pokémon"
+	line "to damage."
+	done
+
+ChooseEnergyToMoveShortText:
+	text "Choose Energy"
+	line "to move."
+	done
+
+ReturnBasicEnergyText:
+	text "Return all basic Energy to your"
+	line "hand?"
+	done
+
+DragonBurstTypeText:
+	text "Discard all Fire Energy? (No for"
+	line "Lightning)"
+	done
+
+ChooseCardToDiscardText:
+	text "Choose a card"
+	line "to discard."
+	done
+
+MiraclePowderCoinText:
+	text "If heads, choose a"
+	line "Special Condition."
+	done
+
+SpecialConditionListText:
+	text "Asleep"
+	line "Burned"
+	line "Confused"
+	line "Paralyzed"
+	line "Poisoned"
+	done
+
+ChooseSpecialConditionText:
+	text "Choose a Special Condition."
+	done
+
+NoTeamAquaEnergyText:
+	text "No basic Energy that"
+	line "can be moved."
+	done
+
+ChooseTeamAquaPokemonText:
+	text "Choose a Team Aqua Pokémon"
+	line "to move Energy from."
+	done

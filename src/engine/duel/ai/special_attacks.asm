@@ -90,6 +90,10 @@ HandleSpecialAIAttacks:
 	jp z, .DeckSearch
 	cp16 WYNAUT
 	jp z, .DeckSearch
+	cp16 SCEPTILE_EX
+	jp z, .GreenHeal
+	cp16 RAYQUAZA_EX
+	jp z, .SpiralGrowth
 	cp16 DRAGONAIR
 	jp z, .HyperBeam
 
@@ -533,6 +537,18 @@ HandleSpecialAIAttacks:
 	cp DECK_SIZE - 5
 	jp nc, .zero_score
 	ld a, $83
+	ret
+
+.GreenHeal:
+	farcall GreenHeal_AICheck
+	jp nc, .zero_score
+	ld a, $8a
+	ret
+
+.SpiralGrowth:
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	jp c, .zero_score
+	ld a, $82
 	ret
 
 .GrowthSpurt:

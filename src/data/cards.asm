@@ -355,6 +355,17 @@ CardPointers::
 	card_pointer AzurillCard
 	card_pointer ElekidCard
 	card_pointer WynautCard
+	card_pointer BlazikenExCard
+	card_pointer SwampertExCard
+	card_pointer SceptileExCard
+	card_pointer SuicuneExCard
+	card_pointer RayquazaExCard
+	card_pointer MagnemiteCard
+	card_pointer MagnetonCard
+	card_pointer OddishLv12Card
+	card_pointer BellossomCard
+	card_pointer TeamAquasElectrikeCard
+	card_pointer TeamAquasManectricCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 

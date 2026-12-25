@@ -76,15 +76,16 @@ Colorless one); the Game Boy Printer prints Darkness Energy with the Colorless i
 mark is now only loaded during duels, like Poisoned.
 
 **Pokémon-ex:** when a Pokémon-ex is Knocked Out, the opponent takes 2 Prize cards (1 if only 1 is
-left). Fifteen ex cards from EX Ruby & Sapphire and EX Sandstorm are in: Chansey ex, Electabuzz ex,
+left). Twenty ex cards are in. From EX Ruby & Sapphire and EX Sandstorm: Chansey ex, Electabuzz ex,
 Hitmonchan ex, Lapras ex, Magmar ex, Mewtwo ex, Scyther ex and Sneasel ex (Basic), Raichu ex (evolves from
 Pikachu), Kabutops ex and Aerodactyl ex (evolve from Kabuto and Mysterious Fossil), Wailord ex
-(evolves from Wailmer), and Aggron ex, Gardevoir ex and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). Their card text shows the ex
+(evolves from Wailmer), and Aggron ex, Gardevoir ex and Typhlosion ex (evolve from Lairon, Kirlia and Quilava). From later
+sets: Suicune ex and Rayquaza ex (Basic), and Blaziken ex, Swampert ex and Sceptile ex. Their card text shows the ex
 rule, and their art has an "ex" badge in the corner. Seviper's Extra Poison makes a Pokémon-ex Asleep
 and Poisoned. They're star-rarity cards in booster packs, and eleven opponents' decks now run one each. Limits:
 - ex cards had no level printed; here the level is half their HP (99 for Wailord ex).
-- They use the art of the regular card with the badge added (Sneasel ex has a placeholder).
-- Typhlosion ex and Wailord ex aren't in: their Pokémon aren't in the game yet.
+- They use the art of the regular card with the badge added (Sneasel ex and the ones added
+  after it have placeholders).
 - Gardevoir ex's Feedback puts damage counters, but Metal Energy still reduce them.
 - The computer doesn't yet value Knocking Out a Pokémon-ex more than another Pokémon.
 
@@ -215,6 +216,17 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Supernatural (Sableye): uses the effect of a Supporter in the opponent's hand. The card stays there. Computer
     opponents only use Supporters that draw or search for cards.
   - Scam (Mawile): shuffles a Supporter from the opponent's hand into their deck.
+
+- **For the headline decks:** 11 cards from later sets that the 2004 tournament decks use: Blaziken ex, Swampert ex,
+  Sceptile ex, Suicune ex and Team Aqua's Electrike and Manectric (Team Magma vs Team Aqua), Rayquaza ex, Magnemite and
+  Magneton (Dragon), and Oddish and Bellossom (Hidden Legends). Nobody has them in a deck yet, and they have placeholder art.
+  - Team Aqua's Manectric is Lightning and Darkness at once: both count for Weakness, Resistance and Darkness Energy.
+    The type icon shows Lightning. Power Shift moves up to 6 Energy at a time, and computer opponents don't use it.
+  - Rayquaza ex is weak to Colorless, a Weakness that the game couldn't have before.
+  - Magnetic Field (Magneton): once per turn, trade a card from your hand for up to 2 basic Energy in the discard pile.
+  - Heal Dance (Bellossom): removes 2 damage counters from 1 of your Pokémon. Only one Heal Dance per turn.
+  - Bellossom evolves from Gloom, or from Oddish with Rare Candy.
+  - Long Team names lose a letter to the level on the screen that lists the Pokémon in play.
 
 - **New Trainers:** these replace an old Trainer everywhere, including opponents' decks, and computer opponents
   know how to play them.

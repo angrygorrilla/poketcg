@@ -105,3 +105,23 @@ GetCardResistance::
 	call LoadCardDataToBuffer2_FromDeckIndex
 	ld a, [wLoadedCard2Resistance]
 	ret
+
+; return nz if a Pokemon with Weakness a is weak to an attacker with type(s) b (WR_*, 0 if Colorless)
+CheckWeakness::
+	cp WR_COLORLESS
+	jr z, .colorless
+	and b
+	ret
+.colorless
+	ld a, b
+	cp 1
+	sbc a
+	ret
+
+; same as GetArenaCardWeakness, but 0 if it's Colorless. for comparing with a type's WR_*
+GetArenaCardTypeWeakness::
+	call GetArenaCardWeakness
+	inc a ; cp WR_COLORLESS
+	ret z
+	dec a
+	ret

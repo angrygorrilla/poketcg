@@ -134,3 +134,6 @@ in `effect_commands.asm` with `far_effect` instead of `dbw`.
 A Pokémon can have several types (Kecleon). `GetPlayAreaCardColor` and `GetArenaCardColor` return the first one. To compare with
 all of them, call `TranslateColorToWR` right after and test the `WR_*` bits. Use `TranslateColorToWR_Single` for a type that
 comes from somewhere else.
+
+A card with two types needs a row in `GetSecondType` (`effect_functions2.asm`). For Weakness to Colorless use `WR_COLORLESS` on
+the card, by itself, and compare with `CheckWeakness`.

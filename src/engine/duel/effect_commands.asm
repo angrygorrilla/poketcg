@@ -2251,3 +2251,108 @@ WynautAlluringSmileEffectCommands:
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, AlluringSmile_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, AlluringSmile_AISelection
 	db  $00
+
+BlazikenExBlazeKickEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, BlazeKickEffect
+	far_effect EFFECTCMDTYPE_AI, BlazeKick_AIEffect
+	db  $00
+
+BlazikenExVolcanicAshEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, VolcanicAsh_ArenaDamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, VolcanicAsh_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, VolcanicAsh_AISelection
+	far_effect EFFECTCMDTYPE_DISCARD_ENERGY, VolcanicAsh_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI, VolcanicAsh_AIEffect
+	db  $00
+
+SwampertExHyperPumpEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, HyperPump_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AI, HyperPump_AIEffect
+	db  $00
+
+SwampertExCrushingWaveEffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ThunderSpear_ArenaDamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, CrushingWave_AfterDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, FeintAttack_AISelectEffect
+	dbw EFFECTCMDTYPE_AI, ThunderSpear_AIEffect
+	db  $00
+
+SceptileExGreenHealEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, GreenHeal_HealEffect
+	db  $00
+
+SceptileExPoisonRingEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PoisonRingEffect
+	db  $00
+
+SceptileExSlashingStrikeEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, SlashingStrike_Check
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, StockpileEffect
+	db  $00
+
+SuicuneExEnergyFlipEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyFlip_BenchCheck
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, EnergyFlip_DamageMoveEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyFlip_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, EnergyFlip_AISelection
+	db  $00
+
+SuicuneExReverseStreamEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, ReverseStream_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, ReverseStream_DamageBoostEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, ReverseStream_ReturnEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, ReverseStream_AISelection
+	db  $00
+
+RayquazaExSpiralGrowthEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRestore_DiscardPileCheck
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, SpiralGrowthEffect
+	db  $00
+
+RayquazaExDragonBurstEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, DragonBurst_PlayerSelection
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, DragonBurst_DamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, DragonBurst_DiscardEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, DragonBurst_AISelection
+	far_effect EFFECTCMDTYPE_AI, DragonBurst_AIEffect
+	db  $00
+
+RandomSparkEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, RandomSpark_ArenaDamageEffect
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, RandomSpark_BenchDamageEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
+	far_effect EFFECTCMDTYPE_AI_SELECTION, RandomSpark_AISelection
+	far_effect EFFECTCMDTYPE_AI, RandomSpark_AIEffect
+	db  $00
+
+MagnetonMagneticFieldEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, MagneticField_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MagneticFieldEffect
+	db  $00
+
+MagnetonMagneticForceEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MagneticForce_DamageEffect
+	far_effect EFFECTCMDTYPE_AI, MagneticForce_AIEffect
+	db  $00
+
+BellossomHealDanceEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, HealDance_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, HealDance_HealEffect
+	db  $00
+
+BellossomMiraclePowderEffectCommands:
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, MiraclePowder_StatusEffect
+	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, MiraclePowder_PlayerSelection
+	far_effect EFFECTCMDTYPE_AI_SELECTION, MiraclePowder_AISelection
+	db  $00
+
+AquaManectricPowerShiftEffectCommands:
+	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_2, PowerShift_Check
+	far_effect EFFECTCMDTYPE_BEFORE_DAMAGE, PowerShift_MoveEffect
+	db  $00
+
+AquaManectricThundersparkEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, Thunderspark_BenchDamageEffect
+	db  $00

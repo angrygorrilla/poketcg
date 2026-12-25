@@ -4028,3 +4028,564 @@ WynautCard:
 	dw 31 * 10 ; weight
 	tx WynautDescription ; description
 	db 0 ; AI info
+
+BlazikenExCard:
+	db TYPE_PKMN_FIRE ; type
+	gfx BlazikenExCardGfx ; gfx
+	tx BlazikenexName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw BLAZIKEN_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx CombuskenName ; pre-evo name
+
+	; attack 1
+	energy FIRE, 1, COLORLESS, 1 ; energies
+	tx BlazeKickName ; name
+	tx BlazeKickDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_PLUS ; category
+	dw BlazikenExBlazeKickEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_FIRE_PUNCH ; animation
+
+	; attack 2
+	energy FIRE, 2, COLORLESS, 2 ; energies
+	tx VolcanicAshName ; name
+	tx VolcanicAshDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw BlazikenExVolcanicAshEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_BIG_FLAME ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER | WR_PSYCHIC ; weakness
+	db NONE ; resistance
+	tx BlazeName ; category
+	db 6 ; Pokedex number (Hoenn)
+	db 0
+	db 75 ; level
+	db 6, 3 ; length
+	dw 115 * 10 ; weight
+	tx BlazikenDescription ; description
+	db 0 ; AI info
+
+SwampertExCard:
+	db TYPE_PKMN_FIGHTING ; type
+	gfx SwampertExCardGfx ; gfx
+	tx SwampertexName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw SWAMPERT_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx MarshtompName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx HyperPumpName ; name
+	tx HyperPumpDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw SwampertExHyperPumpEffectCommands ; effect commands
+	db NONE ; flags 1
+	db ATTACHED_ENERGY_BOOST ; flags 2
+	db NONE ; flags 3
+	db MAX_ENERGY_BOOST_IS_NOT_LIMITED
+	db ATK_ANIM_HYDRO_PUMP ; animation
+
+	; attack 2
+	energy WATER, 1, COLORLESS, 2 ; energies
+	tx CrushingWaveName ; name
+	tx CrushingWaveDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SwampertExCrushingWaveEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 40
+	db ATK_ANIM_WATER_JETS ; animation
+
+	db 3 ; retreat cost
+	db WR_GRASS ; weakness
+	db NONE ; resistance
+	tx MudFishName ; category
+	db 9 ; Pokedex number (Hoenn)
+	db 0
+	db 75 ; level
+	db 4, 11 ; length
+	dw 181 * 10 ; weight
+	tx SwampertDescription ; description
+	db 0 ; AI info
+
+SceptileExCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx SceptileExCardGfx ; gfx
+	tx SceptileexName ; name
+	db STAR ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw SCEPTILE_EX
+	db 150 ; hp
+	db STAGE2 ; stage
+	tx GrovyleName ; pre-evo name
+
+	; attack 1
+	energy GRASS, 1 ; energies
+	tx GreenHealName ; name
+	tx GreenHealDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw SceptileExGreenHealEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_HEAL ; animation
+
+	; attack 2
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx PoisonRingName ; name
+	tx PoisonRingDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SceptileExPoisonRingEffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIP ; animation
+
+	db 2 ; retreat cost
+	db WR_GRASS | WR_FIRE ; weakness
+	db WR_WATER ; resistance
+	tx WoodGeckoName ; category
+	db 3 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_SCEPTILE_EX ; extra attacks
+	db 75 ; level
+	db 5, 7 ; length
+	dw 115 * 10 ; weight
+	tx SceptileLv64Description ; description
+	db 0 ; AI info
+
+SuicuneExCard:
+	db TYPE_PKMN_WATER ; type
+	gfx SuicuneExCardGfx ; gfx
+	tx SuicuneexName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw SUICUNE_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy WATER, 1 ; energies
+	tx EnergyFlipName ; name
+	tx EnergyFlipDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SuicuneExEnergyFlipEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_WATER_GUN ; animation
+
+	; attack 2
+	energy WATER, 2, COLORLESS, 1 ; energies
+	tx ReverseStreamName ; name
+	tx ReverseStreamDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw SuicuneExReverseStreamEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WATER_JETS ; animation
+
+	db 2 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	db NONE ; resistance
+	tx AuroraName ; category
+	db 245 ; Pokedex number (National)
+	db 0
+	db 50 ; level
+	db 6, 7 ; length
+	dw 412 * 10 ; weight
+	tx SuicuneexDescription ; description
+	db 0 ; AI info
+
+RayquazaExCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx RayquazaExCardGfx ; gfx
+	tx RayquazaexName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw RAYQUAZA_EX
+	db 100 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx SpiralGrowthName ; name
+	tx SpiralGrowthDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw RayquazaExSpiralGrowthEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy FIRE, 1, LIGHTNING, 1 ; energies
+	tx DragonBurstName ; name
+	tx DragonBurstDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_X ; category
+	dw RayquazaExDragonBurstEffectCommands ; effect commands
+	db NONE ; flags 1
+	db DISCARD_ENERGY ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_DRAGON_RAGE ; animation
+
+	db 2 ; retreat cost
+	db WR_COLORLESS ; weakness
+	db WR_FIGHTING | WR_WATER ; resistance
+	tx SkyHighName ; category
+	db 200 ; Pokedex number (Hoenn)
+	db 0
+	db 50 ; level
+	db 23, 0 ; length
+	dw 455 * 10 ; weight
+	tx RayquazaexDescription ; description
+	db 0 ; AI info
+
+MagnemiteCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx MagnemiteCardGfx ; gfx
+	tx MagnemiteName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw MAGNEMITE
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx RandomSparkName ; name
+	tx RandomSparkDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RandomSparkEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy 0 ; energies
+	dw NONE ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx MagnetName ; category
+	db 82 ; Pokedex number (Hoenn)
+	db 0
+	db 14 ; level
+	db 1, 0 ; length
+	dw 13 * 10 ; weight
+	tx MagnemiteDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+MagnetonCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx MagnetonCardGfx ; gfx
+	tx MagnetonName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw MAGNETON
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx MagnemiteName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx MagneticFieldName ; name
+	tx MagneticFieldDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw MagnetonMagneticFieldEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 1 ; energies
+	tx MagneticForceName ; name
+	tx MagneticForceDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw MagnetonMagneticForceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx MagnetName ; category
+	db 83 ; Pokedex number (Hoenn)
+	db 0
+	db 30 ; level
+	db 3, 3 ; length
+	dw 132 * 10 ; weight
+	tx MagnetonDescription ; description
+	db 0 ; AI info
+
+OddishLv12Card:
+	db TYPE_PKMN_GRASS ; type
+	gfx OddishLv12CardGfx ; gfx
+	tx OddishName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw ODDISH_LV12
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx PoisonpowderName ; name
+	tx MayInflictPoisonDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw PoisonBreath50EffectCommands ; effect commands
+	db INFLICT_POISON ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_POISON_POWDER ; animation
+
+	; attack 2
+	energy GRASS, 1 ; energies
+	tx RazorLeafName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	db 1 ; retreat cost
+	db WR_FIRE ; weakness
+	db NONE ; resistance
+	tx WeedName ; category
+	db 43 ; Pokedex number
+	db 0
+	db 12 ; level
+	db 1, 8 ; length
+	dw 12 * 10 ; weight
+	tx OddishDescription ; description
+	db HAS_EVOLUTION ; AI info
+
+BellossomCard:
+	db TYPE_PKMN_GRASS ; type
+	gfx BellossomCardGfx ; gfx
+	tx BellossomName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw BELLOSSOM
+	db 100 ; hp
+	db STAGE2 ; stage
+	tx GloomName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx HealDanceName ; name
+	tx HealDanceDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw BellossomHealDanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy GRASS, 1 ; energies
+	tx MiraclePowderName ; name
+	tx MiraclePowderDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw BellossomMiraclePowderEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_POWDER_EFFECT_CHANCE ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	db WR_WATER ; resistance
+	tx FlowerName ; category
+	db 91 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_BELLOSSOM ; extra attacks
+	db 42 ; level
+	db 1, 4 ; length
+	dw 13 * 10 ; weight
+	tx BellossomDescription ; description
+	db 0 ; AI info
+
+TeamAquasElectrikeCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx TeamAquasElectrikeCardGfx ; gfx
+	tx TeamAquasElectrikeName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_ELECTRIKE
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy LIGHTNING, 1 ; energies
+	tx RandomSparkName ; name
+	tx RandomSparkDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RandomSparkEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx PlasmaName ; name
+	tx AquaPlasmaDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ElectabuzzPlasmaEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_THUNDERSHOCK ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx LightningName ; category
+	db 78 ; Pokedex number (Hoenn)
+	db 0
+	db 14 ; level
+	db 2, 0 ; length
+	dw 34 * 10 ; weight
+	tx ElectrikeLv13Description ; description
+	db AI_INFO_UNK_03 | HAS_EVOLUTION ; AI info
+
+TeamAquasManectricCard:
+	db TYPE_PKMN_LIGHTNING ; type
+	gfx TeamAquasManectricCardGfx ; gfx
+	tx TeamAquasManectricName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw TEAM_AQUAS_MANECTRIC
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx TeamAquasElectrikeName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PowerShiftName ; name
+	tx PowerShiftDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw AquaManectricPowerShiftEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy LIGHTNING, 1, COLORLESS, 2 ; energies
+	tx ThundersparkName ; name
+	tx ThundersparkDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw AquaManectricThundersparkEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_THUNDER_WAVE ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	db WR_METAL ; resistance
+	tx DischargeName ; category
+	db 79 ; Pokedex number (Hoenn)
+	db 0
+	db 34 ; level
+	db 4, 11 ; length
+	dw 89 * 10 ; weight
+	tx ManectricLv28Description ; description
+	db 0 ; AI info

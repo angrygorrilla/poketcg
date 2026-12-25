@@ -4779,6 +4779,8 @@ PrintEnergiesOfColor:
 
 ; print the weaknesses or resistances of a Pokemon card, given in a, at b,c
 PrintCardPageWeaknessesOrResistances:
+	cp WR_COLORLESS
+	jr z, .colorless
 	push bc
 	push de
 	ld d, a
@@ -4801,6 +4803,9 @@ PrintCardPageWeaknessesOrResistances:
 	pop de
 	pop bc
 	ret
+.colorless
+	ld a, COLORLESS + 1 ; TX_SYMBOL color tiles start at 1
+	jp JPWriteByteToBGMap0
 
 ; prints surrounding box, card name at 5,1, type, set 2, and rarity.
 ; used in all CARDPAGE_POKEMON_* and ATTACKPAGE_*, except in
@@ -9827,8 +9832,9 @@ ApplyDarknessEnergy::
 	ret z ; the attack does no damage
 	xor a ; PLAY_AREA_ARENA
 	call GetPlayAreaCardColor
-	cp DARKNESS
-	ret nz
+	call TranslateColorToWR ; it can have two types
+	and WR_DARKNESS
+	ret z
 	push hl
 	push bc
 	ld a, DUELVARS_CARD_LOCATIONS

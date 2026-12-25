@@ -492,7 +492,7 @@ HandleAIPkmnPowers:
 	jp nz, .next_slot
 	push de
 	call SwapTurn
-	call GetArenaCardWeakness
+	call GetArenaCardTypeWeakness
 	call SwapTurn
 	pop de
 	and e
@@ -506,10 +506,29 @@ HandleAIPkmnPowers:
 	jr .next_slot
 
 .heal
+	cp16 BELLOSSOM
+	jr z, .use_heal
+	cp16 MAGNETON
+	jr z, .magnetic_field
 	cp16 VILEPLUME
 	jr nz, .shift
+.use_heal
 	call HandleAIHeal
 	jr .next_slot
+
+; only if it has no Energy in hand, and a card that it can discard
+.magnetic_field
+	push bc
+	farcall ListEnergyCardsInHand
+	jr nc, .has_energy
+	farcall MagneticField_AIChooseCard
+	jr c, .has_energy
+	pop bc
+	call HandleAIEnergyPowers.use_power
+	jp .next_slot
+.has_energy
+	pop bc
+	jp .next_slot
 
 .shift
 	cp16 VENOMOTH
@@ -724,7 +743,7 @@ HandleAIShift:
 	call TranslateColorToWR
 	ld b, a
 	call SwapTurn
-	call GetArenaCardWeakness
+	call GetArenaCardTypeWeakness
 	ld [wAIDefendingPokemonWeakness], a
 	call SwapTurn
 	or a

@@ -118,7 +118,7 @@ AIDecideWhetherToRetreat:
 .check_weakness_1
 	ld a, [wAIPlayerColor]
 	ld b, a
-	call GetArenaCardWeakness
+	call GetArenaCardTypeWeakness
 	and b
 	jr z, .check_resistance_2
 	ld a, 2
@@ -137,7 +137,7 @@ AIDecideWhetherToRetreat:
 	jr z, .exit_loop_weakness_1
 	call LoadCardDataToBuffer1_FromDeckIndex
 	ld a, [wLoadedCard1Weakness]
-	and b
+	call CheckWeakness
 	jr nz, .loop_weakness_1
 	jr .check_resistance_2
 .exit_loop_weakness_1
@@ -609,9 +609,12 @@ AIDecideBenchPokemonToSwitchTo:
 
 ; if this card is weak to defending Pokémon, lower AI score
 .check_weakness
+	push bc
 	ld a, [wAIPlayerColor]
-	ld hl, wLoadedCard1Weakness
-	and [hl]
+	ld b, a
+	ld a, [wLoadedCard1Weakness]
+	call CheckWeakness
+	pop bc
 	jr z, .check_retreat_cost
 	ld a, 3
 	call AIDiscourage

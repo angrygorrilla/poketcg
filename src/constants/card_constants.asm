@@ -346,6 +346,17 @@
 	const AZURILL                       ; $157
 	const ELEKID                        ; $158
 	const WYNAUT                        ; $159
+	const BLAZIKEN_EX                   ; $15a
+	const SWAMPERT_EX                   ; $15b
+	const SCEPTILE_EX                   ; $15c
+	const SUICUNE_EX                    ; $15d
+	const RAYQUAZA_EX                   ; $15e
+	const MAGNEMITE                     ; $15f
+	const MAGNETON                      ; $160
+	const ODDISH_LV12                   ; $161
+	const BELLOSSOM                     ; $162
+	const TEAM_AQUAS_ELECTRIKE          ; $163
+	const TEAM_AQUAS_MANECTRIC          ; $164
 DEF NUM_CARDS EQU const_value - 1
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)

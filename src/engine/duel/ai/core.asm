@@ -130,7 +130,7 @@ LoadDefendingPokemonColorWRAndPrizeCards:
 	call GetArenaCardColor
 	call TranslateColorToWR
 	ld [wAIPlayerColor], a
-	call GetArenaCardWeakness
+	call GetArenaCardTypeWeakness
 	ld [wAIPlayerWeakness], a
 	call GetArenaCardResistance
 	ld [wAIPlayerResistance], a

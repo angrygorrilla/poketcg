@@ -2829,3 +2829,47 @@ ElekidCardGfx::
 WynautCardGfx::
 	INCBIN "gfx/cards/wynaut.2bpp"
 	INCBIN "gfx/cards/wynaut.pal"
+
+BlazikenExCardGfx::
+	INCBIN "gfx/cards/blazikenex.2bpp"
+	INCBIN "gfx/cards/blazikenex.pal"
+
+SwampertExCardGfx::
+	INCBIN "gfx/cards/swampertex.2bpp"
+	INCBIN "gfx/cards/swampertex.pal"
+
+SceptileExCardGfx::
+	INCBIN "gfx/cards/sceptileex.2bpp"
+	INCBIN "gfx/cards/sceptileex.pal"
+
+SuicuneExCardGfx::
+	INCBIN "gfx/cards/suicuneex.2bpp"
+	INCBIN "gfx/cards/suicuneex.pal"
+
+RayquazaExCardGfx::
+	INCBIN "gfx/cards/rayquazaex.2bpp"
+	INCBIN "gfx/cards/rayquazaex.pal"
+
+MagnemiteCardGfx::
+	INCBIN "gfx/cards/magnemite.2bpp"
+	INCBIN "gfx/cards/magnemite.pal"
+
+MagnetonCardGfx::
+	INCBIN "gfx/cards/magneton.2bpp"
+	INCBIN "gfx/cards/magneton.pal"
+
+OddishLv12CardGfx::
+	INCBIN "gfx/cards/oddishlv12.2bpp"
+	INCBIN "gfx/cards/oddishlv12.pal"
+
+BellossomCardGfx::
+	INCBIN "gfx/cards/bellossom.2bpp"
+	INCBIN "gfx/cards/bellossom.pal"
+
+TeamAquasElectrikeCardGfx::
+	INCBIN "gfx/cards/teamaquaselectrike.2bpp"
+	INCBIN "gfx/cards/teamaquaselectrike.pal"
+
+TeamAquasManectricCardGfx::
+	INCBIN "gfx/cards/teamaquasmanectric.2bpp"
+	INCBIN "gfx/cards/teamaquasmanectric.pal"

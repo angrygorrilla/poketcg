@@ -767,7 +767,7 @@ AIDecide_PokemonReversal:
 	call TranslateColorToWR
 	ld b, a
 	call SwapTurn
-	call GetArenaCardWeakness
+	call GetArenaCardTypeWeakness
 	call SwapTurn
 	and b
 	jr nz, .no_carry
@@ -882,7 +882,7 @@ AIDecide_PokemonReversal:
 	call LoadCardDataToBuffer1_FromDeckIndex
 	call SwapTurn
 	ld a, [wLoadedCard1Weakness]
-	and b
+	call CheckWeakness
 	jr nz, .check_can_damage
 	jr .loop_3
 

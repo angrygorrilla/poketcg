@@ -142,7 +142,7 @@ CalculateDamage_VersusDefendingPokemon:
 	call SwapTurn
 	call GetArenaCardWeakness
 	call SwapTurn
-	and b
+	call CheckWeakness
 	jr z, .not_weak
 	; double de
 	sla e
@@ -366,7 +366,7 @@ CalculateDamage_FromDefendingPokemon:
 	call LoadCardDataToBuffer2_FromDeckIndex
 	ld a, [wLoadedCard2Weakness]
 .unchanged_weak
-	and b
+	call CheckWeakness
 	jr z, .not_weak
 	; double de
 	sla e

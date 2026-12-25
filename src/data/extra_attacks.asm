@@ -21,6 +21,8 @@ ENDM
 	const EXTRA_ATTACKS_SWAMPERT_LV46
 	const EXTRA_ATTACKS_LUNATONE
 	const EXTRA_ATTACKS_SOLROCK
+	const EXTRA_ATTACKS_SCEPTILE_EX
+	const EXTRA_ATTACKS_BELLOSSOM
 
 ExtraAttackPointers::
 	dw NULL
@@ -37,6 +39,8 @@ ExtraAttackPointers::
 	dw SwampertLv46ExtraAttacks
 	dw LunatoneExtraAttacks
 	dw SolrockExtraAttacks
+	dw SceptileExExtraAttacks
+	dw BellossomExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -268,6 +272,42 @@ SolrockExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_BIG_FLAME ; animation
+
+	; attack 4
+	no_attack
+
+SceptileExExtraAttacks:
+	; attack 3
+	energy GRASS, 2, COLORLESS, 3 ; energies
+	tx SlashingStrikeName ; name
+	tx SlashingStrikeDescription ; description
+	dw NONE ; description (cont)
+	db 100 ; damage
+	db DAMAGE_NORMAL ; category
+	dw SceptileExSlashingStrikeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	; attack 4
+	no_attack
+
+BellossomExtraAttacks:
+	; attack 3
+	energy GRASS, 1, COLORLESS, 2 ; energies
+	tx SolarbeamName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BEAM ; animation
 
 	; attack 4
 	no_attack

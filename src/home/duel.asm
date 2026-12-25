@@ -1915,7 +1915,7 @@ ApplyDamageModifiers_DamageToTarget::
 	call SwapTurn
 	call GetArenaCardWeakness
 	call SwapTurn
-	and b
+	call CheckWeakness
 	jr z, .not_weak
 	sla e
 	rl d
@@ -1996,7 +1996,7 @@ ApplyDamageModifiers_DamageToSelf::
 	call TranslateColorToWR
 	ld b, a
 	call GetArenaCardWeakness
-	and b
+	call CheckWeakness
 	jr z, .not_weak
 	sla e
 	rl d

@@ -1671,6 +1671,11 @@ PokemonExCardIDs:
 	dw AERODACTYL_EX
 	dw TYPHLOSION_EX
 	dw WAILORD_EX
+	dw BLAZIKEN_EX
+	dw SWAMPERT_EX
+	dw SCEPTILE_EX
+	dw SUICUNE_EX
+	dw RAYQUAZA_EX
 	dw 0 ; end
 
 ; ---- Team Assembly and Influence: put Pokemon from the deck onto the Bench
@@ -3456,6 +3461,9 @@ GetRegularCardColor::
 	cp16 KECLEON
 	jr z, .kecleon
 .printed_type
+	push de
+	call GetSecondType
+	pop de
 	call GetCardType
 	cp TYPE_TRAINER
 	jr nz, .done
@@ -3875,32 +3883,7 @@ SupernaturalEffect:
 	ret z
 	ld a, EFFECTCMDTYPE_REQUIRE_SELECTION
 	call TryExecuteEffectCommandFunction
-	; send hTempList
-	ld hl, hTempList + 7
-	ld a, [hld]
-	ld b, a
-	ld a, [hld]
-	ld c, a
-	ld a, [hld]
-	ld d, a
-	ld a, [hld]
-	ld e, a
-	push de
-	ld a, [hld]
-	ld d, a
-	ld a, [hld]
-	ld e, a
-	push de
-	ld a, [hld]
-	ld l, [hl]
-	ld h, a
-	pop de ; bytes 2 and 3
-	push hl
-	ld l, e
-	ld h, d
-	pop af ; bytes 0 and 1
-	pop de ; bytes 4 and 5
-	call SerialSend8Bytes
+	call SendTempList
 	jr .execute
 
 .link_opp
@@ -3909,21 +3892,7 @@ SupernaturalEffect:
 	cp $ff
 	ret z
 	call .LoadEffect
-	call SerialRecv8Bytes
-	push bc
-	push de
-	push hl
-	push af
-	ld hl, hTempList
-	ld b, 4
-.recv_loop
-	pop de
-	ld a, e
-	ld [hli], a
-	ld a, d
-	ld [hli], a
-	dec b
-	jr nz, .recv_loop
+	call RecvTempList
 	jr .show_card
 
 .ai
@@ -4434,3 +4403,1143 @@ AlluringSmile_PlayerSelection:
 AlluringSmile_AISelection:
 	call AlluringSmile_SetUp
 	jp AIChooseCards
+
+; ---- cards from later sets
+
+; Pokemon with two types: [wMultiTypeWR] = both. input: de = card ID
+GetSecondType:
+	ld hl, .DualTypes
+.loop
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	ret z
+	call CompareDEtoBC
+	ld a, [hli]
+	jr nz, .loop
+	ld [wMultiTypeWR], a
+	ret
+
+.DualTypes
+	dwb TEAM_AQUAS_MANECTRIC, WR_LIGHTNING | WR_DARKNESS
+	dw 0 ; end
+
+; for choices made while an attack or Power is taking effect:
+; send the 8 bytes of hTempList in a link duel
+SendTempList:
+	ld hl, hTempList + 7
+	ld a, [hld]
+	ld b, a
+	ld a, [hld]
+	ld c, a
+	ld a, [hld]
+	ld d, a
+	ld a, [hld]
+	ld e, a
+	push de
+	ld a, [hld]
+	ld d, a
+	ld a, [hld]
+	ld e, a
+	push de
+	ld a, [hld]
+	ld l, [hl]
+	ld h, a
+	pop de ; bytes 2 and 3
+	push hl
+	ld l, e
+	ld h, d
+	pop af ; bytes 0 and 1
+	pop de ; bytes 4 and 5
+	call SerialSend8Bytes
+	ret
+
+RecvTempList:
+	call SerialRecv8Bytes
+	push bc
+	push de
+	push hl
+	push af
+	ld hl, hTempList
+	ld b, 4
+.recv_loop
+	pop de
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	dec b
+	jr nz, .recv_loop
+	ret
+
+; z if the turn holder is the opponent in a link duel, else nz,
+; with carry if it's the computer
+CheckWhoChooses:
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_LINK_OPP
+	ret z ; also nc
+	and DUELIST_TYPE_AI_OPP
+	jr nz, .computer
+	inc a ; nz
+	or a
+	ret
+.computer
+	or a
+	scf
+	ret
+
+; for attacks that do c damage to a Pokemon of your choice: go for a Benched Pokemon
+; only if that would Knock it Out and the Defending Pokemon would survive.
+; output: [hTemp_ffa0] = PLAY_AREA_*
+AIChooseTarget:
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTemp_ffa0], a
+	inc c
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp c
+	ret c
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp 2
+	ret c
+	push bc
+	farcall AIFindTargetForBenchAttack
+	pop bc
+	ld b, a
+	add DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp c
+	ret nc
+	ld a, b
+	ldh [hTemp_ffa0], a
+	ret
+
+RandomSpark_ArenaDamageEffect:
+	ld a, 10
+	farcall DamageIfArenaPokemonChosen
+	ret
+
+RandomSpark_BenchDamageEffect:
+	ld de, 10
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+RandomSpark_AIEffect:
+	ld a, 10
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+RandomSpark_AISelection:
+	ld c, 10
+	jp AIChooseTarget
+
+VolcanicAsh_ArenaDamageEffect:
+	ld a, 100
+	farcall DamageIfArenaPokemonChosen
+	ret
+
+VolcanicAsh_BenchDamageEffect:
+	ld de, 100
+	farcall DamageIfBenchedPokemonChosen
+	ret
+
+VolcanicAsh_AIEffect:
+	ld a, 100
+	farcall SetDefiniteDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+VolcanicAsh_AISelection:
+	ld c, 100
+	jp AIChooseTarget
+
+; the first 2 Energy cards that provide Fire
+VolcanicAsh_DiscardEffect:
+	ld a, TYPE_ENERGY_FIRE
+	farcall CreateListOfEnergyAttachedToArena
+	ld hl, wDuelTempList
+	ld c, 2
+.loop
+	ld a, [hli]
+	cp $ff
+	ret z
+	call PutCardInDiscardPile
+	dec c
+	jr nz, .loop
+	ret
+
+BlazeKick_AIEffect:
+	ld a, 40
+	lb de, 30, 50
+	farcall SetExpectedAIDamage
+	ret
+
+BlazeKickEffect:
+	ld hl, 20
+	call LoadTxRam3
+	ldtx de, BlazeKickCoinText
+	call TossCoin
+	jr nc, .tails
+	ld a, 20
+	jp AddToDamage
+.tails
+	farcall BurnEffect
+	ret
+
+HyperPump_AIEffect:
+	call HyperPump_DamageBoostEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; +20 for each basic Energy that isn't needed to pay the cost (1 Colorless), up to 4
+HyperPump_DamageBoostEffect:
+	call CountBasicEnergyOnArenaCard
+	ld e, PLAY_AREA_ARENA
+	push bc
+	call GetPlayAreaCardAttachedEnergies
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	or a
+	ret z
+	dec a
+	cp c
+	jr nc, .got_number
+	ld c, a ; one of the basic Energy cards pays the cost
+.got_number
+	ld a, c
+	cp 4
+	jr c, .got_boost
+	ld a, 4
+.got_boost
+	or a
+	ret z
+	add a
+	call ATimes10
+	jp AddToDamage
+
+; output: c = basic Energy cards attached to the turn holder's Active Pokemon
+CountBasicEnergyOnArenaCard:
+	ld c, 0
+	jp UltraEnergySource_DamageEffect.Count
+
+; damage to a Benched Pokemon, then on heads the opponent discards an Energy from the target
+CrushingWave_AfterDamageEffect:
+	farcall ThunderSpear_BenchDamageEffect
+	ldh a, [hTemp_ffa0]
+	or a ; cp PLAY_AREA_ARENA
+	jr nz, .can_affect
+	farcall HandleNoDamageOrEffect
+	ret c
+.can_affect
+	ldtx de, CrushingWaveCoinText
+	call TossCoin
+	ret nc
+	call SwapTurn
+	ldh a, [hTemp_ffa0]
+	call CreateArenaOrBenchEnergyCardList
+	jr c, .done ; no Energy
+	ld a, DUELVARS_DUELIST_TYPE
+	call GetTurnDuelistVariable
+	cp DUELIST_TYPE_PLAYER
+	jr nz, .first_card
+	ld a, [wDuelType]
+	cp DUELTYPE_LINK
+	jr z, .first_card
+; the player chooses
+	ldtx hl, ChooseEnergyToDiscardText
+	call DrawWideTextBox_WaitForInput
+	ldh a, [hTemp_ffa0]
+	bank1call DisplayEnergyDiscardScreen
+.loop_input
+	bank1call HandleEnergyDiscardMenuInput
+	jr c, .loop_input
+	ldh a, [hTempCardIndex_ff98]
+	jr .discard
+; so that nothing has to be sent in link duels
+.first_card
+	ld a, [wDuelTempList]
+.discard
+	push af
+	call PutCardInDiscardPile
+	pop af
+	ldtx hl, WasDiscardedText
+	bank1call DisplayCardDetailScreen
+	call UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+.done
+	jp SwapTurn
+
+; ---- Sceptile ex
+
+GreenHeal_HealEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+.loop
+	push bc
+	call GreenHeal_GetAmount
+	pop bc
+	or a
+	jr z, .next
+	ld e, a
+	ld a, b
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	add e
+	ld [hl], a
+.next
+	inc b
+	dec c
+	jr nz, .loop
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	ldtx hl, GreenHealText
+	jp DrawWideTextBox_WaitForInput
+
+; output: a = damage that Green Heal can remove from the Pokemon at b (PLAY_AREA_*)
+GreenHeal_GetAmount:
+	ld e, b
+	push bc
+	call GetPlayAreaCardAttachedEnergies
+	pop bc
+	ld a, [wAttachedEnergies + GRASS]
+	or a
+	ret z
+	ld e, b
+	call GetCardDamageAndMaxHP
+	cp 40
+	ret c
+	ld a, 40
+	ret
+
+; carry if Green Heal would remove at least 6 damage counters
+GreenHeal_AICheck::
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	lb de, 0, 0
+	ld b, PLAY_AREA_ARENA
+.loop
+	push bc
+	push de
+	call GreenHeal_GetAmount
+	pop de
+	pop bc
+	add d
+	ld d, a
+	inc b
+	dec c
+	jr nz, .loop
+	ld a, d
+	cp 60
+	ccf
+	ret
+
+PoisonRingEffect:
+	farcall PoisonEffect
+	jp CantRetreatEffect
+
+; Sceptile ex can't use it two turns in a row (it uses the same flag as Stockpile)
+SlashingStrike_Check:
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
+	call GetTurnDuelistVariable
+	bit SUBSTATUS3_STOCKPILE_F, [hl]
+	ret z
+	ldtx hl, SlashingStrikeNotNowText
+	scf
+	ret
+
+; ---- Suicune ex
+
+EnergyFlip_BenchCheck:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ldtx hl, EffectNoPokemonOnTheBenchText
+	cp 2
+	ret
+
+; output: [hTempList + 0] = the Benched Pokemon, 1 = Energy card or $ff, 2 = where it goes
+EnergyFlip_PlayerSelection:
+	ldtx hl, ChooseBenchedPokemonToDamageText
+	call DrawWideTextBox_WaitForInput
+	call SwapTurn
+.select_bench
+	bank1call HasAlivePokemonInBench
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select_bench
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	push af
+	call CreateArenaOrBenchEnergyCardList
+	ld a, $ff
+	jr c, .no_energy
+	card_choice AnyCardFilter, ChooseEnergyToMoveShortText, EnergyCardsText, TRUE
+	ld c, 1
+	call ChooseCards
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .no_energy
+	pop bc ; b = the Benched Pokemon
+	push bc
+	push af
+	call ChooseAnotherPokemonForEnergy
+	pop af
+	ld c, b
+	jr .got_choices
+.no_energy
+	ld c, 0
+.got_choices
+	pop hl ; h = the Benched Pokemon
+	ldh [hTempList + 1], a
+	ld a, h
+	ldh [hTempList + 0], a
+	ld a, c
+	ldh [hTempList + 2], a
+	or a
+	jp SwapTurn
+
+; b = PLAY_AREA_* that can't be chosen. output: b = the choice
+ChooseAnotherPokemonForEnergy:
+	push bc
+	call EmptyScreen
+	ldtx hl, ChoosePokemonToMoveEnergyToText
+	call DrawWideTextBox_WaitForInput
+	pop bc
+.select
+	push bc
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	pop bc
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	cp b
+	jr z, .select
+	ld b, a
+	ret
+
+; the computer only does the damage
+EnergyFlip_AISelection:
+	farcall AIFindTargetForBenchAttack
+	ldh [hTempList + 0], a
+	ld a, $ff
+	ldh [hTempList + 1], a
+	ret
+
+EnergyFlip_DamageMoveEffect:
+	ld de, 10
+	farcall DamageIfBenchedPokemonChosen
+	ldh a, [hTempList + 1]
+	cp $ff
+	ret z
+	ld b, a
+	ldh a, [hTempList + 2]
+	ld e, a
+	ld a, b
+	call SwapTurn
+	call AddCardToHand
+	call PutHandCardInPlayArea
+	call SwapTurn
+	jp UpdateHPBonuses
+
+; [hTemp_ffa0] = TRUE to return the Energy
+ReverseStream_PlayerSelection:
+	call CountBasicEnergyOnArenaCard
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	or c
+	ret z ; no basic Energy
+	ldtx hl, ReturnBasicEnergyText
+	call YesOrNoMenuWithText
+	ccf
+	ret nc ; No
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; only to Knock Out the Defending Pokemon
+ReverseStream_AISelection:
+	xor a ; FALSE
+	ldh [hTemp_ffa0], a
+	call CountBasicEnergyOnArenaCard
+	ld a, c
+	call ATimes10
+	ld c, a
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 50 + 1
+	ret c
+	sub 50
+	dec a
+	cp c
+	ret nc
+	ld a, TRUE
+	ldh [hTemp_ffa0], a
+	ret
+
+ReverseStream_DamageBoostEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	call CountBasicEnergyOnArenaCard
+	ld a, c
+	call ATimes10
+	jp AddToDamage
+
+ReverseStream_ReturnEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	ret z
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	ld hl, wDuelTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jp z, UpdateHPBonuses
+	ld c, a
+	push hl
+	push bc
+	call BasicEnergyFilter
+	pop bc
+	pop hl
+	jr nc, .loop
+	ld a, c
+	call AddCardToHand
+	jr .loop
+
+; ---- Rayquaza ex
+
+SpiralGrowthEffect:
+	ld c, 0
+.loop_coins
+	push bc
+	ldtx de, SpiralGrowthCoinText
+	xor a
+	call TossCoinATimes
+	pop bc
+	jr nc, .tails
+	inc c
+	jr .loop_coins
+.tails
+	ld a, c
+	or a
+	ret z
+	cp 7
+	jr c, .got_number
+	ld c, 7 ; as many as fit in hTempList
+.got_number
+	push bc
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	card_choice AnyCardFilter, ChooseBasicEnergyText, DuelistDiscardPileText, FALSE
+	pop bc
+	call CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	call ChooseCards
+	call SendTempList
+	jr .attach
+.link_opp
+	call RecvTempList
+	jr .attach
+.computer
+	; the types that Dragon Burst needs first
+	push bc
+	ld hl, FireOrLightningEnergyFilter
+	call SetCardFilter
+	pop bc
+	call AIChooseCards
+	ld a, [wNumChosenCards]
+	or a
+	jr nz, .attach
+	ld hl, AnyCardFilter
+	call SetCardFilter
+	ld c, 1
+	call AIChooseCards
+.attach
+	ld hl, hTempList
+.loop_attach
+	ld a, [hli]
+	cp $ff
+	jp z, UpdateHPBonuses
+	push hl
+	push af
+	call MoveDiscardPileCardToHand
+	call AddCardToHand
+	ld e, PLAY_AREA_ARENA
+	call PutHandCardInPlayArea
+	pop af
+	ldtx hl, WasAttachedText
+	bank1call DisplayCardDetailScreen
+	pop hl
+	jr .loop_attach
+
+FireOrLightningEnergyFilter:
+	call GetCardIDFromDeckIndex
+	cp16 FIRE_ENERGY
+	jr z, .yes
+	cp16 LIGHTNING_ENERGY
+	jr z, .yes
+	or a
+	ret
+.yes
+	scf
+	ret
+
+; output: b = Energy cards that provide Fire, c = Lightning
+DragonBurst_CountEnergy:
+	ld a, TYPE_ENERGY_FIRE
+	farcall CreateListOfEnergyAttachedToArena
+	push af
+	ld a, TYPE_ENERGY_LIGHTNING
+	farcall CreateListOfEnergyAttachedToArena
+	ld c, a
+	pop af
+	ld b, a
+	ret
+
+; [hTemp_ffa0] = type of Energy to discard (TYPE_ENERGY_*)
+DragonBurst_PlayerSelection:
+	ldtx hl, DragonBurstTypeText
+	call YesOrNoMenuWithText
+	ld a, TYPE_ENERGY_FIRE
+	jr nc, .got_type
+	ld a, TYPE_ENERGY_LIGHTNING
+.got_type
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+DragonBurst_AISelection:
+	call DragonBurst_CountEnergy
+	ld a, b
+	cp c
+	ld a, TYPE_ENERGY_FIRE
+	jr nc, .got_type
+	ld a, TYPE_ENERGY_LIGHTNING
+.got_type
+	ldh [hTemp_ffa0], a
+	ret
+
+DragonBurst_AIEffect:
+	call DragonBurst_CountEnergy
+	ld a, b
+	cp c
+	jr nc, .got_number
+	ld a, c
+.got_number
+	call DragonBurst_SetDamage
+	farcall SetDefiniteAIDamage
+	ret
+
+DragonBurst_DamageEffect:
+	ldh a, [hTemp_ffa0]
+	farcall CreateListOfEnergyAttachedToArena
+;	fallthrough
+
+; 40 * a, up to 240
+DragonBurst_SetDamage:
+	cp 6
+	jr c, .got_number
+	ld a, 6
+.got_number
+	add a
+	add a
+	call ATimes10
+	farcall SetDefiniteDamage
+	ret
+
+DragonBurst_DiscardEffect:
+	ldh a, [hTemp_ffa0]
+	farcall DiscardAllEnergyOfType
+	jp UpdateHPBonuses
+
+; ---- Magneton
+
+MagneticField_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	ldtx hl, NotEnoughCardsInHandText
+	cp 1
+	ret c
+	jp EnergyRestore_DiscardPileCheck
+
+; hTempList = card from the hand, then up to 2 Energy cards, and $ff.
+; the list of Energy is made first, so the discarded card can't come back
+MagneticFieldEffect:
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call CheckWhoChooses
+	jr z, .link_opp
+	jr c, .computer
+	call CreateHandCardList
+	card_choice AnyCardFilter, ChooseCardToDiscardText, DuelistHandText, FALSE
+	ld c, 1
+	call ChooseCards
+	ldh a, [hTempList]
+	push af
+	call .SetUpEnergy
+	call ChooseCards
+	pop af
+	call .InsertCard
+	call SendTempList
+	jr .execute
+.link_opp
+	call RecvTempList
+	jr .execute
+.computer
+	call MagneticField_AIChooseCard
+	push af
+	call .SetUpEnergy
+	call AIChooseCards
+	pop af
+	call .InsertCard
+.execute
+	ldh a, [hTempList]
+	call RemoveCardFromHand
+	call PutCardInDiscardPile
+	; the Energy cards are the rest of the list
+	ld hl, hTempList + 1
+	ld de, hTempList
+	ld b, 3
+.shift
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .shift
+	call EnergyRestore_AddToHandEffect
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	call ExchangeRNG
+	ret
+
+.SetUpEnergy
+	farcall CreateEnergyCardListFromDiscardPile_OnlyBasic
+	card_choice AnyCardFilter, ChooseUpTo2EnergyText, DuelistDiscardPileText, TRUE
+	ld c, 2
+	ret
+
+; put a in front of the list of up to 2 cards
+.InsertCard
+	ld b, a
+	ldh a, [hTempList + 0]
+	ld c, a
+	ldh a, [hTempList + 1]
+	ld d, a
+	ld a, b
+	ldh [hTempList + 0], a
+	ld a, c
+	ldh [hTempList + 1], a
+	cp $ff
+	ret z
+	ld a, d
+	ldh [hTempList + 2], a
+	ld a, $ff
+	ldh [hTempList + 3], a
+	ret
+
+; output: a = card in hand that the computer can do without: a duplicate, or else
+;         the first one if it has at least 4. carry if none
+MagneticField_AIChooseCard::
+	call CreateHandCardList
+	ret c
+	ld hl, wDuelTempList
+	farcall FindDuplicateCards
+	ret nc
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	call GetTurnDuelistVariable
+	cp 4
+	ret c
+	call CreateHandCardList
+	ld a, [wDuelTempList]
+	or a
+	ret
+
+MagneticForce_AIEffect:
+	call MagneticForce_DamageEffect
+	farcall SetDefiniteAIDamage
+	ret
+
+; 10 times the Energy attached to all of the turn holder's Pokemon
+MagneticForce_DamageEffect:
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld d, a
+	lb bc, 0, PLAY_AREA_ARENA ; b = total
+.loop
+	push bc
+	push de
+	ld e, c
+	call GetPlayAreaCardAttachedEnergies
+	pop de
+	pop bc
+	ld a, [wTotalAttachedEnergies]
+	add b
+	ld b, a
+	inc c
+	dec d
+	jr nz, .loop
+	ld a, b
+	jp SetDamageToTensOfA
+
+; ---- Bellossom
+
+HealDance_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	; only one Heal Dance each turn
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+.loop
+	ld a, b
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 BELLOSSOM
+	jr nz, .next
+	ld a, b
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	bit USED_PKMN_POWER_THIS_TURN_F, a
+	jr nz, .already_used
+.next
+	inc b
+	dec c
+	jr nz, .loop
+	farcall CheckIfPlayAreaHasAnyDamage
+	ldtx hl, NoPokemonWithDamageCountersText
+	ret
+.already_used
+	ldtx hl, OnlyOncePerTurnText
+	scf
+	ret
+
+HealDance_HealEffect:
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	call CheckWhoChooses
+	jr z, .link_opp
+	jr c, .got_target
+	ldtx hl, ChoosePokemonToHealText
+	call DrawWideTextBox_WaitForInput
+	bank1call HasAlivePokemonInPlayArea
+.select
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .select
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hPlayAreaEffectTarget], a
+	ld e, a
+	call GetCardDamageAndMaxHP
+	or a
+	jr z, .select ; not damaged
+	ldh a, [hPlayAreaEffectTarget]
+	call SerialSend8Bytes
+	jr .got_target
+.link_opp
+	call SerialRecv8Bytes
+	ldh [hPlayAreaEffectTarget], a
+.got_target
+	ldh a, [hPlayAreaEffectTarget]
+	ld e, a
+	call GetCardDamageAndMaxHP
+	cp 20
+	jr c, .got_amount
+	ld a, 20
+.got_amount
+	ld c, a
+	ldh a, [hPlayAreaEffectTarget]
+	add DUELVARS_ARENA_CARD_HP
+	call GetTurnDuelistVariable
+	add c
+	ld [hl], a
+	ldh a, [hPlayAreaEffectTarget]
+	farcall DrawPlayAreaScreenToShowChanges
+	call ExchangeRNG
+	ret
+
+; [hTemp_ffa0] = number in the list of Special Conditions, or $ff
+MiraclePowder_PlayerSelection:
+	call MiraclePowder_TossCoin
+	ret nc
+	call EmptyScreen
+	lb de, 0, 0
+	lb bc, 20, 12
+	call DrawRegularTextBox
+	lb de, 3, 1
+	ldtx hl, SpecialConditionListText
+	call InitTextPrinting_ProcessTextFromID
+	ldtx hl, ChooseSpecialConditionText
+	call DrawWideTextBox_PrintText
+	ld hl, .menu_params
+	xor a
+	call InitializeMenuParameters
+	call EnableLCD
+.loop_input
+	call DoFrame
+	call HandleMenuInput
+	jr nc, .loop_input
+	cp MENU_CANCEL
+	jr z, .loop_input ; must choose
+	ldh [hTemp_ffa0], a
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	or a
+	ret
+
+.menu_params
+	db 1, 1 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db 5 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+; Paralyzed, or Poisoned if it already is
+MiraclePowder_AISelection:
+	call MiraclePowder_TossCoin
+	ret nc
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp PARALYZED
+	ld a, 3 ; Paralyzed
+	jr nz, .got_condition
+	inc a ; Poisoned
+.got_condition
+	ldh [hTemp_ffa0], a
+	ret
+
+; return carry if heads
+MiraclePowder_TossCoin:
+	ld a, $ff
+	ldh [hTemp_ffa0], a
+	ldtx de, MiraclePowderCoinText
+	ld a, 1
+	farcall Serial_TossCoinATimes
+	cp 1
+	ccf
+	ret
+
+MiraclePowder_StatusEffect:
+	ldh a, [hTemp_ffa0]
+	or a
+	jr z, .asleep
+	dec a
+	jr z, .burned
+	dec a
+	jr z, .confused
+	dec a
+	jr z, .paralyzed
+	dec a
+	ret nz ; tails
+	farcall PoisonEffect
+	ret
+.asleep
+	farcall SleepEffect
+	ret
+.burned
+	farcall BurnEffect
+	ret
+.confused
+	farcall ConfusionEffect
+	ret
+.paralyzed
+	farcall ParalysisEffect
+	ret
+
+; ---- Team Aqua's Manectric
+
+; return carry if the Pokemon at a (PLAY_AREA_*) has Team Aqua in its name
+IsTeamAquaPokemon:
+	push hl
+	push de
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	cp16 TEAM_AQUAS_ELECTRIKE
+	jr z, .yes
+	cp16 TEAM_AQUAS_MANECTRIC
+	jr z, .yes
+	or a
+	jr .done
+.yes
+	scf
+.done
+	pop de
+	pop hl
+	ret
+
+; carry if the Pokemon at b is Team Aqua's and has a basic Energy card. preserves bc
+PowerShift_CanMoveFrom:
+	ld a, b
+	call IsTeamAquaPokemon
+	ret nc
+	push bc
+	call PowerShift_SetUp
+	call c, .NoEnergy
+	call AnyCardPassesFilter
+	pop bc
+	ret
+.NoEnergy
+	ld a, $ff
+	ld [wDuelTempList], a
+	ret
+
+; list the Energy cards of the Pokemon at b. carry if none
+PowerShift_SetUp:
+	push bc
+	card_choice BasicEnergyFilter, ChooseEnergyToMoveShortText, EnergyCardsText, TRUE
+	pop bc
+	ld a, b
+	call CreateArenaOrBenchEnergyCardList
+	ld c, 6 ; as many as fit in hTempList, with the $ff and the target
+	ret
+
+PowerShift_Check:
+	farcall OncePerTurnPower_Check
+	ret c
+	ldh a, [hTemp_ffa0]
+	push af
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	cp 2
+	jr c, .cant_use
+	ld b, PLAY_AREA_ARENA
+.loop
+	call PowerShift_CanMoveFrom
+	jr c, .can_use
+	inc b
+	dec c
+	jr nz, .loop
+.cant_use
+	pop af
+	ldtx hl, NoTeamAquaEnergyText
+	scf
+	ret
+.can_use
+	pop af
+	ldh [hTemp_ffa0], a
+	or a
+	ret
+
+; hTempList = up to 6 Energy cards and $ff, [hTempList + 7] = the Pokemon that gets them
+PowerShift_MoveEffect:
+	ldh a, [hTemp_ffa0]
+	add DUELVARS_ARENA_CARD_FLAGS
+	call GetTurnDuelistVariable
+	push hl
+	call CheckWhoChooses
+	jr z, .link_opp
+	ld a, $ff
+	ldh [hTempList], a
+	call nc, .Choose ; the computer doesn't use this Power
+	call SendTempList
+	jr .move
+.link_opp
+	call RecvTempList
+.move
+	pop hl
+	ldh a, [hTempList]
+	cp $ff
+	jr z, .done ; cancelled
+	set USED_PKMN_POWER_THIS_TURN_F, [hl]
+	ld hl, hTempList
+.loop
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	ld b, a
+	ldh a, [hTempList + 7]
+	ld e, a
+	ld a, b
+	push hl
+	call AddCardToHand
+	call PutHandCardInPlayArea
+	pop hl
+	jr .loop
+.done
+	call UpdateHPBonuses
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call DrawDuelMainScene
+	call ExchangeRNG
+	ret
+
+.Choose
+	ldtx hl, ChooseTeamAquaPokemonText
+	call DrawWideTextBox_WaitForInput
+.select
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	jr c, .cancel
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	call PowerShift_CanMoveFrom
+	jr nc, .select
+	push bc
+	call PowerShift_SetUp
+	call ChooseCards
+	pop bc
+	ldh a, [hTempList]
+	cp $ff
+	ret z
+	call ChooseAnotherPokemonForEnergy
+	ld a, b
+	ldh [hTempList + 7], a
+	ret
+.cancel
+	ld a, $ff
+	ldh [hTempList], a
+	ret
+
+Thunderspark_BenchDamageEffect:
+	ld a, TRUE
+	ld [wIsDamageToSelf], a
+	call .DamageBench
+	xor a ; FALSE
+	ld [wIsDamageToSelf], a
+	call SwapTurn
+	call .DamageBench
+	jp SwapTurn
+
+; 10 damage to each of the turn holder's Benched Pokemon with Energy
+.DamageBench
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld c, a
+	ld b, PLAY_AREA_ARENA
+	jr .next
+.loop
+	push bc
+	ld a, b
+	call CreateArenaOrBenchEnergyCardList
+	pop bc
+	jr c, .next ; no Energy
+	push bc
+	ld de, 10
+	call DealDamageToPlayAreaPokemon_RegularAnim
+	pop bc
+.next
+	inc b
+	dec c
+	jr nz, .loop
+	ret

@@ -215,6 +215,7 @@ DEF WR_FIGHTING  EQU $08
 DEF WR_PSYCHIC   EQU $04
 DEF WR_METAL     EQU $02
 DEF WR_DARKNESS  EQU $01
+DEF WR_COLORLESS EQU $ff ; only as a Weakness, and not together with others. see CheckWeakness
 
 ; CARD_DATA_ATTACK*_CATEGORY constants
 DEF DAMAGE_NORMAL EQU $00
