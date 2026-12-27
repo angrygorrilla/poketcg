@@ -2,7 +2,7 @@
 #
 # No game file is stored anywhere: ORIGINAL is the last commit of the untouched pret
 # disassembly, which builds the original US game byte for byte (checked below).
-# The hack is built from master, and the older versions from their own branches.
+# The hack is built from master, and the older versions from fixed commits.
 # Each one is built, compared against it, and only the differences go
 # into the pages. The built games stay on the runner and are never uploaded.
 name: Patchers
@@ -17,6 +17,8 @@ env:
   # Last commit with placeholder art. The printed cards' art isn't ours to publish,
   # so the public patcher uses these files for every card in tools/card_art/card_art.csv.
   PLACEHOLDERS: 5fee663f
+  # Older versions, frozen. All are part of master's history, so no branch is needed.
+  OLD_VERSIONS: hoenn=d0e5ff74 speedup=700ba2ef bigcards=3e812854
 
 permissions:
   contents: write
@@ -57,8 +59,9 @@ jobs:
 
       - name: Build each version
         run: |
-          for b in master hoenn speedup bigcards; do
-            git worktree add -q --detach ../b/$b origin/$b
+          for v in master=$GITHUB_SHA $OLD_VERSIONS; do
+            b=${v%%=*}
+            git worktree add -q --detach ../b/$b ${v#*=}
             if [ $b = master ]; then
               tail -n +2 ../b/$b/tools/card_art/card_art.csv | cut -d, -f1 | sed 's|.*|src/gfx/cards/&.png|' |
                 git -C ../b/$b checkout -q $PLACEHOLDERS --pathspec-from-file=-
@@ -72,7 +75,7 @@ jobs:
           cp ../b/master/docs/index.html site/ # it lists every version
           touch site/.nojekyll
           base=../b/original/poketcg.gbc
-          mk() { python3 tools/make_patcher.py $base ../b/$1/poketcg_quickstart.gbc "site/$2" "$3" "$4" "$(git rev-parse origin/$1)"; }
+          mk() { python3 tools/make_patcher.py $base ../b/$1/poketcg_quickstart.gbc "site/$2" "$3" "$4" "$(git -C ../b/$1 rev-parse HEAD)"; }
           mk hoenn    TCG_Hoenn_Patcher.html            "TCG Hoenn patcher"                     poketcg_hoenn.gbc
           mk speedup  TCG_Hoenn_Fast_Patcher.html       "TCG Hoenn Fast patcher"                poketcg_hoenn_fast.gbc
           mk bigcards TCG_BigCards_Test_Patcher.html    "TCG Hoenn bigger cards (test) patcher" poketcg_bigcards_test.gbc
@@ -86,5 +89,5 @@ jobs:
           git init -q -b gh-pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Patchers built from master $(git -C .. rev-parse --short origin/master), hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards)"
+            commit -qm "Patchers built from master ${GITHUB_SHA::8}, $OLD_VERSIONS"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
