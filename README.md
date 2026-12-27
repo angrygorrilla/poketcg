@@ -418,6 +418,7 @@ original US ROM. The patching happens on your device, with nothing to install or
 - [Latest version](https://angrygorrilla.github.io/poketcg/TCG_Main_Patcher.html) (the `master` branch, work in progress)
 - Older: [normal speed](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Patcher.html) (`hoenn`), [fast](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Fast_Patcher.html) (`speedup`)
   and [bigger cards](https://angrygorrilla.github.io/poketcg/TCG_BigCards_Test_Patcher.html) (`bigcards`)
+  (frozen: the site always builds these from the same commits)
 
 The site rebuilds itself: each push to `master` runs the [Patchers workflow](.github/workflows/patchers.yml).
 It builds the original game from the last untouched pret commit (checked against the SHA-1 below), builds every
