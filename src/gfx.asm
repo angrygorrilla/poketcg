@@ -49,6 +49,8 @@ BurnedSymbolGraphics:: ; right after AsleepSymbolGraphics
 INCBIN "gfx/duel/burned_symbol.2bpp"
 RainbowSymbolGraphics:: ; right after BurnedSymbolGraphics
 INCBIN "gfx/duel/rainbow_symbol.2bpp"
+HalfPipsGraphics:: ; right after RainbowSymbolGraphics
+INCBIN "gfx/duel/half_pips.2bpp"
 
 CgbDarknessIconGraphics::
 INCBIN "gfx/duel/cgb_darkness_icon.2bpp"
@@ -2061,14 +2063,6 @@ MachopCardGfx::
 	INCBIN "gfx/cards/machop.2bpp"
 	INCBIN "gfx/cards/machop.pal"
 
-MinunLv14CardGfx::
-	INCBIN "gfx/cards/minunlv14.2bpp"
-	INCBIN "gfx/cards/minunlv14.pal"
-
-PlusleLv14CardGfx::
-	INCBIN "gfx/cards/pluslelv14.2bpp"
-	INCBIN "gfx/cards/pluslelv14.pal"
-
 SECTION "Card Gfx 8", ROMX
 
 JynxCardGfx::
@@ -3507,14 +3501,6 @@ TentacoolCardGfx::
 VoltorbCardGfx::
 	INCBIN "gfx/cards/voltorb.2bpp"
 	INCBIN "gfx/cards/voltorb.pal"
-
-MinunLv24CardGfx::
-	INCBIN "gfx/cards/minunlv24.2bpp"
-	INCBIN "gfx/cards/minunlv24.pal"
-
-PlusleLv24CardGfx::
-	INCBIN "gfx/cards/pluslelv24.2bpp"
-	INCBIN "gfx/cards/pluslelv24.pal"
 
 ShedinjaCardGfx::
 	INCBIN "gfx/cards/shedinja.2bpp"

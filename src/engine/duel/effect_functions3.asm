@@ -5753,43 +5753,6 @@ KarateChop_DamageEffect:
 	farcall SetDefiniteDamage
 	ret
 
-; output: [hTemp_ffa0] = Energy card attached to the Defending Pokemon, or $ff
-MinusEnergy_TossCoin:
-	ld a, $ff
-	ldh [hTemp_ffa0], a
-	ldtx de, IfHeadsReturnEnergyText
-	ld a, 1
-	farcall Serial_TossCoinATimes
-	cp 1
-	ccf
-	ret
-
-MinusEnergy_PlayerSelection:
-	call MinusEnergy_TossCoin
-	ret nc
-	ldtx hl, ChooseEnergyToReturnText
-	jp ChooseDefendingPokemonEnergy
-
-MinusEnergy_AISelection:
-	call MinusEnergy_TossCoin
-	ret nc
-	farcall GolduckHyperBeam_AISelectEffect
-	ret
-
-MinusEnergy_ReturnEffect:
-	farcall HandleNoDamageOrEffect
-	ret c
-	ldh a, [hTemp_ffa0]
-	cp $ff
-	ret z
-	call SwapTurn
-	call GetTurnDuelistVariable
-	cp CARD_LOCATION_ARENA
-	ld a, l
-	call z, AddCardToHand
-	call SwapTurn
-	ret
-
 SplashAbout_AIEffect:
 	call SplashAbout_DamageBoostEffect
 	farcall SetDefiniteAIDamage
@@ -6442,13 +6405,13 @@ MassDestruction_AIEffect:
 	ret
 
 MassDestruction_KnockOutEffect:
-	ld a, 250
+	ld a, MAX_HP
 	farcall SetDefiniteDamage
 	farcall ElectrodeSonicboom_UnaffectedByColorEffect
 	ret
 
 MassDestruction_RecoilEffect:
-	ld a, 200
+	ld a, MAX_HP
 	farcall DealRecoilDamageToSelf
 	ret
 
@@ -6938,209 +6901,6 @@ IsWeaknessIgnored::
 	ret
 
 ; ---- wave 4, part 3: attacks and Powers
-
-CheerOn_Check:
-	call CheerOn_Count
-	ldtx hl, NoDamagedPokemonText
-	cp 1
-	ret
-
-; a = how many of the turn holder's Pokemon have damage counters
-CheerOn_Count::
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld b, a
-	ld c, 0
-.loop
-	dec b
-	push bc
-	ld e, b
-	call GetCardDamageAndMaxHP
-	pop bc
-	or a
-	jr z, .next
-	inc c
-.next
-	ld a, b
-	or a
-	jr nz, .loop
-	ld a, c
-	ret
-
-CheerOnEffect:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetTurnDuelistVariable
-	ld b, a
-.loop
-	dec b
-	push bc
-	ld e, b
-	call GetCardDamageAndMaxHP
-	pop bc
-	or a
-	jr z, .next
-	ld a, b
-	add DUELVARS_ARENA_CARD_HP
-	call GetTurnDuelistVariable
-	add 10
-	ld [hl], a
-.next
-	ld a, b
-	or a
-	jr nz, .loop
-	xor a ; PLAY_AREA_ARENA
-	farcall DrawPlayAreaScreenToShowChanges
-	xor a
-	ld [wDuelDisplayedScreen], a
-	bank1call DrawDuelMainScene
-	ret
-
-; a = damage to the opponent's Pokemon at a (PLAY_AREA_*)
-SpecialCircuit_GetDamage:
-	call SwapTurn
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call HasPokePowerOrBody
-	call SwapTurn
-	ld a, 20
-	ret nc
-	add a ; 40
-	ret
-
-SpecialCircuit_AIEffect:
-	xor a ; PLAY_AREA_ARENA
-	call SpecialCircuit_GetDamage
-	farcall SetDefiniteDamage
-	farcall SetDefiniteAIDamage
-	ret
-
-SpecialCircuit_ArenaDamageEffect:
-	ldh a, [hTemp_ffa0]
-	or a ; cp PLAY_AREA_ARENA
-	ret nz
-	call SpecialCircuit_GetDamage
-	farcall SetDefiniteDamage
-	ret
-
-SpecialCircuit_BenchDamageEffect:
-	ldh a, [hTemp_ffa0]
-	or a
-	ret z
-	call SpecialCircuit_GetDamage
-	ld e, a
-	ld d, 0
-	farcall DamageIfBenchedPokemonChosen
-	ret
-
-; a Pokemon that this Knocks Out, or else the one that takes the most damage
-SpecialCircuit_AISelection:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetNonTurnDuelistVariable
-	ld c, a
-	ld de, 0 ; d = best score, e = PLAY_AREA_*
-.loop
-	dec c
-	push bc
-	push de
-	ld a, c
-	call SpecialCircuit_GetDamage
-	pop de
-	pop bc
-	ld b, a
-	ld a, c
-	add DUELVARS_ARENA_CARD_HP
-	call GetNonTurnDuelistVariable
-	dec a
-	cp b
-	ld a, b
-	jr nc, .got_score
-	add 100 ; Knocks it Out
-.got_score
-	cp d
-	jr c, .next
-	ld d, a
-	ld e, c
-.next
-	ld a, c
-	or a
-	jr nz, .loop
-	ld a, e
-	ldh [hTemp_ffa0], a
-	ret
-
-; a = damage to the opponent's Pokemon at a (PLAY_AREA_*)
-ExtraCircuit_GetDamage:
-	call SwapTurn
-	add DUELVARS_ARENA_CARD
-	call GetTurnDuelistVariable
-	call GetCardIDFromDeckIndex
-	farcall CheckPokemonExCardID
-	call SwapTurn
-	ld a, 20
-	ret nc
-	add a ; 40
-	ret
-
-ExtraCircuit_AIEffect:
-	xor a ; PLAY_AREA_ARENA
-	call ExtraCircuit_GetDamage
-	farcall SetDefiniteDamage
-	farcall SetDefiniteAIDamage
-	ret
-
-ExtraCircuit_ArenaDamageEffect:
-	ldh a, [hTemp_ffa0]
-	or a ; cp PLAY_AREA_ARENA
-	ret nz
-	call ExtraCircuit_GetDamage
-	farcall SetDefiniteDamage
-	ret
-
-ExtraCircuit_BenchDamageEffect:
-	ldh a, [hTemp_ffa0]
-	or a
-	ret z
-	call ExtraCircuit_GetDamage
-	ld e, a
-	ld d, 0
-	farcall DamageIfBenchedPokemonChosen
-	ret
-
-; a Pokemon that this Knocks Out, or else the one that takes the most damage
-ExtraCircuit_AISelection:
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetNonTurnDuelistVariable
-	ld c, a
-	ld de, 0 ; d = best score, e = PLAY_AREA_*
-.loop
-	dec c
-	push bc
-	push de
-	ld a, c
-	call ExtraCircuit_GetDamage
-	pop de
-	pop bc
-	ld b, a
-	ld a, c
-	add DUELVARS_ARENA_CARD_HP
-	call GetNonTurnDuelistVariable
-	dec a
-	cp b
-	ld a, b
-	jr nc, .got_score
-	add 100 ; Knocks it Out
-.got_score
-	cp d
-	jr c, .next
-	ld d, a
-	ld e, c
-.next
-	ld a, c
-	or a
-	jr nz, .loop
-	ld a, e
-	ldh [hTemp_ffa0], a
-	ret
 
 ; a = damage counters: 1, and 1 for each of its own
 DamageCurse_GetCounters:

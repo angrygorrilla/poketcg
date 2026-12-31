@@ -94,6 +94,23 @@ GetCardName::
 	pop hl
 	ret
 
+; input: de = card ID of a Pokemon
+; output: a = HP printed on the card
+; preserves bc, de and hl
+GetCardHP::
+	push hl
+	push bc
+	call GetCardPointer
+	ld bc, CARD_DATA_HP
+	add hl, bc
+	call BankpushROM2
+	ld l, [hl]
+	call BankpopROM
+	ld a, l
+	pop bc
+	pop hl
+	ret
+
 ; from the card id in de, returns type into a, rarity into b, and set into c
 GetCardTypeRarityAndSet::
 	push hl

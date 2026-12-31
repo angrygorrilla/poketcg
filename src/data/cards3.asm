@@ -107,7 +107,7 @@ CameruptLv31Card:
 	gfx CameruptLv31CardGfx ; gfx
 	tx CameruptName ; name
 	db DIAMOND ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw CAMERUPT_LV31
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -158,7 +158,7 @@ HoundoomCard:
 	gfx HoundoomCardGfx ; gfx
 	tx HoundoomName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw HOUNDOOM
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -515,7 +515,7 @@ HoundourCard:
 	gfx HoundourCardGfx ; gfx
 	tx HoundourName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw HOUNDOUR
 	db 50 ; hp
 	db BASIC ; stage
@@ -719,7 +719,7 @@ NumelLv13Card:
 	gfx NumelLv13CardGfx ; gfx
 	tx NumelName ; name
 	db CIRCLE ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw NUMEL_LV13
 	db 40 ; hp
 	db BASIC ; stage
@@ -1178,7 +1178,7 @@ PsyduckLv11Card:
 	gfx PsyduckLv11CardGfx ; gfx
 	tx PsyduckName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw PSYDUCK_LV11
 	db 40 ; hp
 	db BASIC ; stage
@@ -1382,7 +1382,7 @@ HuntailCard:
 	gfx HuntailCardGfx ; gfx
 	tx HuntailName ; name
 	db STAR ; rarity
-	db RUINS | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw HUNTAIL
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -1586,7 +1586,7 @@ StarmieCard:
 	gfx StarmieCardGfx ; gfx
 	tx StarmieName ; name
 	db DIAMOND ; rarity
-	db RUINS | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw STARMIE
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -1688,7 +1688,7 @@ TentacruelCard:
 	gfx TentacruelCardGfx ; gfx
 	tx TentacruelName ; name
 	db DIAMOND ; rarity
-	db RUINS | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw TENTACRUEL
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2039,108 +2039,6 @@ MachopCard:
 	dw 43 * 10 ; weight
 	tx MachopDescription ; description
 	db HAS_EVOLUTION ; AI info
-
-MinunLv14Card:
-	db TYPE_PKMN_LIGHTNING ; type
-	gfx MinunLv14CardGfx ; gfx
-	tx MinunName ; name
-	db CIRCLE ; rarity
-	db RUINS | NONE ; sets
-	dw MINUN_LV14
-	db 50 ; hp
-	db BASIC ; stage
-	dw NONE ; pre-evo name
-
-	; attack 1
-	energy COLORLESS, 1 ; energies
-	tx MinusEnergyName ; name
-	tx MinusEnergyDescription ; description
-	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_NORMAL ; category
-	dw MinunMinusEnergyEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_THUNDERSHOCK ; animation
-
-	; attack 2
-	energy LIGHTNING, 1, COLORLESS, 1 ; energies
-	tx ThundershockName ; name
-	tx MayInflictParalysisDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_NORMAL ; category
-	dw EkansWrapEffectCommands ; effect commands
-	db INFLICT_PARALYSIS ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_THUNDERSHOCK ; animation
-
-	db 1 ; retreat cost
-	db WR_FIGHTING ; weakness
-	db WR_METAL ; resistance
-	tx CheeringName ; category
-	db 81 ; Pokedex number (Hoenn)
-	db 0
-	db 14 ; level
-	db 1, 4 ; length
-	dw 9 * 10 ; weight
-	tx MinunDescription ; description
-	db 0 ; AI info
-
-PlusleLv14Card:
-	db TYPE_PKMN_LIGHTNING ; type
-	gfx PlusleLv14CardGfx ; gfx
-	tx PlusleName ; name
-	db CIRCLE ; rarity
-	db RUINS | NONE ; sets
-	dw PLUSLE_LV14
-	db 50 ; hp
-	db BASIC ; stage
-	dw NONE ; pre-evo name
-
-	; attack 1
-	energy COLORLESS, 1 ; energies
-	tx PlusEnergyName ; name
-	tx PluslesPlusEnergyDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db RESIDUAL ; category
-	dw PluslePlusEnergyEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db SPECIAL_AI_HANDLING ; flags 3
-	db 0
-	db ATK_ANIM_GLOW_EFFECT ; animation
-
-	; attack 2
-	energy LIGHTNING, 1, COLORLESS, 1 ; energies
-	tx DazzleBlastName ; name
-	tx MayInflictConfusionDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_NORMAL ; category
-	dw LaprasConfuseRayEffectCommands ; effect commands
-	db INFLICT_CONFUSION ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_THUNDERSHOCK ; animation
-
-	db 1 ; retreat cost
-	db WR_FIGHTING ; weakness
-	db WR_METAL ; resistance
-	tx CheeringName ; category
-	db 80 ; Pokedex number (Hoenn)
-	db 0
-	db 14 ; level
-	db 1, 4 ; length
-	dw 9 * 10 ; weight
-	tx PlusleDescription ; description
-	db 0 ; AI info
 
 RhyhornCard:
 	db TYPE_PKMN_FIGHTING ; type
@@ -2555,7 +2453,7 @@ TorkoalCard:
 	gfx TorkoalCardGfx ; gfx
 	tx TorkoalName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw TORKOAL
 	db 80 ; hp
 	db BASIC ; stage
@@ -3014,7 +2912,7 @@ SquirtleCard:
 	gfx SquirtleCardGfx ; gfx
 	tx SquirtleName ; name
 	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw SQUIRTLE
 	db 50 ; hp
 	db BASIC ; stage
@@ -3728,7 +3626,7 @@ StaryuCard:
 	gfx StaryuCardGfx ; gfx
 	tx StaryuName ; name
 	db CIRCLE ; rarity
-	db RUINS | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw STARYU
 	db 50 ; hp
 	db BASIC ; stage
@@ -3779,7 +3677,7 @@ TentacoolCard:
 	gfx TentacoolCardGfx ; gfx
 	tx TentacoolName ; name
 	db CIRCLE ; rarity
-	db RUINS | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw TENTACOOL
 	db 50 ; hp
 	db BASIC ; stage
@@ -3875,108 +3773,6 @@ VoltorbCard:
 	dw 23 * 10 ; weight
 	tx VoltorbDescription ; description
 	db HAS_EVOLUTION ; AI info
-
-MinunLv24Card:
-	db TYPE_PKMN_LIGHTNING ; type
-	gfx MinunLv24CardGfx ; gfx
-	tx MinunName ; name
-	db STAR ; rarity
-	db SKY_PILLAR | NONE ; sets
-	dw MINUN_LV24
-	db 50 ; hp
-	db BASIC ; stage
-	dw NONE ; pre-evo name
-
-	; attack 1
-	energy 0 ; energies
-	tx ChainofEventsName ; name
-	tx ChainOfEventsDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db POKEMON_POWER ; category
-	dw ZangoosePoisonResistanceEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db POKE_BODY
-	db ATK_ANIM_PKMN_POWER_1 ; animation
-
-	; attack 2
-	energy COLORLESS, 1 ; energies
-	tx CheerOnName ; name
-	tx CheerOnDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db RESIDUAL ; category
-	dw CheerOnEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db SPECIAL_AI_HANDLING ; flags 3
-	db 0
-	db ATK_ANIM_GLOW_EFFECT ; animation
-
-	db 1 ; retreat cost
-	db WR_FIGHTING ; weakness
-	db WR_METAL ; resistance
-	tx CheeringName ; category
-	db 81 ; Pokedex number (Hoenn)
-	db EXTRA_ATTACKS_MINUN_LV24 ; extra attacks
-	db 24 ; level
-	db 1, 4 ; length
-	dw 9 * 10 ; weight
-	tx MinunDescription ; description
-	db 0 ; AI info
-
-PlusleLv24Card:
-	db TYPE_PKMN_LIGHTNING ; type
-	gfx PlusleLv24CardGfx ; gfx
-	tx PlusleName ; name
-	db STAR ; rarity
-	db SKY_PILLAR | NONE ; sets
-	dw PLUSLE_LV24
-	db 50 ; hp
-	db BASIC ; stage
-	dw NONE ; pre-evo name
-
-	; attack 1
-	energy 0 ; energies
-	tx ChainofEventsName ; name
-	tx ChainOfEventsDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db POKEMON_POWER ; category
-	dw ZangoosePoisonResistanceEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db POKE_BODY
-	db ATK_ANIM_PKMN_POWER_1 ; animation
-
-	; attack 2
-	energy COLORLESS, 1 ; energies
-	tx CheerOnName ; name
-	tx CheerOnDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db RESIDUAL ; category
-	dw CheerOnEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db SPECIAL_AI_HANDLING ; flags 3
-	db 0
-	db ATK_ANIM_GLOW_EFFECT ; animation
-
-	db 1 ; retreat cost
-	db WR_FIGHTING ; weakness
-	db WR_METAL ; resistance
-	tx CheeringName ; category
-	db 80 ; Pokedex number (Hoenn)
-	db EXTRA_ATTACKS_PLUSLE_LV24 ; extra attacks
-	db 24 ; level
-	db 1, 4 ; length
-	dw 9 * 10 ; weight
-	tx PlusleDescription ; description
-	db 0 ; AI info
 
 ShedinjaCard:
 	db TYPE_PKMN_GRASS ; type

@@ -96,8 +96,6 @@ HandleSpecialAIAttacks:
 	jp z, .GrowthSpurt
 	cp16 CORSOLA
 	jp z, .AquaCall
-	cp16 PLUSLE_LV14
-	jp z, .LightningPlusEnergy
 	cp16 ABSOL_LV35
 	jp z, .OpponentsBigHand
 	cp16 SKARMORY
@@ -124,10 +122,6 @@ HandleSpecialAIAttacks:
 	jp z, .Luvdisc
 	cp16 VOLTORB
 	jp z, .DeckSearch
-	cp16 MINUN_LV24
-	jp z, .CheerOn
-	cp16 PLUSLE_LV24
-	jp z, .CheerOn
 	cp16 CASTFORM
 	jp z, .Forecast
 	cp16 SUNNY_CASTFORM
@@ -424,14 +418,6 @@ HandleSpecialAIAttacks:
 	ld a, $84
 	ret
 
-; if it heals at least 2 Pokemon
-.CheerOn:
-	farcall CheerOn_Count
-	cp 2
-	jp c, .zero_score
-	ld a, $82
-	ret
-
 .Forecast:
 	; not if its own Stadium is in play
 	ld a, [wStadium]
@@ -488,12 +474,6 @@ HandleSpecialAIAttacks:
 	ld a, $82
 	ret z
 	jp .LuringFlame
-
-.LightningPlusEnergy:
-	farcall LightningPlusEnergy_CheckHand
-	jp c, .zero_score
-	ld a, $82
-	ret
 
 .PlusEnergy:
 	farcall PlusEnergy_CheckHand

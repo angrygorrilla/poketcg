@@ -1001,6 +1001,16 @@ UpdateHPBonuses::
 	call TranslateColorToWR ; Kecleon can have several types
 	and WR_GRASS | WR_LIGHTNING
 	jr z, .got_bonus
+	; HP is a single byte, so there's no bonus with MAX_HP
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	call GetCardHP
+	pop de
+	cp MAX_HP - 10 + 1
+	jr nc, .got_bonus
 	inc c
 .got_bonus
 	ld a, DUELVARS_ARENA_CARD_HP
@@ -6592,58 +6602,6 @@ LightningCardFilter:
 	scf
 	ret z
 	ccf
-	ret
-
-LightningPlusEnergy_SetUp:
-	call CreateHandCardList
-	card_choice LightningCardFilter, ChooseLightningEnergyText, DuelistHandText, FALSE
-	ld c, 1
-	ret
-
-LightningPlusEnergy_CheckHand::
-	call CreateHandCardList
-	ldtx hl, NoLightningEnergyInHandText
-	ret c
-	call LightningPlusEnergy_SetUp
-	call AnyCardPassesFilter
-	ldtx hl, NoLightningEnergyInHandText
-	ccf
-	ret
-
-; output: carry if heads. [hTemp_ffa0] = $ff
-LightningPlusEnergy_TossCoin:
-	ld a, $ff
-	ldh [hTemp_ffa0], a
-	ldtx de, IfHeadsAttachEnergyText
-	ld a, 1
-	farcall Serial_TossCoinATimes
-	cp 1
-	ccf
-	ret
-
-LightningPlusEnergy_PlayerSelection:
-	call LightningPlusEnergy_TossCoin
-	ret nc
-	call LightningPlusEnergy_SetUp
-	call ChooseCards
-	ldtx hl, ChoosePokemonToAttachEnergyCardText
-	call DrawWideTextBox_WaitForInput
-	bank1call HasAlivePokemonInPlayArea
-.loop_input
-	bank1call OpenPlayAreaScreenForSelection
-	jr c, .loop_input ; must choose
-	ldh a, [hTempPlayAreaLocation_ff9d]
-	ldh [hTempPlayAreaLocation_ffa1], a
-	or a
-	ret
-
-LightningPlusEnergy_AISelection:
-	call LightningPlusEnergy_TossCoin
-	ret nc
-	call LightningPlusEnergy_SetUp
-	call AIChooseCards
-	xor a ; PLAY_AREA_ARENA
-	ldh [hTempPlayAreaLocation_ffa1], a
 	ret
 
 ; ---- wave 4, part 2

@@ -2476,19 +2476,6 @@ MachopKarateChopEffectCommands:
 	far_effect3 EFFECTCMDTYPE_AI, KarateChop_AIEffect
 	db  $00
 
-MinunMinusEnergyEffectCommands:
-	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, MinusEnergy_ReturnEffect
-	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, MinusEnergy_PlayerSelection
-	far_effect3 EFFECTCMDTYPE_AI_SELECTION, MinusEnergy_AISelection
-	db  $00
-
-PluslePlusEnergyEffectCommands:
-	far_effect EFFECTCMDTYPE_INITIAL_EFFECT_1, LightningPlusEnergy_CheckHand
-	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, PlusEnergy_AttachEffect
-	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, LightningPlusEnergy_PlayerSelection
-	far_effect EFFECTCMDTYPE_AI_SELECTION, LightningPlusEnergy_AISelection
-	db  $00
-
 SurskitSplashAboutEffectCommands:
 	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SplashAbout_DamageBoostEffect
 	far_effect3 EFFECTCMDTYPE_AI, SplashAbout_AIEffect
@@ -2665,27 +2652,6 @@ VoltorbRechargeEffectCommands:
 	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, AttachChosenDeckCardsEffect
 	far_effect EFFECTCMDTYPE_REQUIRE_SELECTION, Recharge_PlayerSelection
 	far_effect EFFECTCMDTYPE_AI_SELECTION, Recharge_AISelection
-	db  $00
-
-CheerOnEffectCommands:
-	far_effect3 EFFECTCMDTYPE_INITIAL_EFFECT_1, CheerOn_Check
-	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, CheerOnEffect
-	db  $00
-
-MinunSpecialCircuitEffectCommands:
-	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, SpecialCircuit_ArenaDamageEffect
-	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, SpecialCircuit_BenchDamageEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
-	far_effect3 EFFECTCMDTYPE_AI_SELECTION, SpecialCircuit_AISelection
-	far_effect3 EFFECTCMDTYPE_AI, SpecialCircuit_AIEffect
-	db  $00
-
-PlusleExtraCircuitEffectCommands:
-	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, ExtraCircuit_ArenaDamageEffect
-	far_effect3 EFFECTCMDTYPE_AFTER_DAMAGE, ExtraCircuit_BenchDamageEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FeintAttack_PlayerSelectEffect
-	far_effect3 EFFECTCMDTYPE_AI_SELECTION, ExtraCircuit_AISelection
-	far_effect3 EFFECTCMDTYPE_AI, ExtraCircuit_AIEffect
 	db  $00
 
 ShedinjaDamageCurseEffectCommands:
