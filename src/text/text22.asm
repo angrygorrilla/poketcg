@@ -39,6 +39,8 @@ RunIntroText:
 	line "There are 11 battles, 4 of them"
 	line "bosses. The third loss ends the run,"
 	line "and so does losing battle 10 or 11."
+	line "Wins and goals earn coins for a shop"
+	line "that opens after each boss."
 	done
 
 RunChooseStarterText:
@@ -238,23 +240,23 @@ RunDeckMissesGoalText:
 
 RunGoalRewardText:
 	text "If you meet it and win:"
-	line "1 more booster pack"
+	line "1 more booster pack and 2 coins"
 	done
 
 RunHardGoalRewardText:
 	text "If you meet it and win:"
-	line "1 more booster pack"
+	line "1 more booster pack and 2 coins"
 	line "1 more Trainer"
 	done
 
 RunGoalMetText:
 	text "Goal met: <RAMTEXT>!"
-	line "You get 1 more booster pack."
+	line "1 more booster pack and 2 coins!"
 	done
 
 RunHardGoalMetText:
 	text "Goal met: <RAMTEXT>!"
-	line "1 more booster pack and Trainer!"
+	line "1 more pack, Trainer and 2 coins!"
 	done
 
 RunDeckIsEmptyText:
@@ -374,21 +376,123 @@ RunBossGoalRewardText:
 	text "If you meet it and win:"
 	line "1 special pack: an evolution line"
 	line " or 3 of a strong Basic Pokémon"
+	line "2 coins"
 	done
 
 RunBossHardGoalRewardText:
 	text "If you meet it and win:"
 	line "1 special pack: an evolution line"
 	line " or 3 of a strong Basic Pokémon"
-	line "1 more Trainer"
+	line "2 coins and 1 more Trainer"
 	done
 
 RunBossGoalMetText:
 	text "Goal met: <RAMTEXT>!"
-	line "You get a special booster pack."
+	line "A special pack and 2 coins!"
 	done
 
 RunBossHardGoalMetText:
 	text "Goal met: <RAMTEXT>!"
-	line "A special pack and 1 more Trainer!"
+	line "Special pack, Trainer and 2 coins!"
+	done
+
+RunCoinsText:
+	text "Coins: <RAMNUM>"
+	done
+
+RunShopTitleText:
+	text " Shop "
+	done
+
+RunShopSetTitleText:
+	text " Choose a set "
+	done
+
+RunShopPriceText:
+	text "<RAMNUM>"
+	done
+
+RunSoldOutText:
+	text "Sold out"
+	done
+
+RunShopPackText:
+	text "Booster pack (<RAMNUM> left)"
+	done
+
+RunShopLossText:
+	text "Take back a loss"
+	done
+
+RunShopLeaveText:
+	text "Leave"
+	done
+
+RunShopPackDescription:
+	text "A booster pack from a set that you"
+	line "choose."
+	done
+
+RunShopStapleDescription:
+	text "A staple Trainer. You own <RAMNUM>."
+	line "Press A to see it."
+	done
+
+RunShopLinePackDescription:
+	text "A whole evolution line: 4 of the"
+	line "Basic and 3 of each Evolution."
+	done
+
+RunShopBasicPackDescription:
+	text "3 copies, and 7 more cards from a"
+	line "Colosseum pack."
+	done
+
+RunShopLossDescription:
+	text "Removes 1 loss. You have <RAMNUM> of 3."
+	line "Only once per run."
+	done
+
+RunShopLeaveDescription:
+	text "Go on to the next battle."
+	done
+
+RunShopEnoughText:
+	text "You already own 4 of these, the most"
+	line "that a deck can have."
+	done
+
+RunShopNoLossesText:
+	text "You have no losses to take back."
+	done
+
+RunShopNeedCoinsText:
+	text "You need <RAMNUM> coins."
+	done
+
+RunShopBuyText:
+	text "Buy <RAMTEXT>?"
+	line "<RAMNUM> coins"
+	done
+
+RunShopBuyLossText:
+	text "Take back a loss?"
+	line "<RAMNUM> coins"
+	done
+
+RunShopLossTakenBackText:
+	text "Losses now: <RAMNUM> of 3"
+	done
+
+RunLeaveShopText:
+	text "Leave until after the next boss?"
+	done
+
+RunLeaveLastShopText:
+	text "Leave the last shop of the run?"
+	done
+
+RunShopBuyPackText:
+	text "Buy a <RAMTEXT> pack?"
+	line "<RAMNUM> coins"
 	done

@@ -278,6 +278,14 @@ RunClearScreen:
 	ld [wLineSeparation], a
 	ret
 
+; shows the card in wLoadedCard1
+RunOpenCardPage:
+	; like in a duel: the text can't use the tiles of the card's picture
+	lb de, $38, $9f
+	call SetupText
+	bank1call OpenCardPage_FromHand
+	ret
+
 ; shows a message in a text box at the bottom, and waits for a button
 RunMessage:
 	xor a ; DOUBLE_SPACED
@@ -552,6 +560,7 @@ RunHub:
 	ld a, [wRunLosses]
 	cp MAX_RUN_LOSSES
 	jp nc, RunOver
+	call RunShop
 	call RunDrawHub
 	ld hl, .MenuParams
 	call RunMenu
@@ -651,6 +660,13 @@ RunDrawHub:
 .got_text
 	lb de, 2, 2
 	call RunPrint
+	; there are no more shops after the last one
+	ld a, [wRunBattle]
+	cp NUM_RUN_BATTLES - 1
+	jr nc, .no_coins
+	lb de, 14, 2
+	call RunPrintCoins
+.no_coins
 
 	lb de, 3, 3
 	ldtx hl, RunLadderText
@@ -906,6 +922,7 @@ RunRecordResult:
 	ld a, [hl]
 	cp MAX_RUN_LOSSES
 	jp nc, .save
+	call RunOpenShopAfterBoss
 ; the run goes on with the next battle, with booster packs but no Trainer
 	ld a, [wRunBattle]
 	ld c, a
@@ -923,6 +940,7 @@ RunRecordResult:
 	jr .save
 .won
 	call RunCheckGoal
+	call RunOpenShopAfterBoss
 	ld hl, wRunWins
 	inc [hl]
 	ld a, [wRunBattle]
@@ -946,14 +964,20 @@ RunRecordResult:
 	; the offers are picked after the goal, which raises the chance of rare ones
 	ld a, TRUE
 	ld [wRunRewardOffers], a
+	ld a, RUN_SHOP_COINS_BOSS
+	call RunAddCoins
 	jr .goal
 .random_staple
+	ld a, RUN_SHOP_COINS_WIN
+	call RunAddCoins
 	ld hl, wRunRewardTrainers
 	inc [hl]
 .goal
 	ld a, [wRunGoalMet]
 	or a
 	jr z, .next_goal
+	ld a, RUN_SHOP_COINS_GOAL
+	call RunAddCoins
 	ld b, RUN_RARE_CHANCE_GOAL
 	call RunRaiseRareChance
 	ld a, [wRunGoal]
@@ -1424,7 +1448,7 @@ RunChooseStaple:
 	push af
 	call .GetOffer
 	call .LoadCard
-	bank1call OpenCardPage_FromHand
+	call RunOpenCardPage
 	call RunClearScreen
 	farcall FlashWhiteScreen
 	xor a ; DOUBLE_SPACED
@@ -1820,6 +1844,20 @@ RunFillSpecialPack::
 
 INCLUDE "data/roguelike_packs.asm"
 
+; returns hl = set a in RunPacks. doesn't change bc
+RunGetPack:
+	push bc
+	ld c, a
+	add a ; *2
+	add a ; *4
+	add c ; *5
+	ld c, a
+	ld b, 0
+	ld hl, RunPacks
+	add hl, bc
+	pop bc
+	ret
+
 ; ---- goals
 
 INCLUDE "data/roguelike_goals.asm"
@@ -2132,7 +2170,11 @@ RunVictory:
 	call PauseSong
 	ld a, MUSIC_MEDAL
 	call PlaySong
-	ld a, [wRunLosses]
+	; one of wRunLosses may have been taken back
+	ld a, [wRunWins]
+	ld b, a
+	ld a, NUM_RUN_BATTLES
+	sub b
 	ld [wTxRam3 + 0], a
 	xor a
 	ld [wTxRam3 + 1], a
