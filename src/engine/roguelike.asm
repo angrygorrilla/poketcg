@@ -1589,10 +1589,26 @@ RunPickGoal:
 	ld a, [wRunGoal]
 	cp b
 	jr z, .pick
+	ld a, [wRunBattle]
+	or a
+	jr nz, .not_first
+	ld a, b
+	cp NUM_RUN_FIRST_GOALS + 1
+	jr nc, .pick
+	jr .got_goal
+.not_first
+	ld c, a
 	ld a, b
 	cp RUN_GOAL_ONLY_EX
+	jr z, .only_ex
+	cp RUN_GOAL_DRAW_IT_ALL
 	jr nz, .got_goal
-	ld a, [wRunBattle]
+	ld a, c
+	cp RUN_DRAW_IT_ALL_MAX_BATTLE + 1
+	jr nc, .pick
+	jr .got_goal
+.only_ex
+	ld a, c
 	cp RUN_ONLY_EX_MIN_BATTLE
 	jr c, .pick
 .got_goal

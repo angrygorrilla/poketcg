@@ -52,6 +52,8 @@ DEF NUM_RUN_GOALS EQU const_value - 1
 DEF RUN_MAX_EVOLUTIONS     EQU 4 ; for RUN_GOAL_FEW_EVOLUTIONS
 DEF RUN_MAX_TRAINERS       EQU 8 ; for RUN_GOAL_FEW_TRAINERS
 DEF RUN_QUICK_WIN_TURNS    EQU 6 ; for RUN_GOAL_QUICK_WIN: this many turns, plus 1 for each Prize card
+DEF NUM_RUN_FIRST_GOALS    EQU RUN_GOAL_QUICK_WIN ; the first battle only has goals up to this one, which a starter deck can meet
+DEF RUN_DRAW_IT_ALL_MAX_BATTLE EQU 7 ; RUN_GOAL_DRAW_IT_ALL can't come up after this battle, so that the last ones are won normally
 DEF RUN_ONLY_EX_MIN_BATTLE EQU 4 ; RUN_GOAL_ONLY_EX can't come up before this battle (0 is the first one)
 
 ; flags of a goal in RunGoals

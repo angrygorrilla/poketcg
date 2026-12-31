@@ -49,6 +49,8 @@ The third loss ends the run.
 | No Knock Outs | Win before your opponent takes any Prize cards | Yes |
 | Draw It All | Draw your whole deck. You win if it's empty at the end of a turn | Yes |
 
+- The first battle's goal is always Few Evolutions, Few Trainers or Quick Win, which any starter deck can meet. Draw It All
+  doesn't come up after battle 8, so the last three battles can only be won normally.
 - **Losing:** you face the same opponent again, with the same goal.
 - **Saving:** a run has its own cards, decks and duel. The story's are kept aside and put back when you leave, even if the
   game is turned off in the middle of a run or a battle. Saves from before the HP bars are erased, as in `master`.
