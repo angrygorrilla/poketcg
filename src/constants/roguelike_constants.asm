@@ -1,11 +1,13 @@
 ; Roguelike mode (engine/roguelike.asm)
 
 ; change this when wRunData changes, so that a run saved with the old format is dropped instead of misread
-DEF RUN_DATA_VERSION EQU 2
+DEF RUN_DATA_VERSION EQU 4
 
 DEF NUM_RUN_BATTLES EQU 11
 DEF MAX_RUN_LOSSES  EQU 3
-DEF NUM_RUN_COINS   EQU 5 ; coins flipped for booster packs after each win
+DEF RUN_FIRST_FATAL_BATTLE EQU 9 ; from this battle on (0 is the first one), a single loss ends the run
+DEF MAX_RUN_DATA_SIZE EQU $40
+DEF NUM_RUN_COINS   EQU 5 ; coins flipped for booster packs after each battle
 DEF NUM_RUN_OFFERS  EQU 3 ; staple Trainers to choose from after a boss
 ; chance out of 100 that a booster pack is one of RunSpecialPacks: a whole evolution line,
 ; or 3 copies of a good Basic Pokemon. each one can only come up once in a run

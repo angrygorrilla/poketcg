@@ -4227,3 +4227,8 @@ TextOffsets::
 	textpointer RunScytherPackName                                 ; 0x107d
 	textpointer RunHitmonchanPackName                              ; 0x107e
 	textpointer RunLaprasPackName                                  ; 0x107f
+	textpointer RunOpponentDeckText                                ; 0x1080
+	textpointer RunSelectDeckText                                  ; 0x1081
+	textpointer RunFatalBattleText                                 ; 0x1082
+	textpointer RunLostBattleText                                  ; 0x1083
+	textpointer RunLostIconText                                    ; 0x1084

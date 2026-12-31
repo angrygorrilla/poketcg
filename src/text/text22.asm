@@ -19,9 +19,9 @@ CardPopContinueDiaryNewGameContinueDuelRoguelikeText:
 	done
 
 RoguelikeDescriptionText:
-	text "Win 11 battles in a row, earning"
-	line "cards as you go. The third loss"
-	line "ends the run."
+	text "Fight through 11 battles, earning"
+	line "cards as you go. The run ends if you"
+	line "lose 3 of them, or one of the last 2."
 	done
 
 RunTitleText:
@@ -37,7 +37,8 @@ RunIntroText:
 	text "Start with a small set of cards and"
 	line "win more between battles."
 	line "There are 11 battles, 4 of them"
-	line "bosses. The third loss ends the run."
+	line "bosses. The third loss ends the run,"
+	line "and so does losing battle 10 or 11."
 	done
 
 RunChooseStarterText:
@@ -302,4 +303,26 @@ RunHitmonchanPackName:
 
 RunLaprasPackName:
 	text "3 Lapras ex"
+	done
+
+RunOpponentDeckText:
+	text " <RAMTEXT> Deck"
+	done
+
+RunSelectDeckText:
+	text "Next opponent: <RAMTEXT>"
+	line "<RAMTEXT> Deck"
+	done
+
+RunFatalBattleText:
+	text "Lose this battle and the run ends!"
+	done
+
+RunLostBattleText:
+	text "You lost, but the run goes on."
+	line "Losses: <RAMNUM> of 3"
+	done
+
+RunLostIconText:
+	textfw "×"
 	done

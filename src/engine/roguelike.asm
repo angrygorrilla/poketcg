@@ -199,7 +199,7 @@ RunOpen:
 	jr z, .version_ok
 	ld [hl], RUN_DATA_VERSION
 	ld hl, sRunData
-	ld bc, $1f
+	ld bc, MAX_RUN_DATA_SIZE
 	xor a ; RUN_STATE_NONE
 	call FillMemoryWithA
 .version_ok
@@ -321,6 +321,19 @@ RunLoadOpponent:
 	; Ronald has a different song for each duel in the story
 	ld a, MUSIC_DUEL_THEME_2
 	ld [wDuelTheme], a
+	ret
+
+; loads the opponent of the current battle, with their name in wTxRam2 and the name of their deck in wTxRam2_b
+RunLoadOpponentText:
+	call RunLoadOpponent
+	farcall GetOpponentDeckName
+	ld_var_var wTxRam2, wOpponentName
+	ret
+
+; returns hl = text for the deck selection screen, which says who the next opponent is
+RunGetDeckSelectionText::
+	call RunLoadOpponentText
+	ldtx hl, RunSelectDeckText
 	ret
 
 ; returns hl = the current battle in RunBattles
@@ -643,28 +656,39 @@ RunDrawHub:
 	ldtx hl, RunLadderText
 	call RunPrint
 	ld c, 0
-.loop_won
+.loop_battles_done
 	ld a, [wRunBattle]
 	cp c
 	jr z, .current
 	push bc
+	call RunGetLostBattleBit
+	ld a, [hl]
+	and e
+	push af
 	call .GetLadderCoords
+	pop af
 	ld d, b
 	ld e, c
 	ldtx hl, RunWonIconText
+	jr z, .got_icon
+	ldtx hl, RunLostIconText
+.got_icon
 	call RunPrint
 	pop bc
 	inc c
-	jr .loop_won
+	jr .loop_battles_done
 .current
 	call .GetLadderCoords
 	ld a, SYM_CURSOR_U
 	call WriteByteToBGMap0
 
-	call RunLoadOpponent
-	ld_var_var wTxRam2, wOpponentName
-	lb de, 2, 6
+	call RunLoadOpponentText
+	lb de, 2, 5
 	ldtx hl, RunOpponentText
+	call RunPrint
+	ld_var_var wTxRam2, wTxRam2_b
+	lb de, 2, 6
+	ldtx hl, RunOpponentDeckText
 	call RunPrint
 
 	ld a, [wRunLosses]
@@ -673,6 +697,11 @@ RunDrawHub:
 	ld [wTxRam3 + 1], a
 	lb de, 2, 7
 	ldtx hl, RunLossesText
+	ld a, [wRunBattle]
+	cp RUN_FIRST_FATAL_BATTLE
+	jr c, .got_losses_text
+	ldtx hl, RunFatalBattleText
+.got_losses_text
 	call RunPrint
 
 	call RunLoadGoalText
@@ -763,6 +792,8 @@ RunShowGoal:
 	ret
 
 RunEditDecks:
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
 	call Set_OBJ_8x16
 	farcall SetDefaultPalettes
 	farcall DeckSelectionMenu
@@ -852,9 +883,32 @@ RunRecordResult:
 	jr z, .won
 	ld hl, wRunLosses
 	inc [hl]
+	ld a, [wRunBattle]
+	cp RUN_FIRST_FATAL_BATTLE
+	jr c, .not_fatal
+	ld [hl], MAX_RUN_LOSSES
+.not_fatal
+	ld a, [hl]
+	cp MAX_RUN_LOSSES
+	jr nc, .save
+; the run goes on with the next battle, with booster packs but no Trainer
+	ld a, [wRunBattle]
+	ld c, a
+	call RunGetLostBattleBit
+	ld a, [hl]
+	or e
+	ld [hl], a
+	ld hl, wRunBattle
+	inc [hl]
+	ld a, TRUE
+	ld [wRunAnnounceLoss], a
+	ld [wRunRewardCoins], a
+	call RunPickGoal
 	jr .save
 .won
 	call RunCheckGoal
+	ld hl, wRunWins
+	inc [hl]
 	ld a, [wRunBattle]
 	inc a
 	ld [wRunBattle], a
@@ -907,11 +961,38 @@ RunRecordResult:
 	bank1call ClearSavedDuel
 	ret
 
+; input:
+;	c = battle
+; output:
+;	hl, e = byte and bit of wRunLostBattles
+RunGetLostBattleBit:
+	push bc
+	ld hl, wRunLostBattles
+	ld a, c
+	cp 8
+	jr c, .got_byte
+	inc hl
+	sub 8
+.got_byte
+	ld b, a
+	inc b
+	ld a, $80
+.loop_shift
+	rlca
+	dec b
+	jr nz, .loop_shift
+	ld e, a
+	pop bc
+	ret
+
 ; ---- rewards
 
 ; gives every reward that hasn't been given yet.
 ; each one is crossed off before it's given, so turning the game off can't repeat it
 RunGiveRewards:
+	ld a, [wRunAnnounceLoss]
+	or a
+	call nz, RunAnnounceLoss
 	ld a, [wRunRewardGoal]
 	or a ; RUN_GOAL_NONE
 	call nz, RunAnnounceGoal
@@ -1618,6 +1699,19 @@ RunPickGoal:
 	ld [wRunGoalMet], a
 	ret
 
+RunAnnounceLoss:
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	ld a, [wRunLosses]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	ldtx hl, RunLostBattleText
+	call RunMessage
+	xor a ; FALSE
+	ld [wRunAnnounceLoss], a
+	jp RunSave
+
 RunAnnounceGoal:
 	call RunClearScreen
 	farcall FlashWhiteScreen
@@ -1849,7 +1943,7 @@ RunVictory:
 RunOver:
 	call RunClearScreen
 	farcall FlashWhiteScreen
-	ld a, [wRunBattle]
+	ld a, [wRunWins]
 	ld [wTxRam3 + 0], a
 	xor a
 	ld [wTxRam3 + 1], a
@@ -1862,7 +1956,7 @@ RunEnd:
 	ld a, BANK(sRunBestBattle)
 	call BankswitchSRAM
 	ld hl, sRunBestBattle
-	ld a, [wRunBattle]
+	ld a, [wRunWins]
 	cp [hl]
 	jr c, .not_best
 	ld [hl], a

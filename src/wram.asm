@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $6b6
+	ds $695
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3183,11 +3183,22 @@ wRunData::
 wRunState::
 	ds $1
 
-; number of battles won in this run, so also the index of the current battle in RunBattles
+; number of battles fought in this run, so also the index of the current battle in RunBattles
 wRunBattle::
 	ds $1
 
 wRunLosses::
+	ds $1
+
+wRunWins::
+	ds $1
+
+; battles that were lost, 1 bit each
+wRunLostBattles::
+	ds $2
+
+; TRUE to tell the player that the run goes on after a loss
+wRunAnnounceLoss::
 	ds $1
 
 ; *_DECK_ID constants of the opponents
@@ -3232,7 +3243,7 @@ wRunRewardGoal::
 
 wRunDataEnd::
 
-	ds $1f - (wRunDataEnd - wRunData)
+	ds MAX_RUN_DATA_SIZE - (wRunDataEnd - wRunData)
 
 SECTION "WRAM Audio", WRAM0
 
