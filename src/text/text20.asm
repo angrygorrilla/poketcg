@@ -590,48 +590,6 @@ MachopName:
 	text "Machop"
 	done
 
-MinusEnergyDescription:
-	text "Flip a coin. If heads, choose an"
-	line "Energy card attached to the"
-	line "Defending Pokémon. Your opponent"
-	line "returns that card to his or her"
-	line "hand."
-	done
-
-MinusEnergyName:
-	text "Minus Energy"
-	done
-
-CheeringName:
-	text "Cheering"
-	done
-
-MinunDescription:
-	text "It cheers for its friends with"
-	line "sparks from its cheeks. They make"
-	line "everyone feel better."
-	done
-
-MinunName:
-	text "Minun"
-	done
-
-PluslesPlusEnergyDescription:
-	text "Flip a coin. If heads, attach a"
-	line "Lightning Energy card from your"
-	line "hand to any of your Pokémon."
-	done
-
-PlusleDescription:
-	text "It takes electricity from power"
-	line "poles. When it cheers for a friend,"
-	line "it makes pom-poms of sparks."
-	done
-
-PlusleName:
-	text "Plusle"
-	done
-
 RhyhornsTakeDownDescription:
 	text "Rhyhorn does 10 damage to itself."
 	done
@@ -717,16 +675,6 @@ LongTentacleCoinText:
 	line "If tails, discard an Energy card."
 	done
 
-ChooseEnergyToReturnText:
-	text "Choose an Energy card to return to"
-	line "your opponent's hand."
-	done
-
-IfHeadsAttachEnergyText:
-	text "If heads, attach a Lightning"
-	line "Energy."
-	done
-
 ChooseGrassBasicText:
 	text "Choose Grass Basic"
 	line "Pokémon."
@@ -735,11 +683,6 @@ ChooseGrassBasicText:
 ChooseLightningEnergyText:
 	text "Choose a Lightning"
 	line "Energy."
-	done
-
-NoLightningEnergyInHandText:
-	text "There's no Lightning Energy in your"
-	line "hand."
 	done
 
 NoWeaknessResistanceDescription:

@@ -13,7 +13,7 @@ This is an unofficial fan project, not affiliated with Nintendo, Creatures or Th
 **No tutorial.** You walk into the lab, pick a starter deck and you're free to go. The rules
 lecture and the practice duel are gone. Sam still explains the rules, and offers a 2-Prize duel against your own deck.
 
-**506 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
+**502 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
 ## Bigger cards (this branch, work in progress)
 
@@ -84,7 +84,7 @@ Energy Search and so on).
   player's, and Metal Energy on both sides).
 
 **2-byte card IDs:** a card's number used to be a single byte, which left almost no room for more cards.
-It's now 2 bytes, with room for 511 cards. The game has 506.
+It's now 2 bytes, with room for 511 cards. The game has 502.
 - **A new save is needed.** The cards have new numbers on this branch, so a save from an older version is erased
   when the game starts. Keep a copy of it if you may want to go back.
 - Link duels, Card Pop! and the Gift Center only work between games that both have 2-byte card IDs.
@@ -309,12 +309,17 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Aqua Energy counts for attacks that need Water or Darkness, like Magma Energy does for Fighting or Darkness.
   - Technical Machines: opponents attached Ancient Technical Machine [Rock] too late in their turn and then attacked for
     nothing. They use it properly now, and the two new ones as well.
-- **Magma & Aqua booster pack:** all the cards of the two teams come in this one pack now, instead of Laboratory and Mystery
-  packs, and they share a page in the album. Team Magma's Groudon is still a prize card. Some opponents in the Fire, Fighting,
-  Rock, Water, Lightning, Science, Grass and Psychic Clubs give it, and it's in Get Packs on a PC.
+- **Magma & Aqua booster pack:** Team Aqua and Team Magma share one pack and one page in the album. Its other cards are plain
+  versions of the same Pokémon, and Pokémon of the sea and of volcanoes, so a pack has 3 to 4 team cards on average. The other
+  team cards are in the six other packs, one family at a time (Team Aqua's Manectric in Colosseum, Team Magma's Aggron in Sky
+  Pillar, and so on). Team Magma's Groudon is still a prize card. Some opponents in the Fire, Fighting,
+  Rock, Water, Lightning, Science, Grass and Psychic Clubs give this pack, and it's in Get Packs on a PC.
+- **Cards in order of name:** in the album, the deck builder and your hand, Energy comes first, then Pokémon by name, then
+  Trainers by name. All the versions of a Pokémon are together: Team Aqua's Mightyena is next to Mightyena, and Dark Celebi is
+  under C.
 - **Clearer card text:** Supporters start with "SUPPORTER" and Stadiums with "STADIUM", and Technical Machines say what their attack
   does.
-- **Wave 4 (part 1):** 47 more Pokémon with ordinary attacks, from EX Dragon, EX Team Magma vs Team Aqua and EX Hidden
+- **Wave 4 (part 1):** 45 more Pokémon with ordinary attacks, from EX Dragon, EX Team Magma vs Team Aqua and EX Hidden
   Legends, such as Charmander, Bulbasaur, Pikachu, Swellow, Houndoom, Camerupt, Tentacruel and Starmie.
   - Coral Glow (Corsola): it always draws as many cards as it can.
   - Desert Ruins and Sky Pillar packs hold every type now, so all their cards turn up.
@@ -324,11 +329,10 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   - Pick On (Skarmory): shuffles away up to 7 cards at once.
   - Chime (Chimecho): uses a Supporter from your opponent's discard pile, like Sableye's Supernatural does from the hand.
   - Silver Wind (Masquerain): the extra 30 damage is gone if the Pokémon leaves the Active spot.
-- **Wave 4 (part 3):** the last 20 cards: Castform and its Sunny, Rain and Snow-cloud forms, Shedinja, Ninjask, Whiscash,
-  Claydol, Relicanth, Dodrio, Rhydon, Plusle and Minun, plus Balloon Berry, Buffer Piece, Energy Recycle System, Ancient
+- **Wave 4 (part 3):** the last 18 cards: Castform and its Sunny, Rain and Snow-cloud forms, Shedinja, Ninjask, Whiscash,
+  Claydol, Relicanth, Dodrio and Rhydon, plus Balloon Berry, Buffer Piece, Energy Recycle System, Ancient
   Technical Machines [Ice] and [Steel], Ancient Tomb and Life Herb.
   - Temperamental Weather (Castform): you can't switch to a form that would be Knocked Out by the damage on it.
-  - Chain of Events (Plusle and Minun): it does nothing here, since duels have one Active Pokémon on each side.
   - Ice Generator: Fossils in play count as Pokémon, so they stay.
   - Computer opponents know how to use all of these except Ancient Technical Machine [Steel].
 

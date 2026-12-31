@@ -36,8 +36,6 @@ ENDM
 	const EXTRA_ATTACKS_KYOGRE_EX
 	const EXTRA_ATTACKS_ROSELIA
 	const EXTRA_ATTACKS_MACHAMP
-	const EXTRA_ATTACKS_MINUN_LV24
-	const EXTRA_ATTACKS_PLUSLE_LV24
 	const EXTRA_ATTACKS_WHISCASH
 	const EXTRA_ATTACKS_CASTFORM
 	const EXTRA_ATTACKS_RAIN_CASTFORM
@@ -76,8 +74,6 @@ ExtraAttackPointers::
 	dw KyogreExExtraAttacks
 	dw RoseliaExtraAttacks
 	dw MachampExtraAttacks
-	dw MinunLv24ExtraAttacks
-	dw PlusleLv24ExtraAttacks
 	dw WhiscashExtraAttacks
 	dw CastformExtraAttacks
 	dw RainCastformExtraAttacks
@@ -597,42 +593,6 @@ MachampExtraAttacks:
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_BIG_HIT ; animation
-
-	; attack 4
-	no_attack
-
-MinunLv24ExtraAttacks:
-	; attack 3
-	energy LIGHTNING, 1, COLORLESS, 1 ; energies
-	tx SpecialCircuitName ; name
-	tx SpecialCircuitDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db DAMAGE_NORMAL ; category
-	dw MinunSpecialCircuitEffectCommands ; effect commands
-	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 20
-	db ATK_ANIM_THUNDERSHOCK ; animation
-
-	; attack 4
-	no_attack
-
-PlusleLv24ExtraAttacks:
-	; attack 3
-	energy LIGHTNING, 1, COLORLESS, 1 ; energies
-	tx ExtraCircuitName ; name
-	tx ExtraCircuitDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db DAMAGE_NORMAL ; category
-	dw PlusleExtraCircuitEffectCommands ; effect commands
-	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 20
-	db ATK_ANIM_THUNDERSHOCK ; animation
 
 	; attack 4
 	no_attack

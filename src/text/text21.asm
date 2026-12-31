@@ -1,51 +1,3 @@
-ChainOfEventsDescription:
-	text "If you have another Active Pokémon"
-	line "and it attacks, you may use Cheer"
-	line "On after that attack. (This only"
-	line "matters in games with 2 Active"
-	line "Pokémon on each side.)"
-	done
-
-CheerOnDescription:
-	text "Remove 1 damage counter from each"
-	line "of your Pokémon (including this"
-	line "one)."
-	done
-
-ChainofEventsName:
-	text "Chain of Events"
-	done
-
-CheerOnName:
-	text "Cheer On"
-	done
-
-SpecialCircuitDescription:
-	text "Choose 1 of your opponent's"
-	line "Pokémon. This attack does 20 damage"
-	line "to it, or 40 damage if it has a"
-	line "Poké-Power or Poké-Body. (Don't"
-	line "apply Weakness and Resistance for"
-	line "Benched Pokémon.)"
-	done
-
-SpecialCircuitName:
-	text "Special Circuit"
-	done
-
-ExtraCircuitDescription:
-	text "Choose 1 of your opponent's"
-	line "Pokémon. This attack does 20 damage"
-	line "to it, or 40 damage if it is a"
-	line "Pokémon-ex. (Don't apply Weakness"
-	line "and Resistance for Benched"
-	line "Pokémon.)"
-	done
-
-ExtraCircuitName:
-	text "Extra Circuit"
-	done
-
 WonderGuardDescription:
 	text "Prevent all effects of attacks,"
 	line "including damage, done to Shedinja"
@@ -521,11 +473,6 @@ ChooseCastformText:
 OnlyOneWeatherText:
 	text "Temperamental Weather was already"
 	line "used this turn."
-	done
-
-NoDamagedPokemonText:
-	text "None of your Pokémon have damage"
-	line "counters."
 	done
 
 ChooseShedinjaText:
