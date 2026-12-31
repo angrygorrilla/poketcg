@@ -1,7 +1,9 @@
 DEF MAX_BENCH_POKEMON     EQU 5
 DEF MAX_PLAY_AREA_POKEMON EQU 6 ; arena + bench
-DEF MAX_HP                EQU 120
-DEF HP_BAR_LENGTH         EQU MAX_HP / 10
+DEF MAX_HP                EQU 250 ; HP is a single byte
+DEF HP_BAR_LENGTH         EQU 12 ; HP counters
+DEF HP_BAR_MAX            EQU HP_BAR_LENGTH * 10 ; the bar has half-width counters with more HP than this
+DEF LONG_HP_BAR_LENGTH    EQU (MAX_HP / 10 + 1) / 2 ; tiles, with 2 counters each
 
 DEF STARTING_HAND_SIZE EQU 7
 

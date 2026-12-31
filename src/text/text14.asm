@@ -1530,8 +1530,8 @@ OneStadiumPerTurnText:
 	line "this turn."
 	done
 
-StadiumInPlayText:
-	text "Stadium"
+StadiumInPlayText: ; up to 3 tiles, so that it does not cover the HP bar
+	text "Stad."
 	done
 
 DesertRuinsText:

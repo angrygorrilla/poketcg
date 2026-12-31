@@ -1001,6 +1001,16 @@ UpdateHPBonuses::
 	call TranslateColorToWR ; Kecleon can have several types
 	and WR_GRASS | WR_LIGHTNING
 	jr z, .got_bonus
+	; HP is a single byte, so there's no bonus with MAX_HP
+	push de
+	ld a, DUELVARS_ARENA_CARD
+	add e
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	call GetCardHP
+	pop de
+	cp MAX_HP - 10 + 1
+	jr nc, .got_bonus
 	inc c
 .got_bonus
 	ld a, DUELVARS_ARENA_CARD_HP

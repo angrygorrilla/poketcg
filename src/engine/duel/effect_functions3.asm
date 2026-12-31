@@ -6405,13 +6405,13 @@ MassDestruction_AIEffect:
 	ret
 
 MassDestruction_KnockOutEffect:
-	ld a, 250
+	ld a, MAX_HP
 	farcall SetDefiniteDamage
 	farcall ElectrodeSonicboom_UnaffectedByColorEffect
 	ret
 
 MassDestruction_RecoilEffect:
-	ld a, 200
+	ld a, MAX_HP
 	farcall DealRecoilDamageToSelf
 	ret
 

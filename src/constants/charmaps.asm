@@ -446,7 +446,7 @@ ENDM
 	txsymbol "Lv"         ; $11
 	txsymbol "E"          ; $12
 	txsymbol "No"         ; $13
-	txsymbol "PLUSPOWER"  ; $14
+	txsymbol "HP_OK_1"    ; $14, a half-width HP counter
 	txsymbol "DEFENDER"   ; $15
 	txsymbol "HP_OK"      ; $16
 	txsymbol "HP_NOK"     ; $17
@@ -480,5 +480,8 @@ ENDM
 	txsymbol "ASLEEP"     ; $39, only loaded during duels
 	txsymbol "BURNED"     ; $3a, only loaded during duels
 	txsymbol "RAINBOW"    ; $3b, only loaded during duels
+	txsymbol "HP_OK_OK"   ; $3c, only loaded during duels. two half-width HP counters
+	txsymbol "HP_NOK_OK"  ; $3d, only loaded during duels
+	txsymbol "HP_NOK_NOK" ; $3e, only loaded during duels
 
 SETCHARMAP main

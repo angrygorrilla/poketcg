@@ -22,6 +22,8 @@ save data refers to cards by ID.
 
 Boosters pick cards by set and rarity, so a new card appears in packs automatically.
 
+**HP** can be any multiple of 10 up to 250 (`MAX_HP`): it's a single byte. Over 120 HP, the bar has half-width counters.
+
 ## Where space came from
 
 | Moved | From bank | To bank |

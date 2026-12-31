@@ -49,6 +49,8 @@ BurnedSymbolGraphics:: ; right after AsleepSymbolGraphics
 INCBIN "gfx/duel/burned_symbol.2bpp"
 RainbowSymbolGraphics:: ; right after BurnedSymbolGraphics
 INCBIN "gfx/duel/rainbow_symbol.2bpp"
+HalfPipsGraphics:: ; right after RainbowSymbolGraphics
+INCBIN "gfx/duel/half_pips.2bpp"
 
 CgbDarknessIconGraphics::
 INCBIN "gfx/duel/cgb_darkness_icon.2bpp"

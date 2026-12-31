@@ -223,7 +223,7 @@ SetupDuel:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $3c, $9f
+	lb de, $3f, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call SetDefaultConsolePalettes
@@ -2974,6 +2974,9 @@ DrawDuelHUD:
 	inc hl
 	ld c, [hl] ; wHUDEnergyAndHPBarsY
 	inc c ; [wHUDEnergyAndHPBarsY] + 1
+	ld a, d
+	cp HP_BAR_MAX + 1
+	jr nc, .long_hp_bar
 	call BCCoordToBGMap0Address
 	push de
 	ld hl, wDefaultText
@@ -2987,8 +2990,30 @@ DrawDuelHUD:
 	ld hl, wDefaultText + HP_BAR_LENGTH / 2
 	ld b, HP_BAR_LENGTH / 2 ; second row of the HP bar
 	call SafeCopyDataHLtoDE
-
 	ret
+
+; two rows of half-width HP counters, then the current HP as a number
+.long_hp_bar
+	push de
+	push bc
+	call BCCoordToBGMap0Address
+	ld hl, wDefaultText
+	ld b, LONG_HP_BAR_LENGTH - LONG_HP_BAR_LENGTH / 2 ; first row
+	call SafeCopyDataHLtoDE
+	pop bc
+	inc c
+	push bc
+	call BCCoordToBGMap0Address
+	ld hl, wDefaultText + LONG_HP_BAR_LENGTH - LONG_HP_BAR_LENGTH / 2
+	ld b, LONG_HP_BAR_LENGTH / 2 ; second row
+	call SafeCopyDataHLtoDE
+	pop bc
+	pop de
+	ld a, LONG_HP_BAR_LENGTH / 2
+	add b
+	ld b, a
+	ld a, e
+	jp WriteOneByteNumberInTxSymbol_PadSpace
 
 ; draws an horizontal line that separates the arena side of each duelist
 ; also colorizes the line on CGB
@@ -5449,10 +5474,20 @@ PrintPlayAreaCardInformation:
 	inc a
 	inc a
 	ld c, a
-	ld b, 7
+	; it ends at x = 18 at most, because some screens have a border at x = 19
+	ld b, 19 - LONG_HP_BAR_LENGTH
+	ld a, d
+	cp HP_BAR_MAX + 1
+	jr nc, .got_x
+	inc b ; leave a space after the HP symbol
+.got_x
+	ld a, 19
+	sub b
+	push af
 	call BCCoordToBGMap0Address
+	pop af
+	ld b, a ; tiles up to x = 18
 	ld hl, wDefaultText
-	ld b, 12
 	call SafeCopyDataHLtoDE
 	ret
 .zero_hp
@@ -6134,12 +6169,22 @@ TwoByteNumberToTxSymbol_PadSpace_Bank1:
 	ld h, a
 	ret
 
+; write the tiles of an HP bar to wDefaultText. it takes HP_BAR_LENGTH tiles or, if the
+; max. HP is over HP_BAR_MAX, up to LONG_HP_BAR_LENGTH tiles with 2 counters each.
+; the tiles that are left over up to LONG_HP_BAR_LENGTH are empty
 ; input d, e: max. HP, current HP
+; preserves de
 DrawHPBar:
-	ld a, MAX_HP
-	ld c, SYM_SPACE
-	call .fill_hp_bar ; empty bar
+	ld hl, wDefaultText
+	ld b, LONG_HP_BAR_LENGTH
+	ld a, SYM_SPACE
+.clear_loop
+	ld [hli], a
+	dec b
+	jr nz, .clear_loop
 	ld a, d
+	cp HP_BAR_MAX + 1
+	jr nc, .long_bar
 	ld c, SYM_HP_OK
 	call .fill_hp_bar ; fill (max. HP) with HP counters
 	ld a, d
@@ -6156,9 +6201,53 @@ DrawHPBar:
 	inc hl
 	dec b
 	ret z
-	sub MAX_HP / HP_BAR_LENGTH
+	sub 10
 	jr nz, .tile_loop
 	ret
+
+.long_bar
+	call .CountCounters
+	ld b, c ; all counters
+	ld a, d
+	sub e
+	call .CountCounters ; c = counters with damage. they come first
+	ld hl, wDefaultText
+.long_bar_loop
+	ld a, c
+	cp 2
+	jr c, .not_two_damaged
+	dec c
+	dec c
+	ld a, SYM_HP_NOK_NOK
+	jr .got_tile
+.not_two_damaged
+	or a
+	jr z, .not_damaged
+	dec c
+	ld a, SYM_HP_NOK_OK
+	jr .got_tile
+.not_damaged
+	ld a, b
+	dec a
+	ld a, SYM_HP_OK_1 ; only one left
+	jr z, .got_tile
+	ld a, SYM_HP_OK_OK
+.got_tile
+	ld [hli], a
+	dec b
+	ret z
+	dec b
+	jr nz, .long_bar_loop
+	ret
+
+; c = a / 10
+.CountCounters
+	ld c, 0
+.count_loop
+	sub 10
+	ret c
+	inc c
+	jr .count_loop
 
 ; display attack detail when the opponent's Pokemon uses an attack
 DisplayOpponentUsedAttackScreen:
@@ -6677,7 +6766,7 @@ DoLinkOpponentTurn:
 	ld a, [wDuelDisplayedScreen]
 	cp CHECK_PLAY_AREA
 	jr nz, .asm_6932
-	lb de, $3c, $9f
+	lb de, $3f, $9f
 	call SetupText
 .asm_6932
 	call ResetDoFrameFunction_Bank1
@@ -8853,7 +8942,7 @@ Func_7364:
 	ld [wTileMapFill], a
 	call ZeroObjectPositionsAndToggleOAMCopy
 	call EmptyScreen
-	lb de, $3c, $9f
+	lb de, $3f, $9f
 	call SetupText
 	call LoadDuelSymbolsFont
 	call DrawWideTextBox
@@ -9267,7 +9356,10 @@ ApplyHardCocoon::
 LoadDuelSymbolsFont:
 	call LoadSymbolsFont
 	ld a, [wFirstTextTile]
-	ld b, 4 ; Poisoned, Asleep, Burned and Rainbow
+	ld b, 7 ; Poisoned, Asleep, Burned, Rainbow and the half-width HP counters
+	cp SYM_HP_NOK_NOK + 1
+	jr nc, .load
+	ld b, 4 ; without the HP counters
 	cp SYM_RAINBOW + 1
 	jr nc, .load
 	dec b ; Poisoned, Asleep and Burned
