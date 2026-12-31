@@ -4180,3 +4180,30 @@ TextOffsets::
 	textpointer DodrioCoinText                                     ; 0x104f
 	textpointer StadiumPlayedText                                  ; 0x1050
 	textpointer PokemonEvolvedIntoWeatherText                      ; 0x1051
+	textpointer NewGameRoguelikeText                               ; 0x1052
+	textpointer CardPopContinueDiaryNewGameRoguelikeText           ; 0x1053
+	textpointer CardPopContinueDiaryNewGameContinueDuelRoguelikeText; 0x1054
+	textpointer RoguelikeDescriptionText                           ; 0x1055
+	textpointer RunTitleText                                       ; 0x1056
+	textpointer RunRecordText                                      ; 0x1057
+	textpointer RunIntroText                                       ; 0x1058
+	textpointer RunChooseStarterText                               ; 0x1059
+	textpointer RunStartersText                                    ; 0x105a
+	textpointer RunMenuText                                        ; 0x105b
+	textpointer RunQuitText                                        ; 0x105c
+	textpointer RunGiveUpText                                      ; 0x105d
+	textpointer RunBattleNumberText                                ; 0x105e
+	textpointer RunBossNumberText                                  ; 0x105f
+	textpointer RunFinalBossText                                   ; 0x1060
+	textpointer RunLadderText                                      ; 0x1061
+	textpointer RunWonIconText                                     ; 0x1062
+	textpointer RunOpponentText                                    ; 0x1063
+	textpointer RunLossesText                                      ; 0x1064
+	textpointer RunNoDeckText                                      ; 0x1065
+	textpointer RunBattleContinuesText                             ; 0x1066
+	textpointer RunFlipCoinsText                                   ; 0x1067
+	textpointer RunNoPacksText                                     ; 0x1068
+	textpointer RunOnePackText                                     ; 0x1069
+	textpointer RunPacksText                                       ; 0x106a
+	textpointer RunVictoryText                                     ; 0x106b
+	textpointer RunOverText                                        ; 0x106c

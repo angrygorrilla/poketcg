@@ -206,3 +206,6 @@ INCLUDE "engine/card_ids.asm"
 SECTION "Extra Attacks", ROMX
 
 INCLUDE "data/extra_attacks.asm"
+
+SECTION "Roguelike", ROMX
+INCLUDE "engine/roguelike.asm"

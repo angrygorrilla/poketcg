@@ -233,6 +233,10 @@ ROMX $62
 	"Text 20"
 ROMX $63
 	"Text 21"
+ROMX $64
+	"Roguelike"
+ROMX $65
+	"Text 22"
 WRAM0
 	"WRAM"
 	"WRAM Duels 1"

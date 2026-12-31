@@ -1,0 +1,911 @@
+; Roguelike mode: 11 battles in a row, starting from a starter deck. The third loss ends the run.
+;
+; The run has its own card collection, decks and saved duel. While the mode is open they are in SRAM0,
+; where the rest of the game expects them, and the story's are kept in sRunStoryBlock (see RunOpen).
+
+MainMenu_Roguelike::
+	ld a, MUSIC_STOP
+	call PlaySong
+	farcall LoadConsolePaletteData
+	ld a, MUSIC_PC_MAIN_MENU
+	ld [wDefaultSong], a
+	call PlayDefaultSong
+	call RunOpen
+	ld a, [wRunState]
+	or a ; RUN_STATE_NONE
+	jr nz, .resume
+	call RunStart
+	jr c, .close
+.resume
+	call RunResumeBattle
+	call RunHub
+.close
+	call RunClose
+	farcall WhiteOutDMGPals
+	call DoFrameIfLCDEnabled
+	ld a, MUSIC_STOP
+	call PlaySong
+	xor a ; go back to the start menu without the opening
+	ld [wLastSelectedStartMenuItem], a
+	scf
+	ret
+
+; ---- save data
+
+; each entry is a part of SRAM0 that the run and the story both have
+MACRO run_block_part
+	dw \1, \2
+ENDM
+
+RunBlockParts:
+	run_block_part sCardCollection,        CARD_COLLECTION_SIZE
+	run_block_part sBuiltDecks,            sBuiltDecksEnd - sBuiltDecks
+	run_block_part sCurrentlySelectedDeck, 1
+	run_block_part sCurrentDuel,           SAVE_DUEL_SIZE
+	dw NULL
+
+; copies the parts of SRAM0 to the block at de (in SRAM3)
+RunCopyToBlock:
+	ld hl, RunBlockParts
+.loop_parts
+	call .GetPart
+	ret z
+	push hl
+	ld l, c
+	ld h, b
+	ld_de_var wRunCopyDest
+	ld_var_var wRunCopyCount, wRunCopySize
+.loop_bytes
+	xor a ; BANK("SRAM0")
+	call BankswitchSRAM
+	ld c, [hl]
+	inc hl
+	ld a, BANK(sRunBlock)
+	call BankswitchSRAM
+	ld a, c
+	ld [de], a
+	inc de
+	call RunDecrementCopyCount
+	jr nz, .loop_bytes
+	ld_var_de wRunCopyDest
+	pop hl
+	jr .loop_parts
+
+; input:
+;	hl = position in RunBlockParts
+;	de = position in the block
+; output:
+;	bc = address of this part in SRAM0
+;	wRunCopySize = size
+;	wRunCopyDest = position in the block
+;	z set if there are no more parts
+.GetPart
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	or c
+	jp z, RunCloseSRAM
+	ld a, [hli]
+	ld [wRunCopySize + 0], a
+	ld a, [hli]
+	ld [wRunCopySize + 1], a
+	ld_var_de wRunCopyDest
+	or 1 ; nz
+	ret
+
+; copies the block at de (in SRAM3) to its parts in SRAM0
+RunCopyFromBlock:
+	ld hl, RunBlockParts
+.loop_parts
+	call RunCopyToBlock.GetPart
+	ret z
+	push hl
+	ld l, c
+	ld h, b
+	ld_de_var wRunCopyDest
+	ld_var_var wRunCopyCount, wRunCopySize
+.loop_bytes
+	ld a, BANK(sRunBlock)
+	call BankswitchSRAM
+	ld a, [de]
+	inc de
+	ld c, a
+	xor a ; BANK("SRAM0")
+	call BankswitchSRAM
+	ld [hl], c
+	inc hl
+	call RunDecrementCopyCount
+	jr nz, .loop_bytes
+	pop hl
+	jr .loop_parts
+
+; decrements wRunCopyCount. returns z set if it's 0
+RunDecrementCopyCount:
+	push hl
+	push bc
+	ld hl, wRunCopyCount
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	dec bc
+	ld [hl], b
+	dec hl
+	ld [hl], c
+	ld a, b
+	or c
+	pop bc
+	pop hl
+	ret
+
+; back to SRAM0, disabled. returns z set
+RunCloseSRAM:
+	xor a ; BANK("SRAM0")
+	call BankswitchSRAM
+	call DisableSRAM
+	ret
+
+; a = RUN_PHASE_* constant
+RunSetPhase:
+	push af
+	ld a, BANK(sRunPhase)
+	call BankswitchSRAM
+	pop af
+	ld [sRunPhase], a
+	jr RunCloseSRAM
+
+; erases the run data if it was never initialized
+RunInitSaveData:
+	ld a, BANK(sRunMagic)
+	call BankswitchSRAM
+	ld hl, sRunMagic
+	ld a, [hli]
+	cp $52
+	jr nz, .init
+	ld a, [hl]
+	cp $47
+	jr z, RunCloseSRAM
+.init
+	ld hl, sRunMagic
+	ld bc, sRunBlock - sRunMagic
+	xor a
+	call FillMemoryWithA
+	ld a, $52
+	ld [sRunMagic + 0], a
+	ld a, $47
+	ld [sRunMagic + 1], a
+	jr RunCloseSRAM
+
+; keeps the story's cards aside and puts the run's in SRAM0.
+; whenever the power is cut, sRunPhase tells RunRestoreStory what to do
+RunOpen:
+	call RunInitSaveData
+	ld de, sRunStoryBlock
+	call RunCopyToBlock
+	ld a, RUN_PHASE_OPENING
+	call RunSetPhase
+	ld de, sRunBlock
+	call RunCopyFromBlock
+	ld a, RUN_PHASE_OPEN
+	call RunSetPhase
+	ld a, TRUE
+	ld [wRunActive], a
+; load the state of the run
+	ld a, BANK(sRunData)
+	call BankswitchSRAM
+	ld hl, sRunData
+	ld de, wRunData
+	ld bc, wRunDataEnd - wRunData
+	call CopyDataHLtoDE
+	jr RunCloseSRAM
+
+; if the game was turned off during a run, saves the run and restores the story's cards.
+; it must run before anything uses the story's save data
+RunRestoreStory::
+	call RunInitSaveData
+	ld a, BANK(sRunPhase)
+	call BankswitchSRAM
+	ld a, [sRunPhase]
+	ld b, a
+	call RunCloseSRAM
+	ld a, b
+	or a ; RUN_PHASE_STORY
+	ret z
+	cp RUN_PHASE_OPEN
+	jr nz, RunClose.restore
+;	fallthrough
+
+; saves the run's cards and puts the story's back in SRAM0
+RunClose:
+	ld de, sRunBlock
+	call RunCopyToBlock
+	ld a, RUN_PHASE_CLOSING
+	call RunSetPhase
+.restore
+	ld de, sRunStoryBlock
+	call RunCopyFromBlock
+	xor a ; FALSE
+	ld [wRunActive], a
+	; a = RUN_PHASE_STORY
+	jp RunSetPhase
+
+; saves the state of the run
+RunSave:
+	push hl
+	push de
+	push bc
+	ld a, BANK(sRunData)
+	call BankswitchSRAM
+	ld hl, wRunData
+	ld de, sRunData
+	ld bc, wRunDataEnd - wRunData
+	call CopyDataHLtoDE
+	call RunCloseSRAM
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; ---- text and menus
+
+; prints text hl at x = d, y = e
+RunPrint:
+	call InitTextPrinting
+	jp PrintTextNoDelay
+
+; clears the screen to print text and menus
+RunClearScreen:
+	call ResetDoFrameFunction ; left over from a duel
+	call EnableAndClearSpriteAnimations
+	call Set_OBJ_8x8
+	call DisableLCD
+	farcall InitMenuScreen
+	lb de, $30, $bf
+	call SetupText
+	ld a, $4
+	ld [wTextBoxFrameType], a
+	ld a, 1 ; SINGLE_SPACED
+	ld [wLineSeparation], a
+	ret
+
+; shows a message in a text box at the bottom, and waits for a button
+RunMessage:
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	jp PrintScrollableText_NoTextBoxLabel
+
+; draws the menu of parameters hl and waits for a choice
+; output:
+;	a = chosen item, or $ff if B was pressed
+RunMenu:
+	; copy the parameters where InitAndPrintMenu can read them, since it's in another bank
+	ld de, wStartMenuParams
+	ld bc, RUN_MENU_PARAMS_SIZE
+	call CopyDataHLtoDE
+	ld hl, wStartMenuParams
+	xor a
+	farcall InitAndPrintMenu
+	farcall FlashWhiteScreen
+.wait_input
+	call DoFrameIfLCDEnabled
+	call UpdateRNGSources
+	call HandleMenuInput
+	jr nc, .wait_input
+	ldh a, [hCurMenuItem]
+	ret
+
+; loads the opponent of the current battle:
+; wNPCDuelDeckID, wOpponentName, wOpponentPortrait, wDuelTheme
+RunLoadOpponent:
+	ld a, [wRunBattle]
+	ld c, a
+	ld b, 0
+	ld hl, wRunOpponents
+	add hl, bc
+	ld a, [hl]
+	ld [wNPCDuelDeckID], a
+	farcall _GetChallengeMachineDuelConfigurations
+	ld a, [wDuelTheme]
+	or a ; MUSIC_STOP
+	ret nz
+	; Ronald has a different song for each duel in the story
+	ld a, MUSIC_DUEL_THEME_2
+	ld [wDuelTheme], a
+	ret
+
+; returns hl = the current battle in RunBattles
+RunGetBattle:
+	ld a, [wRunBattle]
+	add a ; *2
+	ld c, a
+	add a ; *4
+	add c ; *6
+	ld c, a
+	ld b, 0
+	ld hl, RunBattles
+	add hl, bc
+	ret
+
+; ---- start of a run
+
+; asks for the starter deck and sets up a new run. returns carry if the player cancelled
+RunStart:
+	ld a, [wHasSaveData]
+	or a
+	jr nz, .has_name
+	farcall DisplayPlayerNamingScreen
+.has_name
+	call RunClearScreen
+	call .PrintRecord
+	farcall FlashWhiteScreen
+	ldtx hl, RunIntroText
+	call RunMessage
+	call RunClearScreen
+	lb de, 0, 12
+	lb bc, 20, 6
+	call DrawRegularTextBox
+	lb de, 1, 14
+	ldtx hl, RunChooseStarterText
+	call RunPrint
+	ld hl, .StarterMenu
+	call RunMenu
+	cp $ff
+	scf
+	ret z
+	push af
+
+; no cards at all
+	call EnableSRAM
+	ld hl, sCardCollection
+	ld bc, CARD_COLLECTION_SIZE
+	ld a, CARD_NOT_OWNED
+	call FillMemoryWithA
+	ld hl, sBuiltDecks
+	ld bc, sBuiltDecksEnd - sBuiltDecks
+	xor a
+	call FillMemoryWithA
+	ld [sCurrentlySelectedDeck], a
+	call DisableSRAM
+	bank1call ClearSavedDuel
+
+; the starter deck, its extra cards and basic Energy
+	pop af
+	farcall _AddStarterDeck
+	call EnableSRAM
+	ld hl, .BasicEnergy
+.loop_energy
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .energy_done
+	push hl
+	ld hl, sCardCollection
+	add hl, de
+	ld a, [hl]
+	and CARD_COUNT_MASK
+	add NUM_RUN_BASIC_ENERGY
+	ld [hl], a
+	pop hl
+	jr .loop_energy
+.energy_done
+	call DisableSRAM
+
+	ld hl, wRunData
+	ld bc, wRunDataEnd - wRunData
+	xor a
+	call FillMemoryWithA
+	call RunPickOpponents
+	ld a, RUN_STATE_LADDER
+	ld [wRunState], a
+	call RunSave
+	or a
+	ret
+
+; prints how many runs were won and the best result, if there is any
+.PrintRecord
+	ld a, BANK(sRunsWon)
+	call BankswitchSRAM
+	ld a, [sRunsWon]
+	ld [wTxRam3 + 0], a
+	ld a, [sRunBestBattle]
+	ld [wTxRam3_b + 0], a
+	ld b, a
+	call RunCloseSRAM
+	xor a
+	ld [wTxRam3 + 1], a
+	ld [wTxRam3_b + 1], a
+	lb de, 5, 2
+	ldtx hl, RunTitleText
+	push bc
+	call RunPrint
+	pop bc
+	ld a, b
+	or a
+	ret z ; no runs yet
+	lb de, 2, 6
+	ldtx hl, RunRecordText
+	jp RunPrint
+
+.StarterMenu
+	db  0, 0 ; menu coords
+	db 20, 8 ; menu text box dimensions
+
+	db  3, 2 ; text alignment for InitTextPrinting
+	tx RunStartersText
+	db $ff
+
+	db 1, 2 ; cursor x, cursor y
+	db 1 ; y displacement between items
+	db 3 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+.BasicEnergy
+	dw GRASS_ENERGY
+	dw FIRE_ENERGY
+	dw WATER_ENERGY
+	dw LIGHTNING_ENERGY
+	dw FIGHTING_ENERGY
+	dw PSYCHIC_ENERGY
+	dw NULL
+
+; picks a random opponent for each battle, all different
+RunPickOpponents:
+	ld c, 0
+	ld hl, RunBattles
+	ld de, wRunOpponents
+.loop_battles
+	push hl
+	inc hl ; prizes
+	ld a, [hli]
+	ld b, a ; size of the pool
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+.pick
+	ld a, b
+	call Random
+	push hl
+	add l
+	ld l, a
+	jr nc, .no_carry
+	inc h
+.no_carry
+	ld a, [hl]
+	pop hl
+	call .IsPicked
+	jr c, .pick
+	ld [de], a
+	inc de
+	pop hl
+	ld a, RUN_BATTLE_SIZE
+	add l
+	ld l, a
+	jr nc, .no_carry_2
+	inc h
+.no_carry_2
+	inc c
+	ld a, c
+	cp NUM_RUN_BATTLES
+	jr c, .loop_battles
+	ret
+
+; returns carry if deck a is one of the first c opponents
+.IsPicked
+	push hl
+	push bc
+	ld hl, wRunOpponents
+	inc c
+	jr .next
+.loop_picked
+	cp [hl]
+	scf
+	jr z, .done
+	inc hl
+.next
+	dec c
+	jr nz, .loop_picked
+	or a
+.done
+	pop bc
+	pop hl
+	ret
+
+INCLUDE "data/roguelike_battles.asm"
+
+; ---- between battles
+
+RunHub:
+	call RunGiveRewards
+	ld a, [wRunState]
+	cp RUN_STATE_WON
+	jp z, RunVictory
+	ld a, [wRunLosses]
+	cp MAX_RUN_LOSSES
+	jp nc, RunOver
+	call RunDrawHub
+	ld hl, .MenuParams
+	call RunMenu
+	cp $ff
+	jr z, .quit
+	ld hl, .MenuFunctions
+	call JumpToFunctionInTable
+	jr nc, RunHub
+	ret
+
+.quit
+	call .Quit
+	jr nc, RunHub
+	ret
+
+.MenuParams
+	db  0, 11 ; menu coords
+	db 20, 7 ; menu text box dimensions
+
+	db  2, 12 ; text alignment for InitTextPrinting
+	tx RunMenuText
+	db $ff
+
+	db 1, 12 ; cursor x, cursor y
+	db 1 ; y displacement between items
+	db 4 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+; return carry to leave the hub
+.MenuFunctions
+	dw RunBattle
+	dw RunEditDecks
+	dw .Quit
+	dw .GiveUp
+
+; the run is always saved, so there's nothing else to do
+.Quit
+	ldtx hl, RunQuitText
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	call YesOrNoMenuWithText_SetCursorToYes
+	ccf
+	ret
+
+.GiveUp
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	ldtx hl, RunGiveUpText
+	call YesOrNoMenuWithText
+	ccf
+	ret nc
+	ld a, MAX_RUN_LOSSES
+	ld [wRunLosses], a
+	call RunSave
+	or a
+	ret
+
+; shows the ladder, the losses and the next opponent
+RunDrawHub:
+	call RunClearScreen
+	lb de, 0, 0
+	lb bc, 20, 11
+	call DrawRegularTextBox
+	lb de, 1, 0
+	ldtx hl, RunTitleText
+	call RunPrint
+
+	ld a, [wRunBattle]
+	inc a
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	call RunGetBattle
+	ld de, RUN_BATTLE_FLAGS
+	add hl, de
+	ld a, [hl]
+	ldtx hl, RunBattleNumberText
+	bit RUN_BATTLE_BOSS_F, a
+	jr z, .got_text
+	ldtx hl, RunBossNumberText
+	bit RUN_BATTLE_FINAL_F, a
+	jr z, .got_text
+	ldtx hl, RunFinalBossText
+.got_text
+	lb de, 2, 2
+	call RunPrint
+
+	lb de, 3, 4
+	ldtx hl, RunLadderText
+	call RunPrint
+	ld c, 0
+.loop_won
+	ld a, [wRunBattle]
+	cp c
+	jr z, .current
+	push bc
+	call .GetLadderCoords
+	ld d, b
+	ld e, c
+	ldtx hl, RunWonIconText
+	call RunPrint
+	pop bc
+	inc c
+	jr .loop_won
+.current
+	call .GetLadderCoords
+	ld a, SYM_CURSOR_U
+	call WriteByteToBGMap0
+
+	call RunLoadOpponent
+	ld_var_var wTxRam2, wOpponentName
+	lb de, 2, 7
+	ldtx hl, RunOpponentText
+	call RunPrint
+
+	ld a, [wRunLosses]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	lb de, 2, 9
+	ldtx hl, RunLossesText
+	jp RunPrint
+
+; input:
+;	c = battle
+; output:
+;	b, c = coordinates of its mark below RunLadderText, where there is a space after each boss
+.GetLadderCoords
+	ld a, c
+	add 3
+	ld b, a
+	ld a, c
+	cp 4
+	jr c, .got_x
+	inc b
+	cp 8
+	jr c, .got_x
+	inc b
+	cp 10
+	jr c, .got_x
+	inc b
+.got_x
+	ld c, 5
+	ret
+
+RunEditDecks:
+	call Set_OBJ_8x16
+	farcall SetDefaultPalettes
+	farcall DeckSelectionMenu
+	call Set_OBJ_8x8
+	or a
+	ret
+
+; ---- battles
+
+RunBattle:
+	call RunIsDeckReady
+	jr nc, .deck_ready
+	ldtx hl, RunNoDeckText
+	call RunMessage
+	or a
+	ret
+
+.deck_ready
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	call RunLoadOpponent
+	call RunGetBattle
+	ld a, [hli]
+	ld [wNPCDuelPrizes], a
+	ld bc, RUN_BATTLE_THEME - 1
+	add hl, bc
+	ld a, [hl]
+	ld [wMatchStartTheme], a
+	xor a
+	ld [wSongOverride], a
+	ld [wDuelType], a ; not a link duel
+	bank1call ClearSavedDuel
+	ld a, TRUE
+	ld [wRunInBattle], a
+	call RunSave
+	farcall Duel_Init
+	bank1call StartDuel_VSAIOpp
+	call RunRecordResult
+	or a
+	ret
+
+; returns carry if the selected deck is empty
+RunIsDeckReady:
+	call EnableSRAM
+	ld a, [sCurrentlySelectedDeck]
+	ld l, a
+	ld h, DECK_STRUCT_SIZE
+	call HtimesL
+	ld de, sDeck1Cards
+	add hl, de
+	call IsPackedDeckEmpty
+	jp DisableSRAM
+
+; if the game was turned off during a battle, continues it
+RunResumeBattle:
+	ld a, [wRunInBattle]
+	or a
+	ret z
+	bank1call ValidateSavedNonLinkDuelData
+	jr c, .no_duel ; it was turned off before the first turn
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	ldtx hl, RunBattleContinuesText
+	call RunMessage
+	xor a
+	ld [wSongOverride], a
+	bank1call TryContinueDuel
+	jr c, .no_duel
+	jr RunRecordResult
+
+.no_duel
+	xor a ; FALSE
+	ld [wRunInBattle], a
+	jp RunSave
+
+; records the result of the battle that just finished, in wDuelResult
+RunRecordResult:
+	ld a, [wDuelResult]
+	or a ; DUEL_WIN
+	jr z, .won
+	ld hl, wRunLosses
+	inc [hl]
+	jr .save
+.won
+	ld a, [wRunBattle]
+	inc a
+	ld [wRunBattle], a
+	cp NUM_RUN_BATTLES
+	jr c, .rewards
+	; no more battles, so there's no use for rewards
+	ld a, RUN_STATE_WON
+	ld [wRunState], a
+	jr .save
+.rewards
+	ld a, TRUE
+	ld [wRunRewardCoins], a
+.save
+	xor a ; FALSE
+	ld [wRunInBattle], a
+	call RunSave
+	bank1call ClearSavedDuel
+	ret
+
+; ---- rewards
+
+; gives every reward that hasn't been given yet.
+; each one is crossed off before it's given, so turning the game off can't repeat it
+RunGiveRewards:
+	ld a, [wRunRewardCoins]
+	or a
+	call nz, RunFlipCoins
+	xor a
+	ld [wAnotherBoosterPack], a
+.loop_packs
+	ld a, [wRunRewardPacks]
+	or a
+	ret z
+	dec a
+	ld [wRunRewardPacks], a
+	call RunSave
+	ld a, NUM_RUN_PACKS
+	call Random
+	ld c, a
+	ld b, 0
+	ld hl, RunPacks
+	add hl, bc
+	ld a, [hl]
+	farcall GiveBoosterPack
+	ld a, TRUE
+	ld [wAnotherBoosterPack], a
+	jr .loop_packs
+
+; flips coins to add 1 booster pack for each heads
+RunFlipCoins:
+	xor a
+	ld [wLineSeparation], a ; DOUBLE_SPACED
+	ld [wDuelType], a ; not a link duel
+	ld a, PLAYER_TURN
+	ldh [hWhoseTurn], a
+	ld a, DUELIST_TYPE_PLAYER
+	ld [wPlayerDuelistType], a
+	xor a
+	ld [wDuelDisplayedScreen], a
+	bank1call SetupDuel
+	ldtx de, RunFlipCoinsText
+	ld a, NUM_RUN_COINS
+	call TossCoinATimes
+	ld b, a
+	ld a, [wRunRewardPacks]
+	add b
+	ld [wRunRewardPacks], a
+	xor a ; FALSE
+	ld [wRunRewardCoins], a
+	call RunSave
+
+	ld a, b
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	ldtx hl, RunNoPacksText
+	ld a, b
+	or a
+	jr z, .got_text
+	ldtx hl, RunOnePackText
+	dec a
+	jr z, .got_text
+	ldtx hl, RunPacksText
+.got_text
+	push hl
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	pop hl
+	jp RunMessage
+
+RunPacks:
+	db BOOSTER_COLOSSEUM_NEUTRAL
+	db BOOSTER_EVOLUTION_NEUTRAL
+	db BOOSTER_MYSTERY_NEUTRAL
+	db BOOSTER_LABORATORY_NEUTRAL
+	db BOOSTER_SKY_PILLAR_NEUTRAL
+	db BOOSTER_DESERT_RUINS_NEUTRAL
+	db BOOSTER_MAGMA_AQUA_NEUTRAL
+DEF NUM_RUN_PACKS EQU @ - RunPacks
+
+; ---- end of the run
+
+RunVictory:
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	call PauseSong
+	ld a, MUSIC_MEDAL
+	call PlaySong
+	ld a, [wRunLosses]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	ldtx hl, RunVictoryText
+	call RunMessage
+	call WaitForSongToFinish
+	call ResumeSong
+	ld a, BANK(sRunsWon)
+	call BankswitchSRAM
+	ld hl, sRunsWon
+	inc [hl]
+	jr nz, RunEnd
+	dec [hl] ; no more than 255
+	jr RunEnd
+
+RunOver:
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	ld a, [wRunBattle]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	ldtx hl, RunOverText
+	call RunMessage
+;	fallthrough
+
+; erases the run, and returns carry
+RunEnd:
+	ld a, BANK(sRunBestBattle)
+	call BankswitchSRAM
+	ld hl, sRunBestBattle
+	ld a, [wRunBattle]
+	cp [hl]
+	jr c, .not_best
+	ld [hl], a
+.not_best
+	call RunCloseSRAM
+	xor a ; RUN_STATE_NONE
+	ld [wRunState], a
+	call RunSave
+	scf
+	ret

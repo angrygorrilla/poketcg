@@ -413,3 +413,32 @@ sDuelBuffer3:: ; ac00
 ; see Func_12ba7
 sSpriteAnimBufferBackup:: ; b000
 	ds $100 + $40 + $1
+
+; Roguelike mode (engine/roguelike.asm)
+
+; $52, $47 if the data below has been initialized
+sRunMagic::
+	ds $2
+
+; RUN_PHASE_* constant
+sRunPhase::
+	ds $1
+
+; copy of wRunData
+sRunData::
+	ds $1f
+
+sRunsWon::
+	ds $1
+
+; most battles won in a run
+sRunBestBattle::
+	ds $1
+
+	ds $1a
+
+; the data of SRAM0 listed in RunBlockParts, for the run and for the story
+sRunBlock::
+	ds RUN_BLOCK_SIZE
+sRunStoryBlock::
+	ds RUN_BLOCK_SIZE

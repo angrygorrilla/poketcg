@@ -28,6 +28,7 @@ MainMenuFunctionTable:
 	dw MainMenu_ContinueFromDiary
 	dw MainMenu_NewGame
 	dw MainMenu_ContinueDuel
+	dw MainMenu_OpenRoguelike
 
 MainMenu_NewGame:
 	farcall Func_c1b1
@@ -78,6 +79,10 @@ MainMenu_CardPop:
 	ld a, MUSIC_STOP
 	call PlaySong
 	scf
+	ret
+
+MainMenu_OpenRoguelike:
+	farcall MainMenu_Roguelike
 	ret
 
 MainMenu_ContinueDuel:

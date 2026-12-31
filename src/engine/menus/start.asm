@@ -52,6 +52,7 @@ HandleTitleScreen:
 	farcall FadeScreenToWhite
 
 .start_menu
+	farcall RunRestoreStory
 	call CheckIfHasSaveData
 	call HandleStartMenu
 
@@ -117,7 +118,7 @@ HandleStartMenu:
 	ld a, $ff
 	ld [wTitleScreenIgnoreInputCounter], a
 	ld a, [wLastSelectedStartMenuItem]
-	cp $4
+	cp $5
 	jr c, .init_menu
 	ld a, [wHasSaveData]
 	or a
@@ -126,6 +127,8 @@ HandleStartMenu:
 .init_menu
 	ld hl, wStartMenuParams
 	farcall InitAndPrintMenu
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
 	farcall FlashWhiteScreen
 
 .wait_input
@@ -141,16 +144,8 @@ HandleStartMenu:
 	jr nz, .wait_input
 
 	ld [wLastSelectedStartMenuItem], a
-	ld a, [wHasSaveData]
-	or a
-	jr nz, .no_adjustment
-	; New Game is 3rd option
-	; but when there's no save data,
-	; it's the 1st in menu list, so adjust it
-	inc e
-	inc e
-.no_adjustment
 	ld a, e
+	call GetStartMenuChoice
 	ld [wStartMenuChoice], a
 	ret
 
@@ -171,9 +166,15 @@ HandleStartMenu:
 	or a
 	jr z, .get_text_id ; Continue From Diary
 	inc e
-	ld a, 1
-	call .AddItems
 	; Continue Duel
+	; 5 items only fit above the description if they are single spaced
+	ld a, 5
+	ld [wStartMenuParams + 12], a ; number of items
+	ld a, 8
+	ld [wStartMenuParams + 3], a ; height of text box
+	ld a, 1 ; SINGLE_SPACED
+	ld [wStartMenuParams + 11], a ; y displacement between items
+	ld [wLineSeparation], a
 
 .get_text_id
 	sla e
@@ -207,28 +208,54 @@ HandleStartMenu:
 
 .StartMenuParams
 	db  0, 0 ; start menu coords
-	db 14, 4 ; start menu text box dimensions
+	db 14, 6 ; start menu text box dimensions
 
 	db  2, 2 ; text alignment for InitTextPrinting
-	tx NewGameText
+	tx NewGameRoguelikeText
 	db $ff
 
 	db 1, 2 ; cursor x, cursor y
 	db 2 ; y displacement between items
-	db 1 ; number of items
+	db 2 ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0
 .StartMenuParamsEnd
 
 .StartMenuTextIDs
-	tx NewGameText
-	tx CardPopContinueDiaryNewGameText
-	tx CardPopContinueDiaryNewGameContinueDuelText
+	tx NewGameRoguelikeText
+	tx CardPopContinueDiaryNewGameRoguelikeText
+	tx CardPopContinueDiaryNewGameContinueDuelRoguelikeText
 
 .DrawPlayerPortrait
 	lb bc, 14, 1
 	farcall $4, DrawPlayerPortrait
+	ret
+
+; converts an item of the Start Menu (a) to its START_MENU_* constant
+GetStartMenuChoice:
+	push hl
+	ld l, a
+	ld a, [wHasSaveData]
+	or a
+	jr nz, .has_data
+	; only New Game and Roguelike
+	ld a, l
+	add a
+	add START_MENU_NEW_GAME
+	jr .done
+.has_data
+	ld a, l
+	cp START_MENU_CONTINUE_DUEL
+	jr nz, .done
+	; the 4th item is Roguelike if there's no duel to continue
+	ld a, [wHasDuelSaveData]
+	or a
+	ld a, START_MENU_CONTINUE_DUEL
+	jr nz, .done
+	ld a, START_MENU_ROGUELIKE
+.done
+	pop hl
 	ret
 
 ; prints the description for the current selected item
@@ -243,16 +270,8 @@ PrintStartMenuDescriptionText:
 	ld a, [wCurHighlightedStartMenuItem]
 	cp e
 	jr z, .skip
-	ld a, [wHasSaveData]
-	or a
-	jr nz, .has_data
-	; New Game option is 3rd element
-	; in function table, so add 2
-	inc e
-	inc e
-.has_data
-
 	ld a, e
+	call GetStartMenuChoice
 	push af
 	lb de, 0, 10
 	lb bc, 20, 8
@@ -273,6 +292,7 @@ PrintStartMenuDescriptionText:
 	dw .ContinueFromDiary
 	dw .NewGame
 	dw .ContinueDuel
+	dw .Roguelike
 
 .CardPop
 	lb de, 1, 12
@@ -285,6 +305,13 @@ PrintStartMenuDescriptionText:
 	lb de, 1, 12
 	call InitTextPrinting
 	ldtx hl, TheGameWillContinueFromThePointInTheDuelText
+	call PrintTextNoDelay
+	ret
+
+.Roguelike
+	lb de, 1, 12
+	call InitTextPrinting
+	ldtx hl, RoguelikeDescriptionText
 	call PrintTextNoDelay
 	ret
 

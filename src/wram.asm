@@ -3137,7 +3137,53 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $6e4
+	ds $6be
+
+; Roguelike mode (engine/roguelike.asm)
+
+; TRUE while the run's cards and decks are the ones in SRAM0
+wRunActive::
+	ds $1
+
+; used to copy save data
+wRunCopyDest::
+	ds $2
+wRunCopySize::
+	ds $2
+wRunCopyCount::
+	ds $2
+
+; state of the run. a copy of it is saved in sRunData
+wRunData::
+
+; RUN_STATE_* constant
+wRunState::
+	ds $1
+
+; number of battles won in this run, so also the index of the current battle in RunBattles
+wRunBattle::
+	ds $1
+
+wRunLosses::
+	ds $1
+
+; *_DECK_ID constants of the opponents
+wRunOpponents::
+	ds NUM_RUN_BATTLES
+
+; TRUE from the start of a battle until its result is recorded
+wRunInBattle::
+	ds $1
+
+; rewards that haven't been given yet
+wRunRewardCoins:: ; TRUE to flip coins for booster packs
+	ds $1
+wRunRewardPacks::
+	ds $1
+
+wRunDataEnd::
+
+	ds $1f - (wRunDataEnd - wRunData)
 
 SECTION "WRAM Audio", WRAM0
 

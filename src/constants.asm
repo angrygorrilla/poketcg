@@ -32,3 +32,4 @@ INCLUDE "constants/tileset_constants.asm"
 IF DEF(_VC)
 INCLUDE "vc/poketcg.constants.asm"
 ENDC
+INCLUDE "constants/roguelike_constants.asm"
