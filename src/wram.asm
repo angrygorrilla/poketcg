@@ -3210,7 +3210,7 @@ wRunInBattle::
 	ds $1
 
 ; rewards that haven't been given yet
-wRunRewardCoins:: ; TRUE to flip coins for booster packs
+wRunRewardCoins:: ; number of coins to flip for booster packs
 	ds $1
 wRunRewardPacks::
 	ds $1
