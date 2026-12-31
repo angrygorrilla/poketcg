@@ -52,7 +52,7 @@ RunStartersText:
 
 RunMenuText:
 	text "Battle"
-	line "About the goal"
+	line "Goal and rewards"
 	line "Edit decks"
 	line "Save and quit"
 	line "Give up"
@@ -258,4 +258,8 @@ RunHardGoalMetText:
 
 RunDeckIsEmptyText:
 	text "Goal met: your deck is empty!"
+	done
+
+RunRareChanceText:
+	text "Rare Trainer chance: <RAMNUM> in 100"
 	done

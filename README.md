@@ -24,9 +24,12 @@ The third loss ends the run.
   the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
 - **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
 - **After each win:** flip 5 coins, and open a booster pack from a random set for each heads.
-- **Staple Trainers:** Switch, Professor Birch, TV Reporter, Potion, Steven's Advice, Strength Charm, Rare Candy, Energy
-  Search and Pokémon Reversal are in more than a third of the game's decks. During a run they're rare in packs. Each win
-  gives a random one, and a boss lets you choose 1 of 3. Once you own 4 of one, it isn't offered again.
+- **Staple Trainers:** the Trainers that most decks run are rare in packs during a run. Each win gives a random one, and a
+  boss lets you choose 1 of 3. Once you own 4 of one, it isn't offered again.
+  - Common: Switch, Potion, Strength Charm, Pokémon Reversal, Oran Berry, Energy Removal 2 and Energy Restore.
+  - Rare: Rare Candy and the ones that draw or search: Professor Birch, TV Reporter, Steven's Advice, Energy Search,
+    Poké Ball, Prof. Elm's Training Method and Copycat.
+  - The chance of a rare one starts at 10%. Each common one adds 10% and each goal met adds 15%, until you get a rare one.
 - **Goals:** each battle except the last has an optional goal. If you meet it and win, you get 1 more pack, and the hard
   ones also give 1 more staple Trainer.
 

@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $6b9
+	ds $6b7
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3152,6 +3152,12 @@ wRunCopySize::
 	ds $2
 wRunCopyCount::
 	ds $2
+
+; range of RunStaples to pick from
+wRunFirstStaple::
+	ds $1
+wRunLastStaple::
+	ds $1
 
 ; used to check if a deck meets a goal
 wRunDeckEvolutions::
@@ -3198,6 +3204,10 @@ wRunRewardTrainers:: ; how many random staple Trainers
 ; staple Trainers to choose 1 from: positions in RunStaples, plus 1. 0 if there's nothing to choose
 wRunRewardOffers::
 	ds NUM_RUN_OFFERS
+
+; chance out of 100 that the next staple Trainer is a rare one
+wRunRareChance::
+	ds $1
 
 ; RUN_GOAL_* constant of the current battle
 wRunGoal::

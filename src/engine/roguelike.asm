@@ -398,6 +398,8 @@ RunStart:
 	call FillMemoryWithA
 	call RunPickOpponents
 	call RunPickGoal
+	ld a, RUN_RARE_CHANCE_BASE
+	ld [wRunRareChance], a
 	ld a, RUN_STATE_LADDER
 	ld [wRunState], a
 	call RunSave
@@ -724,6 +726,13 @@ RunShowGoal:
 .got_reward
 	lb de, 2, 5
 	call RunPrint
+	ld a, [wRunRareChance]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	lb de, 2, 9
+	ldtx hl, RunRareChanceText
+	call RunPrint
 .no_reward
 	farcall FlashWhiteScreen
 	call RunGetBattle
@@ -854,7 +863,9 @@ RunRecordResult:
 	add hl, bc
 	bit RUN_BATTLE_BOSS_F, [hl]
 	jr z, .random_staple
-	call RunPickOffers
+	; the offers are picked after the goal, which raises the chance of rare ones
+	ld a, TRUE
+	ld [wRunRewardOffers], a
 	jr .goal
 .random_staple
 	ld hl, wRunRewardTrainers
@@ -863,6 +874,8 @@ RunRecordResult:
 	ld a, [wRunGoalMet]
 	or a
 	jr z, .next_goal
+	ld b, RUN_RARE_CHANCE_GOAL
+	call RunRaiseRareChance
 	ld a, [wRunGoal]
 	ld [wRunRewardGoal], a
 	ld hl, wRunRewardPacks
@@ -873,6 +886,9 @@ RunRecordResult:
 	ld hl, wRunRewardTrainers
 	inc [hl]
 .next_goal
+	ld a, [wRunRewardOffers]
+	or a
+	call nz, RunPickOffers
 	call RunPickGoal
 .save
 	xor a ; FALSE
@@ -922,6 +938,7 @@ RunGiveRewards:
 	ld hl, wRunRewardOffers
 	call RunPickStaple
 	jr c, .extra_pack
+	call RunUpdateRareChance
 	push af
 	call RunSave
 	pop af
@@ -940,6 +957,7 @@ RunGiveRewards:
 	or a
 	ret z
 	call RunChooseStaple
+	call RunUpdateRareChance
 	push af
 	xor a
 	ld hl, wRunRewardOffers
@@ -963,18 +981,53 @@ RunGiveStaple:
 	farcall _ShowPromotionalCardScreen
 	ret
 
-; the Trainers that are in most decks. they are rare in booster packs during a run
+; the Trainers that are in most decks. all of them are rare in booster packs during a run.
+; the ones that draw or search for cards, and Rare Candy, are the rare staples
 RunStaples:
 	dw SWITCH
+	dw POTION
+	dw STRENGTH_CHARM
+	dw POKEMON_REVERSAL
+	dw ORAN_BERRY
+	dw ENERGY_REMOVAL_2
+	dw ENERGY_RESTORE
+DEF NUM_RUN_COMMON_STAPLES EQU (@ - RunStaples) / 2
 	dw PROFESSOR_BIRCH
 	dw TV_REPORTER
-	dw POTION
 	dw STEVENS_ADVICE
-	dw STRENGTH_CHARM
 	dw RARE_CANDY
 	dw ENERGY_SEARCH
-	dw POKEMON_REVERSAL
+	dw POKE_BALL
+	dw ELMS_TRAINING_METHOD
+	dw COPYCAT
 DEF NUM_RUN_STAPLES EQU (@ - RunStaples) / 2
+
+; adds b to the chance of a rare staple, up to 100
+RunRaiseRareChance:
+	ld a, [wRunRareChance]
+	add b
+	cp 100
+	jr c, .got_chance
+	ld a, 100
+.got_chance
+	ld [wRunRareChance], a
+	ret
+
+; updates the chance of a rare staple after getting staple a (position in RunStaples, plus 1).
+; doesn't change a
+RunUpdateRareChance:
+	push af
+	cp NUM_RUN_COMMON_STAPLES + 1
+	jr nc, .rare
+	ld b, RUN_RARE_CHANCE_COMMON
+	call RunRaiseRareChance
+	pop af
+	ret
+.rare
+	ld a, RUN_RARE_CHANCE_BASE
+	ld [wRunRareChance], a
+	pop af
+	ret
 
 ; input:
 ;	a = position in RunStaples, plus 1
@@ -1051,30 +1104,57 @@ RunPickOffers:
 	ret
 
 ; picks a random staple Trainer that isn't one of the offers,
-; and that the player owns fewer than MAX_NUM_SAME_NAME_CARDS of
+; and that the player owns fewer than MAX_NUM_SAME_NAME_CARDS of.
+; it's a rare one with a chance of wRunRareChance, or if there are no others left
 ; output:
 ;	a = position in RunStaples, plus 1
 ;	carry set if there is none
 RunPickStaple:
+	ld a, 100
+	call Random
+	push hl
+	ld hl, wRunRareChance
+	cp [hl]
+	pop hl
+	jr nc, .common_first
+	call .PickRare
+	ret nc
+	jr .PickCommon
+.common_first
+	call .PickCommon
+	ret nc
+.PickRare
+	ld a, NUM_RUN_COMMON_STAPLES + 1
+	ld [wRunFirstStaple], a
+	ld a, NUM_RUN_STAPLES
+	jr .Pick
+.PickCommon
+	ld a, 1
+	ld [wRunFirstStaple], a
+	ld a, NUM_RUN_COMMON_STAPLES
+.Pick
+	ld [wRunLastStaple], a
 	push hl
 	push de
 	push bc
 	; count them
-	lb bc, 0, NUM_RUN_STAPLES
+	ld b, 0
+	ld c, a
 .loop_count
 	call .CanPick
 	jr nc, .next_count
 	inc b
 .next_count
-	dec c
-	jr nz, .loop_count
+	call .PreviousStaple
+	jr nc, .loop_count
 	ld a, b
 	or a
 	scf
 	jr z, .done
 	call Random
 	ld b, a
-	ld c, NUM_RUN_STAPLES
+	ld a, [wRunLastStaple]
+	ld c, a
 .loop_find
 	call .CanPick
 	jr nc, .next_find
@@ -1092,6 +1172,15 @@ RunPickStaple:
 	pop bc
 	pop de
 	pop hl
+	ret
+
+; decrements c. returns carry if it was the first one of the range
+.PreviousStaple
+	dec c
+	ld a, [wRunFirstStaple]
+	dec a
+	cp c
+	ccf
 	ret
 
 ; returns carry if the staple in position c (plus 1) can be picked

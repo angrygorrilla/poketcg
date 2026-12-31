@@ -4236,3 +4236,4 @@ TextOffsets::
 	textpointer RunGoalMetText                                     ; 0x1087
 	textpointer RunHardGoalMetText                                 ; 0x1088
 	textpointer RunDeckIsEmptyText                                 ; 0x1089
+	textpointer RunRareChanceText                                  ; 0x108a
