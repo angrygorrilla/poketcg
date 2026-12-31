@@ -4232,3 +4232,7 @@ TextOffsets::
 	textpointer RunFatalBattleText                                 ; 0x1082
 	textpointer RunLostBattleText                                  ; 0x1083
 	textpointer RunLostIconText                                    ; 0x1084
+	textpointer RunBossGoalRewardText                              ; 0x1085
+	textpointer RunBossHardGoalRewardText                          ; 0x1086
+	textpointer RunBossGoalMetText                                 ; 0x1087
+	textpointer RunBossHardGoalMetText                             ; 0x1088

@@ -758,10 +758,25 @@ RunShowGoal:
 	or a ; RUN_GOAL_NONE
 	jr z, .no_reward
 	call RunGetGoal
-	bit RUN_GOAL_HARD_F, [hl]
+	ld a, [hl]
+	push af
+	call RunGetBattle
+	ld de, RUN_BATTLE_FLAGS
+	add hl, de
+	pop bc
+	ld c, b ; flags of the goal
+	bit RUN_BATTLE_BOSS_F, [hl]
+	jr nz, .boss
+	bit RUN_GOAL_HARD_F, c
 	ldtx hl, RunGoalRewardText
 	jr z, .got_reward
 	ldtx hl, RunHardGoalRewardText
+	jr .got_reward
+.boss
+	bit RUN_GOAL_HARD_F, c
+	ldtx hl, RunBossGoalRewardText
+	jr z, .got_reward
+	ldtx hl, RunBossHardGoalRewardText
 .got_reward
 	lb de, 2, 5
 	call RunPrint
@@ -890,7 +905,7 @@ RunRecordResult:
 .not_fatal
 	ld a, [hl]
 	cp MAX_RUN_LOSSES
-	jr nc, .save
+	jp nc, .save
 ; the run goes on with the next battle, with booster packs but no Trainer
 	ld a, [wRunBattle]
 	ld c, a
@@ -943,7 +958,13 @@ RunRecordResult:
 	call RunRaiseRareChance
 	ld a, [wRunGoal]
 	ld [wRunRewardGoal], a
+	; one of RunSpecialPacks for a boss, or a normal booster pack
 	ld hl, wRunRewardPacks
+	ld a, [wRunRewardOffers] ; TRUE if it was a boss
+	or a
+	jr z, .got_pack_type
+	ld hl, wRunRewardSpecialPacks
+.got_pack_type
 	inc [hl]
 	call RunGetGoal
 	bit RUN_GOAL_HARD_F, [hl]
@@ -1003,12 +1024,21 @@ RunGiveRewards:
 	xor a
 	ld [wAnotherBoosterPack], a
 .loop_packs
+	ld hl, wRunRewardSpecialPacks
+	ld a, [hl]
+	or a
+	jr z, .random_pack
+	dec [hl]
+	call RunPickSpecialPack
+	jr .picked_pack
+.random_pack
 	ld a, [wRunRewardPacks]
 	or a
 	jr z, .staples
 	dec a
 	ld [wRunRewardPacks], a
-	call RunPickSpecialPack
+	call RunTryPickSpecialPack
+.picked_pack
 	call RunSave
 	ld a, [wRunSpecialPack]
 	or a
@@ -1448,16 +1478,24 @@ RunFlipCoins:
 	pop hl
 	jp RunMessage
 
-; decides whether the next booster pack is one of RunSpecialPacks that wasn't given yet in this run
+; there's a small chance that any booster pack is one of RunSpecialPacks
 ; output:
 ;	wRunSpecialPack = position in RunSpecialPacks, plus 1, or 0 for a normal booster pack
-RunPickSpecialPack:
+RunTryPickSpecialPack:
 	xor a
 	ld [wRunSpecialPack], a
 	ld a, 100
 	call Random
 	cp RUN_SPECIAL_PACK_CHANCE
 	ret nc
+;	fallthrough
+
+; picks one of RunSpecialPacks that wasn't given yet in this run
+; output:
+;	wRunSpecialPack = position in RunSpecialPacks, plus 1, or 0 if there are none left
+RunPickSpecialPack:
+	xor a
+	ld [wRunSpecialPack], a
 	; count the ones that are left
 	lb bc, 0, NUM_RUN_SPECIAL_PACKS
 .loop_count
@@ -1721,10 +1759,20 @@ RunAnnounceGoal:
 	push hl
 	call RunLoadGoalText_FromHL
 	pop hl
-	bit RUN_GOAL_HARD_F, [hl]
+	ld c, [hl]
+	ld a, [wRunRewardSpecialPacks]
+	or a
+	jr nz, .boss
+	bit RUN_GOAL_HARD_F, c
 	ldtx hl, RunGoalMetText
 	jr z, .got_text
 	ldtx hl, RunHardGoalMetText
+	jr .got_text
+.boss
+	bit RUN_GOAL_HARD_F, c
+	ldtx hl, RunBossGoalMetText
+	jr z, .got_text
+	ldtx hl, RunBossHardGoalMetText
 .got_text
 	call RunMessage
 	xor a ; RUN_GOAL_NONE

@@ -3241,6 +3241,11 @@ wRunGoalMet::
 wRunRewardGoal::
 	ds $1
 
+; booster packs still to be given that are always one of RunSpecialPacks, for meeting the goal of a boss battle.
+; it's at the end so that runs saved before it was added still load
+wRunRewardSpecialPacks::
+	ds $1
+
 wRunDataEnd::
 
 	ds MAX_RUN_DATA_SIZE - (wRunDataEnd - wRunData)
