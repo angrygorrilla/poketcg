@@ -916,7 +916,11 @@ RunGiveRewards:
 	jr z, .staples
 	dec a
 	ld [wRunRewardPacks], a
+	call RunPickSpecialPack
 	call RunSave
+	ld a, [wRunSpecialPack]
+	or a
+	jr nz, .special_pack
 	ld a, NUM_RUN_PACKS
 	call Random
 	ld c, a
@@ -924,7 +928,14 @@ RunGiveRewards:
 	ld hl, RunPacks
 	add hl, bc
 	ld a, [hl]
+	jr .got_pack
+.special_pack
+	call RunGetSpecialPack
+	ld a, [hl] ; RUN_SPECIAL_PACK_BOOSTER
+.got_pack
 	farcall GiveBoosterPack
+	xor a
+	ld [wRunSpecialPack], a
 	ld a, TRUE
 	ld [wAnotherBoosterPack], a
 	jr .loop_packs
@@ -1344,6 +1355,171 @@ RunFlipCoins:
 	farcall FlashWhiteScreen
 	pop hl
 	jp RunMessage
+
+; decides whether the next booster pack is one of RunSpecialPacks that wasn't given yet in this run
+; output:
+;	wRunSpecialPack = position in RunSpecialPacks, plus 1, or 0 for a normal booster pack
+RunPickSpecialPack:
+	xor a
+	ld [wRunSpecialPack], a
+	ld a, 100
+	call Random
+	cp RUN_SPECIAL_PACK_CHANCE
+	ret nc
+	; count the ones that are left
+	lb bc, 0, NUM_RUN_SPECIAL_PACKS
+.loop_count
+	call .IsGiven
+	jr nz, .next_count
+	inc b
+.next_count
+	dec c
+	jr nz, .loop_count
+	ld a, b
+	or a
+	ret z
+	call Random
+	ld b, a
+	ld c, NUM_RUN_SPECIAL_PACKS
+.loop_find
+	call .IsGiven
+	jr nz, .next_find
+	ld a, b
+	or a
+	jr z, .found
+	dec b
+.next_find
+	dec c
+	jr .loop_find
+.found
+	ld a, c
+	ld [wRunSpecialPack], a
+	call .IsGiven ; for hl and e
+	ld a, [hl]
+	or e
+	ld [hl], a
+	ret
+
+; input:
+;	c = position in RunSpecialPacks, plus 1
+; output:
+;	hl, e = byte and bit of wRunSpecialPacksGiven
+;	nz if it was given
+.IsGiven
+	push bc
+	dec c
+	ld hl, wRunSpecialPacksGiven
+	ld a, c
+	cp 8
+	jr c, .got_byte
+	inc hl
+	sub 8
+.got_byte
+	ld b, a
+	inc b
+	ld a, $80
+.loop_shift
+	rlca
+	dec b
+	jr nz, .loop_shift
+	ld e, a
+	pop bc
+	and [hl]
+	ret
+
+; returns hl = the booster pack being opened in RunSpecialPacks
+RunGetSpecialPack:
+	ld a, [wRunSpecialPack]
+	dec a
+	ld hl, RunSpecialPacks
+	ld bc, RUN_SPECIAL_PACK_SIZE
+.loop
+	or a
+	ret z
+	add hl, bc
+	dec a
+	jr .loop
+
+; loads the name of the booster pack being opened in wTxRam2
+RunGetSpecialPackName::
+	push hl
+	push bc
+	call RunGetSpecialPack
+	inc hl
+	ld a, [hli]
+	ld [wTxRam2 + 0], a
+	ld a, [hl]
+	ld [wTxRam2 + 1], a
+	pop bc
+	pop hl
+	ret
+
+; puts the cards of the booster pack being opened in wBoosterCardsDrawn, which has the cards of a normal one.
+; an evolution line replaces all of them. a Basic Pokemon goes first, and replaces 3 of the commons
+RunFillSpecialPack::
+	push hl
+	push de
+	push bc
+	call RunGetSpecialPack
+	inc hl
+	inc hl
+	inc hl
+	push hl
+	inc hl
+	inc hl
+	ld a, [hli]
+	or [hl]
+	pop hl
+	jr nz, .line
+
+; Basic Pokemon: move the rare and the uncommons down over the first commons
+	push hl
+	ld hl, wBoosterCardsDrawn + 4 * 2 - 1
+	ld de, wBoosterCardsDrawn + (4 + 3) * 2 - 1
+	ld b, 4 * 2
+.loop_move
+	ld a, [hld]
+	ld [de], a
+	dec de
+	dec b
+	jr nz, .loop_move
+	pop hl
+	ld de, wBoosterCardsDrawn
+	ld b, 3
+	call .PutCards
+	jr .done
+
+.line
+	ld de, wBoosterCardsDrawn
+	ld b, 4
+	call .PutCards
+	ld b, 3
+	call .PutCards
+	ld b, 3
+	call .PutCards
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; puts b copies of the card ID at hl in de, and advances both
+.PutCards
+	ld a, [hli]
+	ld c, a
+.loop_copies
+	ld a, c
+	ld [de], a
+	inc de
+	ld a, [hl]
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .loop_copies
+	inc hl
+	ret
+
+INCLUDE "data/roguelike_packs.asm"
 
 RunPacks:
 	db BOOSTER_COLOSSEUM_NEUTRAL

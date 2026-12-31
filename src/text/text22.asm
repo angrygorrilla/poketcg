@@ -263,3 +263,43 @@ RunDeckIsEmptyText:
 RunRareChanceText:
 	text "Rare Trainer chance: <RAMNUM> in 100"
 	done
+
+RunBlazikenPackName:
+	text "Blaziken line"
+	done
+
+RunGardevoirPackName:
+	text "Gardevoir line"
+	done
+
+RunSceptilePackName:
+	text "Sceptile line"
+	done
+
+RunMachampPackName:
+	text "Machamp line"
+	done
+
+RunWalreinPackName:
+	text "Walrein line"
+	done
+
+RunSalamencePackName:
+	text "Salamence line"
+	done
+
+RunElectabuzzPackName:
+	text "3 Electabuzz ex"
+	done
+
+RunScytherPackName:
+	text "3 Scyther ex"
+	done
+
+RunHitmonchanPackName:
+	text "3 Hitmonchan ex"
+	done
+
+RunLaprasPackName:
+	text "3 Lapras ex"
+	done

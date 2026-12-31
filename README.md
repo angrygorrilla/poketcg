@@ -24,6 +24,11 @@ The third loss ends the run.
   the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
 - **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
 - **After each win:** flip 5 coins, and open a booster pack from a random set for each heads.
+- **Evolution line packs:** each pack has a 25% chance to be a special one instead. Each of these can only come up once in a run.
+  - Six lines, with 4 of the Basic, 3 of the Stage 1 and 3 of the Stage 2: Blaziken, Gardevoir, Sceptile, Machamp, Walrein
+    and Salamence.
+  - Four Basic Pokémon, with 3 copies and 7 cards from a Colosseum pack: Electabuzz ex, Scyther ex, Hitmonchan ex and
+    Lapras ex.
 - **Staple Trainers:** the Trainers that most decks run are rare in packs during a run. Each win gives a random one, and a
   boss lets you choose 1 of 3. Once you own 4 of one, it isn't offered again.
   - Common: Switch, Potion, Strength Charm, Pokémon Reversal, Oran Berry, Energy Removal 2 and Energy Restore.
@@ -49,7 +54,7 @@ The third loss ends the run.
   game is turned off in the middle of a run or a battle. Older saves of this version work.
 - For the One Type goal, a Pokémon with two types counts as the one its icon shows.
 - The code is in `src/engine/roguelike.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
-  the goals, edit `src/data/roguelike_goals.asm`.
+  the goals, edit `src/data/roguelike_goals.asm`, and for the special packs `src/data/roguelike_packs.asm`.
 
 ## Bigger cards (this branch, work in progress)
 

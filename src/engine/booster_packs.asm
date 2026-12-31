@@ -11,6 +11,11 @@ GenerateBoosterPack:
 	call GenerateBoosterNonEnergies
 	jr c, .no_cards_found_loop
 	call PutEnergiesAndNonEnergiesTogether
+	ld a, [wRunSpecialPack]
+	or a
+	jr z, .add_cards
+	farcall RunFillSpecialPack
+.add_cards
 	call AddBoosterCardsToCollection
 	pop de
 	pop bc

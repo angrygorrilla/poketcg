@@ -4237,3 +4237,13 @@ TextOffsets::
 	textpointer RunHardGoalMetText                                 ; 0x1088
 	textpointer RunDeckIsEmptyText                                 ; 0x1089
 	textpointer RunRareChanceText                                  ; 0x108a
+	textpointer RunBlazikenPackName                                ; 0x108b
+	textpointer RunGardevoirPackName                               ; 0x108c
+	textpointer RunSceptilePackName                                ; 0x108d
+	textpointer RunMachampPackName                                 ; 0x108e
+	textpointer RunWalreinPackName                                 ; 0x108f
+	textpointer RunSalamencePackName                               ; 0x1090
+	textpointer RunElectabuzzPackName                              ; 0x1091
+	textpointer RunScytherPackName                                 ; 0x1092
+	textpointer RunHitmonchanPackName                              ; 0x1093
+	textpointer RunLaprasPackName                                  ; 0x1094

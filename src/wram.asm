@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $6b7
+	ds $6b6
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3152,6 +3152,11 @@ wRunCopySize::
 	ds $2
 wRunCopyCount::
 	ds $2
+
+; position in RunSpecialPacks of the booster pack that is being opened, plus 1.
+; 0 for a normal one, and always outside of a run
+wRunSpecialPack::
+	ds $1
 
 ; range of RunStaples to pick from
 wRunFirstStaple::
@@ -3204,6 +3209,10 @@ wRunRewardTrainers:: ; how many random staple Trainers
 ; staple Trainers to choose 1 from: positions in RunStaples, plus 1. 0 if there's nothing to choose
 wRunRewardOffers::
 	ds NUM_RUN_OFFERS
+
+; which of RunSpecialPacks were already given in this run, 1 bit each
+wRunSpecialPacksGiven::
+	ds $2
 
 ; chance out of 100 that the next staple Trainer is a rare one
 wRunRareChance::

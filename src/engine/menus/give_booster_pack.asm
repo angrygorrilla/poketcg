@@ -32,6 +32,11 @@ GiveBoosterPack:
 	ld [wTxRam2], a
 	ld a, [hl]
 	ld [wTxRam2 + 1], a
+	ld a, [wRunSpecialPack]
+	or a
+	jr z, .got_name
+	farcall RunGetSpecialPackName
+.got_name
 	call FlashWhiteScreen
 	call PauseSong
 	ld a, MUSIC_BOOSTER_PACK
