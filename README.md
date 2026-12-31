@@ -25,7 +25,8 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 - **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
 - **After each battle:** flip 5 coins if you won or 3 if you lost, and open a booster pack for each heads. For each one,
   you choose from 3 random sets, and the menu says which types each set has most of.
-- **Evolution line packs:** each pack has a 25% chance to be a special one instead. Each of these can only come up once in a run.
+- **Special packs:** the reward for meeting the goal of a boss battle. Any other pack has only a 1% chance to be one. Each
+  of these can only come up once in a run.
   - Six lines, with 4 of the Basic, 3 of the Stage 1 and 3 of the Stage 2: Blaziken, Gardevoir, Sceptile, Machamp, Walrein
     and Salamence.
   - Four Basic Pokémon, with 3 copies and 7 cards from a Colosseum pack: Electabuzz ex, Scyther ex, Hitmonchan ex and
@@ -36,8 +37,8 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
   - Rare: Rare Candy and the ones that draw or search: Professor Birch, TV Reporter, Steven's Advice, Energy Search,
     Poké Ball, Prof. Elm's Training Method and Copycat.
   - The chance of a rare one starts at 10%. Each common one adds 10% and each goal met adds 15%, until you get a rare one.
-- **Goals:** each battle except the last has an optional goal. If you meet it and win, you get 1 more pack, and the hard
-  ones also give 1 more staple Trainer.
+- **Goals:** each battle except the last has an optional goal. If you meet it and win, you get 1 more pack (a special one
+  for a boss), and the hard ones also give 1 more staple Trainer.
 
 | Goal | What to do | Hard |
 |---|---|---|

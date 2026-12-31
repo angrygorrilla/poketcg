@@ -369,3 +369,26 @@ RunLostBattleText:
 RunLostIconText:
 	textfw "×"
 	done
+
+RunBossGoalRewardText:
+	text "If you meet it and win:"
+	line "1 special pack: an evolution line"
+	line " or 3 of a strong Basic Pokémon"
+	done
+
+RunBossHardGoalRewardText:
+	text "If you meet it and win:"
+	line "1 special pack: an evolution line"
+	line " or 3 of a strong Basic Pokémon"
+	line "1 more Trainer"
+	done
+
+RunBossGoalMetText:
+	text "Goal met: <RAMTEXT>!"
+	line "You get a special booster pack."
+	done
+
+RunBossHardGoalMetText:
+	text "Goal met: <RAMTEXT>!"
+	line "A special pack and 1 more Trainer!"
+	done

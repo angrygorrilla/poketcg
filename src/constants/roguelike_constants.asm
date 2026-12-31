@@ -12,7 +12,7 @@ DEF NUM_RUN_LOSS_COINS EQU 3 ; and after each loss
 DEF NUM_RUN_OFFERS  EQU 3 ; staple Trainers to choose from after a boss
 ; chance out of 100 that a booster pack is one of RunSpecialPacks: a whole evolution line,
 ; or 3 copies of a good Basic Pokemon. each one can only come up once in a run
-DEF RUN_SPECIAL_PACK_CHANCE EQU 25
+DEF RUN_SPECIAL_PACK_CHANCE EQU 1
 
 ; chance out of 100 that a staple Trainer is one of the rare ones
 DEF RUN_RARE_CHANCE_BASE   EQU 10 ; at the start, and after getting a rare one
