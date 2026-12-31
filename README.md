@@ -24,7 +24,8 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
   the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
 - **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
 - **After each battle:** flip 5 coins if you won or 3 if you lost, and open a booster pack from a random set for each heads.
-- **Special packs:** the reward for meeting the goal of a boss battle. Any other pack has only a 1% chance to be one. Each
+- **Special packs:** the reward for meeting the goal of a boss battle. The shop sells them too. Any
+  other pack has only a 1% chance to be one. Each
   of these can only come up once in a run.
   - Six lines, with 4 of the Basic, 3 of the Stage 1 and 3 of the Stage 2: Blaziken, Gardevoir, Sceptile, Machamp, Walrein
     and Salamence.
@@ -52,13 +53,24 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 
 - The first battle's goal is always Few Evolutions, Few Trainers or Quick Win, which any starter deck can meet. Draw It All
   doesn't come up after battle 8, so the last three battles can only be won normally.
+- **Shop:** it opens after each boss that doesn't end the run, won or lost. A win earns 2 coins, a boss 5 and a goal 2 more.
+  What's for sale is picked when it opens, and it's saved.
+
+| For sale | Coins | Stock |
+|---|---|---|
+| Booster pack from a set you choose | 3 | 3 |
+| Common staple Trainer | 3 | 2 |
+| Rare staple Trainer | 6 | 1 |
+| Special pack | 8 | 1 |
+| Take back a loss (not in the last shop) | 10 | Once per run |
+
 - **Losing:** you go on to the next opponent with a new goal. You flip 3 coins for packs instead of 5, and get no staple Trainer or goal
   reward. The last two battles (a boss and the final boss) take all your remaining losses at once.
 - **Next opponent:** the run's screen and the deck selection screen both show their name and deck.
 - **Saving:** a run has its own cards, decks and duel. The story's are kept aside and put back when you leave, even if the
   game is turned off in the middle of a run or a battle. Saves from before the HP bars are erased, as in `master`.
 - For the One Type goal, a Pokémon with two types counts as the one its icon shows.
-- The code is in `src/engine/roguelike.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
+- The code is in `src/engine/roguelike.asm`, and the shop in `src/engine/roguelike_shop.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
   the goals, edit `src/data/roguelike_goals.asm`, and for the special packs `src/data/roguelike_packs.asm`.
 
 ## Bigger cards (this branch, work in progress)

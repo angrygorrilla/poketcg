@@ -4236,3 +4236,33 @@ TextOffsets::
 	textpointer RunBossHardGoalRewardText                          ; 0x1086
 	textpointer RunBossGoalMetText                                 ; 0x1087
 	textpointer RunBossHardGoalMetText                             ; 0x1088
+	textpointer RunColosseumDescription                            ; 0x1089
+	textpointer RunEvolutionDescription                            ; 0x108a
+	textpointer RunMysteryDescription                              ; 0x108b
+	textpointer RunLaboratoryDescription                           ; 0x108c
+	textpointer RunSkyPillarDescription                            ; 0x108d
+	textpointer RunDesertRuinsDescription                          ; 0x108e
+	textpointer RunMagmaAquaDescription                            ; 0x108f
+	textpointer RunCoinsText                                       ; 0x1090
+	textpointer RunShopTitleText                                   ; 0x1091
+	textpointer RunShopSetTitleText                                ; 0x1092
+	textpointer RunShopPriceText                                   ; 0x1093
+	textpointer RunSoldOutText                                     ; 0x1094
+	textpointer RunShopPackText                                    ; 0x1095
+	textpointer RunShopLossText                                    ; 0x1096
+	textpointer RunShopLeaveText                                   ; 0x1097
+	textpointer RunShopPackDescription                             ; 0x1098
+	textpointer RunShopStapleDescription                           ; 0x1099
+	textpointer RunShopLinePackDescription                         ; 0x109a
+	textpointer RunShopBasicPackDescription                        ; 0x109b
+	textpointer RunShopLossDescription                             ; 0x109c
+	textpointer RunShopLeaveDescription                            ; 0x109d
+	textpointer RunShopEnoughText                                  ; 0x109e
+	textpointer RunShopNoLossesText                                ; 0x109f
+	textpointer RunShopNeedCoinsText                               ; 0x10a0
+	textpointer RunShopBuyText                                     ; 0x10a1
+	textpointer RunShopBuyLossText                                 ; 0x10a2
+	textpointer RunShopLossTakenBackText                           ; 0x10a3
+	textpointer RunLeaveShopText                                   ; 0x10a4
+	textpointer RunLeaveLastShopText                               ; 0x10a5
+	textpointer RunShopBuyPackText                                 ; 0x10a6

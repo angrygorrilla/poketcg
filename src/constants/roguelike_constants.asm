@@ -14,6 +14,18 @@ DEF NUM_RUN_OFFERS  EQU 3 ; staple Trainers to choose from after a boss
 ; or 3 copies of a good Basic Pokemon. each one can only come up once in a run
 DEF RUN_SPECIAL_PACK_CHANCE EQU 1
 
+; coins to spend in the shop (engine/roguelike_shop.asm)
+DEF RUN_SHOP_COINS_WIN  EQU 2
+DEF RUN_SHOP_COINS_BOSS EQU 5 ; instead of the 2
+DEF RUN_SHOP_COINS_GOAL EQU 2
+DEF NUM_RUN_SHOP_PACKS  EQU 3 ; booster packs for sale each time
+
+; wRunShopState constants
+	const_def
+	const RUN_SHOP_CLOSED
+	const RUN_SHOP_NEW  ; opens after the rewards, and what's for sale hasn't been picked
+	const RUN_SHOP_OPEN
+
 ; chance out of 100 that a staple Trainer is one of the rare ones
 DEF RUN_RARE_CHANCE_BASE   EQU 10 ; at the start, and after getting a rare one
 DEF RUN_RARE_CHANCE_COMMON EQU 10 ; added for each one that isn't rare

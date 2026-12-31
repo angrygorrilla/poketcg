@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $695
+	ds $693
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3174,6 +3174,13 @@ wRunDeckNotEx:: ; Pokemon that aren't Pokemon-ex
 wRunDeckType:: ; TYPE_* of the first Pokemon
 	ds $1
 wRunDeckOtherTypes:: ; Pokemon with another type
+	ds $1
+
+; item that the player is buying in the shop
+wRunShopItem::
+	ds $1
+; BOOSTER_* constant of the set that the player chose in the shop
+wRunShopSet::
 	ds $1
 
 ; state of the run. a copy of it is saved in sRunData
@@ -3244,6 +3251,30 @@ wRunRewardGoal::
 ; booster packs still to be given that are always one of RunSpecialPacks, for meeting the goal of a boss battle.
 ; it's at the end so that runs saved before it was added still load
 wRunRewardSpecialPacks::
+	ds $1
+
+; coins to spend in the shop
+wRunCoins::
+	ds $1
+
+; RUN_SHOP_* constant
+wRunShopState::
+	ds $1
+
+; how many booster packs are still for sale
+wRunShopPacks::
+	ds $1
+
+; staple Trainers for sale: positions in RunStaples, plus 1. 0 if it's sold out
+wRunShopStaples::
+	ds $3
+
+; position in RunSpecialPacks, plus 1. 0 if it's sold out
+wRunShopSpecialPack::
+	ds $1
+
+; TRUE if a loss was taken back in the shop. it can only be done once per run
+wRunLossTakenBack::
 	ds $1
 
 wRunDataEnd::
