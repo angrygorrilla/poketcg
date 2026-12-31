@@ -4207,3 +4207,6 @@ TextOffsets::
 	textpointer RunPacksText                                       ; 0x106a
 	textpointer RunVictoryText                                     ; 0x106b
 	textpointer RunOverText                                        ; 0x106c
+	textpointer RunStapleTitleText                                 ; 0x106d
+	textpointer RunChooseStapleText                                ; 0x106e
+	textpointer RunTakeStapleText                                  ; 0x106f

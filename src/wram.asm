@@ -3180,6 +3180,12 @@ wRunRewardCoins:: ; TRUE to flip coins for booster packs
 	ds $1
 wRunRewardPacks::
 	ds $1
+wRunRewardTrainers:: ; how many random staple Trainers
+	ds $1
+
+; staple Trainers to choose 1 from: positions in RunStaples, plus 1. 0 if there's nothing to choose
+wRunRewardOffers::
+	ds NUM_RUN_OFFERS
 
 wRunDataEnd::
 

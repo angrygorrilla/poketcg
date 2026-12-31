@@ -131,3 +131,15 @@ RunOverText:
 	text "The run is over."
 	line "You won <RAMNUM> of the 11 battles."
 	done
+
+RunStapleTitleText:
+	text " Boss reward "
+	done
+
+RunChooseStapleText:
+	text "Choose a Trainer. Press A to see it."
+	done
+
+RunTakeStapleText:
+	text "Take <RAMTEXT>?"
+	done

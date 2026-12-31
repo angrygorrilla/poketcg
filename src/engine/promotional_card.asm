@@ -30,6 +30,9 @@ _ShowPromotionalCardScreen:
 	jr z, .print_text
 	cp16 ARCANINE_LV45
 	jr z, .print_text
+	ld a, [wRunActive]
+	or a
+	jr nz, .print_text ; no promotional cards in a roguelike run
 	ldtx hl, ReceivedPromotionalCardText
 .print_text
 	push hl

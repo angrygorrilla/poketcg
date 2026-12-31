@@ -770,6 +770,17 @@ RunRecordResult:
 .rewards
 	ld a, TRUE
 	ld [wRunRewardCoins], a
+	; a staple Trainer: choose 1 of 3 after a boss, or a random one
+	call RunGetBattle
+	ld bc, RUN_BATTLE_FLAGS - RUN_BATTLE_SIZE ; the battle that was just won
+	add hl, bc
+	bit RUN_BATTLE_BOSS_F, [hl]
+	jr z, .random_staple
+	call RunPickOffers
+	jr .save
+.random_staple
+	ld hl, wRunRewardTrainers
+	inc [hl]
 .save
 	xor a ; FALSE
 	ld [wRunInBattle], a
@@ -790,7 +801,7 @@ RunGiveRewards:
 .loop_packs
 	ld a, [wRunRewardPacks]
 	or a
-	ret z
+	jr z, .staples
 	dec a
 	ld [wRunRewardPacks], a
 	call RunSave
@@ -805,6 +816,307 @@ RunGiveRewards:
 	ld a, TRUE
 	ld [wAnotherBoosterPack], a
 	jr .loop_packs
+
+.staples
+	ld a, [wRunRewardTrainers]
+	or a
+	jr z, .choice
+	dec a
+	ld [wRunRewardTrainers], a
+	ld hl, wRunRewardOffers
+	call RunPickStaple
+	jr c, .extra_pack
+	push af
+	call RunSave
+	pop af
+	call RunGiveStaple
+	jr .staples
+
+.extra_pack
+; there's no use for more staples, so give a booster pack instead
+	ld hl, wRunRewardPacks
+	inc [hl]
+	call RunSave
+	jr .loop_packs
+
+.choice
+	ld a, [wRunRewardOffers]
+	or a
+	ret z
+	call RunChooseStaple
+	push af
+	xor a
+	ld hl, wRunRewardOffers
+	ld bc, NUM_RUN_OFFERS
+	call FillMemoryWithA
+	call RunSave
+	pop af
+;	fallthrough
+
+; adds a staple Trainer to the collection and shows it
+; input:
+;	a = position in RunStaples, plus 1
+RunGiveStaple:
+	call RunGetStaple
+	push de
+	call AddCardToCollection
+	call RunClearScreen
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	pop de
+	farcall _ShowPromotionalCardScreen
+	ret
+
+; the Trainers that are in most decks. they are rare in booster packs during a run
+RunStaples:
+	dw SWITCH
+	dw PROFESSOR_BIRCH
+	dw TV_REPORTER
+	dw POTION
+	dw STEVENS_ADVICE
+	dw STRENGTH_CHARM
+	dw RARE_CANDY
+	dw ENERGY_SEARCH
+	dw POKEMON_REVERSAL
+DEF NUM_RUN_STAPLES EQU (@ - RunStaples) / 2
+
+; input:
+;	a = position in RunStaples, plus 1
+; output:
+;	de = card ID
+RunGetStaple:
+	push hl
+	dec a
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, RunStaples
+	add hl, de
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	pop hl
+	ret
+
+; input:
+;	de = card ID
+;	b = its rarity
+; output:
+;	b = its rarity in booster packs during a run
+RunGetCardRarity::
+	push hl
+	push bc
+	ld hl, RunStaples
+	ld c, NUM_RUN_STAPLES
+.loop_staples
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .next_staple
+	cp d
+	jr z, .staple
+.next_staple
+	dec c
+	jr nz, .loop_staples
+	pop bc
+	pop hl
+	ret
+.staple
+	pop bc
+	pop hl
+	ld b, STAR
+	ret
+
+; picks the staples to choose from after a boss, all different
+RunPickOffers:
+	ld hl, wRunRewardOffers
+	ld c, NUM_RUN_OFFERS
+	push hl
+	xor a
+.loop_clear
+	ld [hli], a
+	dec c
+	jr nz, .loop_clear
+	pop hl
+	ld c, NUM_RUN_OFFERS
+.loop_offers
+	call RunPickStaple
+	jr c, .none_left
+	ld [hli], a
+	dec c
+	jr nz, .loop_offers
+	ret
+.none_left
+	ld a, [wRunRewardOffers]
+	or a
+	ret nz ; there are fewer than 3, but at least 1
+	ld hl, wRunRewardPacks
+	inc [hl]
+	ret
+
+; picks a random staple Trainer that isn't one of the offers,
+; and that the player owns fewer than MAX_NUM_SAME_NAME_CARDS of
+; output:
+;	a = position in RunStaples, plus 1
+;	carry set if there is none
+RunPickStaple:
+	push hl
+	push de
+	push bc
+	; count them
+	lb bc, 0, NUM_RUN_STAPLES
+.loop_count
+	call .CanPick
+	jr nc, .next_count
+	inc b
+.next_count
+	dec c
+	jr nz, .loop_count
+	ld a, b
+	or a
+	scf
+	jr z, .done
+	call Random
+	ld b, a
+	ld c, NUM_RUN_STAPLES
+.loop_find
+	call .CanPick
+	jr nc, .next_find
+	ld a, b
+	or a
+	jr z, .found
+	dec b
+.next_find
+	dec c
+	jr .loop_find
+.found
+	ld a, c
+	or a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; returns carry if the staple in position c (plus 1) can be picked
+.CanPick
+	push bc
+	ld hl, wRunRewardOffers
+	ld b, NUM_RUN_OFFERS
+.loop_offers
+	ld a, [hli]
+	cp c
+	jr z, .no
+	dec b
+	jr nz, .loop_offers
+	ld a, c
+	call RunGetStaple
+	call GetCardCountInCollectionAndDecks
+	cp MAX_NUM_SAME_NAME_CARDS
+	pop bc
+	ret
+.no
+	pop bc
+	or a
+	ret
+
+; asks the player to choose one of the offers
+; output:
+;	a = position in RunStaples, plus 1
+RunChooseStaple:
+	xor a
+.redraw
+	push af
+	call RunClearScreen
+	lb de, 0, 0
+	lb bc, 20, 9
+	call DrawRegularTextBox
+	lb de, 1, 0
+	ldtx hl, RunStapleTitleText
+	call RunPrint
+	lb de, 0, 12
+	lb bc, 20, 6
+	call DrawRegularTextBox
+	lb de, 1, 14
+	ldtx hl, RunChooseStapleText
+	call RunPrint
+	ld hl, wRunRewardOffers
+	lb bc, NUM_RUN_OFFERS, 0 ; most offers, number of offers
+.loop_print
+	ld a, [hli]
+	or a
+	jr z, .printed
+	push hl
+	push bc
+	call .LoadCard
+	pop bc
+	push bc
+	ld a, c
+	add a
+	add 2
+	ld e, a
+	ld d, 3
+	ld hl, wLoadedCard1Name
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call RunPrint
+	pop bc
+	pop hl
+	inc c
+	dec b
+	jr nz, .loop_print
+.printed
+	pop af
+	push bc
+	ld hl, .MenuParams
+	call InitializeMenuParameters
+	pop bc
+	ld a, c
+	ld [wNumMenuItems], a
+	farcall FlashWhiteScreen
+.wait_input
+	call DoFrameIfLCDEnabled
+	call UpdateRNGSources
+	call HandleMenuInput
+	jr nc, .wait_input
+	ldh a, [hCurMenuItem]
+	cp $ff
+	ld a, [wCurMenuItem]
+	jr z, .redraw ; one has to be chosen
+	push af
+	call .GetOffer
+	call .LoadCard
+	bank1call OpenCardPage_FromHand
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	ld_var_var wTxRam2, wLoadedCard1Name
+	ldtx hl, RunTakeStapleText
+	call YesOrNoMenuWithText_SetCursorToYes
+	pop bc ; b = chosen offer
+	ld a, b
+	jp c, .redraw
+.GetOffer
+	ld c, a
+	ld b, 0
+	ld hl, wRunRewardOffers
+	add hl, bc
+	ld a, [hl]
+	ret
+
+.LoadCard
+	call RunGetStaple
+	jp LoadCardDataToBuffer1_FromCardID
+
+.MenuParams
+	db 1, 2 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db NUM_RUN_OFFERS ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
 
 ; flips coins to add 1 booster pack for each heads
 RunFlipCoins:

@@ -122,6 +122,11 @@ CheckCardInSetAndRarity:
 	push bc
 	call GetCardTypeRarityAndSet
 	ld [wBoosterCurrentCardType], a
+	ld a, [wRunActive]
+	or a
+	jr z, .got_rarity
+	farcall RunGetCardRarity
+.got_rarity
 	ld a, b
 	ld [wBoosterCurrentCardRarity], a
 	ld a, c

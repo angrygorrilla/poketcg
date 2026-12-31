@@ -3,6 +3,7 @@
 DEF NUM_RUN_BATTLES EQU 11
 DEF MAX_RUN_LOSSES  EQU 3
 DEF NUM_RUN_COINS   EQU 5 ; coins flipped for booster packs after each win
+DEF NUM_RUN_OFFERS  EQU 3 ; staple Trainers to choose from after a boss
 DEF NUM_RUN_BASIC_ENERGY EQU 20 ; basic Energy of each type added to the starter deck
 
 ; size of the save data that the run and the story each have their own copy of (see RunBlockParts):
