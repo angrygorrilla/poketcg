@@ -2,14 +2,15 @@
 #
 # No game file is stored anywhere: ORIGINAL is the last commit of the untouched pret
 # disassembly, which builds the original US game byte for byte (checked below).
-# The hack is built from master, and the older versions from their own branches.
+# The normal version is built from master, the roguelike one from the roguelike branch,
+# and the older versions from their own branches.
 # Each one is built, compared against it, and only the differences go
 # into the pages. The built games stay on the runner and are never uploaded.
 name: Patchers
 
 on:
   push:
-    branches: [master]
+    branches: [master, roguelike]
   workflow_dispatch:
 
 env:
@@ -57,7 +58,7 @@ jobs:
 
       - name: Build each version
         run: |
-          for b in master hoenn speedup bigcards; do
+          for b in master roguelike hoenn speedup bigcards; do
             git worktree add -q --detach ../b/$b origin/$b
             make -C ../b/$b -j$(nproc)
           done
@@ -72,7 +73,8 @@ jobs:
           mk hoenn    TCG_Hoenn_Patcher.html            "TCG Hoenn patcher"                     poketcg_hoenn.gbc
           mk speedup  TCG_Hoenn_Fast_Patcher.html       "TCG Hoenn Fast patcher"                poketcg_hoenn_fast.gbc
           mk bigcards TCG_BigCards_Test_Patcher.html    "TCG Hoenn bigger cards (test) patcher" poketcg_bigcards_test.gbc
-          mk master   TCG_Main_Patcher.html             "TCG Hoenn patcher (latest)"            poketcg_hoenn_latest.gbc
+          mk master   TCG_Main_Patcher.html             "TCG Hoenn patcher (normal)"            poketcg_hoenn_latest.gbc
+          mk roguelike TCG_Roguelike_Patcher.html       "TCG Hoenn patcher (roguelike)"         poketcg_hoenn_roguelike.gbc
           cp site/TCG_Main_Patcher.html site/TCG_EraRules_Test_Patcher.html # keeps the old link working
           ls -la site
 
@@ -82,5 +84,5 @@ jobs:
           git init -q -b gh-pages
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Patchers built from master $(git -C .. rev-parse --short origin/master), hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards)"
+            commit -qm "Patchers built from master $(git -C .. rev-parse --short origin/master), roguelike $(git -C .. rev-parse --short origin/roguelike), hoenn $(git -C .. rev-parse --short origin/hoenn), speedup $(git -C .. rev-parse --short origin/speedup), bigcards $(git -C .. rev-parse --short origin/bigcards)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
