@@ -19,6 +19,16 @@ DEF RUN_SHOP_COINS_WIN  EQU 2
 DEF RUN_SHOP_COINS_BOSS EQU 5 ; instead of the 2
 DEF RUN_SHOP_COINS_GOAL EQU 2
 DEF NUM_RUN_SHOP_PACKS  EQU 3 ; booster packs for sale each time
+DEF NUM_RUN_SHOP_AUGMENTS EQU 1
+
+; kinds of augments (engine/roguelike_augments.asm)
+DEF RUN_AUGMENT_TOUGH    EQU 1 ; more HP
+DEF RUN_AUGMENT_SHIELDED EQU 8 ; to 15: Resistance to the type that is that many after FIRE
+DEF NUM_RUN_AUGMENT_KINDS EQU 2
+DEF NUM_RUN_AUGMENT_TYPES EQU 8
+DEF RUN_AUGMENT_HP        EQU 10
+DEF NUM_RUN_AUGMENTS      EQU 8 ; most in a run. there are 3 bosses and 3 shops that give one each
+DEF MAX_RUN_CARD_AUGMENTS EQU 2 ; most on a card
 
 ; wRunShopState constants
 	const_def

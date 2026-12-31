@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $693
+	ds $690
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3181,6 +3181,12 @@ wRunShopItem::
 	ds $1
 ; BOOSTER_* constant of the set that the player chose in the shop
 wRunShopSet::
+	ds $1
+
+; card ID and RUN_AUGMENT_* constant of the augment that the player is choosing
+wRunAugmentCard::
+	ds $2
+wRunAugmentKind::
 	ds $1
 
 ; state of the run. a copy of it is saved in sRunData
@@ -3276,6 +3282,18 @@ wRunShopSpecialPack::
 ; TRUE if a loss was taken back in the shop. it can only be done once per run
 wRunLossTakenBack::
 	ds $1
+
+; how many augments are still for sale
+wRunShopAugments::
+	ds $1
+
+; TRUE if there's an augment that hasn't been given yet
+wRunRewardAugment::
+	ds $1
+
+; see engine/roguelike_augments.asm
+wRunAugments::
+	ds NUM_RUN_AUGMENTS * 2
 
 wRunDataEnd::
 

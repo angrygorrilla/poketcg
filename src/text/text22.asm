@@ -488,3 +488,112 @@ RunShopBuyPackText:
 	text "Buy a <RAMTEXT> pack?"
 	line "<RAMNUM> coins"
 	done
+
+RunAugmentTitleText:
+	text " Augment "
+	done
+
+RunAugmentTypeTitleText:
+	text " New Resistance "
+	done
+
+RunAugmentKindsText:
+	text "Tough: +10 HP"
+	line "Shielded: a new Resistance"
+	done
+
+RunAugmentHelpText:
+	text "Improves a Pokémon in your deck"
+	line "until the run ends. It works on"
+	line "every copy of that card."
+	done
+
+RunAugmentTypesText:
+	text "Fire"
+	line "Grass"
+	line "Lightning"
+	line "Water"
+	line "Fighting"
+	line "Psychic"
+	line "Metal"
+	line "Darkness"
+	done
+
+RunTypeFireText:
+	text "Fire"
+	done
+
+RunTypeGrassText:
+	text "Grass"
+	done
+
+RunTypeLightningText:
+	text "Lightning"
+	done
+
+RunTypeWaterText:
+	text "Water"
+	done
+
+RunTypeFightingText:
+	text "Fighting"
+	done
+
+RunTypePsychicText:
+	text "Psychic"
+	done
+
+RunTypeMetalText:
+	text "Metal"
+	done
+
+RunTypeDarknessText:
+	text "Darkness"
+	done
+
+RunAugmentDeckText:
+	text "Your deck"
+	done
+
+RunAugmentChooseCardText:
+	text "Choose the card"
+	line "to improve."
+	done
+
+RunAugmentFullText:
+	text "<RAMTEXT> already"
+	line "has 2 augments, the most it can."
+	done
+
+RunAlreadyResistsText:
+	text "It already has that Resistance."
+	done
+
+RunConfirmToughText:
+	text "Give <RAMTEXT>"
+	line "+10 HP?"
+	done
+
+RunConfirmShieldedText:
+	text "<RAMTEXT>: resist"
+	line "<RAMTEXT>?"
+	done
+
+RunAugmentDoneText:
+	text "Every <RAMTEXT>"
+	line "you own is better now!"
+	done
+
+RunShopAugmentText:
+	text "Augment"
+	done
+
+RunShopAugmentDescription:
+	text "+10 HP or a new Resistance for every"
+	line "copy of a Pokémon in your deck."
+	done
+
+RunShopBuyAugmentText:
+	text "Buy an augment?"
+	line "<RAMNUM> coins"
+	done

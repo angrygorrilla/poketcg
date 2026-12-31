@@ -62,15 +62,21 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 | Common staple Trainer | 3 | 2 |
 | Rare staple Trainer | 6 | 1 |
 | Special pack | 8 | 1 |
+| Augment | 8 | 1 |
 | Take back a loss (not in the last shop) | 10 | Once per run |
 
+- **Augments:** beating a boss (except the last) gives one, and the shop sells them. Each one improves a Pokémon in your
+  deck until the run ends, on every copy of that card that you own, and a card can have 2. The opponent's copies don't change.
+  - Tough: +10 HP.
+  - Shielded: Resistance (-30) to a type that you choose.
 - **Losing:** you go on to the next opponent with a new goal. You flip 3 coins for packs instead of 5, and get no staple Trainer or goal
   reward. The last two battles (a boss and the final boss) take all your remaining losses at once.
 - **Next opponent:** the run's screen and the deck selection screen both show their name and deck.
 - **Saving:** a run has its own cards, decks and duel. The story's are kept aside and put back when you leave, even if the
   game is turned off in the middle of a run or a battle. Saves from before the HP bars are erased, as in `master`.
 - For the One Type goal, a Pokémon with two types counts as the one its icon shows.
-- The code is in `src/engine/roguelike.asm`, and the shop in `src/engine/roguelike_shop.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
+- The code is in `src/engine/roguelike.asm`, the shop in
+  `src/engine/roguelike_shop.asm`, and the augments in `src/engine/roguelike_augments.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
   the goals, edit `src/data/roguelike_goals.asm`, and for the special packs `src/data/roguelike_packs.asm`.
 
 ## Bigger cards (this branch, work in progress)

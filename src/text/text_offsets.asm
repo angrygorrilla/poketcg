@@ -4266,3 +4266,26 @@ TextOffsets::
 	textpointer RunLeaveShopText                                   ; 0x10a4
 	textpointer RunLeaveLastShopText                               ; 0x10a5
 	textpointer RunShopBuyPackText                                 ; 0x10a6
+	textpointer RunAugmentTitleText                                ; 0x10a7
+	textpointer RunAugmentTypeTitleText                            ; 0x10a8
+	textpointer RunAugmentKindsText                                ; 0x10a9
+	textpointer RunAugmentHelpText                                 ; 0x10aa
+	textpointer RunAugmentTypesText                                ; 0x10ab
+	textpointer RunTypeFireText                                    ; 0x10ac
+	textpointer RunTypeGrassText                                   ; 0x10ad
+	textpointer RunTypeLightningText                               ; 0x10ae
+	textpointer RunTypeWaterText                                   ; 0x10af
+	textpointer RunTypeFightingText                                ; 0x10b0
+	textpointer RunTypePsychicText                                 ; 0x10b1
+	textpointer RunTypeMetalText                                   ; 0x10b2
+	textpointer RunTypeDarknessText                                ; 0x10b3
+	textpointer RunAugmentDeckText                                 ; 0x10b4
+	textpointer RunAugmentChooseCardText                           ; 0x10b5
+	textpointer RunAugmentFullText                                 ; 0x10b6
+	textpointer RunAlreadyResistsText                              ; 0x10b7
+	textpointer RunConfirmToughText                                ; 0x10b8
+	textpointer RunConfirmShieldedText                             ; 0x10b9
+	textpointer RunAugmentDoneText                                 ; 0x10ba
+	textpointer RunShopAugmentText                                 ; 0x10bb
+	textpointer RunShopAugmentDescription                          ; 0x10bc
+	textpointer RunShopBuyAugmentText                              ; 0x10bd

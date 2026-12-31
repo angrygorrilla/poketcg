@@ -210,3 +210,4 @@ INCLUDE "data/extra_attacks.asm"
 SECTION "Roguelike", ROMX
 INCLUDE "engine/roguelike.asm"
 INCLUDE "engine/roguelike_shop.asm"
+INCLUDE "engine/roguelike_augments.asm"
