@@ -567,6 +567,7 @@ RunHub:
 
 ; the run is always saved, so there's nothing else to do
 .Quit
+	call RunCoverMenu
 	ldtx hl, RunQuitText
 	xor a ; DOUBLE_SPACED
 	ld [wLineSeparation], a
@@ -575,6 +576,7 @@ RunHub:
 	ret
 
 .GiveUp
+	call RunCoverMenu
 	xor a ; DOUBLE_SPACED
 	ld [wLineSeparation], a
 	ldtx hl, RunGiveUpText
@@ -587,7 +589,15 @@ RunHub:
 	or a
 	ret
 
-; shows the ladder, the losses and the next opponent
+; erases the top border of the menu, which is above the text boxes of messages
+RunCoverMenu:
+	xor a ; SYM_SPACE
+	lb de, 0, 11
+	lb bc, 20, 1
+	lb hl, 0, 0
+	jp FillRectangle
+
+; shows the ladder, the losses, the next opponent and the goal
 RunDrawHub:
 	call RunClearScreen
 	lb de, 0, 0
@@ -746,6 +756,7 @@ RunEditDecks:
 RunBattle:
 	call RunIsDeckReady
 	jr nc, .deck_ready
+	call RunCoverMenu
 	ldtx hl, RunNoDeckText
 	call RunMessage
 	or a

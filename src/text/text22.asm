@@ -59,8 +59,7 @@ RunMenuText:
 	done
 
 RunQuitText:
-	text "The run is saved."
-	line "Go back to the start menu?"
+	text "The run is saved. Quit for now?"
 	done
 
 RunGiveUpText:

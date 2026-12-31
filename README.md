@@ -15,6 +15,39 @@ lecture and the practice duel are gone. Sam still explains the rules, and offers
 
 **506 cards, all from the Ruby & Sapphire era.** The older cards are gone, see [below](#ex-era-rules-this-branch-work-in-progress).
 
+## Roguelike mode
+
+A separate game mode, from **Roguelike** on the start menu: win 11 battles in a row, starting from a starter deck.
+The third loss ends the run.
+
+- **The ladder:** 3 battles, a boss, 3 battles, a boss, 1 battle, a boss and the final boss. The decks get stronger, and
+  the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
+- **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
+- **After each win:** flip 5 coins, and open a booster pack from a random set for each heads.
+- **Staple Trainers:** Switch, Professor Birch, TV Reporter, Potion, Steven's Advice, Strength Charm, Rare Candy, Energy
+  Search and Pokémon Reversal are in more than a third of the game's decks. During a run they're rare in packs. Each win
+  gives a random one, and a boss lets you choose 1 of 3. Once you own 4 of one, it isn't offered again.
+- **Goals:** each battle except the last has an optional goal. If you meet it and win, you get 1 more pack, and the hard
+  ones also give 1 more staple Trainer.
+
+| Goal | What to do | Hard |
+|---|---|---|
+| Few Evolutions | 4 or fewer Evolution cards in your deck | |
+| Few Trainers | 8 or fewer Trainer cards in your deck | |
+| Quick Win | Win within 6 turns, plus 1 for each Prize card of the duel | |
+| Full Bench | Have 5 Benched Pokémon when you win | |
+| One Type | All the Pokémon in your deck have the same type | Yes |
+| Only ex | All the Pokémon in your deck are Pokémon-ex (from battle 5 on) | Yes |
+| No Knock Outs | Win before your opponent takes any Prize cards | Yes |
+| Draw It All | Draw your whole deck. You win if it's empty at the end of a turn | Yes |
+
+- **Losing:** you face the same opponent again, with the same goal.
+- **Saving:** a run has its own cards, decks and duel. The story's are kept aside and put back when you leave, even if the
+  game is turned off in the middle of a run or a battle. Older saves of this version work.
+- For the One Type goal, a Pokémon with two types counts as the one its icon shows.
+- The code is in `src/engine/roguelike.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
+  the goals, edit `src/data/roguelike_goals.asm`.
+
 ## Bigger cards (this branch, work in progress)
 
 The first step toward Pokémon-ex, Special Energy, more types and a roguelike mode:
