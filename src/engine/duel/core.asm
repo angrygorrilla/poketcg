@@ -86,6 +86,7 @@ MainDuelLoop:
 	call HandleBetweenTurnsEvents
 	call FinishQueuedAnimations
 	call ExchangeRNG
+	farcall RunCheckEmptyDeck
 	ld a, [wDuelFinished]
 	or a
 	jr nz, .duel_finished

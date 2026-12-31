@@ -25,6 +25,32 @@ DEF RUN_MENU_PARAMS_SIZE EQU $11 ; same as wStartMenuParams
 	const RUN_PHASE_OPEN    ; the run's
 	const RUN_PHASE_CLOSING ; the story's are being copied back. the run's are all in sRunBlock
 
+; goals of a battle (see RunGoals)
+	const_def
+	const RUN_GOAL_NONE           ; 0
+	const RUN_GOAL_FEW_EVOLUTIONS ; 1
+	const RUN_GOAL_FEW_TRAINERS   ; 2
+	const RUN_GOAL_QUICK_WIN      ; 3
+	const RUN_GOAL_FULL_BENCH     ; 4
+	const RUN_GOAL_ONE_TYPE       ; 5
+	const RUN_GOAL_ONLY_EX        ; 6
+	const RUN_GOAL_NO_KNOCK_OUTS  ; 7
+	const RUN_GOAL_DRAW_IT_ALL    ; 8
+DEF NUM_RUN_GOALS EQU const_value - 1
+
+DEF RUN_MAX_EVOLUTIONS     EQU 4 ; for RUN_GOAL_FEW_EVOLUTIONS
+DEF RUN_MAX_TRAINERS       EQU 8 ; for RUN_GOAL_FEW_TRAINERS
+DEF RUN_QUICK_WIN_TURNS    EQU 6 ; for RUN_GOAL_QUICK_WIN: this many turns, plus 1 for each Prize card
+DEF RUN_ONLY_EX_MIN_BATTLE EQU 4 ; RUN_GOAL_ONLY_EX can't come up before this battle (0 is the first one)
+
+; flags of a goal in RunGoals
+	const_def
+	const RUN_GOAL_DECK_F ; depends on the deck, so it's checked before the battle
+	const RUN_GOAL_HARD_F ; also gives a staple Trainer
+
+DEF RUN_GOAL_DECK EQU 1 << RUN_GOAL_DECK_F
+DEF RUN_GOAL_HARD EQU 1 << RUN_GOAL_HARD_F
+
 ; flags of a battle in RunBattles
 	const_def
 	const RUN_BATTLE_BOSS_F

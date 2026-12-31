@@ -397,6 +397,7 @@ RunStart:
 	xor a
 	call FillMemoryWithA
 	call RunPickOpponents
+	call RunPickGoal
 	ld a, RUN_STATE_LADDER
 	ld [wRunState], a
 	call RunSave
@@ -551,7 +552,7 @@ RunHub:
 
 	db 1, 12 ; cursor x, cursor y
 	db 1 ; y displacement between items
-	db 4 ; number of items
+	db 5 ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0
@@ -559,6 +560,7 @@ RunHub:
 ; return carry to leave the hub
 .MenuFunctions
 	dw RunBattle
+	dw RunShowGoal
 	dw RunEditDecks
 	dw .Quit
 	dw .GiveUp
@@ -615,7 +617,7 @@ RunDrawHub:
 	lb de, 2, 2
 	call RunPrint
 
-	lb de, 3, 4
+	lb de, 3, 3
 	ldtx hl, RunLadderText
 	call RunPrint
 	ld c, 0
@@ -639,7 +641,7 @@ RunDrawHub:
 
 	call RunLoadOpponent
 	ld_var_var wTxRam2, wOpponentName
-	lb de, 2, 7
+	lb de, 2, 6
 	ldtx hl, RunOpponentText
 	call RunPrint
 
@@ -647,8 +649,26 @@ RunDrawHub:
 	ld [wTxRam3 + 0], a
 	xor a
 	ld [wTxRam3 + 1], a
-	lb de, 2, 9
+	lb de, 2, 7
 	ldtx hl, RunLossesText
+	call RunPrint
+
+	call RunLoadGoalText
+	lb de, 2, 8
+	ldtx hl, RunGoalText
+	call RunPrint
+	; for goals about the deck, tell whether it meets them
+	call RunGetGoal
+	bit RUN_GOAL_DECK_F, [hl]
+	ret z
+	call RunIsDeckReady
+	ret c
+	call RunCheckDeckGoal
+	ldtx hl, RunDeckMeetsGoalText
+	jr c, .got_deck_text
+	ldtx hl, RunDeckMissesGoalText
+.got_deck_text
+	lb de, 2, 9
 	jp RunPrint
 
 ; input:
@@ -670,7 +690,47 @@ RunDrawHub:
 	jr c, .got_x
 	inc b
 .got_x
-	ld c, 5
+	ld c, 4
+	ret
+
+; explains the current goal and its reward
+RunShowGoal:
+	call RunClearScreen
+	lb de, 0, 0
+	lb bc, 20, 11
+	call DrawRegularTextBox
+	call RunLoadGoalText
+	lb de, 2, 2
+	ldtx hl, RunGoalText
+	call RunPrint
+	ld a, [wRunGoal]
+	or a ; RUN_GOAL_NONE
+	jr z, .no_reward
+	call RunGetGoal
+	bit RUN_GOAL_HARD_F, [hl]
+	ldtx hl, RunGoalRewardText
+	jr z, .got_reward
+	ldtx hl, RunHardGoalRewardText
+.got_reward
+	lb de, 2, 5
+	call RunPrint
+.no_reward
+	farcall FlashWhiteScreen
+	call RunGetBattle
+	ld a, [hl] ; Prize cards
+	add RUN_QUICK_WIN_TURNS
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	call RunGetGoal
+	inc hl
+	inc hl
+	inc hl
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call RunMessage
+	or a
 	ret
 
 RunEditDecks:
@@ -706,6 +766,12 @@ RunBattle:
 	ld [wSongOverride], a
 	ld [wDuelType], a ; not a link duel
 	bank1call ClearSavedDuel
+	call RunCheckDeckGoal
+	ld a, FALSE
+	jr nc, .got_goal
+	inc a ; TRUE
+.got_goal
+	ld [wRunGoalMet], a
 	ld a, TRUE
 	ld [wRunInBattle], a
 	call RunSave
@@ -758,6 +824,7 @@ RunRecordResult:
 	inc [hl]
 	jr .save
 .won
+	call RunCheckGoal
 	ld a, [wRunBattle]
 	inc a
 	ld [wRunBattle], a
@@ -777,10 +844,25 @@ RunRecordResult:
 	bit RUN_BATTLE_BOSS_F, [hl]
 	jr z, .random_staple
 	call RunPickOffers
-	jr .save
+	jr .goal
 .random_staple
 	ld hl, wRunRewardTrainers
 	inc [hl]
+.goal
+	ld a, [wRunGoalMet]
+	or a
+	jr z, .next_goal
+	ld a, [wRunGoal]
+	ld [wRunRewardGoal], a
+	ld hl, wRunRewardPacks
+	inc [hl]
+	call RunGetGoal
+	bit RUN_GOAL_HARD_F, [hl]
+	jr z, .next_goal
+	ld hl, wRunRewardTrainers
+	inc [hl]
+.next_goal
+	call RunPickGoal
 .save
 	xor a ; FALSE
 	ld [wRunInBattle], a
@@ -793,6 +875,9 @@ RunRecordResult:
 ; gives every reward that hasn't been given yet.
 ; each one is crossed off before it's given, so turning the game off can't repeat it
 RunGiveRewards:
+	ld a, [wRunRewardGoal]
+	or a ; RUN_GOAL_NONE
+	call nz, RunAnnounceGoal
 	ld a, [wRunRewardCoins]
 	or a
 	call nz, RunFlipCoins
@@ -1169,6 +1254,271 @@ RunPacks:
 	db BOOSTER_DESERT_RUINS_NEUTRAL
 	db BOOSTER_MAGMA_AQUA_NEUTRAL
 DEF NUM_RUN_PACKS EQU @ - RunPacks
+
+; ---- goals
+
+INCLUDE "data/roguelike_goals.asm"
+
+; returns hl = goal of the current battle in RunGoals
+RunGetGoal:
+	ld a, [wRunGoal]
+;	fallthrough
+
+; returns hl = goal a in RunGoals
+RunGetGoalData:
+	push bc
+	ld c, a
+	add a ; *2
+	add a ; *4
+	add c ; *5
+	ld c, a
+	ld b, 0
+	ld hl, RunGoals
+	add hl, bc
+	pop bc
+	ret
+
+; loads the name of the current goal in wTxRam2
+RunLoadGoalText:
+	call RunGetGoal
+RunLoadGoalText_FromHL:
+	inc hl
+	ld a, [hli]
+	ld [wTxRam2 + 0], a
+	ld a, [hl]
+	ld [wTxRam2 + 1], a
+	ret
+
+; picks a random goal for the current battle, different from the last one
+RunPickGoal:
+	ld a, [wRunBattle]
+	cp NUM_RUN_BATTLES - 1
+	ld b, RUN_GOAL_NONE ; there are no rewards after the last battle
+	jr nc, .got_goal
+.pick
+	ld a, NUM_RUN_GOALS
+	call Random
+	inc a
+	ld b, a
+	ld a, [wRunGoal]
+	cp b
+	jr z, .pick
+	ld a, b
+	cp RUN_GOAL_ONLY_EX
+	jr nz, .got_goal
+	ld a, [wRunBattle]
+	cp RUN_ONLY_EX_MIN_BATTLE
+	jr c, .pick
+.got_goal
+	ld a, b
+	ld [wRunGoal], a
+	xor a ; FALSE
+	ld [wRunGoalMet], a
+	ret
+
+RunAnnounceGoal:
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	ld a, [wRunRewardGoal]
+	call RunGetGoalData
+	push hl
+	call RunLoadGoalText_FromHL
+	pop hl
+	bit RUN_GOAL_HARD_F, [hl]
+	ldtx hl, RunGoalMetText
+	jr z, .got_text
+	ldtx hl, RunHardGoalMetText
+.got_text
+	call RunMessage
+	xor a ; RUN_GOAL_NONE
+	ld [wRunRewardGoal], a
+	jp RunSave
+
+; returns carry if the current goal is about the deck, and the selected deck meets it
+RunCheckDeckGoal:
+	call RunGetGoal
+	bit RUN_GOAL_DECK_F, [hl]
+	jr z, .no
+	call RunCountDeck
+	ld a, [wRunGoal]
+	cp RUN_GOAL_FEW_EVOLUTIONS
+	jr z, .few_evolutions
+	cp RUN_GOAL_FEW_TRAINERS
+	jr z, .few_trainers
+	cp RUN_GOAL_ONE_TYPE
+	jr z, .one_type
+; only ex
+	ld a, [wRunDeckNotEx]
+	cp 1
+	ret
+.few_evolutions
+	ld a, [wRunDeckEvolutions]
+	cp RUN_MAX_EVOLUTIONS + 1
+	ret
+.few_trainers
+	ld a, [wRunDeckTrainers]
+	cp RUN_MAX_TRAINERS + 1
+	ret
+.one_type
+	ld a, [wRunDeckOtherTypes]
+	cp 1
+	ret
+.no
+	or a
+	ret
+
+; counts what the deck goals need, in the selected deck
+RunCountDeck:
+	bank1call LoadPlayerDeck
+	xor a
+	ld [wRunDeckEvolutions], a
+	ld [wRunDeckTrainers], a
+	ld [wRunDeckNotEx], a
+	ld [wRunDeckOtherTypes], a
+	dec a ; no type yet
+	ld [wRunDeckType], a
+	ld hl, wPlayerDeck
+	ld b, DECK_SIZE
+.loop_cards
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .next_card
+	push hl
+	push bc
+	call .CountCard
+	pop bc
+	pop hl
+.next_card
+	dec b
+	jr nz, .loop_cards
+	ret
+
+.CountCard
+	push de
+	call LoadCardDataToBuffer1_FromCardID
+	pop de
+	ld a, [wLoadedCard1Type]
+	cp TYPE_TRAINER
+	ld hl, wRunDeckTrainers
+	jr z, .increment
+	cp TYPE_ENERGY
+	ret nc
+; Pokemon
+	ld c, a
+	ld hl, wRunDeckType
+	ld a, [hl]
+	cp $ff
+	jr nz, .not_first
+	ld [hl], c
+.not_first
+	ld a, [hl]
+	cp c
+	ld hl, wRunDeckOtherTypes
+	call nz, .increment
+	ld a, [wLoadedCard1Stage]
+	or a ; BASIC
+	ld hl, wRunDeckEvolutions
+	call nz, .increment
+	bank1call IsPokemonExCardID
+	ret c
+	ld hl, wRunDeckNotEx
+.increment
+	inc [hl]
+	ret
+
+; after a battle that was won, sets wRunGoalMet if its goal was about the battle and it was met.
+; the duel's variables must still be there
+RunCheckGoal:
+	call RunGetGoal
+	bit RUN_GOAL_DECK_F, [hl]
+	ret nz ; already checked
+	ld a, [wRunGoal]
+	cp RUN_GOAL_FULL_BENCH
+	jr z, .full_bench
+	cp RUN_GOAL_DRAW_IT_ALL
+	jr z, .draw_it_all
+; the others can't be met in a Sudden Death match, since it starts over
+	call RunGetBattle
+	ld a, [wDuelInitialPrizes]
+	cp [hl]
+	ret nz
+	ld a, [wRunGoal]
+	cp RUN_GOAL_QUICK_WIN
+	jr z, .quick_win
+	cp RUN_GOAL_NO_KNOCK_OUTS
+	ret nz
+
+; no Knock Outs: the opponent still has all their Prize cards
+	ld b, [hl]
+	ld a, [wOpponentPrizes]
+.loop_prizes
+	or a
+	jr z, .counted
+	ld c, a
+	dec c
+	and c ; clears the lowest bit
+	dec b
+	jr .loop_prizes
+.counted
+	ld a, b
+	or a
+	ret nz
+	jr .met
+
+.quick_win
+; wDuelTurns counts both players' turns
+	ld a, [hl]
+	add RUN_QUICK_WIN_TURNS
+	add a
+	ld b, a
+	ld a, [wDuelTurns]
+	cp b
+	ret nc
+	jr .met
+
+.full_bench
+	ld a, [wPlayerNumberOfPokemonInPlayArea]
+	cp MAX_PLAY_AREA_POKEMON
+	ret nz
+	jr .met
+
+.draw_it_all
+	ld a, [wPlayerNumberOfCardsNotInDeck]
+	cp DECK_SIZE
+	ret nz
+.met
+	ld a, TRUE
+	ld [wRunGoalMet], a
+	ret
+
+; at the end of each turn of a duel: if the goal is to draw the whole deck
+; and the player's deck is empty, the player wins
+RunCheckEmptyDeck::
+	ld a, [wRunActive]
+	or a
+	ret z
+	ld a, [wRunGoal]
+	cp RUN_GOAL_DRAW_IT_ALL
+	ret nz
+	ld a, [wDuelFinished]
+	or a
+	ret nz
+	ld a, [wPlayerNumberOfCardsNotInDeck]
+	cp DECK_SIZE
+	ret nz
+	ldtx hl, RunDeckIsEmptyText
+	call DrawWideTextBox_WaitForInput
+	ldh a, [hWhoseTurn]
+	cp PLAYER_TURN
+	ld a, TURN_PLAYER_WON
+	jr z, .got_result
+	ld a, TURN_PLAYER_LOST ; the opponent
+.got_result
+	ld [wDuelFinished], a
+	ret
 
 ; ---- end of the run
 

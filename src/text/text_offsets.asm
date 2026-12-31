@@ -4210,3 +4210,29 @@ TextOffsets::
 	textpointer RunStapleTitleText                                 ; 0x106d
 	textpointer RunChooseStapleText                                ; 0x106e
 	textpointer RunTakeStapleText                                  ; 0x106f
+	textpointer RunNoGoalName                                      ; 0x1070
+	textpointer RunNoGoalDescription                               ; 0x1071
+	textpointer RunFewEvolutionsName                               ; 0x1072
+	textpointer RunFewEvolutionsDescription                        ; 0x1073
+	textpointer RunFewTrainersName                                 ; 0x1074
+	textpointer RunFewTrainersDescription                          ; 0x1075
+	textpointer RunQuickWinName                                    ; 0x1076
+	textpointer RunQuickWinDescription                             ; 0x1077
+	textpointer RunFullBenchName                                   ; 0x1078
+	textpointer RunFullBenchDescription                            ; 0x1079
+	textpointer RunOneTypeName                                     ; 0x107a
+	textpointer RunOneTypeDescription                              ; 0x107b
+	textpointer RunOnlyExName                                      ; 0x107c
+	textpointer RunOnlyExDescription                               ; 0x107d
+	textpointer RunNoKnockOutsName                                 ; 0x107e
+	textpointer RunNoKnockOutsDescription                          ; 0x107f
+	textpointer RunDrawItAllName                                   ; 0x1080
+	textpointer RunDrawItAllDescription                            ; 0x1081
+	textpointer RunGoalText                                        ; 0x1082
+	textpointer RunDeckMeetsGoalText                               ; 0x1083
+	textpointer RunDeckMissesGoalText                              ; 0x1084
+	textpointer RunGoalRewardText                                  ; 0x1085
+	textpointer RunHardGoalRewardText                              ; 0x1086
+	textpointer RunGoalMetText                                     ; 0x1087
+	textpointer RunHardGoalMetText                                 ; 0x1088
+	textpointer RunDeckIsEmptyText                                 ; 0x1089

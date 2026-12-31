@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $6be
+	ds $6b9
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3152,6 +3152,18 @@ wRunCopySize::
 	ds $2
 wRunCopyCount::
 	ds $2
+
+; used to check if a deck meets a goal
+wRunDeckEvolutions::
+	ds $1
+wRunDeckTrainers::
+	ds $1
+wRunDeckNotEx:: ; Pokemon that aren't Pokemon-ex
+	ds $1
+wRunDeckType:: ; TYPE_* of the first Pokemon
+	ds $1
+wRunDeckOtherTypes:: ; Pokemon with another type
+	ds $1
 
 ; state of the run. a copy of it is saved in sRunData
 wRunData::
@@ -3186,6 +3198,18 @@ wRunRewardTrainers:: ; how many random staple Trainers
 ; staple Trainers to choose 1 from: positions in RunStaples, plus 1. 0 if there's nothing to choose
 wRunRewardOffers::
 	ds NUM_RUN_OFFERS
+
+; RUN_GOAL_* constant of the current battle
+wRunGoal::
+	ds $1
+
+; during a battle: TRUE if the deck meets its goal
+wRunGoalMet::
+	ds $1
+
+; goal that was met and still has to be announced, or RUN_GOAL_NONE
+wRunRewardGoal::
+	ds $1
 
 wRunDataEnd::
 

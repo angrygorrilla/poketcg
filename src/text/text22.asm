@@ -52,6 +52,7 @@ RunStartersText:
 
 RunMenuText:
 	text "Battle"
+	line "About the goal"
 	line "Edit decks"
 	line "Save and quit"
 	line "Give up"
@@ -142,4 +143,120 @@ RunChooseStapleText:
 
 RunTakeStapleText:
 	text "Take <RAMTEXT>?"
+	done
+
+RunNoGoalName:
+	text "None"
+	done
+
+RunNoGoalDescription:
+	text "The last battle has no goal."
+	line "Just win!"
+	done
+
+RunFewEvolutionsName:
+	text "Few Evolutions"
+	done
+
+RunFewEvolutionsDescription:
+	text "Have 4 or fewer Evolution cards in"
+	line "your deck."
+	done
+
+RunFewTrainersName:
+	text "Few Trainers"
+	done
+
+RunFewTrainersDescription:
+	text "Have 8 or fewer Trainer cards in"
+	line "your deck."
+	done
+
+RunQuickWinName:
+	text "Quick Win"
+	done
+
+RunQuickWinDescription:
+	text "Win within your first <RAMNUM> turns."
+	done
+
+RunFullBenchName:
+	text "Full Bench"
+	done
+
+RunFullBenchDescription:
+	text "Have 5 Benched Pokémon when you win."
+	done
+
+RunOneTypeName:
+	text "One Type"
+	done
+
+RunOneTypeDescription:
+	text "All the Pokémon in your deck have"
+	line "the same type."
+	done
+
+RunOnlyExName:
+	text "Only ex"
+	done
+
+RunOnlyExDescription:
+	text "All the Pokémon in your deck are"
+	line "Pokémon-ex."
+	done
+
+RunNoKnockOutsName:
+	text "No Knock Outs"
+	done
+
+RunNoKnockOutsDescription:
+	text "Win before your opponent takes any"
+	line "Prize cards."
+	done
+
+RunDrawItAllName:
+	text "Draw It All"
+	done
+
+RunDrawItAllDescription:
+	text "Draw your whole deck. If it's empty"
+	line "at the end of a turn, you win!"
+	done
+
+RunGoalText:
+	text "Goal: <RAMTEXT>"
+	done
+
+RunDeckMeetsGoalText:
+	text " Your deck meets it."
+	done
+
+RunDeckMissesGoalText:
+	text " Your deck doesn't meet it yet."
+	done
+
+RunGoalRewardText:
+	text "If you meet it and win:"
+	line "1 more booster pack"
+	done
+
+RunHardGoalRewardText:
+	text "If you meet it and win:"
+	line "1 more booster pack"
+	line "1 more Trainer"
+	done
+
+RunGoalMetText:
+	text "Goal met: <RAMTEXT>!"
+	line "You get 1 more booster pack."
+	done
+
+RunHardGoalMetText:
+	text "Goal met: <RAMTEXT>!"
+	line "1 more booster pack and Trainer!"
+	done
+
+RunDeckIsEmptyText:
+	text "Goal met: your deck is empty!"
 	done
