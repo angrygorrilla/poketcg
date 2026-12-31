@@ -314,6 +314,9 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
   team cards are in the six other packs, one family at a time (Team Aqua's Manectric in Colosseum, Team Magma's Aggron in Sky
   Pillar, and so on). Team Magma's Groudon is still a prize card. Some opponents in the Fire, Fighting,
   Rock, Water, Lightning, Science, Grass and Psychic Clubs give this pack, and it's in Get Packs on a PC.
+- **HP bars for up to 250 HP:** a Pokémon with more than 120 HP gets a bar with half-width counters, and its current HP as a
+  number next to it during duels. Low Pressure System gives no bonus to a Pokémon with more than 240 HP, and attacks that
+  Knock Out both sides or the Defending Pokémon (Judgement, Mass Destruction) work on 250 HP too.
 - **Cards in order of name:** in the album, the deck builder and your hand, Energy comes first, then Pokémon by name, then
   Trainers by name. All the versions of a Pokémon are together: Team Aqua's Mightyena is next to Mightyena, and Dark Celebi is
   under C.

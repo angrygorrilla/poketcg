@@ -4420,7 +4420,7 @@ Judgement_KnockOutEffect:
 	call SetDefiniteDamage
 	jp SetWasUnsuccessful
 .knock_out
-	ld a, 200
+	ld a, MAX_HP
 	call SetDefiniteDamage
 	jp ElectrodeSonicboom_UnaffectedByColorEffect
 
