@@ -8,6 +8,7 @@
 	const RUN_SHOP_STAPLE_2     ; another one
 	const RUN_SHOP_RARE_STAPLE  ; one of the rare ones
 	const RUN_SHOP_SPECIAL_PACK ; one of RunSpecialPacks
+	const RUN_SHOP_AUGMENT
 	const RUN_SHOP_LOSS         ; removes a loss
 DEF NUM_RUN_SHOP_ITEMS EQU const_value
 	const RUN_SHOP_LEAVE
@@ -19,6 +20,7 @@ RunShopPrices:
 	db 3  ; RUN_SHOP_STAPLE_2
 	db 6  ; RUN_SHOP_RARE_STAPLE
 	db 8  ; RUN_SHOP_SPECIAL_PACK
+	db 8  ; RUN_SHOP_AUGMENT
 	db 10 ; RUN_SHOP_LOSS
 	assert_table_length NUM_RUN_SHOP_ITEMS
 
@@ -113,6 +115,8 @@ RunShop:
 RunStockShop:
 	ld a, NUM_RUN_SHOP_PACKS
 	ld [wRunShopPacks], a
+	ld a, NUM_RUN_SHOP_AUGMENTS
+	ld [wRunShopAugments], a
 	; wRunRewardOffers is empty here. staples that are in it aren't picked again.
 	; a = 0 if there are none left
 	ld hl, wRunRewardOffers
@@ -225,6 +229,8 @@ RunGetShopItem:
 	cp RUN_SHOP_SPECIAL_PACK
 	jr c, .staple
 	jr z, .special_pack
+	cp RUN_SHOP_AUGMENT
+	jr z, .augment
 ; RUN_SHOP_LOSS: once per run, and not when only the final boss is left, since that loss can't be survived
 	ld a, [wRunLossTakenBack]
 	or a
@@ -243,6 +249,13 @@ RunGetShopItem:
 	xor a
 	ld [wTxRam3 + 1], a
 	ldtx hl, RunShopPackText
+	scf
+	ret
+.augment
+	ld a, [wRunShopAugments]
+	or a
+	jr z, .sold_out
+	ldtx hl, RunShopAugmentText
 	scf
 	ret
 .staple
@@ -309,6 +322,9 @@ RunPrintShopDescription:
 	jr z, .print
 	cp RUN_SHOP_LOSS
 	jr z, .loss
+	cp RUN_SHOP_AUGMENT
+	ldtx hl, RunShopAugmentDescription
+	jr z, .print
 	cp RUN_SHOP_SPECIAL_PACK
 	jr z, .special_pack
 	call RunCountShopStaple
@@ -349,6 +365,8 @@ RunBuyShopItem:
 	cp RUN_SHOP_PACK
 	jr z, .check_coins
 	cp RUN_SHOP_SPECIAL_PACK
+	jr z, .check_coins
+	cp RUN_SHOP_AUGMENT
 	jr z, .check_coins
 
 ; staple Trainer: show it first
@@ -401,6 +419,9 @@ RunBuyShopItem:
 	or a ; RUN_SHOP_PACK
 	ldtx hl, RunShopBuyPackText
 	jr z, .got_confirm_text
+	cp RUN_SHOP_AUGMENT
+	ldtx hl, RunShopBuyAugmentText
+	jr z, .got_confirm_text
 	cp RUN_SHOP_LOSS
 	ldtx hl, RunShopBuyLossText
 	jr z, .got_confirm_text
@@ -426,6 +447,8 @@ RunBuyShopItem:
 	jr z, .give_loss
 	cp RUN_SHOP_SPECIAL_PACK
 	jr z, .give_special_pack
+	cp RUN_SHOP_AUGMENT
+	jr z, .give_augment
 
 	call RunGetShopStaple
 	ld a, [hl]
@@ -434,6 +457,14 @@ RunBuyShopItem:
 	call RunSave
 	pop af
 	jp RunGiveStaple
+
+.give_augment
+	ld hl, wRunShopAugments
+	dec [hl]
+	ld a, TRUE
+	ld [wRunRewardAugment], a
+	call RunSave
+	jp RunGiveAugment
 
 .give_loss
 	ld hl, wRunLosses

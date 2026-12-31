@@ -53,9 +53,15 @@ LoadCardDataToHL_FromCardID::
 	call GetCardPointer
 	pop de
 	jr c, .done
+	push de
 	call BankpushROM2
 	call CopyCardDataToBuffer
 	call BankpopROM
+	pop hl
+	ld a, [wRunActive]
+	or a
+	jr z, .done
+	farcall RunApplyAugments
 	or a
 .done
 	pop bc

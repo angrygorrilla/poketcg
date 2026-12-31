@@ -964,6 +964,8 @@ RunRecordResult:
 	; the offers are picked after the goal, which raises the chance of rare ones
 	ld a, TRUE
 	ld [wRunRewardOffers], a
+	ld a, TRUE
+	ld [wRunRewardAugment], a
 	ld a, RUN_SHOP_COINS_BOSS
 	call RunAddCoins
 	jr .goal
@@ -1131,7 +1133,7 @@ RunGiveRewards:
 .choice
 	ld a, [wRunRewardOffers]
 	or a
-	ret z
+	jp z, RunGiveAugment
 	call RunChooseStaple
 	call RunUpdateRareChance
 	push af
@@ -1141,7 +1143,8 @@ RunGiveRewards:
 	call FillMemoryWithA
 	call RunSave
 	pop af
-;	fallthrough
+	call RunGiveStaple
+	jp RunGiveAugment
 
 ; adds a staple Trainer to the collection and shows it
 ; input:
