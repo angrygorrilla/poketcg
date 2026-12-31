@@ -529,11 +529,12 @@ Differences from the printed cards:
 **Easiest way:** [open the patcher](https://angrygorrilla.github.io/poketcg/) in your browser and choose your own
 original US ROM. The patching happens on your device, with nothing to install or upload.
 
-- [Latest version](https://angrygorrilla.github.io/poketcg/TCG_Main_Patcher.html) (the `master` branch, work in progress)
+- [Normal](https://angrygorrilla.github.io/poketcg/TCG_Main_Patcher.html) (the `master` branch, work in progress)
+- [Roguelike](https://angrygorrilla.github.io/poketcg/TCG_Roguelike_Patcher.html) (the `roguelike` branch): the same, plus the Roguelike mode
 - Older: [normal speed](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Patcher.html) (`hoenn`), [fast](https://angrygorrilla.github.io/poketcg/TCG_Hoenn_Fast_Patcher.html) (`speedup`)
   and [bigger cards](https://angrygorrilla.github.io/poketcg/TCG_BigCards_Test_Patcher.html) (`bigcards`)
 
-The site rebuilds itself: each push to `master` runs the [Patchers workflow](.github/workflows/patchers.yml).
+The site rebuilds itself: each push to `master` or `roguelike` runs the [Patchers workflow](.github/workflows/patchers.yml).
 It builds the original game from the last untouched pret commit (checked against the SHA-1 below), builds every
 version, makes each patcher with `tools/make_patcher.py`, checks every patch rebuilds its version exactly, and
 publishes the pages to the `gh-pages` branch. No game file is stored or uploaded at any point. The public
