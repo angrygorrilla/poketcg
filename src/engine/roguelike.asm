@@ -902,6 +902,7 @@ RunRecordResult:
 	inc [hl]
 	ld a, TRUE
 	ld [wRunAnnounceLoss], a
+	ld a, NUM_RUN_LOSS_COINS
 	ld [wRunRewardCoins], a
 	call RunPickGoal
 	jr .save
@@ -919,7 +920,7 @@ RunRecordResult:
 	ld [wRunState], a
 	jr .save
 .rewards
-	ld a, TRUE
+	ld a, NUM_RUN_COINS
 	ld [wRunRewardCoins], a
 	; a staple Trainer: choose 1 of 3 after a boss, or a random one
 	call RunGetBattle
@@ -1428,13 +1429,13 @@ RunFlipCoins:
 	ld [wDuelDisplayedScreen], a
 	bank1call SetupDuel
 	ldtx de, RunFlipCoinsText
-	ld a, NUM_RUN_COINS
+	ld a, [wRunRewardCoins]
 	call TossCoinATimes
 	ld b, a
 	ld a, [wRunRewardPacks]
 	add b
 	ld [wRunRewardPacks], a
-	xor a ; FALSE
+	xor a
 	ld [wRunRewardCoins], a
 	call RunSave
 

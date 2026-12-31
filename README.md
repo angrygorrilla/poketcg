@@ -23,8 +23,8 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 - **The ladder:** 3 battles, a boss, 3 battles, a boss, 1 battle, a boss and the final boss. The decks get stronger, and
   the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
 - **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
-- **After each battle, won or lost:** flip 5 coins, and open a booster pack for each heads. For each one, you choose from 3 random sets,
-  and the menu says which types each set has most of.
+- **After each battle:** flip 5 coins if you won or 3 if you lost, and open a booster pack for each heads. For each one,
+  you choose from 3 random sets, and the menu says which types each set has most of.
 - **Evolution line packs:** each pack has a 25% chance to be a special one instead. Each of these can only come up once in a run.
   - Six lines, with 4 of the Basic, 3 of the Stage 1 and 3 of the Stage 2: Blaziken, Gardevoir, Sceptile, Machamp, Walrein
     and Salamence.
@@ -52,7 +52,7 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 
 - The first battle's goal is always Few Evolutions, Few Trainers or Quick Win, which any starter deck can meet. Draw It All
   doesn't come up after battle 8, so the last three battles can only be won normally.
-- **Losing:** you go on to the next opponent with a new goal. You still flip for packs, but get no staple Trainer or goal
+- **Losing:** you go on to the next opponent with a new goal. You flip 3 coins for packs instead of 5, and get no staple Trainer or goal
   reward. The last two battles (a boss and the final boss) take all your remaining losses at once.
 - **Next opponent:** the run's screen and the deck selection screen both show their name and deck.
 - **Saving:** a run has its own cards, decks and duel. The story's are kept aside and put back when you leave, even if the
