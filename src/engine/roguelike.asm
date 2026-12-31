@@ -924,25 +924,35 @@ RunGiveRewards:
 	ld a, [wRunRewardPacks]
 	or a
 	jr z, .staples
-	dec a
-	ld [wRunRewardPacks], a
+	; if the sets were already offered, the game was turned off before choosing
+	ld a, [wRunPackOffers]
+	or a
+	jr nz, .choose_pack
 	call RunPickSpecialPack
-	call RunSave
 	ld a, [wRunSpecialPack]
 	or a
 	jr nz, .special_pack
-	ld a, NUM_RUN_PACKS
-	call Random
-	ld c, a
-	ld b, 0
-	ld hl, RunPacks
-	add hl, bc
-	ld a, [hl]
+	call RunPickPackOffers
+	call RunSave
+.choose_pack
+	call RunChoosePack
+	push af
+	xor a
+	ld hl, wRunPackOffers
+	ld bc, NUM_RUN_PACK_OFFERS
+	call FillMemoryWithA
+	call RunUsePack
+	pop af
 	jr .got_pack
 .special_pack
+	call RunUsePack
 	call RunGetSpecialPack
 	ld a, [hl] ; RUN_SPECIAL_PACK_BOOSTER
 .got_pack
+	ld b, a
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	ld a, b
 	farcall GiveBoosterPack
 	xor a
 	ld [wRunSpecialPack], a
@@ -1366,6 +1376,156 @@ RunFlipCoins:
 	pop hl
 	jp RunMessage
 
+; crosses off a booster pack before it's opened
+RunUsePack:
+	ld hl, wRunRewardPacks
+	dec [hl]
+	jp RunSave
+
+; picks the sets to choose from, all different
+RunPickPackOffers:
+	ld hl, wRunPackOffers
+	ld c, 0
+.loop_offers
+	ld a, NUM_RUN_PACKS
+	call Random
+	inc a
+	; is it already one of the first c offers?
+	push hl
+	push bc
+	ld hl, wRunPackOffers
+	inc c
+	jr .next
+.loop_check
+	cp [hl]
+	jr z, .checked
+	inc hl
+.next
+	dec c
+	jr nz, .loop_check
+	ld b, a
+	or a ; nz, since it's at least 1
+	ld a, b
+.checked
+	pop bc
+	pop hl
+	jr z, .loop_offers
+	ld [hli], a
+	inc c
+	ld a, c
+	cp NUM_RUN_PACK_OFFERS
+	jr c, .loop_offers
+	ret
+
+; asks the player to choose the set of the next booster pack
+; output:
+;	a = BOOSTER_* constant
+RunChoosePack:
+	call RunClearScreen
+	lb de, 0, 0
+	lb bc, 20, 9
+	call DrawRegularTextBox
+	lb de, 1, 0
+	ldtx hl, RunPackTitleText
+	call RunPrint
+	ld a, [wRunRewardPacks]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	lb de, 2, 10
+	ldtx hl, RunPacksLeftText
+	call RunPrint
+	ld c, 0
+.loop_print
+	push bc
+	ld a, c
+	call .GetOffer
+	inc hl
+	ld a, c
+	add a
+	add 2
+	ld e, a
+	ld d, 3
+	call .PrintFromHL
+	pop bc
+	inc c
+	ld a, c
+	cp NUM_RUN_PACK_OFFERS
+	jr c, .loop_print
+	xor a
+.restart_menu
+	push af
+	ld hl, .MenuParams
+	call InitializeMenuParameters
+	pop af
+	call .PrintDescription
+	farcall FlashWhiteScreen
+.wait_input
+	call DoFrameIfLCDEnabled
+	call UpdateRNGSources
+	ld a, [wCurMenuItem]
+	push af
+	call HandleMenuInput
+	pop bc ; b = item before the input
+	jr c, .pressed
+	ld a, [wCurMenuItem]
+	cp b
+	call nz, .PrintDescription
+	jr .wait_input
+.pressed
+	ldh a, [hCurMenuItem]
+	cp $ff
+	ld a, [wCurMenuItem]
+	jr z, .restart_menu ; one has to be chosen
+	call .GetOffer
+	ld a, [hl]
+	ret
+
+; prints what is in the set of offer a
+.PrintDescription
+	push af
+	lb de, 0, 12
+	lb bc, 20, 6
+	call DrawRegularTextBox
+	pop af
+	call .GetOffer
+	inc hl
+	inc hl
+	inc hl
+	lb de, 1, 14
+.PrintFromHL
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jp RunPrint
+
+; returns hl = offer a in RunPacks. doesn't change c
+.GetOffer
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, wRunPackOffers
+	add hl, bc
+	ld a, [hl]
+	dec a
+	ld c, a
+	add a ; *2
+	add a ; *4
+	add c ; *5
+	ld c, a
+	ld hl, RunPacks
+	add hl, bc
+	pop bc
+	ret
+
+.MenuParams
+	db 1, 2 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db NUM_RUN_PACK_OFFERS ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
 ; decides whether the next booster pack is one of RunSpecialPacks that wasn't given yet in this run
 ; output:
 ;	wRunSpecialPack = position in RunSpecialPacks, plus 1, or 0 for a normal booster pack
@@ -1530,16 +1690,6 @@ RunFillSpecialPack::
 	ret
 
 INCLUDE "data/roguelike_packs.asm"
-
-RunPacks:
-	db BOOSTER_COLOSSEUM_NEUTRAL
-	db BOOSTER_EVOLUTION_NEUTRAL
-	db BOOSTER_MYSTERY_NEUTRAL
-	db BOOSTER_LABORATORY_NEUTRAL
-	db BOOSTER_SKY_PILLAR_NEUTRAL
-	db BOOSTER_DESERT_RUINS_NEUTRAL
-	db BOOSTER_MAGMA_AQUA_NEUTRAL
-DEF NUM_RUN_PACKS EQU @ - RunPacks
 
 ; ---- goals
 

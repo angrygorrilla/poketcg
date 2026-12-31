@@ -4227,3 +4227,12 @@ TextOffsets::
 	textpointer RunScytherPackName                                 ; 0x107d
 	textpointer RunHitmonchanPackName                              ; 0x107e
 	textpointer RunLaprasPackName                                  ; 0x107f
+	textpointer RunColosseumDescription                            ; 0x1080
+	textpointer RunEvolutionDescription                            ; 0x1081
+	textpointer RunMysteryDescription                              ; 0x1082
+	textpointer RunLaboratoryDescription                           ; 0x1083
+	textpointer RunSkyPillarDescription                            ; 0x1084
+	textpointer RunDesertRuinsDescription                          ; 0x1085
+	textpointer RunMagmaAquaDescription                            ; 0x1086
+	textpointer RunPackTitleText                                   ; 0x1087
+	textpointer RunPacksLeftText                                   ; 0x1088

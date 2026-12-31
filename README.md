@@ -23,7 +23,8 @@ The third loss ends the run.
 - **The ladder:** 3 battles, a boss, 3 battles, a boss, 1 battle, a boss and the final boss. The decks get stronger, and
   the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
 - **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
-- **After each win:** flip 5 coins, and open a booster pack from a random set for each heads.
+- **After each win:** flip 5 coins, and open a booster pack for each heads. For each one, you choose from 3 random sets,
+  and the menu says which types each set has most of.
 - **Evolution line packs:** each pack has a 25% chance to be a special one instead. Each of these can only come up once in a run.
   - Six lines, with 4 of the Basic, 3 of the Stage 1 and 3 of the Stage 2: Blaziken, Gardevoir, Sceptile, Machamp, Walrein
     and Salamence.

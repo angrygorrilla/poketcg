@@ -1,7 +1,7 @@
 ; Roguelike mode (engine/roguelike.asm)
 
 ; change this when wRunData changes, so that a run saved with the old format is dropped instead of misread
-DEF RUN_DATA_VERSION EQU 2
+DEF RUN_DATA_VERSION EQU 3
 
 DEF NUM_RUN_BATTLES EQU 11
 DEF MAX_RUN_LOSSES  EQU 3
@@ -15,6 +15,7 @@ DEF RUN_SPECIAL_PACK_CHANCE EQU 25
 DEF RUN_RARE_CHANCE_BASE   EQU 10 ; at the start, and after getting a rare one
 DEF RUN_RARE_CHANCE_COMMON EQU 10 ; added for each one that isn't rare
 DEF RUN_RARE_CHANCE_GOAL   EQU 15 ; added for each goal met
+DEF NUM_RUN_PACK_OFFERS EQU 3 ; sets to choose from for each booster pack
 DEF NUM_RUN_BASIC_ENERGY EQU 20 ; basic Energy of each type added to the starter deck
 
 ; size of the save data that the run and the story each have their own copy of (see RunBlockParts):

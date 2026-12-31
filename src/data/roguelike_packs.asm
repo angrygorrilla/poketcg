@@ -31,3 +31,30 @@ RunSpecialPacks:
 	run_pack_basic RunLaprasPackName,     LAPRAS_EX
 DEF NUM_RUN_SPECIAL_PACKS EQU 10
 	assert_table_length NUM_RUN_SPECIAL_PACKS
+
+; the sets that a normal booster pack can be from
+RunPacks:
+	table_width 5
+	db BOOSTER_COLOSSEUM_NEUTRAL
+	tx ColosseumBoosterText ; name
+	tx RunColosseumDescription
+	db BOOSTER_EVOLUTION_NEUTRAL
+	tx EvolutionBoosterText ; name
+	tx RunEvolutionDescription
+	db BOOSTER_MYSTERY_NEUTRAL
+	tx MysteryBoosterText ; name
+	tx RunMysteryDescription
+	db BOOSTER_LABORATORY_NEUTRAL
+	tx LaboratoryBoosterText ; name
+	tx RunLaboratoryDescription
+	db BOOSTER_SKY_PILLAR_NEUTRAL
+	tx SkyPillarBoosterText ; name
+	tx RunSkyPillarDescription
+	db BOOSTER_DESERT_RUINS_NEUTRAL
+	tx DesertRuinsBoosterText ; name
+	tx RunDesertRuinsDescription
+	db BOOSTER_MAGMA_AQUA_NEUTRAL
+	tx MagmaAquaBoosterText ; name
+	tx RunMagmaAquaDescription
+DEF NUM_RUN_PACKS EQU 7
+	assert_table_length NUM_RUN_PACKS

@@ -3210,6 +3210,10 @@ wRunRewardTrainers:: ; how many random staple Trainers
 wRunRewardOffers::
 	ds NUM_RUN_OFFERS
 
+; sets to choose from for the next booster pack: positions in RunPacks, plus 1. 0 if not picked yet
+wRunPackOffers::
+	ds NUM_RUN_PACK_OFFERS
+
 ; which of RunSpecialPacks were already given in this run, 1 bit each
 wRunSpecialPacksGiven::
 	ds $2
