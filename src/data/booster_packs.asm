@@ -465,12 +465,12 @@ BoosterPack_SkyPillar::
 
 ; Card Type Chances
 	db 24 ; Grass Type Chance
-	db 14 ; Fire Type Chance
-	db 22 ; Water Type Chance
-	db 10 ; Lightning Type Chance
-	db  8 ; Fighting Type Chance
-	db 12 ; Psychic Type Chance
-	db 44 ; Colorless Type Chance
+	db 16 ; Fire Type Chance
+	db 20 ; Water Type Chance
+	db  6 ; Lightning Type Chance
+	db 18 ; Fighting Type Chance
+	db 10 ; Psychic Type Chance
+	db 40 ; Colorless Type Chance
 	db 18 ; Trainer Card Chance
 	db  0 ; Energy Card Chance
 
@@ -481,13 +481,13 @@ BoosterPack_DesertRuins::
 
 ; Card Type Chances
 	db 20 ; Grass Type Chance
-	db 12 ; Fire Type Chance
-	db 22 ; Water Type Chance
-	db 10 ; Lightning Type Chance
-	db 36 ; Fighting Type Chance
-	db 10 ; Psychic Type Chance
-	db 16 ; Colorless Type Chance
-	db 26 ; Trainer Card Chance
+	db 10 ; Fire Type Chance
+	db 18 ; Water Type Chance
+	db  8 ; Lightning Type Chance
+	db 40 ; Fighting Type Chance
+	db 14 ; Psychic Type Chance
+	db 14 ; Colorless Type Chance
+	db 28 ; Trainer Card Chance
 	db  0 ; Energy Card Chance
 
 ; Team Magma's and Team Aqua's Pokemon, Trainers and Energy (Darkness counts as Colorless here)
@@ -496,12 +496,12 @@ BoosterPack_MagmaAqua::
 	dw GenerateRandomEnergy ; energy or energy generation function
 
 ; Card Type Chances
-	db  8 ; Grass Type Chance
-	db 18 ; Fire Type Chance
-	db 30 ; Water Type Chance
-	db 14 ; Lightning Type Chance
-	db 26 ; Fighting Type Chance
-	db  6 ; Psychic Type Chance
-	db 24 ; Colorless Type Chance
-	db 26 ; Trainer Card Chance
+	db  6 ; Grass Type Chance
+	db 32 ; Fire Type Chance
+	db 46 ; Water Type Chance
+	db  0 ; Lightning Type Chance
+	db  6 ; Fighting Type Chance
+	db  5 ; Psychic Type Chance
+	db 36 ; Colorless Type Chance
+	db 22 ; Trainer Card Chance
 	db 10 ; Energy Card Chance

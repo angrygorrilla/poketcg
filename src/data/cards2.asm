@@ -107,7 +107,7 @@ MightyenaLv32Card:
 	gfx MightyenaLv32CardGfx ; gfx
 	tx MightyenaName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw MIGHTYENA_LV32
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -209,7 +209,7 @@ PelipperLv30Card:
 	gfx PelipperLv30CardGfx ; gfx
 	tx PelipperName ; name
 	db STAR ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw PELIPPER_LV30
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -260,7 +260,7 @@ SharpedoCard:
 	gfx SharpedoCardGfx ; gfx
 	tx SharpedoName ; name
 	db STAR ; rarity
-	db COLOSSEUM | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw SHARPEDO
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -821,7 +821,7 @@ CarvanhaCard:
 	gfx CarvanhaCardGfx ; gfx
 	tx CarvanhaName ; name
 	db CIRCLE ; rarity
-	db COLOSSEUM | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw CARVANHA
 	db 40 ; hp
 	db BASIC ; stage
@@ -1076,7 +1076,7 @@ PoochyenaLv10Card:
 	gfx PoochyenaLv10CardGfx ; gfx
 	tx PoochyenaName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw POOCHYENA_LV10
 	db 40 ; hp
 	db BASIC ; stage
@@ -1127,7 +1127,7 @@ PoochyenaLv14Card:
 	gfx PoochyenaLv14CardGfx ; gfx
 	tx PoochyenaName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw POOCHYENA_LV14
 	db 50 ; hp
 	db BASIC ; stage
@@ -2504,7 +2504,7 @@ WingullLv10Card:
 	gfx WingullLv10CardGfx ; gfx
 	tx WingullName ; name
 	db CIRCLE ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw WINGULL_LV10
 	db 40 ; hp
 	db BASIC ; stage
@@ -3371,7 +3371,7 @@ WailmerLv22Card:
 	gfx WailmerLv22CardGfx ; gfx
 	tx WailmerName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw WAILMER_LV22
 	db 80 ; hp
 	db BASIC ; stage
@@ -3473,7 +3473,7 @@ WailordExCard:
 	gfx WailordExCardGfx ; gfx
 	tx WailordexName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw WAILORD_EX
 	db 200 ; hp
 	db STAGE1 ; stage
@@ -4493,7 +4493,7 @@ TeamAquasElectrikeCard:
 	gfx TeamAquasElectrikeCardGfx ; gfx
 	tx TeamAquasElectrikeName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw TEAM_AQUAS_ELECTRIKE
 	db 50 ; hp
 	db BASIC ; stage
@@ -4544,7 +4544,7 @@ TeamAquasManectricCard:
 	gfx TeamAquasManectricCardGfx ; gfx
 	tx TeamAquasManectricName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw TEAM_AQUAS_MANECTRIC
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -4697,7 +4697,7 @@ TeamMagmasBaltoyCard:
 	gfx TeamMagmasBaltoyCardGfx ; gfx
 	tx TeamMagmasBaltoyName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TEAM_MAGMAS_BALTOY
 	db 50 ; hp
 	db BASIC ; stage
@@ -4748,7 +4748,7 @@ TeamMagmasClaydolCard:
 	gfx TeamMagmasClaydolCardGfx ; gfx
 	tx TeamMagmasClaydolName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TEAM_MAGMAS_CLAYDOL
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -4913,7 +4913,7 @@ TeamMagmaBallCard:
 	gfx TeamMagmaBallCardGfx ; gfx
 	tx TeamMagmaBallName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw TEAM_MAGMA_BALL
 	dw TeamMagmaBallEffectCommands ; effect commands
 	tx TeamMagmaBallDescription ; description
@@ -4925,7 +4925,7 @@ TeamMagmaConspiratorCard:
 	gfx TeamMagmaConspiratorCardGfx ; gfx
 	tx TeamMagmaConspiratorName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_MAGMA_CONSPIRATOR
 	dw TeamMagmaConspiratorEffectCommands ; effect commands
 	tx TeamMagmaConspiratorDescription ; description
@@ -6172,7 +6172,7 @@ ClamperlCard:
 	gfx ClamperlCardGfx ; gfx
 	tx ClamperlName ; name
 	db CIRCLE ; rarity
-	db MYSTERY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw CLAMPERL
 	db 40 ; hp
 	db BASIC ; stage
@@ -6223,7 +6223,7 @@ GorebyssCard:
 	gfx GorebyssCardGfx ; gfx
 	tx GorebyssName ; name
 	db STAR ; rarity
-	db MYSTERY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw GOREBYSS
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -6682,7 +6682,7 @@ TeamAquasElectrikeLv12Card:
 	gfx TeamAquasElectrikeLv12CardGfx ; gfx
 	tx TeamAquasElectrikeName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw TEAM_AQUAS_ELECTRIKE_LV12
 	db 50 ; hp
 	db BASIC ; stage
@@ -6733,7 +6733,7 @@ TeamAquasManectricLv32Card:
 	gfx TeamAquasManectricLv32CardGfx ; gfx
 	tx TeamAquasManectricName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw TEAM_AQUAS_MANECTRIC_LV32
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -6937,7 +6937,7 @@ TeamAquaConspiratorCard:
 	gfx TeamAquaConspiratorCardGfx ; gfx
 	tx TeamAquaConspiratorName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_AQUA_CONSPIRATOR
 	dw TeamAquaConspiratorEffectCommands ; effect commands
 	tx TeamAquaConspiratorDescription ; description
@@ -7845,7 +7845,7 @@ MagikarpCard:
 	gfx MagikarpCardGfx ; gfx
 	tx MagikarpName ; name
 	db CIRCLE ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw MAGIKARP
 	db 30 ; hp
 	db BASIC ; stage
@@ -7896,7 +7896,7 @@ GyaradosCard:
 	gfx GyaradosCardGfx ; gfx
 	tx GyaradosName ; name
 	db DIAMOND ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw GYARADOS
 	db 100 ; hp
 	db STAGE1 ; stage
@@ -8763,7 +8763,7 @@ GroudonCard:
 	gfx GroudonCardGfx ; gfx
 	tx GroudonName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw GROUDON
 	db 80 ; hp
 	db BASIC ; stage
@@ -9528,7 +9528,7 @@ GroudonExCard:
 	gfx GroudonExCardGfx ; gfx
 	tx GroudonexName ; name
 	db STAR ; rarity
-	db LABORATORY | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw GROUDON_EX
 	db 100 ; hp
 	db BASIC ; stage
@@ -9579,7 +9579,7 @@ KyogreExCard:
 	gfx KyogreExCardGfx ; gfx
 	tx KyogreexName ; name
 	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw KYOGRE_EX
 	db 100 ; hp
 	db BASIC ; stage
@@ -9783,7 +9783,7 @@ TeamAquasCrawdauntLv34Card:
 	gfx TeamAquasCrawdauntLv34CardGfx ; gfx
 	tx TeamAquasCrawdauntName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_AQUAS_CRAWDAUNT_LV34
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -9885,7 +9885,7 @@ TeamAquasSealeoLv32Card:
 	gfx TeamAquasSealeoLv32CardGfx ; gfx
 	tx TeamAquasSealeoName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw TEAM_AQUAS_SEALEO_LV32
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -10038,7 +10038,7 @@ TeamAquasCorphishLv18Card:
 	gfx TeamAquasCorphishLv18CardGfx ; gfx
 	tx TeamAquasCorphishName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_AQUAS_CORPHISH_LV18
 	db 50 ; hp
 	db BASIC ; stage
@@ -10140,7 +10140,7 @@ TeamAquasSealeoLv36Card:
 	gfx TeamAquasSealeoLv36CardGfx ; gfx
 	tx TeamAquasSealeoName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw TEAM_AQUAS_SEALEO_LV36
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -10242,7 +10242,7 @@ TeamAquasChinchouCard:
 	gfx TeamAquasChinchouCardGfx ; gfx
 	tx TeamAquasChinchouName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw TEAM_AQUAS_CHINCHOU
 	db 50 ; hp
 	db BASIC ; stage
@@ -10293,7 +10293,7 @@ TeamAquasCorphishLv12Card:
 	gfx TeamAquasCorphishLv12CardGfx ; gfx
 	tx TeamAquasCorphishName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_AQUAS_CORPHISH_LV12
 	db 40 ; hp
 	db BASIC ; stage
@@ -10446,7 +10446,7 @@ TeamAquasSphealLv10Card:
 	gfx TeamAquasSphealLv10CardGfx ; gfx
 	tx TeamAquasSphealName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw TEAM_AQUAS_SPHEAL_LV10
 	db 40 ; hp
 	db BASIC ; stage
@@ -10497,7 +10497,7 @@ TeamAquasSphealLv16Card:
 	gfx TeamAquasSphealLv16CardGfx ; gfx
 	tx TeamAquasSphealName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw TEAM_AQUAS_SPHEAL_LV16
 	db 50 ; hp
 	db BASIC ; stage
@@ -10548,7 +10548,7 @@ TeamMagmasLaironLv36Card:
 	gfx TeamMagmasLaironLv36CardGfx ; gfx
 	tx TeamMagmasLaironName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw TEAM_MAGMAS_LAIRON_LV36
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -10650,7 +10650,7 @@ TeamMagmasRhydonLv36Card:
 	gfx TeamMagmasRhydonLv36CardGfx ; gfx
 	tx TeamMagmasRhydonName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TEAM_MAGMAS_RHYDON_LV36
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -10803,7 +10803,7 @@ TeamMagmasLaironLv30Card:
 	gfx TeamMagmasLaironLv30CardGfx ; gfx
 	tx TeamMagmasLaironName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw TEAM_MAGMAS_LAIRON_LV30
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -10854,7 +10854,7 @@ TeamMagmasRhyhornLv19Card:
 	gfx TeamMagmasRhyhornLv19CardGfx ; gfx
 	tx TeamMagmasRhyhornName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TEAM_MAGMAS_RHYHORN_LV19
 	db 50 ; hp
 	db BASIC ; stage
@@ -10905,7 +10905,7 @@ TeamMagmasAronLv13Card:
 	gfx TeamMagmasAronLv13CardGfx ; gfx
 	tx TeamMagmasAronName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw TEAM_MAGMAS_ARON_LV13
 	db 50 ; hp
 	db BASIC ; stage
@@ -10956,7 +10956,7 @@ TeamMagmasAronLv15Card:
 	gfx TeamMagmasAronLv15CardGfx ; gfx
 	tx TeamMagmasAronName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw TEAM_MAGMAS_ARON_LV15
 	db 50 ; hp
 	db BASIC ; stage
@@ -11160,7 +11160,7 @@ TeamMagmasRhyhornLv14Card:
 	gfx TeamMagmasRhyhornLv14CardGfx ; gfx
 	tx TeamMagmasRhyhornName ; name
 	db CIRCLE ; rarity
-	db TEAMS_SET | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TEAM_MAGMAS_RHYHORN_LV14
 	db 50 ; hp
 	db BASIC ; stage
@@ -11211,7 +11211,7 @@ TeamAquasCacturneCard:
 	gfx TeamAquasCacturneCardGfx ; gfx
 	tx TeamAquasCacturneName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw TEAM_AQUAS_CACTURNE
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -11262,7 +11262,7 @@ TeamAquasCrawdauntLv40Card:
 	gfx TeamAquasCrawdauntLv40CardGfx ; gfx
 	tx TeamAquasCrawdauntName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_AQUAS_CRAWDAUNT_LV40
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -11364,7 +11364,7 @@ TeamAquasWalreinCard:
 	gfx TeamAquasWalreinCardGfx ; gfx
 	tx TeamAquasWalreinName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db EVOLUTION | NONE ; sets
 	dw TEAM_AQUAS_WALREIN
 	db 120 ; hp
 	db STAGE2 ; stage
@@ -11415,7 +11415,7 @@ TeamMagmasAggronCard:
 	gfx TeamMagmasAggronCardGfx ; gfx
 	tx TeamMagmasAggronName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw TEAM_MAGMAS_AGGRON
 	db 120 ; hp
 	db STAGE2 ; stage
@@ -11517,7 +11517,7 @@ TeamMagmasRhydonLv44Card:
 	gfx TeamMagmasRhydonLv44CardGfx ; gfx
 	tx TeamMagmasRhydonName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TEAM_MAGMAS_RHYDON_LV44
 	db 90 ; hp
 	db STAGE1 ; stage
@@ -11568,7 +11568,7 @@ TeamMagmasTorkoalCard:
 	gfx TeamMagmasTorkoalCardGfx ; gfx
 	tx TeamMagmasTorkoalName ; name
 	db STAR ; rarity
-	db TEAMS_SET | NONE ; sets
+	db SKY_PILLAR | NONE ; sets
 	dw TEAM_MAGMAS_TORKOAL
 	db 80 ; hp
 	db BASIC ; stage
@@ -11619,7 +11619,7 @@ TeamAquasCacneaCard:
 	gfx TeamAquasCacneaCardGfx ; gfx
 	tx TeamAquasCacneaName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw TEAM_AQUAS_CACNEA
 	db 50 ; hp
 	db BASIC ; stage
@@ -11670,7 +11670,7 @@ TeamAquasLanturnCard:
 	gfx TeamAquasLanturnCardGfx ; gfx
 	tx TeamAquasLanturnName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw TEAM_AQUAS_LANTURN
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -11721,7 +11721,7 @@ TeamMagmasClaydolLv34Card:
 	gfx TeamMagmasClaydolLv34CardGfx ; gfx
 	tx TeamMagmasClaydolName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db RUINS | NONE ; sets
 	dw TEAM_MAGMAS_CLAYDOL_LV34
 	db 80 ; hp
 	db STAGE1 ; stage
@@ -11859,7 +11859,7 @@ TeamAquaBallCard:
 	gfx TeamAquaBallCardGfx ; gfx
 	tx TeamAquaBallName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db COLOSSEUM | NONE ; sets
 	dw TEAM_AQUA_BALL
 	dw TeamAquaBallEffectCommands ; effect commands
 	tx TeamAquaBallDescription ; description
@@ -11871,7 +11871,7 @@ TeamAquaBeltCard:
 	gfx TeamAquaBeltCardGfx ; gfx
 	tx TeamAquaBeltName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw TEAM_AQUA_BELT
 	dw TeamAquaBeltEffectCommands ; effect commands
 	tx TeamAquaBeltDescription ; description
@@ -11895,7 +11895,7 @@ TeamAquaTechnicalMachine01Card:
 	gfx TeamAquaTechnicalMachine01CardGfx ; gfx
 	tx TeamAquaTechnicalMachine01Name ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_AQUA_TECHNICAL_MACHINE_01
 	dw TeamAquaTechnicalMachine01EffectCommands ; effect commands
 	tx TeamAquaTechnicalMachine01Description ; description
@@ -11907,7 +11907,7 @@ TeamMagmaBeltCard:
 	gfx TeamMagmaBeltCardGfx ; gfx
 	tx TeamMagmaBeltName ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db MYSTERY | NONE ; sets
 	dw TEAM_MAGMA_BELT
 	dw TeamMagmaBeltEffectCommands ; effect commands
 	tx TeamMagmaBeltDescription ; description
@@ -11931,7 +11931,7 @@ TeamMagmaTechnicalMachine01Card:
 	gfx TeamMagmaTechnicalMachine01CardGfx ; gfx
 	tx TeamMagmaTechnicalMachine01Name ; name
 	db DIAMOND ; rarity
-	db TEAMS_SET | NONE ; sets
+	db LABORATORY | NONE ; sets
 	dw TEAM_MAGMA_TECHNICAL_MACHINE_01
 	dw TeamMagmaTechnicalMachine01EffectCommands ; effect commands
 	tx TeamMagmaTechnicalMachine01Description ; description

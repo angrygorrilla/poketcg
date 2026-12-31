@@ -23,499 +23,495 @@ CardPointers::
 	card_pointer BoostEnergyCard
 	card_pointer WarpEnergyCard
 	card_pointer MagmaEnergyCard
-	card_pointer TreeckoCard
-	card_pointer GrovyleCard
-	card_pointer SceptileLv64Card
-	card_pointer SceptileLv67Card
-	card_pointer WurmpleCard
-	card_pointer SilcoonCard
-	card_pointer BeautiflyCard
-	card_pointer SeedotCard
-	card_pointer NuzleafCard
-	card_pointer ShiftryCard
-	card_pointer EkansCard
-	card_pointer ArbokCard
-	card_pointer GloomCard
-	card_pointer ShroomishCard
-	card_pointer BreloomCard
-	card_pointer KoffingCard
-	card_pointer WeezingCard
-	card_pointer VolbeatCard
-	card_pointer IllumiseCard
-	card_pointer SeviperCard
-	card_pointer TorchicCard
-	card_pointer CombuskenCard
-	card_pointer BlazikenCard
-	card_pointer GrowlitheCard
-	card_pointer ArcanineLv45Card
-	card_pointer NumelCard
-	card_pointer CameruptCard
-	card_pointer FlareonLv28Card
-	card_pointer MudkipCard
-	card_pointer MarshtompCard
-	card_pointer SwampertCard
-	card_pointer PsyduckCard
-	card_pointer GolduckCard
-	card_pointer LotadCard
-	card_pointer LombreCard
-	card_pointer LudicoloCard
-	card_pointer WingullCard
-	card_pointer PelipperCard
-	card_pointer WailmerCard
-	card_pointer WailordCard
-	card_pointer GoldeenCard
-	card_pointer SeakingCard
-	card_pointer VaporeonLv42Card
-	card_pointer OmanyteCard
-	card_pointer OmastarCard
-	card_pointer PikachuLv12Card
-	card_pointer ElectrikeLv13Card
-	card_pointer ElectrikeLv15Card
-	card_pointer ManectricLv28Card
-	card_pointer ManectricLv35Card
-	card_pointer ElectabuzzLv35Card
-	card_pointer JolteonLv29Card
-	card_pointer PhanpyCard
-	card_pointer DonphanCard
-	card_pointer MakuhitaCard
-	card_pointer HariyamaCard
-	card_pointer AronCard
-	card_pointer LaironCard
-	card_pointer AggronCard
-	card_pointer OnixCard
-	card_pointer KabutoCard
-	card_pointer KabutopsExCard
+	card_pointer DoubleRainbowEnergyCard
+	card_pointer AquaEnergyCard
+	card_pointer AbsolLv31Card
+	card_pointer AbsolLv35Card
 	card_pointer AerodactylExCard
-	card_pointer RaltsCard
-	card_pointer KirliaCard
-	card_pointer GardevoirCard
-	card_pointer DuskullLv9Card
-	card_pointer DuskullLv18Card
-	card_pointer DusclopsCard
-	card_pointer SlakothCard
-	card_pointer VigorothCard
-	card_pointer NosepassCard
-	card_pointer SlakingCard
-	card_pointer PoochyenaCard
-	card_pointer MightyenaCard
-	card_pointer ZigzagoonCard
-	card_pointer LinooneCard
-	card_pointer SkittyLv14Card
-	card_pointer SkittyLv15Card
-	card_pointer DelcattyCard
-	card_pointer TaillowCard
-	card_pointer SwellowCard
-	card_pointer ZangooseCard
-	card_pointer EeveeCard
-	card_pointer DratiniCard
-	card_pointer StevensAdviceCard
-	card_pointer CopycatCard
-	card_pointer TvReporterCard
-	card_pointer MrBrineysCompassionCard
-	card_pointer DesertShamanCard
-	card_pointer MagneticStormCard
-	card_pointer ElmsTrainingMethodCard
-	card_pointer RareCandyCard
-	card_pointer ClawFossilCard
-	card_pointer MysteriousFossilCard
-	card_pointer EnergyRestoreCard
-	card_pointer LadyOutingCard
-	card_pointer EnergySearchCard
-	card_pointer EnergyRemoval2Card
-	card_pointer WarpPointCard
-	card_pointer SwitchCard
-	card_pointer PokemonNurseCard
-	card_pointer PokeBallCard
-	card_pointer SuperScoopUpCard
-	card_pointer OracleCard
-	card_pointer PokenavCard
-	card_pointer StrengthCharmCard
-	card_pointer LumBerryCard
-	card_pointer DualBallCard
-	card_pointer PokemonReversalCard
-	card_pointer WallysTrainingCard
-	card_pointer PotionCard
-	card_pointer EnergySwitchCard
-	card_pointer DoubleFullHealCard
-	card_pointer CrystalShardCard
-	card_pointer UndergroundExpeditionCard
-	card_pointer FriendBallCard
-	card_pointer LanettesNetSearchCard
-	card_pointer TownVolunteersCard
-	card_pointer OranBerryCard
-	card_pointer ProfessorBirchCard
-	card_pointer DesertRuinsCard
-	card_pointer ProfessorOaksResearchCard
-	card_pointer ChanseyExCard
-	card_pointer ElectabuzzExCard
-	card_pointer HitmonchanExCard
-	card_pointer LaprasExCard
-	card_pointer MewtwoExCard
-	card_pointer ScytherExCard
-	card_pointer SneaselExCard
+	card_pointer AggronCard
 	card_pointer AggronExCard
-	card_pointer GardevoirExCard
-	card_pointer RaichuExCard
-	card_pointer MagmarExCard
-	card_pointer HighPressureSystemCard
-	card_pointer LowPressureSystemCard
-	card_pointer RootFossilCard
+	card_pointer TeamMagmasAggronCard
+	card_pointer AltariaCard
+	card_pointer AmpharosExCard
 	card_pointer AnorithLv24Card
 	card_pointer AnorithLv26Card
+	card_pointer ArbokCard
+	card_pointer ArcanineLv45Card
 	card_pointer ArmaldoCard
-	card_pointer LileepLv22Card
-	card_pointer LileepLv24Card
-	card_pointer CradilyCard
-	card_pointer DustoxCard
-	card_pointer HariyamaLv36Card
-	card_pointer MightyenaLv32Card
-	card_pointer BlazikenLv50Card
-	card_pointer PelipperLv30Card
-	card_pointer SharpedoCard
-	card_pointer SwampertLv46Card
-	card_pointer CascoonCard
-	card_pointer CombuskenLv29Card
-	card_pointer DelcattyLv31Card
-	card_pointer GrovyleLv27Card
-	card_pointer KirliaLv26Card
-	card_pointer LaironLv34Card
-	card_pointer MarshtompLv28Card
-	card_pointer AronLv13Card
-	card_pointer AronLv16Card
-	card_pointer CarvanhaCard
-	card_pointer ElectrikeLv12Card
-	card_pointer MakuhitaLv14Card
-	card_pointer MakuhitaLv16Card
-	card_pointer MudkipLv12Card
-	card_pointer PoochyenaLv10Card
-	card_pointer PoochyenaLv14Card
-	card_pointer RaltsLv11Card
-	card_pointer RaltsLv14Card
-	card_pointer SkittyLv12Card
-	card_pointer TorchicLv12Card
-	card_pointer TreeckoLv11Card
-	card_pointer CacneaLv12Card
-	card_pointer CacneaLv14Card
-	card_pointer CacturneCard
-	card_pointer CyndaquilCard
-	card_pointer QuilavaCard
-	card_pointer TyphlosionExCard
-	card_pointer BaltoyCard
-	card_pointer BreloomLv30Card
-	card_pointer ShroomishLv12Card
-	card_pointer SeedotLv10Card
-	card_pointer NuzleafLv26Card
-	card_pointer ShiftryLv45Card
-	card_pointer LotadLv11Card
-	card_pointer LombreLv24Card
-	card_pointer NatuCard
-	card_pointer XatuCard
-	card_pointer SandshrewCard
-	card_pointer SandslashCard
-	card_pointer SpearowCard
-	card_pointer FearowCard
-	card_pointer TrapinchCard
-	card_pointer WingullLv10Card
-	card_pointer EspeonCard
-	card_pointer UmbreonCard
-	card_pointer SteelixCard
-	card_pointer DelcattyLv34Card
-	card_pointer KirliaLv30Card
-	card_pointer LaironLv32Card
-	card_pointer LinooneLv26Card
-	card_pointer MurkrowCard
-	card_pointer VigorothLv30Card
 	card_pointer AronLv12Card
-	card_pointer DunsparceCard
-	card_pointer MarillCard
-	card_pointer AzumarillCard
-	card_pointer RaltsLv12Card
-	card_pointer SkittyLv16Card
-	card_pointer SlakothLv12Card
-	card_pointer WailmerLv22Card
-	card_pointer ZigzagoonLv11Card
-	card_pointer WailordExCard
-	card_pointer LunatoneCard
-	card_pointer SolrockCard
-	card_pointer MawileCard
-	card_pointer SableyeCard
-	card_pointer KecleonCard
-	card_pointer WobbuffetCard
-	card_pointer PichuCard
-	card_pointer AzurillCard
-	card_pointer ElekidCard
-	card_pointer WynautCard
-	card_pointer BlazikenExCard
-	card_pointer SwampertExCard
-	card_pointer SceptileExCard
-	card_pointer SuicuneExCard
-	card_pointer RayquazaExCard
-	card_pointer MagnemiteCard
-	card_pointer MagnetonCard
-	card_pointer OddishLv12Card
-	card_pointer BellossomCard
-	card_pointer TeamAquasElectrikeCard
-	card_pointer TeamAquasManectricCard
-	card_pointer TeamMagmasGroudonCard
-	card_pointer TeamMagmasZangooseCard
-	card_pointer TeamMagmasBaltoyCard
-	card_pointer TeamMagmasClaydolCard
-	card_pointer TeamMagmasNumelCard
-	card_pointer TeamMagmasCameruptCard
-	card_pointer MaxieCard
-	card_pointer TeamMagmaBallCard
-	card_pointer TeamMagmaConspiratorCard
-	card_pointer MagnetonLv32Card
-	card_pointer GrimerCard
-	card_pointer MukExCard
-	card_pointer ShuppetLv15Card
-	card_pointer ShuppetLv12Card
-	card_pointer BanetteCard
-	card_pointer ZubatCard
-	card_pointer GolbatCard
-	card_pointer CrobatCard
-	card_pointer WhismurCard
-	card_pointer LoudredCard
-	card_pointer ExploudCard
-	card_pointer MedititeLv11Card
-	card_pointer MedititeLv13Card
-	card_pointer MedichamLv32Card
-	card_pointer MedichamLv38Card
-	card_pointer ChinchouLv12Card
-	card_pointer ChinchouLv14Card
-	card_pointer LanturnCard
-	card_pointer BeldumLv14Card
-	card_pointer BeldumLv11Card
-	card_pointer MetangLv30Card
-	card_pointer MetangLv27Card
-	card_pointer MetagrossCard
-	card_pointer ClamperlCard
-	card_pointer GorebyssCard
-	card_pointer FeebasCard
-	card_pointer MiloticCard
-	card_pointer SphealCard
-	card_pointer SealeoCard
-	card_pointer WalreinCard
-	card_pointer VileplumeCard
-	card_pointer TeamAquasKyogreCard
-	card_pointer TeamAquasSeviperCard
-	card_pointer TeamAquasElectrikeLv12Card
-	card_pointer TeamAquasManectricLv32Card
-	card_pointer SentretCard
-	card_pointer FurretCard
-	card_pointer DittoCard
-	card_pointer TeamAquaConspiratorCard
-	card_pointer DoubleRainbowEnergyCard
-	card_pointer IslandCaveCard
-	card_pointer JugglerCard
-	card_pointer MasterBallCard
-	card_pointer FastBallCard
-	card_pointer RelicHunterCard
-	card_pointer ApricornMakerCard
-	card_pointer TravelingSalesmanCard
-	card_pointer MysteryZoneCard
-	card_pointer AncientRuinsCard
-	card_pointer AncientTechnicalMachineRockCard
-	card_pointer SwabluCard
-	card_pointer AltariaCard
-	card_pointer TrapinchLv14Card
-	card_pointer VibravaLv38Card
-	card_pointer VibravaLv35Card
-	card_pointer FlygonLv57Card
-	card_pointer FlygonLv52Card
-	card_pointer BagonLv17Card
-	card_pointer BagonLv12Card
-	card_pointer ShelgonLv38Card
-	card_pointer ShelgonLv34Card
-	card_pointer SalamenceLv60Card
-	card_pointer SalamenceLv54Card
-	card_pointer DratiniLv15Card
-	card_pointer DragonairCard
-	card_pointer MagikarpCard
-	card_pointer GyaradosCard
-	card_pointer HorseaLv14Card
-	card_pointer HorseaLv17Card
-	card_pointer SeadraLv35Card
-	card_pointer SeadraLv32Card
-	card_pointer GeodudeLv15Card
-	card_pointer GeodudeLv12Card
-	card_pointer GravelerLv33Card
-	card_pointer GravelerLv29Card
-	card_pointer GolemCard
-	card_pointer MareepCard
-	card_pointer FlaaffyCard
-	card_pointer SlugmaCard
-	card_pointer JigglypuffLv13Card
-	card_pointer JigglypuffLv16Card
-	card_pointer VulpixCard
-	card_pointer NinetalesCard
-	card_pointer GroudonCard
-	card_pointer GolemExCard
-	card_pointer LatiasExCard
-	card_pointer LatiosExCard
-	card_pointer MagcargoExCard
-	card_pointer CradilyExCard
-	card_pointer EnteiExCard
-	card_pointer RaikouExCard
-	card_pointer MetagrossExCard
-	card_pointer NinetalesExCard
-	card_pointer RegisteelExCard
-	card_pointer WigglytuffExCard
-	card_pointer AmpharosExCard
-	card_pointer DragoniteExCard
-	card_pointer KingdraExCard
-	card_pointer GroudonExCard
-	card_pointer KyogreExCard
-	card_pointer RegiceExCard
-	card_pointer RegirockExCard
-	card_pointer VileplumeExCard
-	card_pointer TeamAquasCrawdauntLv34Card
-	card_pointer TeamAquasMightyenaLv32Card
-	card_pointer TeamAquasSealeoLv32Card
-	card_pointer TeamAquasSharpedoLv36Card
-	card_pointer TeamAquasCarvanhaLv19Card
-	card_pointer TeamAquasCorphishLv18Card
-	card_pointer TeamAquasMightyenaLv38Card
-	card_pointer TeamAquasSealeoLv36Card
-	card_pointer TeamAquasCarvanhaLv12Card
-	card_pointer TeamAquasChinchouCard
-	card_pointer TeamAquasCorphishLv12Card
-	card_pointer TeamAquasPoochyenaLv11Card
-	card_pointer TeamAquasPoochyenaLv15Card
-	card_pointer TeamAquasSphealLv10Card
-	card_pointer TeamAquasSphealLv16Card
-	card_pointer TeamMagmasLaironLv36Card
-	card_pointer TeamMagmasMightyenaLv32Card
-	card_pointer TeamMagmasRhydonLv36Card
-	card_pointer TeamMagmasHoundoomLv34Card
-	card_pointer TeamMagmasHoundourLv17Card
-	card_pointer TeamMagmasLaironLv30Card
-	card_pointer TeamMagmasRhyhornLv19Card
+	card_pointer AronLv13Card
+	card_pointer AronCard
+	card_pointer AronLv16Card
 	card_pointer TeamMagmasAronLv13Card
 	card_pointer TeamMagmasAronLv15Card
-	card_pointer TeamMagmasHoundourLv13Card
-	card_pointer TeamMagmasPoochyenaLv11Card
-	card_pointer TeamMagmasPoochyenaLv15Card
-	card_pointer TeamMagmasRhyhornLv14Card
-	card_pointer TeamAquasCacturneCard
-	card_pointer TeamAquasCrawdauntLv40Card
-	card_pointer TeamAquasSharpedoLv42Card
-	card_pointer TeamAquasWalreinCard
-	card_pointer TeamMagmasAggronCard
-	card_pointer TeamMagmasHoundoomLv40Card
-	card_pointer TeamMagmasRhydonLv44Card
-	card_pointer TeamMagmasTorkoalCard
-	card_pointer TeamAquasCacneaCard
-	card_pointer TeamAquasLanturnCard
-	card_pointer TeamMagmasClaydolLv34Card
-	card_pointer TeamMagmasMightyenaLv38Card
-	card_pointer TeamAquaSchemerCard
-	card_pointer TeamMagmaSchemerCard
-	card_pointer ArchieCard
-	card_pointer TeamAquaBallCard
-	card_pointer TeamAquaBeltCard
-	card_pointer TeamAquaHideoutCard
-	card_pointer TeamAquaTechnicalMachine01Card
-	card_pointer TeamMagmaBeltCard
-	card_pointer TeamMagmaHideoutCard
-	card_pointer TeamMagmaTechnicalMachine01Card
-	card_pointer AquaEnergyCard
-	card_pointer GrumpigCard
-	card_pointer CrawdauntLv35Card
-	card_pointer CameruptLv31Card
-	card_pointer HoundoomCard
-	card_pointer NinjaskLv30Card
-	card_pointer SnoruntLv12Card
-	card_pointer SwellowLv32Card
-	card_pointer BarboachCard
-	card_pointer CorphishLv11Card
-	card_pointer CorphishLv14Card
-	card_pointer HoundourCard
-	card_pointer MagnemiteLv11Card
-	card_pointer NincadaLv11Card
-	card_pointer NincadaLv14Card
-	card_pointer NumelLv13Card
-	card_pointer SpoinkLv14Card
-	card_pointer TaillowLv14Card
-	card_pointer WurmpleLv13Card
-	card_pointer CharmanderCard
-	card_pointer CharmeleonCard
-	card_pointer BulbasaurCard
-	card_pointer CuboneCard
-	card_pointer PikachuLv14Card
-	card_pointer PsyduckLv11Card
-	card_pointer SlowpokeCard
-	card_pointer AbsolLv31Card
-	card_pointer JirachiLv22Card
-	card_pointer HuntailCard
-	card_pointer ClaydolLv33Card
-	card_pointer CorsolaCard
-	card_pointer SpindaCard
-	card_pointer StarmieCard
-	card_pointer SwalotCard
-	card_pointer TentacruelCard
+	card_pointer AzumarillCard
+	card_pointer AzurillCard
+	card_pointer BagonLv12Card
+	card_pointer BagonLv17Card
 	card_pointer BaltoyLv11Card
-	card_pointer ChikoritaCard
-	card_pointer CyndaquilLv14Card
-	card_pointer DoduoCard
-	card_pointer GulpinCard
-	card_pointer MachopCard
-	card_pointer MinunLv14Card
-	card_pointer PlusleLv14Card
-	card_pointer RhyhornCard
-	card_pointer SnoruntLv16Card
-	card_pointer SurskitCard
-	card_pointer TogepiCard
-	card_pointer TotodileCard
-	card_pointer AbsolLv35Card
-	card_pointer CrawdauntLv42Card
-	card_pointer RoseliaCard
-	card_pointer TorkoalCard
-	card_pointer GirafarigCard
-	card_pointer SkarmoryCard
-	card_pointer ForretressCard
-	card_pointer PinecoCard
-	card_pointer SpoinkLv12Card
-	card_pointer CharizardCard
-	card_pointer RaichuCard
-	card_pointer MeowthCard
-	card_pointer SquirtleCard
-	card_pointer DarkCelebiCard
-	card_pointer ElectrodeCard
-	card_pointer HeracrossCard
-	card_pointer JirachiLv28Card
-	card_pointer MachampCard
-	card_pointer PinsirCard
-	card_pointer ChimechoCard
-	card_pointer MasquerainCard
-	card_pointer TropiusCard
-	card_pointer GlalieCard
-	card_pointer IgglybuffCard
-	card_pointer LuvdiscCard
-	card_pointer MachokeCard
-	card_pointer StaryuCard
-	card_pointer TentacoolCard
-	card_pointer VoltorbCard
-	card_pointer MinunLv24Card
-	card_pointer PlusleLv24Card
-	card_pointer ShedinjaCard
-	card_pointer NinjaskLv33Card
-	card_pointer WhiscashCard
-	card_pointer ClaydolLv36Card
+	card_pointer BaltoyCard
+	card_pointer TeamMagmasBaltoyCard
+	card_pointer BanetteCard
+	card_pointer BarboachCard
+	card_pointer BeautiflyCard
+	card_pointer BeldumLv11Card
+	card_pointer BeldumLv14Card
+	card_pointer BellossomCard
+	card_pointer BlazikenLv50Card
+	card_pointer BlazikenCard
+	card_pointer BlazikenExCard
+	card_pointer BreloomCard
+	card_pointer BreloomLv30Card
+	card_pointer BulbasaurCard
+	card_pointer CacneaLv12Card
+	card_pointer CacneaLv14Card
+	card_pointer TeamAquasCacneaCard
+	card_pointer CacturneCard
+	card_pointer TeamAquasCacturneCard
+	card_pointer CameruptLv31Card
+	card_pointer CameruptCard
+	card_pointer TeamMagmasCameruptCard
+	card_pointer CarvanhaCard
+	card_pointer TeamAquasCarvanhaLv12Card
+	card_pointer TeamAquasCarvanhaLv19Card
+	card_pointer CascoonCard
 	card_pointer CastformCard
 	card_pointer RainCastformCard
 	card_pointer SnowCloudCastformCard
 	card_pointer SunnyCastformCard
-	card_pointer RelicanthCard
+	card_pointer DarkCelebiCard
+	card_pointer ChanseyExCard
+	card_pointer CharizardCard
+	card_pointer CharmanderCard
+	card_pointer CharmeleonCard
+	card_pointer ChikoritaCard
+	card_pointer ChimechoCard
+	card_pointer ChinchouLv12Card
+	card_pointer ChinchouLv14Card
+	card_pointer TeamAquasChinchouCard
+	card_pointer ClamperlCard
+	card_pointer ClaydolLv33Card
+	card_pointer ClaydolLv36Card
+	card_pointer TeamMagmasClaydolLv34Card
+	card_pointer TeamMagmasClaydolCard
+	card_pointer CombuskenLv29Card
+	card_pointer CombuskenCard
+	card_pointer CorphishLv11Card
+	card_pointer CorphishLv14Card
+	card_pointer TeamAquasCorphishLv12Card
+	card_pointer TeamAquasCorphishLv18Card
+	card_pointer CorsolaCard
+	card_pointer CradilyCard
+	card_pointer CradilyExCard
+	card_pointer CrawdauntLv35Card
+	card_pointer CrawdauntLv42Card
+	card_pointer TeamAquasCrawdauntLv34Card
+	card_pointer TeamAquasCrawdauntLv40Card
+	card_pointer CrobatCard
+	card_pointer CuboneCard
+	card_pointer CyndaquilCard
+	card_pointer CyndaquilLv14Card
+	card_pointer DelcattyCard
+	card_pointer DelcattyLv31Card
+	card_pointer DelcattyLv34Card
+	card_pointer DittoCard
 	card_pointer DodrioCard
+	card_pointer DoduoCard
+	card_pointer DonphanCard
+	card_pointer DragonairCard
+	card_pointer DragoniteExCard
+	card_pointer DratiniCard
+	card_pointer DratiniLv15Card
+	card_pointer DunsparceCard
+	card_pointer DusclopsCard
+	card_pointer DuskullLv9Card
+	card_pointer DuskullLv18Card
+	card_pointer DustoxCard
+	card_pointer EeveeCard
+	card_pointer EkansCard
+	card_pointer ElectabuzzLv35Card
+	card_pointer ElectabuzzExCard
+	card_pointer ElectrikeLv12Card
+	card_pointer ElectrikeLv13Card
+	card_pointer ElectrikeLv15Card
+	card_pointer TeamAquasElectrikeLv12Card
+	card_pointer TeamAquasElectrikeCard
+	card_pointer ElectrodeCard
+	card_pointer ElekidCard
+	card_pointer EnteiExCard
+	card_pointer EspeonCard
+	card_pointer ExploudCard
+	card_pointer FearowCard
+	card_pointer FeebasCard
+	card_pointer FlaaffyCard
+	card_pointer FlareonLv28Card
+	card_pointer FlygonLv52Card
+	card_pointer FlygonLv57Card
+	card_pointer ForretressCard
+	card_pointer FurretCard
+	card_pointer GardevoirCard
+	card_pointer GardevoirExCard
+	card_pointer GeodudeLv12Card
+	card_pointer GeodudeLv15Card
+	card_pointer GirafarigCard
+	card_pointer GlalieCard
+	card_pointer GloomCard
+	card_pointer GolbatCard
+	card_pointer GoldeenCard
+	card_pointer GolduckCard
+	card_pointer GolemCard
+	card_pointer GolemExCard
+	card_pointer GorebyssCard
+	card_pointer GravelerLv29Card
+	card_pointer GravelerLv33Card
+	card_pointer GrimerCard
+	card_pointer GroudonCard
+	card_pointer GroudonExCard
+	card_pointer TeamMagmasGroudonCard
+	card_pointer GrovyleCard
+	card_pointer GrovyleLv27Card
+	card_pointer GrowlitheCard
+	card_pointer GrumpigCard
+	card_pointer GulpinCard
+	card_pointer GyaradosCard
+	card_pointer HariyamaCard
+	card_pointer HariyamaLv36Card
+	card_pointer HeracrossCard
+	card_pointer HitmonchanExCard
+	card_pointer HorseaLv14Card
+	card_pointer HorseaLv17Card
+	card_pointer HoundoomCard
+	card_pointer TeamMagmasHoundoomLv34Card
+	card_pointer TeamMagmasHoundoomLv40Card
+	card_pointer HoundourCard
+	card_pointer TeamMagmasHoundourLv13Card
+	card_pointer TeamMagmasHoundourLv17Card
+	card_pointer HuntailCard
+	card_pointer IgglybuffCard
+	card_pointer IllumiseCard
+	card_pointer JigglypuffLv13Card
+	card_pointer JigglypuffLv16Card
+	card_pointer JirachiLv22Card
+	card_pointer JirachiLv28Card
+	card_pointer JolteonLv29Card
+	card_pointer KabutoCard
+	card_pointer KabutopsExCard
+	card_pointer KecleonCard
+	card_pointer KingdraExCard
+	card_pointer KirliaLv26Card
+	card_pointer KirliaLv30Card
+	card_pointer KirliaCard
+	card_pointer KoffingCard
+	card_pointer KyogreExCard
+	card_pointer TeamAquasKyogreCard
+	card_pointer LaironCard
+	card_pointer LaironLv32Card
+	card_pointer LaironLv34Card
+	card_pointer TeamMagmasLaironLv30Card
+	card_pointer TeamMagmasLaironLv36Card
+	card_pointer LanturnCard
+	card_pointer TeamAquasLanturnCard
+	card_pointer LaprasExCard
+	card_pointer LatiasExCard
+	card_pointer LatiosExCard
+	card_pointer LileepLv22Card
+	card_pointer LileepLv24Card
+	card_pointer LinooneLv26Card
+	card_pointer LinooneCard
+	card_pointer LombreLv24Card
+	card_pointer LombreCard
+	card_pointer LotadLv11Card
+	card_pointer LotadCard
+	card_pointer LoudredCard
+	card_pointer LudicoloCard
+	card_pointer LunatoneCard
+	card_pointer LuvdiscCard
+	card_pointer MachampCard
+	card_pointer MachokeCard
+	card_pointer MachopCard
+	card_pointer MagcargoExCard
+	card_pointer MagikarpCard
+	card_pointer MagmarExCard
+	card_pointer MagnemiteLv11Card
+	card_pointer MagnemiteCard
+	card_pointer MagnetonCard
+	card_pointer MagnetonLv32Card
+	card_pointer MakuhitaCard
+	card_pointer MakuhitaLv14Card
+	card_pointer MakuhitaLv16Card
+	card_pointer ManectricLv28Card
+	card_pointer ManectricLv35Card
+	card_pointer TeamAquasManectricLv32Card
+	card_pointer TeamAquasManectricCard
+	card_pointer MareepCard
+	card_pointer MarillCard
+	card_pointer MarshtompCard
+	card_pointer MarshtompLv28Card
+	card_pointer MasquerainCard
+	card_pointer MawileCard
+	card_pointer MedichamLv32Card
+	card_pointer MedichamLv38Card
+	card_pointer MedititeLv11Card
+	card_pointer MedititeLv13Card
+	card_pointer MeowthCard
+	card_pointer MetagrossCard
+	card_pointer MetagrossExCard
+	card_pointer MetangLv27Card
+	card_pointer MetangLv30Card
+	card_pointer MewtwoExCard
+	card_pointer MightyenaCard
+	card_pointer MightyenaLv32Card
+	card_pointer TeamAquasMightyenaLv32Card
+	card_pointer TeamAquasMightyenaLv38Card
+	card_pointer TeamMagmasMightyenaLv32Card
+	card_pointer TeamMagmasMightyenaLv38Card
+	card_pointer MiloticCard
+	card_pointer MudkipCard
+	card_pointer MudkipLv12Card
+	card_pointer MukExCard
+	card_pointer MurkrowCard
+	card_pointer NatuCard
+	card_pointer NincadaLv11Card
+	card_pointer NincadaLv14Card
+	card_pointer NinetalesCard
+	card_pointer NinetalesExCard
+	card_pointer NinjaskLv30Card
+	card_pointer NinjaskLv33Card
+	card_pointer NosepassCard
+	card_pointer NumelCard
+	card_pointer NumelLv13Card
+	card_pointer TeamMagmasNumelCard
+	card_pointer NuzleafCard
+	card_pointer NuzleafLv26Card
+	card_pointer OddishLv12Card
+	card_pointer OmanyteCard
+	card_pointer OmastarCard
+	card_pointer OnixCard
+	card_pointer PelipperLv30Card
+	card_pointer PelipperCard
+	card_pointer PhanpyCard
+	card_pointer PichuCard
+	card_pointer PikachuLv12Card
+	card_pointer PikachuLv14Card
+	card_pointer PinecoCard
+	card_pointer PinsirCard
+	card_pointer PoochyenaLv10Card
+	card_pointer PoochyenaCard
+	card_pointer PoochyenaLv14Card
+	card_pointer TeamAquasPoochyenaLv11Card
+	card_pointer TeamAquasPoochyenaLv15Card
+	card_pointer TeamMagmasPoochyenaLv11Card
+	card_pointer TeamMagmasPoochyenaLv15Card
+	card_pointer PsyduckLv11Card
+	card_pointer PsyduckCard
+	card_pointer QuilavaCard
+	card_pointer RaichuCard
+	card_pointer RaichuExCard
+	card_pointer RaikouExCard
+	card_pointer RaltsCard
+	card_pointer RaltsLv11Card
+	card_pointer RaltsLv12Card
+	card_pointer RaltsLv14Card
+	card_pointer RayquazaExCard
+	card_pointer RegiceExCard
+	card_pointer RegirockExCard
+	card_pointer RegisteelExCard
+	card_pointer RelicanthCard
 	card_pointer RhydonCard
-	card_pointer BalloonBerryCard
-	card_pointer BufferPieceCard
-	card_pointer EnergyRecycleSystemCard
+	card_pointer TeamMagmasRhydonLv36Card
+	card_pointer TeamMagmasRhydonLv44Card
+	card_pointer RhyhornCard
+	card_pointer TeamMagmasRhyhornLv14Card
+	card_pointer TeamMagmasRhyhornLv19Card
+	card_pointer RoseliaCard
+	card_pointer SableyeCard
+	card_pointer SalamenceLv54Card
+	card_pointer SalamenceLv60Card
+	card_pointer SandshrewCard
+	card_pointer SandslashCard
+	card_pointer SceptileLv64Card
+	card_pointer SceptileLv67Card
+	card_pointer SceptileExCard
+	card_pointer ScytherExCard
+	card_pointer SeadraLv32Card
+	card_pointer SeadraLv35Card
+	card_pointer SeakingCard
+	card_pointer SealeoCard
+	card_pointer TeamAquasSealeoLv32Card
+	card_pointer TeamAquasSealeoLv36Card
+	card_pointer SeedotLv10Card
+	card_pointer SeedotCard
+	card_pointer SentretCard
+	card_pointer SeviperCard
+	card_pointer TeamAquasSeviperCard
+	card_pointer SharpedoCard
+	card_pointer TeamAquasSharpedoLv36Card
+	card_pointer TeamAquasSharpedoLv42Card
+	card_pointer ShedinjaCard
+	card_pointer ShelgonLv34Card
+	card_pointer ShelgonLv38Card
+	card_pointer ShiftryCard
+	card_pointer ShiftryLv45Card
+	card_pointer ShroomishCard
+	card_pointer ShroomishLv12Card
+	card_pointer ShuppetLv12Card
+	card_pointer ShuppetLv15Card
+	card_pointer SilcoonCard
+	card_pointer SkarmoryCard
+	card_pointer SkittyLv12Card
+	card_pointer SkittyLv14Card
+	card_pointer SkittyLv15Card
+	card_pointer SkittyLv16Card
+	card_pointer SlakingCard
+	card_pointer SlakothCard
+	card_pointer SlakothLv12Card
+	card_pointer SlowpokeCard
+	card_pointer SlugmaCard
+	card_pointer SneaselExCard
+	card_pointer SnoruntLv12Card
+	card_pointer SnoruntLv16Card
+	card_pointer SolrockCard
+	card_pointer SpearowCard
+	card_pointer SphealCard
+	card_pointer TeamAquasSphealLv10Card
+	card_pointer TeamAquasSphealLv16Card
+	card_pointer SpindaCard
+	card_pointer SpoinkLv12Card
+	card_pointer SpoinkLv14Card
+	card_pointer SquirtleCard
+	card_pointer StarmieCard
+	card_pointer StaryuCard
+	card_pointer SteelixCard
+	card_pointer SuicuneExCard
+	card_pointer SurskitCard
+	card_pointer SwabluCard
+	card_pointer SwalotCard
+	card_pointer SwampertLv46Card
+	card_pointer SwampertCard
+	card_pointer SwampertExCard
+	card_pointer SwellowCard
+	card_pointer SwellowLv32Card
+	card_pointer TaillowCard
+	card_pointer TaillowLv14Card
+	card_pointer TentacoolCard
+	card_pointer TentacruelCard
+	card_pointer TogepiCard
+	card_pointer TorchicCard
+	card_pointer TorchicLv12Card
+	card_pointer TorkoalCard
+	card_pointer TeamMagmasTorkoalCard
+	card_pointer TotodileCard
+	card_pointer TrapinchCard
+	card_pointer TrapinchLv14Card
+	card_pointer TreeckoLv11Card
+	card_pointer TreeckoCard
+	card_pointer TropiusCard
+	card_pointer TyphlosionExCard
+	card_pointer UmbreonCard
+	card_pointer VaporeonLv42Card
+	card_pointer VibravaLv35Card
+	card_pointer VibravaLv38Card
+	card_pointer VigorothLv30Card
+	card_pointer VigorothCard
+	card_pointer VileplumeCard
+	card_pointer VileplumeExCard
+	card_pointer VolbeatCard
+	card_pointer VoltorbCard
+	card_pointer VulpixCard
+	card_pointer WailmerCard
+	card_pointer WailmerLv22Card
+	card_pointer WailordCard
+	card_pointer WailordExCard
+	card_pointer WalreinCard
+	card_pointer TeamAquasWalreinCard
+	card_pointer WeezingCard
+	card_pointer WhiscashCard
+	card_pointer WhismurCard
+	card_pointer WigglytuffExCard
+	card_pointer WingullLv10Card
+	card_pointer WingullCard
+	card_pointer WobbuffetCard
+	card_pointer WurmpleCard
+	card_pointer WurmpleLv13Card
+	card_pointer WynautCard
+	card_pointer XatuCard
+	card_pointer ZangooseCard
+	card_pointer TeamMagmasZangooseCard
+	card_pointer ZigzagoonLv11Card
+	card_pointer ZigzagoonCard
+	card_pointer ZubatCard
+	card_pointer AncientRuinsCard
 	card_pointer AncientTechnicalMachineIceCard
+	card_pointer AncientTechnicalMachineRockCard
 	card_pointer AncientTechnicalMachineSteelCard
 	card_pointer AncientTombCard
+	card_pointer ApricornMakerCard
+	card_pointer ArchieCard
+	card_pointer BalloonBerryCard
+	card_pointer BufferPieceCard
+	card_pointer ClawFossilCard
+	card_pointer CopycatCard
+	card_pointer CrystalShardCard
+	card_pointer DesertRuinsCard
+	card_pointer DesertShamanCard
+	card_pointer DoubleFullHealCard
+	card_pointer DualBallCard
+	card_pointer EnergyRecycleSystemCard
+	card_pointer EnergyRemoval2Card
+	card_pointer EnergyRestoreCard
+	card_pointer EnergySearchCard
+	card_pointer EnergySwitchCard
+	card_pointer FastBallCard
+	card_pointer FriendBallCard
+	card_pointer HighPressureSystemCard
+	card_pointer IslandCaveCard
+	card_pointer JugglerCard
+	card_pointer LadyOutingCard
+	card_pointer LanettesNetSearchCard
 	card_pointer LifeHerbCard
+	card_pointer LowPressureSystemCard
+	card_pointer LumBerryCard
+	card_pointer MagneticStormCard
+	card_pointer MasterBallCard
+	card_pointer MaxieCard
+	card_pointer MrBrineysCompassionCard
+	card_pointer MysteriousFossilCard
+	card_pointer MysteryZoneCard
+	card_pointer OracleCard
+	card_pointer OranBerryCard
+	card_pointer PokeBallCard
+	card_pointer PokemonNurseCard
+	card_pointer PokemonReversalCard
+	card_pointer PokenavCard
+	card_pointer PotionCard
+	card_pointer ElmsTrainingMethodCard
+	card_pointer ProfessorOaksResearchCard
+	card_pointer ProfessorBirchCard
+	card_pointer RareCandyCard
+	card_pointer RelicHunterCard
+	card_pointer RootFossilCard
+	card_pointer StevensAdviceCard
+	card_pointer StrengthCharmCard
+	card_pointer SuperScoopUpCard
+	card_pointer SwitchCard
+	card_pointer TeamAquaBallCard
+	card_pointer TeamAquaBeltCard
+	card_pointer TeamAquaConspiratorCard
+	card_pointer TeamAquaHideoutCard
+	card_pointer TeamAquaSchemerCard
+	card_pointer TeamAquaTechnicalMachine01Card
+	card_pointer TeamMagmaBallCard
+	card_pointer TeamMagmaBeltCard
+	card_pointer TeamMagmaConspiratorCard
+	card_pointer TeamMagmaHideoutCard
+	card_pointer TeamMagmaSchemerCard
+	card_pointer TeamMagmaTechnicalMachine01Card
+	card_pointer TownVolunteersCard
+	card_pointer TravelingSalesmanCard
+	card_pointer TvReporterCard
+	card_pointer UndergroundExpeditionCard
+	card_pointer WallysTrainingCard
+	card_pointer WarpPointCard
 	dwb NULL, 0
 	assert_table_length NUM_CARDS + 2
 
@@ -1493,7 +1489,7 @@ SeviperCard:
 	gfx SeviperCardGfx ; gfx
 	tx SeviperName ; name
 	db STAR ; rarity
-	db COLOSSEUM | JUNGLE ; sets
+	db TEAMS_SET | JUNGLE ; sets
 	dw SEVIPER
 	db 80 ; hp
 	db BASIC ; stage
@@ -1799,7 +1795,7 @@ NumelCard:
 	gfx NumelCardGfx ; gfx
 	tx NumelName ; name
 	db CIRCLE ; rarity
-	db RUINS | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw NUMEL
 	db 50 ; hp
 	db BASIC ; stage
@@ -1850,7 +1846,7 @@ CameruptCard:
 	gfx CameruptCardGfx ; gfx
 	tx CameruptName ; name
 	db DIAMOND ; rarity
-	db RUINS | JUNGLE ; sets
+	db TEAMS_SET | JUNGLE ; sets
 	dw CAMERUPT
 	db 90 ; hp
 	db STAGE1 ; stage
@@ -2360,7 +2356,7 @@ WingullCard:
 	gfx WingullCardGfx ; gfx
 	tx WingullName ; name
 	db DIAMOND ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw WINGULL
 	db 40 ; hp
 	db BASIC ; stage
@@ -2411,7 +2407,7 @@ PelipperCard:
 	gfx PelipperCardGfx ; gfx
 	tx PelipperName ; name
 	db DIAMOND ; rarity
-	db SKY_PILLAR | NONE ; sets
+	db TEAMS_SET | NONE ; sets
 	dw PELIPPER
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -2462,7 +2458,7 @@ WailmerCard:
 	gfx WailmerCardGfx ; gfx
 	tx WailmerName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | FOSSIL ; sets
+	db TEAMS_SET | FOSSIL ; sets
 	dw WAILMER
 	db 80 ; hp
 	db BASIC ; stage
@@ -2513,7 +2509,7 @@ WailordCard:
 	gfx WailordCardGfx ; gfx
 	tx WailordName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | FOSSIL ; sets
+	db TEAMS_SET | FOSSIL ; sets
 	dw WAILORD
 	db 120 ; hp
 	db STAGE1 ; stage
@@ -4247,7 +4243,7 @@ PoochyenaCard:
 	gfx PoochyenaCardGfx ; gfx
 	tx PoochyenaName ; name
 	db CIRCLE ; rarity
-	db LABORATORY | JUNGLE ; sets
+	db TEAMS_SET | JUNGLE ; sets
 	dw POOCHYENA
 	db 50 ; hp
 	db BASIC ; stage
@@ -4298,7 +4294,7 @@ MightyenaCard:
 	gfx MightyenaCardGfx ; gfx
 	tx MightyenaName ; name
 	db DIAMOND ; rarity
-	db LABORATORY | JUNGLE ; sets
+	db TEAMS_SET | JUNGLE ; sets
 	dw MIGHTYENA
 	db 70 ; hp
 	db STAGE1 ; stage
@@ -4706,7 +4702,7 @@ ZangooseCard:
 	gfx ZangooseCardGfx ; gfx
 	tx ZangooseName ; name
 	db DIAMOND ; rarity
-	db MYSTERY | JUNGLE ; sets
+	db TEAMS_SET | JUNGLE ; sets
 	dw ZANGOOSE
 	db 70 ; hp
 	db BASIC ; stage
