@@ -435,7 +435,11 @@ sRunsWon::
 sRunBestBattle::
 	ds $1
 
-	ds $1a
+; RUN_DATA_VERSION of sRunData
+sRunVersion::
+	ds $1
+
+	ds $19
 
 ; the data of SRAM0 listed in RunBlockParts, for the run and for the story
 sRunBlock::

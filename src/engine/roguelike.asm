@@ -193,11 +193,21 @@ RunOpen:
 ; load the state of the run
 	ld a, BANK(sRunData)
 	call BankswitchSRAM
+	ld hl, sRunVersion
+	ld a, [hl]
+	cp RUN_DATA_VERSION
+	jr z, .version_ok
+	ld [hl], RUN_DATA_VERSION
+	ld hl, sRunData
+	ld bc, $1f
+	xor a ; RUN_STATE_NONE
+	call FillMemoryWithA
+.version_ok
 	ld hl, sRunData
 	ld de, wRunData
 	ld bc, wRunDataEnd - wRunData
 	call CopyDataHLtoDE
-	jr RunCloseSRAM
+	jp RunCloseSRAM
 
 ; if the game was turned off during a run, saves the run and restores the story's cards.
 ; it must run before anything uses the story's save data

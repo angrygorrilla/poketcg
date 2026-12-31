@@ -1,5 +1,8 @@
 ; Roguelike mode (engine/roguelike.asm)
 
+; change this when wRunData changes, so that a run saved with the old format is dropped instead of misread
+DEF RUN_DATA_VERSION EQU 2
+
 DEF NUM_RUN_BATTLES EQU 11
 DEF MAX_RUN_LOSSES  EQU 3
 DEF NUM_RUN_COINS   EQU 5 ; coins flipped for booster packs after each win
