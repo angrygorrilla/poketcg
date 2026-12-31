@@ -118,6 +118,11 @@ DeckSelectionMenu:
 	ld hl, .DeckSelectionMenuParameters
 	call InitializeMenuParameters
 	ldtx hl, PleaseSelectDeckText
+	ld a, [wRunActive]
+	or a
+	jr z, .got_text
+	farcall RunGetDeckSelectionText
+.got_text
 	call DrawWideTextBox_PrintText
 .loop_input
 	call DoFrame

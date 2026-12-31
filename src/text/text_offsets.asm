@@ -4236,3 +4236,8 @@ TextOffsets::
 	textpointer RunMagmaAquaDescription                            ; 0x1086
 	textpointer RunPackTitleText                                   ; 0x1087
 	textpointer RunPacksLeftText                                   ; 0x1088
+	textpointer RunOpponentDeckText                                ; 0x1089
+	textpointer RunSelectDeckText                                  ; 0x108a
+	textpointer RunFatalBattleText                                 ; 0x108b
+	textpointer RunLostBattleText                                  ; 0x108c
+	textpointer RunLostIconText                                    ; 0x108d

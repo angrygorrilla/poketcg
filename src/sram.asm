@@ -424,8 +424,6 @@ sRunMagic::
 sRunPhase::
 	ds $1
 
-; copy of wRunData
-sRunData::
 	ds $1f
 
 sRunsWon::
@@ -446,3 +444,7 @@ sRunBlock::
 	ds RUN_BLOCK_SIZE
 sRunStoryBlock::
 	ds RUN_BLOCK_SIZE
+
+; copy of wRunData
+sRunData::
+	ds MAX_RUN_DATA_SIZE

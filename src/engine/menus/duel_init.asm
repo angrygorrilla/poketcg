@@ -54,6 +54,21 @@ Duel_Init:
 	ld [wd291], a
 	ret
 
+; loads the name of deck wNPCDuelDeckID in wTxRam2_b
+GetOpponentDeckName::
+	ld a, [wNPCDuelDeckID]
+	add a
+	add a
+	ld c, a
+	ld b, $0
+	ld hl, OpponentTitlesAndDeckNames + 2
+	add hl, bc
+	ld a, [hli]
+	ld [wTxRam2_b + 0], a
+	ld a, [hl]
+	ld [wTxRam2_b + 1], a
+	ret
+
 OpponentTitleAndNameLabel:
 	db 1, 14
 	tx OpponentTitleAndNameText
