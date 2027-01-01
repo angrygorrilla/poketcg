@@ -728,3 +728,80 @@ RunBossHPEffectText:
 RunStartBossText:
 	text "Start the battle?"
 	done
+
+ShadowRayquazaExName:
+	text "Shadow Rayquaza ex"
+	done
+
+ShadowRayquazaDeckName:
+	text "Shadow Rayquaza"
+	done
+
+ShadowName:
+	text "Shadow"
+	done
+
+ShadowRayquazaExDescription:
+	text "Its heart was closed by a shadow"
+	line "over the sky. It rises again each"
+	line "time that it falls."
+	done
+
+ShadowVeilName:
+	text "Shadow Veil"
+	done
+
+ShadowVeilDescription:
+	text "Each time Shadow Rayquaza ex would"
+	line "get a Special Condition, flip a"
+	line "coin. If heads, prevent it."
+	done
+
+ShadowVeilCheckText:
+	text "Shadow Veil: if heads, the Special"
+	line "Condition has no effect."
+	done
+
+ShadeClawName:
+	text "Shade Claw"
+	done
+
+VoidBeamName:
+	text "Void Beam"
+	done
+
+VoidBeamDescription:
+	text "This attack's damage isn't affected"
+	line "by Resistance."
+	done
+
+NightfallName:
+	text "Nightfall"
+	done
+
+NightfallDescription:
+	text "Does 10 damage to each of your"
+	line "opponent's Benched Pokémon. (Don't"
+	line "apply Weakness and Resistance for"
+	line "Benched Pokémon.)"
+	done
+
+ShadowRayquazaReturnsText:
+	text "<RAMTEXT> rises again"
+	line "with <RAMNUM> HP!"
+	done
+
+RunFinalBossTitleText:
+	text " Final boss "
+	done
+
+RunFinalBossInfoText:
+	text "Shadow Rayquaza ex fights alone."
+	line "It rises again after each of the"
+	line " first 2 Knock Outs: 150 HP, then"
+	line " 200, then 250. It gets a new"
+	line " attack, but loses its Energy."
+	line "Each Knock Out is 2 Prize cards."
+	line "Shadow Veil: a coin flip may stop"
+	line " each Special Condition."
+	done

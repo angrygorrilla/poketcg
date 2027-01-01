@@ -2781,3 +2781,7 @@ LifeHerbEffectCommands:
 	far_effect3 EFFECTCMDTYPE_BEFORE_DAMAGE, LifeHerbEffect
 	far_effect3 EFFECTCMDTYPE_REQUIRE_SELECTION, LifeHerb_PlayerSelection
 	db  $00
+
+ShadowNightfallEffectCommands:
+	far_effect EFFECTCMDTYPE_AFTER_DAMAGE, FireStream_BenchDamageEffect
+	db  $00

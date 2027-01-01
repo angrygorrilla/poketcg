@@ -211,3 +211,4 @@ SECTION "Roguelike", ROMX
 INCLUDE "engine/roguelike.asm"
 INCLUDE "engine/roguelike_shop.asm"
 INCLUDE "engine/roguelike_augments.asm"
+INCLUDE "engine/roguelike_boss.asm"

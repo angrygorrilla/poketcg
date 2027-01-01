@@ -212,6 +212,13 @@ RunOpen:
 	ld de, wRunData
 	ld bc, wRunDataEnd - wRunData
 	call CopyDataHLtoDE
+	; runs from before Shadow Rayquaza ex have another final boss
+	ld a, [wRunInBattle]
+	or a
+	jr nz, .keep_final_boss
+	ld a, SHADOW_RAYQUAZA_DECK_ID
+	ld [wRunOpponents + NUM_RUN_BATTLES - 1], a
+.keep_final_boss
 	jp RunCloseSRAM
 
 ; if the game was turned off during a run, saves the run and restores the story's cards.

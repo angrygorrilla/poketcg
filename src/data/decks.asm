@@ -55,6 +55,7 @@ DeckPointers::
 	dw FlamethrowerDeck
 	dw ReshuffleDeck
 	dw ImakuniDeck
+	dw ShadowRayquazaDeck
 	dw NULL
 	assert_table_length NUM_VALID_DECKS + 1
 
@@ -1238,3 +1239,16 @@ ImakuniDeck:
 	card_item SWITCH,                 3
 	deck_list_end
 	tx ImakuniDeckName
+
+; Shadow Rayquaza ex is alone, and RunPutBossOnTop makes sure that it's in the first hand
+ShadowRayquazaDeck:
+	deck_list_start
+	card_item PSYCHIC_ENERGY,         46
+	card_item SHADOW_RAYQUAZA_EX,     1
+	card_item PROFESSOR_BIRCH,        4
+	card_item TV_REPORTER,            3
+	card_item STEVENS_ADVICE,         2
+	card_item ENERGY_SEARCH,          2
+	card_item ENERGY_RESTORE,         2
+	deck_list_end
+	tx ShadowRayquazaDeckName

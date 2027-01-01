@@ -94,9 +94,7 @@ RunOpponents_ThirdBoss:
 	db LEGENDARY_DRAGONITE_DECK_ID
 .end
 
-; 62% to 69%
+; see engine/roguelike_boss.asm
 RunOpponents_FinalBoss:
-	db LEGENDARY_ZAPDOS_DECK_ID
-	db LEGENDARY_DRAGONITE_DECK_ID
-	db LEGENDARY_RONALD_DECK_ID
+	db SHADOW_RAYQUAZA_DECK_ID
 .end

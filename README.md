@@ -79,6 +79,16 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
   - Battle 4: one of their best Pokémon has +10 HP.
   - Battle 8: one has +20 HP, and Resistance to a type that it's weak to.
   - Battle 10: two have +30 HP. One is also Piercing and the other Stunning.
+- **Final boss:** Shadow Rayquaza ex, which fights alone. The first two times that it's Knocked Out, you take 2 Prize cards
+  and it rises again: all its HP, another attack, and no Energy or Special Conditions.
+
+| Stage | HP | New attack |
+|---|---|---|
+| 1 | 150 | Shade Claw (2 Energy): 20 |
+| 2 | 200 | Void Beam (3 Energy): 40, not affected by Resistance |
+| 3 | 250 | Nightfall (4 Energy): 60, and 10 to each of your Benched Pokémon |
+
+  Its Poké-Body, Shadow Veil, flips a coin each time that it would get a Special Condition. If heads, it's prevented.
 - **Losing:** you go on to the next opponent with a new goal. You flip 3 coins for packs instead of 5, and get no staple Trainer or goal
   reward. The last two battles (a boss and the final boss) take all your remaining losses at once.
 - **Next opponent:** the run's screen and the deck selection screen both show their name and deck.
@@ -87,7 +97,8 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 - For the One Type goal, a Pokémon with two types counts as the one its icon shows.
 - The code is in `src/engine/roguelike.asm`, the shop in
   `src/engine/roguelike_shop.asm`, and the augments in `src/engine/roguelike_augments.asm`. The bosses' are in
-  `src/data/roguelike_bosses.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
+  `src/data/roguelike_bosses.asm`. The final boss is in `src/engine/roguelike_boss.asm`, with its cards at the end of
+  `src/data/cards3.asm` and its deck at the end of `src/data/decks.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
   the goals, edit `src/data/roguelike_goals.asm`, and for the special packs `src/data/roguelike_packs.asm`.
 
 ## Bigger cards (this branch, work in progress)
@@ -159,7 +170,7 @@ Energy Search and so on).
   player's, and Metal Energy on both sides).
 
 **2-byte card IDs:** a card's number used to be a single byte, which left almost no room for more cards.
-It's now 2 bytes, with room for 511 cards. The game has 502.
+It's now 2 bytes, with room for 511 cards. The game has 502, plus 3 for the final boss of the roguelike mode.
 - **A new save is needed.** The cards have new numbers on this branch, so a save from an older version is erased
   when the game starts. Keep a copy of it if you may want to go back.
 - Link duels, Card Pop! and the Gift Center only work between games that both have 2-byte card IDs.

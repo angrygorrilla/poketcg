@@ -2417,6 +2417,7 @@ ShuffleDeckAndDrawSevenCards:
 	call InitializeDuelVariables
 	call ShuffleDeck
 	call ShuffleDeck
+	farcall RunPutBossOnTop
 	ld b, 7
 .draw_loop
 	call DrawCardFromDeck
@@ -3966,6 +3967,7 @@ LoadLoaded1CardGfx:
 	ld l, a
 	lb bc, $30, TILE_SIZE
 	call LoadCardGfx
+	farcall RunShadowCardPalette
 	ret
 
 SetBGP7OrSGB2ToCardPalette:
@@ -7919,6 +7921,9 @@ ReplaceKnockedOutPokemon:
 	or a
 	ret nz
 	call ClearAllStatusConditions
+	farcall RunNextBossStage
+	ccf
+	ret nc
 	call HasAlivePokemonInBench
 	jr nc, .can_replace_pokemon
 

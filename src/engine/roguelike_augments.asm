@@ -1321,10 +1321,13 @@ RunMakeBossAugments:
 
 INCLUDE "data/roguelike_bosses.asm"
 
-; shows the augments of the boss of the current battle
+; shows the augments of the boss of the current battle, or what the final boss does
 ; output:
-;	z set if there are none
+;	z set if there's nothing to show
 RunShowBossAugments:
+	ld a, [wRunBattle]
+	cp NUM_RUN_BATTLES - 1
+	jp z, .final_boss
 	ld a, [wRunBossAugments + 1]
 	or a
 	ret z
@@ -1419,6 +1422,15 @@ RunShowBossAugments:
 	inc e
 	pop bc
 	jr .loop
+
+.final_boss
+	ldtx hl, RunFinalBossTitleText
+	call RunDrawListBox
+	lb de, 2, 2
+	ldtx hl, RunFinalBossInfoText
+	call RunPrint
+	or 1 ; nz
+	ret
 
 ; shows every augment of the run
 RunShowAugments:

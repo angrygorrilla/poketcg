@@ -154,7 +154,7 @@ GetCardPointer::
 	ret z
 	push de
 	push bc
-	cp16 NUM_CARDS + 1
+	cp16 NUM_ALL_CARDS + 1
 	ccf
 	jr c, .out_of_bounds
 	ld l, e
