@@ -49,6 +49,7 @@ DEF RUN_RARE_CHANCE_BASE   EQU 10 ; at the start, and after getting a rare one
 DEF RUN_RARE_CHANCE_COMMON EQU 10 ; added for each one that isn't rare
 DEF RUN_RARE_CHANCE_GOAL   EQU 15 ; added for each goal met
 DEF NUM_RUN_PACK_OFFERS EQU 3 ; sets to choose from for each booster pack
+DEF NUM_RUN_START_PACKS  EQU 10 ; booster packs to open before the first battle
 DEF NUM_RUN_BASIC_ENERGY EQU 20 ; basic Energy of each type added to the starter deck
 
 ; size of the save data that the run and the story each have their own copy of (see RunBlockParts):
