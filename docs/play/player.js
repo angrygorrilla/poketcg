@@ -92,14 +92,13 @@ class Machine {
   get saveChanged() { return this.m._emulator_was_ext_ram_updated(this.e) !== 0; }
   key(name, down) { this.m["_set_joyp_" + name](this.e, down); }
   get ticks() { return this.m._emulator_get_ticks_f64(this.e); }
-  // returns true if there's a new picture
-  runUntil(ticks) {
-    let drawn = false;
+  // onFrame is called when a picture is complete. after that, the emulator draws the next one over it
+  runUntil(ticks, onFrame) {
     for (;;) {
       const event = this.m._emulator_run_until_f64(this.e, ticks);
-      if (event & NEW_FRAME) drawn = true;
+      if (event & NEW_FRAME) onFrame(this.frame);
       if (event & AUDIO_FULL) this.audio.push(this.sound);
-      if (event & UNTIL_TICKS) return drawn;
+      if (event & UNTIL_TICKS) return;
     }
   }
   delete() { this.m._emulator_delete(this.e); this.m._joypad_delete(this.pad); this.m._free(this.romPtr); }
@@ -150,8 +149,9 @@ function loop(ms) {
   pollGamepad();
   const fast = [...held].some(h => h.endsWith(":fast")) ? SPEEDS.at(-1) : SPEEDS[speed];
   game.until = Math.max(game.until, game.machine.ticks - CPU_HZ / 30) + sec * CPU_HZ * fast;
-  const drawn = game.machine.runUntil(game.until);
-  if (drawn) { picture.data.set(game.machine.frame); ctx2d.putImageData(picture, 0, 0); }
+  let drawn = false;
+  game.machine.runUntil(game.until, frame => { picture.data.set(frame); drawn = true; });
+  if (drawn) ctx2d.putImageData(picture, 0, 0);
   if (game.machine.saveChanged) game.dirty = true;
 }
 
