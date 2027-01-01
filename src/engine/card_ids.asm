@@ -245,7 +245,7 @@ _GetNextCardInOrder::
 	ld hl, -((CardsInOrder.End - CardsInOrder) / 2)
 	add hl, de
 	jr nc, .got_position
-	ld de, (CardsInOrder.End - CardsInOrder) / 2 + 1
+	ld de, (CardOrderPositions.End - CardOrderPositions) / 2 + 1
 	pop hl
 	ret
 .got_position
