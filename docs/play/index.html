@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play TCG Hoenn</title>
+<meta name="theme-color" content="#15171c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TCG Hoenn">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+
+<main id="start">
+  <h1>Play TCG Hoenn</h1>
+  <p>Plays right here, on a computer or a phone.</p>
+
+  <fieldset id="versions">
+    <legend>Version</legend>
+    <label><input type="radio" name="version" value="roguelike" checked>
+      <span><b>Roguelike</b> The story, plus runs of 11 battles with packs, goals and shops. Newer and less tested.</span></label>
+    <label><input type="radio" name="version" value="normal">
+      <span><b>Normal</b> The story only.</span></label>
+  </fieldset>
+
+  <div id="need-rom" hidden>
+    <p>Choose your own US copy of the Game Boy Color game (a <b>.gbc</b> file, unzipped). You only do this once. It stays on this device and is never uploaded.</p>
+    <input type="file" id="rom"><label for="rom" class="big">Choose game file</label>
+  </div>
+  <div id="have-rom" hidden>
+    <button id="play" class="big">Play</button>
+    <button id="forget" class="link">Use a different game file</button>
+  </div>
+  <p id="msg" role="status"></p>
+
+  <p class="small">Your progress is saved in this browser. Clearing its data erases it, so download a copy from the menu now and then.</p>
+  <p class="small">Unofficial fan project. No game is included. <a href="../">Patchers</a> · <a href="https://github.com/angrygorrilla/poketcg">Source</a> · Emulator: <a href="https://github.com/binji/binjgb">binjgb</a> (<a href="binjgb/LICENSE">license</a>)</p>
+</main>
+
+<main id="game" hidden>
+  <div id="bar">
+    <button id="b-menu">Menu</button>
+    <button id="b-speed" aria-label="Speed: normal">1×</button>
+    <button id="b-sound" aria-pressed="true">Sound on</button>
+    <button id="b-full">Full screen</button>
+  </div>
+  <div id="screen"><canvas id="canvas" width="160" height="144" tabindex="0" aria-label="Game screen"></canvas></div>
+  <p id="keys">Arrows: move · X: A · Z: B · Enter: Start · Backspace: Select · hold Space: fast</p>
+  <div id="pad">
+    <div id="dpad" aria-hidden="true"><i class="v"></i><i class="h"></i></div>
+    <div id="ab"><button class="round" data-key="B">B</button><button class="round" data-key="A">A</button></div>
+    <div id="ss"><button class="pill" data-key="select">Select</button><button class="pill" data-key="start">Start</button></div>
+  </div>
+</main>
+
+<dialog id="menu">
+  <h2>Menu</h2>
+  <button id="m-resume" class="big">Keep playing</button>
+  <button id="m-export">Download save</button>
+  <button id="m-import">Load a save file</button>
+  <input type="file" id="sav" hidden>
+  <button id="m-reset">Restart the game</button>
+  <button id="m-quit">Quit to the start page</button>
+  <p id="m-msg" role="status"></p>
+  <p class="small">The save is the same kind other emulators use (.sav). Playing in another emulator? Load its save here to continue.</p>
+</dialog>
+
+<script src="binjgb/binjgb.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

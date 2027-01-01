@@ -6,7 +6,9 @@ tutorial and adds 12 new cards. It is built on the [pret/poketcg][pret] disassem
 This is an unofficial fan project, not affiliated with Nintendo, Creatures or The Pokémon Company.
 **No ROM is provided here, and please don't upload one.**
 
-**▶ [Open the patcher](https://angrygorrilla.github.io/poketcg/)** to make the game in your browser, at normal or fast speed.
+**▶ [Play in your browser](https://angrygorrilla.github.io/poketcg/play/)**, on a computer or a phone. You need your own US copy of the original game.
+
+Or [open the patcher](https://angrygorrilla.github.io/poketcg/) to make a game file for your own emulator, at normal or fast speed.
 
 ## What's different
 
@@ -583,8 +585,13 @@ Differences from the printed cards:
 
 ## Play
 
-**Easiest way:** [open the patcher](https://angrygorrilla.github.io/poketcg/) in your browser and choose your own
-original US ROM. The patching happens on your device, with nothing to install or upload.
+**Easiest way:** [play in your browser](https://angrygorrilla.github.io/poketcg/play/). Choose your own original US ROM
+once, and the page patches it and plays it on your device, with nothing to install or upload. It always has the newest
+build. It has touch controls, and works with a keyboard or a gamepad. Saves stay in the browser, and the menu can
+download them or load ones from other emulators. The emulator is [binjgb](https://github.com/binji/binjgb), in
+`docs/play/binjgb`, and the page is made by `tools/make_player.py`.
+
+**Your own emulator:** [open the patcher](https://angrygorrilla.github.io/poketcg/) and choose your ROM to get a game file.
 
 - [Normal](https://angrygorrilla.github.io/poketcg/TCG_Main_Patcher.html) (the `master` branch, work in progress)
 - [Roguelike](https://angrygorrilla.github.io/poketcg/TCG_Roguelike_Patcher.html) (the `roguelike` branch): the same, plus the Roguelike mode

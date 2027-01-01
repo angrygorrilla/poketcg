@@ -1,0 +1,64 @@
+:root{color-scheme:light dark;--blue:#2b4fa8;--line:light-dark(#c9cdd6,#3b404b)}
+*{box-sizing:border-box}
+body{font:17px/1.5 system-ui,sans-serif;margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #e0a020;outline-offset:2px}
+#start{max-width:34rem;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 .5rem}
+h2{font-size:1.15rem;margin:0}
+p{margin:.5rem 0}
+.small{font-size:.85rem;opacity:.75}
+fieldset{border:0;padding:0;margin:1.25rem 0;display:grid;gap:.5rem}
+legend{font-weight:600;padding:0;margin-bottom:.5rem}
+fieldset label{display:flex;gap:.75rem;align-items:flex-start;border:1px solid var(--line);border-radius:.6rem;padding:.75rem 1rem;cursor:pointer}
+fieldset label:has(:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+fieldset input{margin-top:.35rem;accent-color:var(--blue)}
+fieldset b{display:block}
+button,.big{font:inherit;cursor:pointer}
+.big{display:block;width:100%;text-align:center;padding:1rem;border:0;border-radius:.6rem;background:var(--blue);color:#fff;font-weight:600;margin:1rem 0 .5rem}
+.link{background:none;border:0;padding:.5rem 0;text-decoration:underline;color:inherit}
+#rom{position:absolute;opacity:0;width:1px;height:1px}
+#rom:focus-visible+label{outline:3px solid #e0a020;outline-offset:3px}
+
+/* the game is always on a dark page */
+body.playing{background:#15171c;color:#e9ebf0;color-scheme:dark;overflow:hidden;overscroll-behavior:none}
+#game{height:100dvh;display:flex;flex-direction:column;align-items:center;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bar{display:flex;gap:.5rem;padding:.5rem;justify-content:center;width:100%}
+#bar button{background:#262a33;color:inherit;border:0;border-radius:.45rem;padding:.4rem .8rem;font-size:.9rem;min-height:2.5rem;min-width:3rem}
+#bar button.on{background:#e0a020;color:#15171c}
+#screen{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+canvas{image-rendering:pixelated;background:#000;display:block;touch-action:none}
+canvas:focus{outline:none}
+#keys{font-size:.85rem;opacity:.7;margin:.5rem;text-align:center}
+#pad{display:none;width:100%;max-width:30rem;height:15.5rem;position:relative;touch-action:none;flex:none}
+#dpad{position:absolute;left:1rem;top:.75rem;width:9.5rem;height:9.5rem;touch-action:none}
+#dpad i{position:absolute;background:#343a46;border-radius:.5rem}
+#dpad .v{left:33%;width:34%;top:0;bottom:0}
+#dpad .h{top:33%;height:34%;left:0;right:0}
+#dpad.down i{background:#4a5262}
+#ab{position:absolute;right:1rem;top:1.25rem;width:10rem;height:8rem}
+.round,.pill{position:absolute;border:0;color:#fff;font-weight:700;touch-action:none}
+.round{width:4.6rem;height:4.6rem;border-radius:50%;background:#a8324a;font-size:1.3rem}
+.round[data-key=B]{left:0;bottom:0}
+.round[data-key=A]{right:0;top:0}
+.pill{position:static;border-radius:2rem;background:#343a46;padding:.5rem 1.3rem;font-size:.85rem;min-height:2.5rem}
+.round.down{background:#d9566f}.pill.down{background:#5a6375}
+#ss{position:absolute;bottom:.5rem;left:0;right:0;display:flex;gap:1rem;justify-content:center}
+body.touch #pad{display:block}
+body.touch #keys{display:none}
+/* a phone on its side: the controls go beside the screen */
+@media (orientation:landscape) and (max-height:520px){
+  body.touch #pad{position:fixed;inset:0;max-width:none;height:auto;pointer-events:none}
+  body.touch #pad>*{pointer-events:auto}
+  body.touch #dpad{top:auto;bottom:3.5rem;left:calc(.75rem + env(safe-area-inset-left));width:8.5rem;height:8.5rem}
+  body.touch #ab{top:auto;bottom:4.25rem;right:calc(.75rem + env(safe-area-inset-right));width:8.6rem;height:7rem}
+  body.touch .round{width:4rem;height:4rem}
+  body.touch #ss{left:calc(.75rem + env(safe-area-inset-left));right:calc(.75rem + env(safe-area-inset-right));justify-content:space-between}
+  body.touch #bar{width:auto;padding:.25rem}
+  body.touch #bar button{min-height:2rem;padding:.15rem .7rem}
+}
+dialog{border:0;border-radius:.8rem;background:#20242c;color:#e9ebf0;max-width:22rem;width:calc(100% - 2rem);padding:1.25rem}
+dialog::backdrop{background:#000a}
+dialog button:not(.big){display:block;width:100%;background:#323845;color:inherit;border:0;border-radius:.5rem;padding:.7rem;margin:.5rem 0}
