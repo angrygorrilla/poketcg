@@ -10,6 +10,7 @@ DEF NUM_RUN_BATTLES EQU 11
 DEF MAX_RUN_LOSSES  EQU 3
 DEF RUN_FIRST_FATAL_BATTLE EQU 9 ; from this battle on (0 is the first one), a single loss ends the run
 DEF MAX_RUN_DATA_SIZE EQU $60
+DEF NUM_RUN_WEAK_OPPONENTS EQU 2 ; how many battles start the run against a deck that is weak to the starter deck
 DEF NUM_RUN_BATTLE_PACKS EQU 3 ; booster packs after each battle, won or lost
 DEF NUM_RUN_COINS   EQU 5 ; coins flipped for more booster packs after each win
 DEF NUM_RUN_LOSS_COINS EQU 3 ; and after each loss
@@ -86,7 +87,7 @@ DEF RUN_MENU_PARAMS_SIZE EQU $11 ; same as wStartMenuParams
 DEF NUM_RUN_GOALS EQU const_value - 1
 
 DEF RUN_MAX_EVOLUTIONS     EQU 4 ; for RUN_GOAL_FEW_EVOLUTIONS
-DEF RUN_MAX_TRAINERS       EQU 8 ; for RUN_GOAL_FEW_TRAINERS
+DEF RUN_MAX_TRAINERS       EQU 13 ; for RUN_GOAL_FEW_TRAINERS, in runs without wRunMaxTrainers
 DEF RUN_QUICK_WIN_TURNS    EQU 6 ; for RUN_GOAL_QUICK_WIN: this many turns, plus 1 for each Prize card
 DEF NUM_RUN_FIRST_GOALS    EQU RUN_GOAL_QUICK_WIN ; the first battle only has goals up to this one, which a starter deck can meet
 DEF RUN_DRAW_IT_ALL_MAX_BATTLE EQU 7 ; RUN_GOAL_DRAW_IT_ALL can't come up after this battle, so that the last ones are won normally
@@ -128,3 +129,5 @@ DEF RUN_WILD_MIN_EXTRA_POKEMON EQU 15
 DEF wRunWildUsed EQUS "wDuelTempList" ; TRUE for each of RunWildLines that was picked
 
 DEF RUN_MISSION_MET_F EQU 7 ; of wRunMission
+
+DEF wRunTypeCounts EQUS "wDuelTempList" ; number of Pokemon of each type in the starter deck

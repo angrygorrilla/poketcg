@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $639
+	ds $638
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3214,6 +3214,10 @@ wRunDeckCount::
 ; random order of the types for Wild Start, and then Colorless. see RunWildTypes
 wRunWildTypes::
 	ds NUM_RUN_WILD_TYPES + 1
+	ds $1
+
+; TYPE_PKMN_* constant that most of the Pokemon of the starter deck have
+wRunMainType::
 	ds $1
 
 ; battle that the animation for a new battle was last shown for, plus 1
@@ -3341,6 +3345,10 @@ wRunGoalScore::
 ; goal of the battle that just ended, with RUN_MISSION_MET_F set if it was met,
 ; until the player is told about it. RUN_GOAL_NONE if there's nothing to tell
 wRunMission::
+	ds $1
+
+; most Trainer cards that the deck can have for RUN_GOAL_FEW_TRAINERS: 1 more than the starter deck has
+wRunMaxTrainers::
 	ds $1
 
 ; sets to choose from for the next booster pack: positions in RunPacks, plus 1. 0 if not picked yet

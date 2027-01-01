@@ -23,7 +23,8 @@ A separate game mode, from **Roguelike** on the start menu: fight through 11 bat
 A loss moves you on to the next battle, but the third one ends the run, and so does losing battle 10 or 11.
 
 - **The ladder:** 3 battles, a boss, 3 battles, a boss, 1 battle, a boss and the final boss. The decks get stronger, and
-  the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
+  the duels go from 2 Prize cards to 6. The opponents are picked at random for each run,
+  but the first 2 have decks that are weak to the main type of your starter deck.
 - **Start:** a starter deck with its extra cards, 20 more of each basic Energy, and 5 booster packs to open. Three decks
   are always there, and your best score unlocks five more for good.
 - **Score:** a win is worth 100 points, a boss 250 and the final boss 500. Meeting a goal adds 50, or 100 for a hard one.
@@ -61,7 +62,7 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 | Goal | What to do | Hard |
 |---|---|---|
 | Few Evolutions | 4 or fewer Evolution cards in your deck | |
-| Few Trainers | 8 or fewer Trainer cards in your deck | |
+| Few Trainers | At most 1 more Trainer card than your starter deck had, so 13 for most (21 for Fossil Hunters) | |
 | Quick Win | Win within 6 turns, plus 1 for each Prize card of the duel | |
 | Full Bench | Have 5 Benched Pokémon when you win | |
 | One Type | All the Pokémon in your deck have the same type | Yes |

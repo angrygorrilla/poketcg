@@ -29,6 +29,66 @@ RunBattles:
 ; the pools are ordered by how often the computer won with each deck against the starter decks,
 ; when it played both sides (about 12 duels with 4 Prize cards for each deck)
 
+; the first battles are against one of these instead, in the order of TYPE_PKMN_*: trainers with mostly Pokemon that are weak to
+; the main type of the starter deck
+MACRO run_weak_opponents
+	db \1.end - \1 ; size of the pool
+	dw \1
+ENDM
+
+RunWeakOpponents:
+	table_width 3
+	run_weak_opponents RunOpponents_WeakToFire
+	run_weak_opponents RunOpponents_WeakToGrass
+	run_weak_opponents RunOpponents_WeakToLightning
+	run_weak_opponents RunOpponents_WeakToWater
+	run_weak_opponents RunOpponents_WeakToFighting
+	run_weak_opponents RunOpponents_WeakToPsychic
+	run_weak_opponents RunOpponents_Early ; no starter deck is mostly Metal
+	run_weak_opponents RunOpponents_WeakToDarkness
+	run_weak_opponents RunOpponents_Early ; Colorless isn't used
+	assert_table_length NUM_TYPES
+
+RunOpponents_WeakToFire:
+	db FLOWER_GARDEN_DECK_ID ; 100% of its Pokemon
+	db ETCETERA_DECK_ID      ; 88%
+	db POISON_DECK_ID        ; 61%
+.end
+
+RunOpponents_WeakToGrass:
+	db EXCAVATION_DECK_ID     ; 57%
+	db LOVE_TO_BATTLE_DECK_ID ; 55%
+.end
+
+RunOpponents_WeakToLightning:
+	db WATERFRONT_POKEMON_DECK_ID ; 100%
+	db SOUND_OF_THE_WAVES_DECK_ID ; 100%
+	db LONELY_FRIENDS_DECK_ID     ; 66%
+.end
+
+RunOpponents_WeakToWater:
+	db FLAMETHROWER_DECK_ID       ; 77%
+	db BLISTERING_POKEMON_DECK_ID ; 57%
+.end
+
+RunOpponents_WeakToFighting:
+	db PIKACHU_DECK_ID         ; 100%
+	db POWER_GENERATOR_DECK_ID ; 100%
+	db FLYIN_POKEMON_DECK_ID   ; 73%
+.end
+
+RunOpponents_WeakToPsychic:
+	db NAP_TIME_DECK_ID       ; 100%
+	db STRANGE_POWER_DECK_ID  ; 76%
+	db LOVELY_NIDORAN_DECK_ID ; 55%
+.end
+
+; few cards are weak to it
+RunOpponents_WeakToDarkness:
+	db GHOST_DECK_ID            ; 43%
+	db STRANGE_PSYSHOCK_DECK_ID ; 36%
+.end
+
 ; 17% to 54%
 RunOpponents_Early:
 	db NAP_TIME_DECK_ID
