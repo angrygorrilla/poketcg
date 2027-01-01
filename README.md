@@ -61,7 +61,7 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 
 | Goal | What to do | Hard |
 |---|---|---|
-| Few Evolutions | 4 or fewer Evolution cards in your deck | |
+| Few Evolutions | 6 or fewer Evolution cards in your deck | |
 | Few Trainers | At most 1 more Trainer card than your starter deck had, so 13 for most (21 for Fossil Hunters) | |
 | Quick Win | Win within 6 turns, plus 1 for each Prize card of the duel | |
 | Full Bench | Have 5 Benched Pokémon when you win | |
