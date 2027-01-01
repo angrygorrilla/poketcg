@@ -52,6 +52,9 @@ INCBIN "gfx/duel/rainbow_symbol.2bpp"
 HalfPipsGraphics:: ; right after RainbowSymbolGraphics
 INCBIN "gfx/duel/half_pips.2bpp"
 
+MetalDarknessIconGraphics::
+INCBIN "gfx/duel/metal_darkness_icon.2bpp"
+
 CgbDarknessIconGraphics::
 INCBIN "gfx/duel/cgb_darkness_icon.2bpp"
 

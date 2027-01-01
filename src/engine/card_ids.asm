@@ -229,13 +229,91 @@ CountMissingCardsOfPackedDeck::
 	scf
 	ret
 
-; sorts a $0000-terminated list of card IDs, from lowest to highest
+; ---- order that cards are shown in (see tools/card_order.py)
+
+; input:
+;	de = card ID, or 0 for the first card
+; output:
+;	de = ID of the card that is shown after it. if it was the last one, an ID that no card has
+_GetNextCardInOrder::
+	push hl
+	ld a, d
+	or e
+	jr z, .got_position ; de = 0, the first position
+	call CardIDToPosition
+	inc de
+	ld hl, -((CardsInOrder.End - CardsInOrder) / 2)
+	add hl, de
+	jr nc, .got_position
+	ld de, (CardsInOrder.End - CardsInOrder) / 2 + 1
+	pop hl
+	ret
+.got_position
+	call PositionToCardID
+	pop hl
+	ret
+
+; input:
+;	bc = card ID
+; output:
+;	bc = its position in the order that cards are shown in
+_GetCardPosition::
+	push de
+	ld d, b
+	ld e, c
+	call CardIDToPosition
+	ld b, d
+	ld c, e
+	pop de
+	ret
+
+; de = position of card ID de
+CardIDToPosition:
+	push hl
+	ld hl, CardOrderPositions - 2 ; there's no card 0
+	jr GetCardOrderEntry
+
+; de = card ID in position de
+PositionToCardID:
+	push hl
+	ld hl, CardsInOrder
+;	fallthrough
+
+GetCardOrderEntry:
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	pop hl
+	ret
+
+; sorts a $0000-terminated list of card IDs, in the order that cards are shown in
 ; input:
 ;	hl = list of card IDs
 SortCardIDList::
 	push hl
 	push de
 	push bc
+; replace the IDs with positions, plus 1 since 0 ends the list
+	push hl
+.loop_to_positions
+	ld a, [hli]
+	ld e, a
+	ld a, [hld]
+	ld d, a
+	or e
+	jr z, .sort
+	call CardIDToPosition
+	inc de
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	jr .loop_to_positions
+.sort
+	pop hl
+	push hl
 .loop_positions
 	ld a, [hli]
 	ld e, a
@@ -246,7 +324,7 @@ SortCardIDList::
 	push hl
 	inc hl
 	inc hl
-; find the lowest ID from this position on, moving the others down
+; find the lowest one from this position on, moving the others down
 .loop_cards
 	ld a, [hli]
 	ld c, a
@@ -277,6 +355,23 @@ SortCardIDList::
 	ld [hli], a
 	jr .loop_positions
 .done
+; and back to IDs
+	pop hl
+.loop_to_ids
+	ld a, [hli]
+	ld e, a
+	ld a, [hld]
+	ld d, a
+	or e
+	jr z, .done_ids
+	dec de
+	call PositionToCardID
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	jr .loop_to_ids
+.done_ids
 	pop bc
 	pop de
 	pop hl
@@ -517,3 +612,5 @@ _GetCardAlbumProgress::
 	ret
 
 ; ---- save data from before card IDs had 2 bytes
+
+INCLUDE "data/card_order.asm"
