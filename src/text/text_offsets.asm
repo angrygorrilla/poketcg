@@ -4352,3 +4352,6 @@ TextOffsets::
 	textpointer RunDragonsDenDescription                           ; 0x10fa
 	textpointer RunWildStartName                                   ; 0x10fb
 	textpointer RunWildStartDescription                            ; 0x10fc
+	textpointer RunIntroNameText                                   ; 0x10fd
+	textpointer RunIntroDeckText                                   ; 0x10fe
+	textpointer RunIntroGoalText                                   ; 0x10ff

@@ -11,6 +11,8 @@ MainMenu_Roguelike::
 	ld [wDefaultSong], a
 	call PlayDefaultSong
 	call RunOpen
+	xor a
+	ld [wRunShownBattle], a
 	ld a, [wRunState]
 	or a ; RUN_STATE_NONE
 	jr nz, .resume
@@ -558,6 +560,7 @@ RunHub:
 	cp MAX_RUN_LOSSES
 	jp nc, RunOver
 	call RunShop
+	call RunNewBattleIntro
 	call RunDrawHub
 	ld hl, .MenuParams
 	call RunMenu
@@ -685,7 +688,7 @@ RunDrawHub:
 	ld a, [hl]
 	and e
 	push af
-	call .GetLadderCoords
+	call RunGetLadderCoords
 	pop af
 	ld d, b
 	ld e, c
@@ -698,7 +701,7 @@ RunDrawHub:
 	inc c
 	jr .loop_battles_done
 .current
-	call .GetLadderCoords
+	call RunGetLadderCoords
 	ld a, SYM_CURSOR_U
 	call WriteByteToBGMap0
 
@@ -746,7 +749,7 @@ RunDrawHub:
 ;	c = battle
 ; output:
 ;	b, c = coordinates of its mark below RunLadderText, where there is a space after each boss
-.GetLadderCoords
+RunGetLadderCoords:
 	ld a, c
 	add 3
 	ld b, a
@@ -881,7 +884,7 @@ RunBattle:
 	ld a, TRUE
 	ld [wRunInBattle], a
 	call RunSave
-	farcall Duel_Init
+	call RunOpponentIntro
 	bank1call StartDuel_VSAIOpp
 	call RunRecordResult
 	or a

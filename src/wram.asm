@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $64c
+	ds $639
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3215,6 +3215,18 @@ wRunDeckCount::
 wRunWildTypes::
 	ds NUM_RUN_WILD_TYPES + 1
 	ds $1
+
+; battle that the animation for a new battle was last shown for, plus 1
+wRunShownBattle::
+	ds $1
+; used in the animations: TRUE if the two halves of the screen scroll separately, and rSCX for the bottom one
+wRunIntroSplit::
+	ds $1
+wRunIntroBottomSCX::
+	ds $1
+; tile of the stripes, which is rotated to move them
+wRunIntroStripes::
+	ds TILE_SIZE
 
 ; state of the run. a copy of it is saved in sRunData
 wRunData::
