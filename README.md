@@ -127,9 +127,6 @@ The first step toward Pokémon-ex, Special Energy, more types and a roguelike mo
 - **Darkness type** (see below).
 - Each attack's Energy cost now takes 5 bytes (one nybble per type), so a Pokémon card is 2 bytes longer.
 
-Still to do for the slots: when a lower-scored attack would also Knock Out, the computer only considers
-switching to the first attack.
-
 **Darkness type:** Poochyena and Mightyena are Darkness Pokémon with their printed Darkness costs,
 and Duskull and Dusclops are weak to Darkness again. Darkness Energy is always in Evolution packs
 of the Trainer kind and sometimes wherever packs give random Energy, and the opponents with
