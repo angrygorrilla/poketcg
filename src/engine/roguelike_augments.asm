@@ -39,6 +39,8 @@ RunApplyAugments::
 
 ; a = RUN_AUGMENT_* constant
 .Apply
+	cp RUN_AUGMENT_POWERED
+	jr nc, .powered
 	cp RUN_AUGMENT_DONOR
 	ret nc ; this card gave an attack to another one
 	push hl
@@ -48,6 +50,8 @@ RunApplyAugments::
 	jr nc, .shielded
 	cp RUN_AUGMENT_BORROWED
 	jr z, .borrowed
+	cp RUN_AUGMENT_NIMBLE
+	jr z, .nimble
 	cp RUN_AUGMENT_TOUGH
 	jr nz, .done ; only matters when it attacks
 	ld bc, wLoadedCard1HP - wLoadedCard1
@@ -58,6 +62,14 @@ RunApplyAugments::
 	cp MAX_HP + 1
 	jr nc, .done
 	ld [hl], a
+	jr .done
+.nimble
+	ld bc, wLoadedCard1RetreatCost - wLoadedCard1
+	add hl, bc
+	ld a, [hl]
+	or a
+	jr z, .done
+	dec [hl]
 	jr .done
 .shielded
 	sub RUN_AUGMENT_SHIELDED
@@ -89,6 +101,38 @@ RunApplyAugments::
 	pop bc
 	pop de
 	pop hl
+	ret
+
+; shows more damage. RunLoadAttackBonus takes this away again when the attack is used
+.powered
+	push hl
+	push bc
+	sub RUN_AUGMENT_POWERED
+	ld bc, wLoadedCard1Atk1 - wLoadedCard1
+	add hl, bc
+	call GetAttackSlotFromHL
+	push hl
+	ld bc, wLoadedCard1Atk1Category - wLoadedCard1Atk1
+	add hl, bc
+	ld a, [hl]
+	pop hl
+	call RunIsDamageMultiplied
+	jr z, .powered_done
+	ld bc, wLoadedCard1Atk1Damage - wLoadedCard1Atk1
+	add hl, bc
+	ld a, [hl]
+	add RUN_AUGMENT_DAMAGE
+	ld [hl], a
+.powered_done
+	pop bc
+	pop hl
+	ret
+
+; returns z if an attack of category a does its damage times something.
+; what's shown for those doesn't change, since RUN_AUGMENT_DAMAGE is only added once
+RunIsDamageMultiplied:
+	and DAMAGE_X
+	cp DAMAGE_X
 	ret
 
 ; input:
@@ -283,8 +327,11 @@ RunCheckAugmentInList:
 	call RunReadAugment
 	jr z, .done
 	jr nc, .next
+	cp RUN_AUGMENT_POWERED
+	jr nc, .count
 	cp RUN_AUGMENT_DONOR
 	jr nc, .next
+.count
 	inc l
 	cp h
 	jr nz, .next
@@ -355,11 +402,94 @@ RunIsResistancePierced::
 	pop bc
 	ret
 
-; called before the damage of an attack: flips a coin to Paralyze if the attacker has RUN_AUGMENT_STUNNING
-RunStunningEffect::
+; called when attack [wSelectedAttack] of card [wTempCardID_ccc2] was just copied to wLoadedAttack.
+; wRunAttackBonus = its extra damage. it isn't part of wLoadedAttackDamage,
+; because some attacks set their own damage. see RunAttackAugments
+RunLoadAttackBonus::
+	xor a
+	ld [wRunAttackBonus], a
+	ld a, [wSelectedAttack]
+	cp NUM_ATTACK_SLOTS
+	ret nc
+	push hl
+	push de
+	push bc
+	add RUN_AUGMENT_POWERED
+	ld l, a
+	ld a, [wRunActive]
+	or a
+	jr z, .done
+	ldh a, [hWhoseTurn]
+	call RunGetAugmentList
+	jr z, .done
+	ld_de_var wTempCardID_ccc2
+	ld h, 0
+.loop
+	call RunReadAugment
+	jr z, .got_bonus
+	jr nc, .loop
+	cp l
+	jr nz, .loop
+	ld a, h
+	add RUN_AUGMENT_DAMAGE
+	ld h, a
+	jr .loop
+.got_bonus
+	ld a, h
+	ld [wRunAttackBonus], a
+	ld a, [wLoadedAttackCategory]
+	call RunIsDamageMultiplied
+	jr z, .done
+	ld a, [wLoadedAttackDamage]
+	sub h
+	ld [wLoadedAttackDamage], a
+.done
+	pop bc
+	pop de
+	pop hl
+	ret
+
+; adds wRunAttackBonus to what the computer thinks that an attack does
+RunEstimateAttackBonus::
 	ld a, [wRunActive]
 	or a
 	ret z
+	ld hl, wDamage
+	call .Add
+	ld hl, wAIMinDamage
+	call .Add
+	ld hl, wAIMaxDamage
+.Add
+	ld a, [hl]
+	or a
+	ret z
+	ld a, [wRunAttackBonus]
+	add [hl]
+	jr nc, .no_overflow
+	ld a, $ff
+.no_overflow
+	ld [hl], a
+	ret
+
+; called before the damage of an attack: adds the extra damage of RUN_AUGMENT_POWERED if it does any,
+; and flips a coin to Paralyze if the attacker has RUN_AUGMENT_STUNNING
+RunAttackAugments::
+	ld a, [wRunActive]
+	or a
+	ret z
+	ld hl, wDamage
+	ld a, [hli]
+	ld b, a
+	ld a, [hld]
+	and $ff ^ (1 << UNAFFECTED_BY_WEAKNESS_RESISTANCE_F)
+	or b
+	jr z, .no_bonus
+	ld a, [wRunAttackBonus]
+	add b
+	ld [hli], a
+	jr nc, .no_bonus
+	inc [hl]
+.no_bonus
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
 	ret nz
@@ -405,6 +535,10 @@ RunGiveAugment:
 	ld a, [wRunAugmentKind]
 	cp RUN_AUGMENT_SHIELDED
 	jr z, .choose_type
+	cp RUN_AUGMENT_POWERED
+	jr z, .choose_attack
+	cp RUN_AUGMENT_NIMBLE
+	jr z, .check_retreat_cost
 	cp RUN_AUGMENT_BORROWED
 	jr nz, .confirm
 	; is there room for another attack?
@@ -415,6 +549,22 @@ RunGiveAugment:
 .choose_donor
 	call RunChooseBorrowedAttack
 	jr c, .choose_card
+	jr .confirm
+.check_retreat_cost
+	ld a, [wLoadedCard1RetreatCost]
+	or a
+	jr nz, .confirm
+	ld hl, RunAugmentMessages.NoRetreatCost
+	jp .refuse
+.choose_attack
+	call RunHasAttackToPowerUp
+	ld hl, RunAugmentMessages.NoDamage
+	jp nc, .refuse
+	call RunChooseDonorAttack
+	jp c, .choose_card
+	ld a, [wRunAugmentSlot]
+	add RUN_AUGMENT_POWERED
+	ld [wRunAugmentKind], a
 	jr .confirm
 .choose_type
 	call RunChooseAugmentType
@@ -469,6 +619,10 @@ RunGiveAugment:
 	jr z, .twice
 	cp RUN_AUGMENT_BORROWED
 	jr z, .twice
+	cp RUN_AUGMENT_NIMBLE
+	jr z, .twice
+	cp RUN_AUGMENT_POWERED
+	jr z, .twice
 	ld hl, RunAugmentMessages.Same
 .refuse
 	ld a, [hli]
@@ -501,6 +655,10 @@ RunAugmentMessages:
 	tx RunAugmentSameText
 .NoRoom
 	tx RunAugmentNoRoomText
+.NoRetreatCost
+	tx RunAugmentNoRetreatCostText
+.NoDamage
+	tx RunAugmentNoDamageText
 
 ; in the order of the bits of wRunRewardAugment
 RunAugmentKinds:
@@ -520,6 +678,12 @@ RunAugmentKinds:
 	db RUN_AUGMENT_BORROWED
 	tx RunBorrowedName
 	tx RunBorrowedDescription
+	db RUN_AUGMENT_NIMBLE
+	tx RunNimbleName
+	tx RunNimbleDescription
+	db RUN_AUGMENT_POWERED
+	tx RunPoweredName
+	tx RunPoweredDescription
 	assert_table_length NUM_RUN_AUGMENT_KINDS
 
 ; picks the kinds to choose from, and saves them so that turning the game off can't change them.
@@ -722,13 +886,19 @@ RunPrintCardName:
 ; input:
 ;	a = RUN_AUGMENT_* constant
 ;	wRunAugmentDonor, wRunAugmentSlot = the attack, for RUN_AUGMENT_BORROWED
+;	wRunAugmentCard = the card, for RUN_AUGMENT_POWERED
 ;	d, e = coordinates
 RunPrintAugmentEffect:
 	push de
+	cp RUN_AUGMENT_POWERED
+	jr nc, .powered
 	cp RUN_AUGMENT_SHIELDED
 	jr nc, .shielded
 	cp RUN_AUGMENT_BORROWED
 	jr z, .borrowed
+	cp RUN_AUGMENT_NIMBLE
+	ldtx hl, RunNimbleEffectText
+	jr z, .print
 	cp RUN_AUGMENT_TOUGH
 	ldtx hl, RunToughEffectText
 	jr z, .print
@@ -736,6 +906,21 @@ RunPrintAugmentEffect:
 	ldtx hl, RunPiercingEffectText
 	jr z, .print
 	ldtx hl, RunStunningEffectText
+	jr .print
+.powered
+	sub RUN_AUGMENT_POWERED
+	push af
+	ld_de_var wRunAugmentCard
+	call LoadCardDataToBuffer1_FromCardID
+	pop af
+	call GetLoadedCard1AttackSlot
+	ld bc, wLoadedCard1Atk1Name - wLoadedCard1Atk1
+	add hl, bc
+	ld a, [hli]
+	ld [wTxRam2 + 0], a
+	ld a, [hl]
+	ld [wTxRam2 + 1], a
+	ldtx hl, RunPoweredEffectText
 	jr .print
 .shielded
 	sub RUN_AUGMENT_SHIELDED
@@ -982,7 +1167,7 @@ RunChooseBorrowedAttack:
 	jr c, .choose_card
 	ret
 
-; asks for one of the attacks of wLoadedCard1
+; asks for one of the attacks of wLoadedCard1, for RUN_AUGMENT_BORROWED or RUN_AUGMENT_POWERED (wRunAugmentKind)
 RunChooseDonorAttack:
 	ldtx hl, RunDonorAttackTitleText
 	call RunDrawListBox
@@ -990,7 +1175,7 @@ RunChooseDonorAttack:
 .loop_slots
 	push bc
 	ld a, b
-	call RunCanBorrowAttack
+	call RunCanChooseAttack
 	pop bc
 	jr nc, .next_slot
 	push bc
@@ -1028,7 +1213,7 @@ RunChooseDonorAttack:
 .loop_find
 	push bc
 	ld a, b
-	call RunCanBorrowAttack
+	call RunCanChooseAttack
 	pop bc
 	jr nc, .next_find
 	ld a, c
@@ -1086,6 +1271,54 @@ RunChooseDonorAttack:
 	jr .PrintEnergy
 .next_symbol
 	inc d
+	ret
+
+; returns carry if wLoadedCard1 has an attack for RUN_AUGMENT_POWERED
+RunHasAttackToPowerUp:
+	ld c, NUM_ATTACK_SLOTS
+.loop
+	dec c
+	push bc
+	ld a, c
+	call RunCanPowerUpAttack
+	pop bc
+	ret c
+	ld a, c
+	or a
+	jr nz, .loop
+	ret ; nc
+
+; input:
+;	a = attack slot of wLoadedCard1
+; output:
+;	hl = its name
+;	carry set if it can be chosen for the augment wRunAugmentKind
+RunCanChooseAttack:
+	ld b, a
+	ld a, [wRunAugmentKind]
+	cp RUN_AUGMENT_POWERED
+	ld a, b
+	jr nz, RunCanBorrowAttack
+;	fallthrough
+
+; same, but carry is set if it does damage
+RunCanPowerUpAttack:
+	call GetLoadedCard1AttackSlot
+	ld bc, wLoadedCard1Atk1Category - wLoadedCard1Atk1
+	add hl, bc
+	ld a, [hl]
+	ld bc, wLoadedCard1Atk1Damage - wLoadedCard1Atk1Category
+	add hl, bc
+	ld c, [hl]
+	push bc
+	ld bc, wLoadedCard1Atk1Name - wLoadedCard1Atk1Damage
+	add hl, bc
+	pop bc
+	cp POKEMON_POWER
+	ret z ; nc
+	ld a, c
+	cp 1
+	ccf ; carry if a >= 1
 	ret
 
 ; input:
@@ -1466,6 +1699,7 @@ RunShowAugments:
 	pop bc
 	jr z, .done
 	ld [wRunAugmentKind], a
+	ld_var_de wRunAugmentCard
 	ld b, 2
 	push bc
 	push hl

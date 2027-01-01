@@ -31,12 +31,15 @@ DEF RUN_AUGMENT_TOUGH    EQU 1 ; more HP
 DEF RUN_AUGMENT_PIERCING EQU 2 ; its attacks ignore Resistance
 DEF RUN_AUGMENT_STUNNING EQU 3 ; its attacks may Paralyze
 DEF RUN_AUGMENT_BORROWED EQU 4 ; an attack from another card
+DEF RUN_AUGMENT_NIMBLE   EQU 5 ; lower Retreat Cost
 DEF RUN_AUGMENT_SHIELDED EQU 8 ; to 15: Resistance to the type that is that many after FIRE
 DEF RUN_AUGMENT_DONOR    EQU 16 ; to 19: not an augment, but the card and slot that RUN_AUGMENT_BORROWED is from
-DEF NUM_RUN_AUGMENT_KINDS  EQU 5
+DEF RUN_AUGMENT_POWERED  EQU 20 ; to 23: more damage for the attack in that slot
+DEF NUM_RUN_AUGMENT_KINDS  EQU 7 ; at most 7, since the offers are bits of wRunRewardAugment
 DEF NUM_RUN_AUGMENT_OFFERS EQU 3
 DEF NUM_RUN_AUGMENT_TYPES EQU 8
 DEF RUN_AUGMENT_HP        EQU 10
+DEF RUN_AUGMENT_DAMAGE    EQU 10
 DEF NUM_RUN_AUGMENTS      EQU 12 ; entries in wRunAugments. 3 bosses and 3 shops give one each, and some need 2 entries
 DEF MAX_RUN_CARD_AUGMENTS EQU 2 ; most on a card
 

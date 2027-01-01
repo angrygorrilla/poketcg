@@ -923,3 +923,38 @@ RunMissionNotAchievedText:
 	text "Goal: <RAMTEXT>"
 	line "No extra rewards this time."
 	done
+
+RunAugmentNoRetreatCostText:
+	text "<RAMTEXT> has"
+	line "no Retreat Cost to lower."
+	done
+
+RunAugmentNoDamageText:
+	text "<RAMTEXT> has"
+	line "no attack that does damage."
+	done
+
+RunNimbleName:
+	text "Nimble"
+	done
+
+RunNimbleDescription:
+	text "Its Retreat Cost is 1 less."
+	done
+
+RunPoweredName:
+	text "Stronger Move"
+	done
+
+RunPoweredDescription:
+	text "An attack that you choose does 10"
+	line "more damage."
+	done
+
+RunNimbleEffectText:
+	text "Retreat Cost -1"
+	done
+
+RunPoweredEffectText:
+	text "+10: <RAMTEXT>"
+	done

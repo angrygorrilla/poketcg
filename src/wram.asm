@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $638
+	ds $637
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3198,6 +3198,9 @@ wRunShowPrintedCards::
 	ds $1
 wRunAttackPointer::
 	ds $2
+; extra damage of wLoadedAttack. see RunLoadAttackBonus
+wRunAttackBonus::
+	ds $1
 ; augments of the boss, in the same format as wRunAugments. it isn't saved, since it only depends on the battle
 wRunBossAugments::
 	ds 9 * 2

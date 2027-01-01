@@ -93,6 +93,9 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
   - Stunning: when its attacks do damage, flip a coin. If heads, the Defending Pokémon is Paralyzed.
   - Borrowed Move: an attack of another Pokémon that you own, at the same Energy cost. Not Poké-Powers, Poké-Bodies, Copy,
     Genetic Memory, or attacks that only power up or need another attack of their own card.
+  - Nimble: its Retreat Cost is 1 less. A card can have it twice.
+  - Stronger Move: an attack that you choose does 10 more damage, before Weakness and Resistance. It's added once, not for
+    each coin or hit, and only when the attack does damage to the Defending Pokémon. A card can have it twice.
 - **Bosses:** the ones before the final boss have augments too. The run shows them before the battle, and you can still go
   back to change your deck.
   - Battle 4: one of their best Pokémon has +10 HP.
