@@ -4738,9 +4738,14 @@ HandleEndOfTurn::
 	cp16 ROSELIA ; Thick Skin
 	jr z, .check_power
 	cp16 ZANGOOSE
-	jr nz, .can_affect
+	jr nz, .not_zangoose
 	bit POISONED_F, c
 	jr z, .can_affect
+	jr .check_power
+.not_zangoose
+	farcall RunShadowVeil
+	jr c, .cant_affect
+	jr .can_affect
 .check_power
 	call IsToxicGasActive
 	jr nc, .cant_affect ; Poison Resistance

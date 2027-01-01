@@ -4418,3 +4418,158 @@ LifeHerbCard:
 	tx LifeHerbDescription ; description
 	dw NONE ; description (cont)
 	db TRAINER_ITEM ; Trainer kind
+
+; ---- the final boss of the roguelike mode
+
+ShadowRayquazaExCard:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx RayquazaExCardGfx ; gfx
+	tx ShadowRayquazaExName ; name
+	db STAR ; rarity
+	db PROMOTIONAL | NONE ; sets
+	dw SHADOW_RAYQUAZA_EX
+	db 150 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ShadowVeilName ; name
+	tx ShadowVeilDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx ShadeClawName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	db 3 ; retreat cost
+	db NONE ; weakness
+	db NONE ; resistance
+	tx ShadowName ; category
+	db 200 ; Pokedex number (Hoenn)
+	db 0 ; extra attacks
+	db 60 ; level
+	db 23, 0 ; length
+	dw 455 * 10 ; weight
+	tx ShadowRayquazaExDescription ; description
+	db 0 ; AI info
+
+ShadowRayquazaEx2Card:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx RayquazaExCardGfx ; gfx
+	tx ShadowRayquazaExName ; name
+	db STAR ; rarity
+	db PROMOTIONAL | NONE ; sets
+	dw SHADOW_RAYQUAZA_EX_2
+	db 200 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ShadowVeilName ; name
+	tx ShadowVeilDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx ShadeClawName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	db 3 ; retreat cost
+	db NONE ; weakness
+	db NONE ; resistance
+	tx ShadowName ; category
+	db 200 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_SHADOW_RAYQUAZA_EX_2 ; extra attacks
+	db 80 ; level
+	db 23, 0 ; length
+	dw 455 * 10 ; weight
+	tx ShadowRayquazaExDescription ; description
+	db 0 ; AI info
+
+ShadowRayquazaEx3Card:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx RayquazaExCardGfx ; gfx
+	tx ShadowRayquazaExName ; name
+	db STAR ; rarity
+	db PROMOTIONAL | NONE ; sets
+	dw SHADOW_RAYQUAZA_EX_3
+	db 250 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx ShadowVeilName ; name
+	tx ShadowVeilDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw ZangoosePoisonResistanceEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db POKE_BODY
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx ShadeClawName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SLASH ; animation
+
+	db 3 ; retreat cost
+	db NONE ; weakness
+	db NONE ; resistance
+	tx ShadowName ; category
+	db 200 ; Pokedex number (Hoenn)
+	db EXTRA_ATTACKS_SHADOW_RAYQUAZA_EX_3 ; extra attacks
+	db 99 ; level
+	db 23, 0 ; length
+	dw 455 * 10 ; weight
+	tx ShadowRayquazaExDescription ; description
+	db 0 ; AI info

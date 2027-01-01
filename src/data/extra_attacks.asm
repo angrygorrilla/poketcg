@@ -43,6 +43,8 @@ ENDM
 	const EXTRA_ATTACKS_SUNNY_CASTFORM
 	const EXTRA_ATTACKS_DODRIO
 	const EXTRA_ATTACKS_RHYDON
+	const EXTRA_ATTACKS_SHADOW_RAYQUAZA_EX_2
+	const EXTRA_ATTACKS_SHADOW_RAYQUAZA_EX_3
 
 ExtraAttackPointers::
 	dw NULL
@@ -81,6 +83,8 @@ ExtraAttackPointers::
 	dw SunnyCastformExtraAttacks
 	dw DodrioExtraAttacks
 	dw RhydonExtraAttacks
+	dw ShadowRayquazaEx2ExtraAttacks
+	dw ShadowRayquazaEx3ExtraAttacks
 
 AggronExtraAttacks:
 	; attack 3
@@ -722,3 +726,50 @@ RhydonExtraAttacks:
 
 	; attack 4
 	no_attack
+
+ShadowRayquazaEx2ExtraAttacks:
+	; attack 3
+	energy COLORLESS, 3 ; energies
+	tx VoidBeamName ; name
+	tx VoidBeamDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw VaporeonAquaSonicEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYPER_BEAM ; animation
+
+	; attack 4
+	no_attack
+
+ShadowRayquazaEx3ExtraAttacks:
+	; attack 3
+	energy COLORLESS, 3 ; energies
+	tx VoidBeamName ; name
+	tx VoidBeamDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw VaporeonAquaSonicEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HYPER_BEAM ; animation
+
+	; attack 4
+	energy COLORLESS, 4 ; energies
+	tx NightfallName ; name
+	tx NightfallDescription ; description
+	dw NONE ; description (cont)
+	db 60 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ShadowNightfallEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NIGHTMARE ; animation

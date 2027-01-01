@@ -63,6 +63,8 @@ QueueStatusCondition:
 	jr z, .can_induce_status
 	jr .check_power
 .not_zangoose
+	farcall RunShadowVeil
+	jr c, .cant_induce_status
 	jr .can_induce_status
 .check_power
 	; ...unless Toxic Gas is active

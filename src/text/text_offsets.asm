@@ -4318,5 +4318,20 @@ TextOffsets::
 	textpointer RunBossAugmentsText                                ; 0x10d8
 	textpointer RunBossHPEffectText                                ; 0x10d9
 	textpointer RunStartBossText                                   ; 0x10da
-	textpointer RunPackTitleText                                   ; 0x10db
-	textpointer RunPacksLeftText                                   ; 0x10dc
+	textpointer ShadowRayquazaExName                               ; 0x10db
+	textpointer ShadowRayquazaDeckName                             ; 0x10dc
+	textpointer ShadowName                                         ; 0x10dd
+	textpointer ShadowRayquazaExDescription                        ; 0x10de
+	textpointer ShadowVeilName                                     ; 0x10df
+	textpointer ShadowVeilDescription                              ; 0x10e0
+	textpointer ShadowVeilCheckText                                ; 0x10e1
+	textpointer ShadeClawName                                      ; 0x10e2
+	textpointer VoidBeamName                                       ; 0x10e3
+	textpointer VoidBeamDescription                                ; 0x10e4
+	textpointer NightfallName                                      ; 0x10e5
+	textpointer NightfallDescription                               ; 0x10e6
+	textpointer ShadowRayquazaReturnsText                          ; 0x10e7
+	textpointer RunFinalBossTitleText                              ; 0x10e8
+	textpointer RunFinalBossInfoText                               ; 0x10e9
+	textpointer RunPackTitleText                                   ; 0x10ea
+	textpointer RunPacksLeftText                                   ; 0x10eb

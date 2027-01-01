@@ -1161,6 +1161,9 @@ CheckPokemonExCardID::
 	ret
 
 PokemonExCardIDs:
+	dw SHADOW_RAYQUAZA_EX
+	dw SHADOW_RAYQUAZA_EX_2
+	dw SHADOW_RAYQUAZA_EX_3
 	dw CHANSEY_EX
 	dw MUK_EX
 	dw ELECTABUZZ_EX

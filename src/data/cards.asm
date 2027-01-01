@@ -512,8 +512,11 @@ CardPointers::
 	card_pointer UndergroundExpeditionCard
 	card_pointer WallysTrainingCard
 	card_pointer WarpPointCard
+	card_pointer ShadowRayquazaExCard
+	card_pointer ShadowRayquazaEx2Card
+	card_pointer ShadowRayquazaEx3Card
 	dwb NULL, 0
-	assert_table_length NUM_CARDS + 2
+	assert_table_length NUM_ALL_CARDS + 2
 
 TreeckoCard:
 	db TYPE_PKMN_GRASS ; type

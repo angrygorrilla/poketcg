@@ -241,4 +241,7 @@ OpponentTitlesAndDeckNames:
 	tx StrangeLifeformText
 	tx ImakuniDeckName
 
+	tx EmptyText
+	tx ShadowRayquazaDeckName
+
 	assert_table_length NUM_DECK_IDS

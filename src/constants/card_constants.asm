@@ -505,9 +505,16 @@
 	const WARP_POINT                    ; $1f6
 DEF NUM_CARDS EQU const_value - 1
 
+; the final boss of the roguelike mode, one card for each stage (engine/roguelike_boss.asm).
+; they can't be collected, so they aren't part of NUM_CARDS
+	const SHADOW_RAYQUAZA_EX            ; $1f7
+	const SHADOW_RAYQUAZA_EX_2          ; $1f8
+	const SHADOW_RAYQUAZA_EX_3          ; $1f9
+DEF NUM_ALL_CARDS EQU const_value - 1
+
 ; in the album, basic, Metal and Darkness Energy are in Colosseum, and the others in Mystery
 DEF NUM_COLOSSEUM_ENERGY_CARDS EQU RAINBOW_ENERGY - GRASS_ENERGY
 DEF NUM_MYSTERY_ENERGY_CARDS   EQU MAGMA_ENERGY - RAINBOW_ENERGY
 
 ; card IDs are 9 bits wide in the save data (see PACKED_DECK_SIZE)
-	assert NUM_CARDS < CARD_COLLECTION_SIZE, "too many cards"
+	assert NUM_ALL_CARDS < CARD_COLLECTION_SIZE, "too many cards"

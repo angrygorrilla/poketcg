@@ -368,5 +368,13 @@ DeckIDDuelConfigurations:
 	tx StrangeLifeformText ; rank
 	dw NULL ; element
 
+	db SHADOW_RAYQUAZA_DECK_ID ; deck ID
+	db RONALD_PIC ; NPC portrait
+	tx RonaldNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_STOP ; theme
+	dw NULL ; rank
+	dw NULL ; element
+
 	assert_table_length NUM_AI_DECK_IDS
 	db -1 ; end
