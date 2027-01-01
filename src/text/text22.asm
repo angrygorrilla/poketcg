@@ -908,3 +908,8 @@ RunIntroGoalText:
 	text "Goal:"
 	line "<RAMTEXT>"
 	done
+
+RunStartPacksText:
+	text "Open <RAMNUM> booster packs, then add"
+	line "the new cards to your deck!"
+	done

@@ -4355,3 +4355,4 @@ TextOffsets::
 	textpointer RunIntroNameText                                   ; 0x10fd
 	textpointer RunIntroDeckText                                   ; 0x10fe
 	textpointer RunIntroGoalText                                   ; 0x10ff
+	textpointer RunStartPacksText                                  ; 0x1100

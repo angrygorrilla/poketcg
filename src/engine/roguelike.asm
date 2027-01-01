@@ -438,7 +438,17 @@ RunStart:
 	ld [wRunRareChance], a
 	ld a, RUN_STATE_LADDER
 	ld [wRunState], a
+	; RunHub gives these one by one, like the ones from a battle
+	ld a, NUM_RUN_START_PACKS
+	ld [wRunRewardPacks], a
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
 	call RunSave
+	call RunClearScreen
+	farcall FlashWhiteScreen
+	ldtx hl, RunStartPacksText
+	call RunMessage
 	or a
 	ret
 
