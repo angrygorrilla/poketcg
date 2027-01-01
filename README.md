@@ -37,9 +37,9 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 | 2000 | Dragon's Den | Salamence, Flygon, Dragonair and Altaria, with Fire and Lightning Energy |
 | 2500 | Wild Start | A random deck of two types, different every time |
 
-- **Intros:** each new battle shows its number and moves you along the ladder, and each duel starts with both duelists
-  sliding in. After a battle, you see whether its mission (the goal) was achieved. They take 2 to 3 seconds, and A, B or
-  Start skips them.
+- **Intros:** each new battle shows its number and moves you along the ladder, and then a screen says what its goal is
+  and what it's worth, before you edit your deck. Each duel starts with both duelists sliding in, and ends with whether
+  the mission (the goal) was achieved. The animations take 2 to 3 seconds, and A, B or Start skips them.
 - **After each battle:** flip 5 coins if you won or 3 if you lost, and open a booster pack for each heads. For each one,
   you choose from 3 random sets, and the menu says which types each set has most of.
 - **Special packs:** the reward for meeting the goal of a boss battle. The shop sells them too. Any
