@@ -28,3 +28,8 @@ Each music bank needs its own copy of the driver at the same addresses. If you c
 make the same change in `music2.asm` and `music3.asm`.
 
 New waves and drums go in `music3_waves.asm` and `music3_drums.asm`, which the tool rewrites. The originals are not changed.
+
+## Scores
+
+`tools/music/Make scores.bat` makes MuseScore scores of the game's songs or your own, with chord names.
+See [Music tools](../tools/music/README.md).

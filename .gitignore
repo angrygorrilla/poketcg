@@ -36,3 +36,6 @@
 # downloaded card art (never commit)
 /tools/card_art/art-cache/
 /tools/card_art/full-art/
+
+# scores made from the game's songs (never commit)
+/tools/music/Scores/

@@ -185,7 +185,8 @@ def find_furnace(given):
     here = Path(__file__).resolve().parent
     names = ['furnace.exe', 'furnace']
     tries = [Path(given)] if given else []
-    for d in (here, here / 'Furnace', here.parent / 'Furnace', here.parent, Path.cwd(), Path.cwd() / 'Furnace'):
+    for d in (here, here / 'Furnace', here.parent / 'Furnace', here.parent, Path.cwd(), Path.cwd() / 'Furnace',
+              Path.home() / 'Music/TCG Game Boy Music/Furnace'):
         tries += [d / n for n in names]
     for t in tries:
         if t.is_file():
