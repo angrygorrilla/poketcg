@@ -24,7 +24,7 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 
 - **The ladder:** 3 battles, a boss, 3 battles, a boss, 1 battle, a boss and the final boss. The decks get stronger, and
   the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
-- **Start:** a starter deck with its extra cards, 20 more of each basic Energy, and 10 booster packs to open. Three decks
+- **Start:** a starter deck with its extra cards, 20 more of each basic Energy, and 5 booster packs to open. Three decks
   are always there, and your best score unlocks five more for good.
 - **Score:** a win is worth 100 points, a boss 250 and the final boss 500. Meeting a goal adds 50, or 100 for a hard one.
   The score so far is at the top of the run's screen.
