@@ -320,6 +320,7 @@ RunMenu:
 ; loads the opponent of the current battle:
 ; wNPCDuelDeckID, wOpponentName, wOpponentPortrait, wDuelTheme
 RunLoadOpponent:
+	call RunMakeBossAugments
 	ld a, [wRunBattle]
 	ld c, a
 	ld b, 0
@@ -850,6 +851,16 @@ RunBattle:
 	ret
 
 .deck_ready
+	; show what a boss has before the battle
+	call RunShowBossAugments
+	jr z, .start
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	ldtx hl, RunStartBossText
+	call YesOrNoMenuWithText_SetCursorToYes
+	ccf
+	ret nc
+.start
 	xor a ; DOUBLE_SPACED
 	ld [wLineSeparation], a
 	call RunLoadOpponent
@@ -904,6 +915,7 @@ RunResumeBattle:
 	call RunMessage
 	xor a
 	ld [wSongOverride], a
+	call RunMakeBossAugments
 	bank1call TryContinueDuel
 	jr c, .no_duel
 	jr RunRecordResult
