@@ -741,18 +741,25 @@ RunDrawHub:
 	lb de, 2, 7
 	ldtx hl, RunGoalText
 	call RunPrint
-	; for goals about the deck, tell whether it meets them
+	lb de, 2, 8
+;	fallthrough
+
+; for goals about the deck, prints whether it meets them at d, e
+RunPrintDeckGoal:
 	call RunGetGoal
 	bit RUN_GOAL_DECK_F, [hl]
 	ret z
+	push de
 	call RunIsDeckReady
+	pop de
 	ret c
+	push de
 	call RunCheckDeckGoal
+	pop de
 	ldtx hl, RunDeckMeetsGoalText
 	jr c, .got_deck_text
 	ldtx hl, RunDeckMissesGoalText
 .got_deck_text
-	lb de, 2, 8
 	jp RunPrint
 
 ; input:
@@ -790,6 +797,25 @@ RunShowGoal:
 	ld a, [wRunGoal]
 	or a ; RUN_GOAL_NONE
 	jr z, .no_reward
+	lb de, 2, 5
+	call RunPrintGoalReward
+	ld a, [wRunRareChance]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	lb de, 2, 9
+	ldtx hl, RunRareChanceText
+	call RunPrint
+.no_reward
+	farcall FlashWhiteScreen
+	call RunLoadGoalDescription
+	call RunMessage
+	or a
+	ret
+
+; prints the rewards for meeting the current goal at d, e
+RunPrintGoalReward:
+	push de
 	call RunGetGoal
 	ld a, [hl]
 	push af
@@ -798,6 +824,7 @@ RunShowGoal:
 	add hl, de
 	pop bc
 	ld c, b ; flags of the goal
+	pop de
 	bit RUN_BATTLE_BOSS_F, [hl]
 	jr nz, .boss
 	bit RUN_GOAL_HARD_F, c
@@ -811,17 +838,12 @@ RunShowGoal:
 	jr z, .got_reward
 	ldtx hl, RunBossHardGoalRewardText
 .got_reward
-	lb de, 2, 5
-	call RunPrint
-	ld a, [wRunRareChance]
-	ld [wTxRam3 + 0], a
-	xor a
-	ld [wTxRam3 + 1], a
-	lb de, 2, 9
-	ldtx hl, RunRareChanceText
-	call RunPrint
-.no_reward
-	farcall FlashWhiteScreen
+	jp RunPrint
+
+; output:
+;	hl = text ID of the description of the current goal
+;	wTxRam3 = number that it may use
+RunLoadGoalDescription:
 	call RunGetBattle
 	ld a, [hl] ; Prize cards
 	add RUN_QUICK_WIN_TURNS
@@ -835,8 +857,6 @@ RunShowGoal:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	call RunMessage
-	or a
 	ret
 
 RunEditDecks:

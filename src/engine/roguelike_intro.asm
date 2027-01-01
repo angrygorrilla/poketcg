@@ -3,8 +3,9 @@
 ; the A, B and START buttons skip them
 
 ; tiles in VRAM. the text uses the ones from $30 to $7f, and the portraits from $a0 to $c3 and $d0 to $f3
-DEF INTRO_TILE_LETTERS EQU $80 ; up to $e3, when there are no portraits
+DEF INTRO_TILE_LETTERS EQU $80 ; up to $eb, when there are no portraits
 DEF INTRO_TILE_VS      EQU $80 ; 6 * 4 tiles
+DEF INTRO_TILE_NEW_GOAL EQU $c0 ; the 7 letters of the screen of a new goal, which has more text
 DEF INTRO_TILE_STRIPES EQU $fe
 
 ; background palettes. 6 and 7 are for the portraits
@@ -30,6 +31,8 @@ DEF INTRO_PAL_RED    EQU 5
 	const INTRO_LETTER_C
 	const INTRO_LETTER_D
 	const INTRO_LETTER_V
+	const INTRO_LETTER_W
+	const INTRO_LETTER_G
 	const INTRO_LETTER_0 ; and then the other digits
 
 DEF INTRO_NUMBER EQU $fd ; number of the battle
@@ -51,7 +54,11 @@ RunNewBattleIntro:
 	ret z
 	ld [hl], a
 	call .Animate
-	jp RunIntroStopScrolling
+	call RunIntroStopScrolling
+	ld a, [wRunGoal]
+	or a ; RUN_GOAL_NONE
+	ret z
+	jp RunNewGoalScreen
 
 .Animate
 	call RunIntroInit
@@ -252,6 +259,115 @@ RunNewBattleIntro:
 .FinalBossBanner
 	db INTRO_LETTER_F, INTRO_LETTER_I, INTRO_LETTER_N, INTRO_LETTER_A, INTRO_LETTER_L, INTRO_SPACE, INTRO_SPACE
 	db INTRO_LETTER_B, INTRO_LETTER_O, INTRO_LETTER_S, INTRO_LETTER_S, INTRO_END
+
+; ---- new goal
+
+; says what the goal of the current battle is and what it's worth, and waits for a button
+RunNewGoalScreen:
+	call RunIntroInit
+	lb de, $30, $bf
+	call SetupText
+; load only the letters that are needed, after the ones of the text
+	ld hl, .Letters
+	ld de, v0Tiles1 + (INTRO_TILE_NEW_GOAL - $80) * TILE_SIZE
+.loop_load
+	ld a, [hli]
+	cp INTRO_END
+	jr z, .loaded
+	cp INTRO_SPACE
+	jr z, .loop_load
+	push hl
+	ld l, a
+	ld h, 0
+	REPT 6 ; 4 tiles each
+		add hl, hl
+	ENDR
+	ASSERT 1 << 6 == 4 * TILE_SIZE
+	ld bc, RunIntroLettersGfx
+	add hl, bc
+	ld bc, 4 * TILE_SIZE
+	call CopyDataHLtoDE
+	pop hl
+	jr .loop_load
+.loaded
+	call RunIntroGetPalette
+	lb de, 0, 0
+	lb bc, 32, 6
+	call RunIntroFillPalette
+	ld e, 0
+	call RunIntroDrawStripes
+	ld e, 5
+	call RunIntroDrawStripes
+	call RunLoadGoalText
+	lb de, 1, 7
+	ldtx hl, RunIntroNameText
+	call RunPrint
+	call RunLoadGoalDescription
+	lb de, 1, 9
+	call RunPrint
+	lb de, 1, 12
+	call RunPrintGoalReward
+	lb de, 1, 17
+	call RunPrintDeckGoal
+	farcall FlashWhiteScreen
+
+; the letters appear one by one. a button shows the rest of them, and then another one leaves
+	ld hl, .Letters
+	lb de, 2, 2
+	ld b, INTRO_TILE_NEW_GOAL
+	ld c, 3 ; frames for each
+.loop_letters
+	ld a, [hli]
+	cp INTRO_END
+	jr z, .all_letters
+	cp INTRO_SPACE
+	jr z, .space
+	push hl
+	push bc
+	ld a, b
+	lb bc, 2, 2
+	lb hl, 1, 2
+	call FillRectangle
+	pop bc
+	pop hl
+	ld a, b
+	add 4
+	ld b, a
+	inc d
+	ld a, c
+	or a
+	jr z, .space
+	call RunIntroWait
+	jr nc, .space
+	ld c, 0
+.space
+	inc d
+	jr .loop_letters
+.all_letters
+	ld a, SFX_PLACE_PRIZE
+	call PlaySFX
+.loop_wait
+	ld a, SYM_CURSOR_D
+	call .BlinkCursor
+	jr c, .done
+	ld a, SYM_SPACE
+	call .BlinkCursor
+	jr nc, .loop_wait
+.done
+	ld a, SFX_CONFIRM
+	call PlaySFX
+	ret
+
+; shows tile a in the corner for a while. returns carry if a button was pressed
+.BlinkCursor
+	lb bc, 18, 17
+	call WriteByteToBGMap0
+	ld a, 16
+	jp RunIntroWait
+
+.Letters
+	db INTRO_LETTER_N, INTRO_LETTER_E, INTRO_LETTER_W, INTRO_SPACE, INTRO_SPACE
+	db INTRO_LETTER_G, INTRO_LETTER_O, INTRO_LETTER_A, INTRO_LETTER_L, INTRO_END
 
 ; ---- opponent
 
