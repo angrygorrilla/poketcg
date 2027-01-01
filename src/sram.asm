@@ -437,7 +437,11 @@ sRunBestBattle::
 sRunVersion::
 	ds $1
 
-	ds $19
+; best score of a run, in units of RUN_SCORE_UNIT. 0 in a save from before there were scores
+sRunBestScore::
+	ds $1
+
+	ds $18
 
 ; the data of SRAM0 listed in RunBlockParts, for the run and for the story
 sRunBlock::

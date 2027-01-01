@@ -22,7 +22,19 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 
 - **The ladder:** 3 battles, a boss, 3 battles, a boss, 1 battle, a boss and the final boss. The decks get stronger, and
   the duels go from 2 Prize cards to 6. The opponents are picked at random for each run.
-- **Start:** one of the three starter decks with its extra cards, and 20 more of each basic Energy.
+- **Start:** a starter deck with its extra cards, and 20 more of each basic Energy. Three decks are always there, and
+  your best score unlocks five more for good.
+- **Score:** a win is worth 100 points, a boss 250 and the final boss 500. Meeting a goal adds 50, or 100 for a hard one.
+  The score so far is at the top of the run's screen.
+
+| Best score | Deck | What it plays |
+|---|---|---|
+| 500 | Volt Rush | Electrike, Pikachu, Voltorb and other Lightning Pokémon, with a little Fighting |
+| 1000 | Fossil Hunters | The three Fossils with Armaldo, Cradily and Omastar |
+| 1500 | Night Pack | Darkness Pokémon that run on Fighting, Fire and Darkness Energy |
+| 2000 | Dragon's Den | Salamence, Flygon, Dragonair and Altaria, with Fire and Lightning Energy |
+| 2500 | Wild Start | A random deck of two types, different every time |
+
 - **After each battle:** flip 5 coins if you won or 3 if you lost, and open a booster pack from a random set for each heads.
 - **Special packs:** the reward for meeting the goal of a boss battle. The shop sells them too. Any
   other pack has only a 1% chance to be one. Each

@@ -4167,8 +4167,8 @@ TextOffsets::
 	textpointer RunTitleText                                       ; 0x1041
 	textpointer RunRecordText                                      ; 0x1042
 	textpointer RunIntroText                                       ; 0x1043
-	textpointer RunChooseStarterText                               ; 0x1044
-	textpointer RunStartersText                                    ; 0x1045
+	textpointer RunStartersTitleText                               ; 0x1044
+	textpointer RunLockedText                                      ; 0x1045
 	textpointer RunMenuText                                        ; 0x1046
 	textpointer RunQuitText                                        ; 0x1047
 	textpointer RunGiveUpText                                      ; 0x1048
@@ -4333,3 +4333,22 @@ TextOffsets::
 	textpointer ShadowRayquazaReturnsText                          ; 0x10e7
 	textpointer RunFinalBossTitleText                              ; 0x10e8
 	textpointer RunFinalBossInfoText                               ; 0x10e9
+	textpointer RunHubScoreText                                    ; 0x10ea
+	textpointer RunBestScoreText                                   ; 0x10eb
+	textpointer RunScoreText                                       ; 0x10ec
+	textpointer RunNewBestScoreText                                ; 0x10ed
+	textpointer RunDeckUnlockedText                                ; 0x10ee
+	textpointer RunLockedDescription                               ; 0x10ef
+	textpointer RunTorchicStarterDescription                       ; 0x10f0
+	textpointer RunMudkipStarterDescription                        ; 0x10f1
+	textpointer RunTreeckoStarterDescription                       ; 0x10f2
+	textpointer RunVoltRushName                                    ; 0x10f3
+	textpointer RunVoltRushDescription                             ; 0x10f4
+	textpointer RunFossilHuntersName                               ; 0x10f5
+	textpointer RunFossilHuntersDescription                        ; 0x10f6
+	textpointer RunNightPackName                                   ; 0x10f7
+	textpointer RunNightPackDescription                            ; 0x10f8
+	textpointer RunDragonsDenName                                  ; 0x10f9
+	textpointer RunDragonsDenDescription                           ; 0x10fa
+	textpointer RunWildStartName                                   ; 0x10fb
+	textpointer RunWildStartDescription                            ; 0x10fc

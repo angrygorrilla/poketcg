@@ -41,16 +41,7 @@ RunIntroText:
 	line "and so does losing battle 10 or 11."
 	line "Wins and goals earn coins for a shop"
 	line "that opens after each boss."
-	done
-
-RunChooseStarterText:
-	text "Choose your starter deck."
-	done
-
-RunStartersText:
-	text "Torchic & Friends"
-	line "Mudkip & Friends"
-	line "Treecko & Friends"
+	line "A good score unlocks starter decks."
 	done
 
 RunMenuText:
@@ -804,4 +795,102 @@ RunFinalBossInfoText:
 	line "Each Knock Out is 2 Prize cards."
 	line "Shadow Veil: a coin flip may stop"
 	line " each Special Condition."
+	done
+
+RunHubScoreText:
+	text " Score <RAMNUM> "
+	done
+
+RunBestScoreText:
+	text "Best score: <RAMNUM>"
+	done
+
+RunScoreText:
+	text "Your score: <RAMNUM>"
+	line "Your best:  <RAMNUM>"
+	done
+
+RunNewBestScoreText:
+	text "Your score: <RAMNUM>"
+	line "That's a new best!"
+	done
+
+RunDeckUnlockedText:
+	text "New starter deck:"
+	line "<RAMTEXT>!"
+	line "Pick it when you start a run."
+	done
+
+RunStartersTitleText:
+	text " Starter decks "
+	done
+
+RunLockedText:
+	text "Locked"
+	done
+
+RunLockedDescription:
+	text "Unlocks with a score of <RAMNUM>."
+	line "Your best score is <RAMNUM>."
+	done
+
+RunTorchicStarterDescription:
+	text "Fire, Lightning and Fighting."
+	line "Torchic, Electrike and Makuhita."
+	done
+
+RunMudkipStarterDescription:
+	text "Water, Psychic and Fighting."
+	line "Mudkip, Ralts and Aron."
+	done
+
+RunTreeckoStarterDescription:
+	text "Grass and Water, and some Fire."
+	line "Treecko, Wurmple and Shroomish."
+	done
+
+RunVoltRushName:
+	text "Volt Rush"
+	done
+
+RunVoltRushDescription:
+	text "Lightning, with a little Fighting."
+	line "Electrike, Pikachu and Voltorb."
+	done
+
+RunFossilHuntersName:
+	text "Fossil Hunters"
+	done
+
+RunFossilHuntersDescription:
+	text "The three Fossils and what comes"
+	line "out of them: Armaldo, Cradily and"
+	line "Omastar."
+	done
+
+RunNightPackName:
+	text "Night Pack"
+	done
+
+RunNightPackDescription:
+	text "Darkness Pokémon that run on"
+	line "Fighting, Fire and Darkness Energy."
+	done
+
+RunDragonsDenName:
+	text "Dragon's Den"
+	done
+
+RunDragonsDenDescription:
+	text "Salamence, Flygon and other Dragons,"
+	line "with Fire and Lightning Energy."
+	done
+
+RunWildStartName:
+	text "Wild Start"
+	done
+
+RunWildStartDescription:
+	text "A random deck of two types."
+	line "It's different every time."
 	done
