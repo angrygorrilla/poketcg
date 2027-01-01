@@ -38,7 +38,8 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 | 2500 | Wild Start | A random deck of two types, different every time |
 
 - **Intros:** each new battle shows its number and moves you along the ladder, and each duel starts with both duelists
-  sliding in. They take 2 to 3 seconds, and A, B or Start skips them.
+  sliding in. After a battle, you see whether its mission (the goal) was achieved. They take 2 to 3 seconds, and A, B or
+  Start skips them.
 - **After each battle:** flip 5 coins if you won or 3 if you lost, and open a booster pack from a random set for each heads.
 - **Special packs:** the reward for meeting the goal of a boss battle. The shop sells them too. Any
   other pack has only a 1% chance to be one. Each

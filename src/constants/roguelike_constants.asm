@@ -124,3 +124,5 @@ DEF RUN_WILD_LINE_SIZE EQU 6 ; of an entry in RunWildLines
 DEF RUN_WILD_MIN_POKEMON       EQU 21
 DEF RUN_WILD_MIN_EXTRA_POKEMON EQU 15
 DEF wRunWildUsed EQUS "wDuelTempList" ; TRUE for each of RunWildLines that was picked
+
+DEF RUN_MISSION_MET_F EQU 7 ; of wRunMission

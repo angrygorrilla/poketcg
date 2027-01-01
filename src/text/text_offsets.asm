@@ -4356,3 +4356,5 @@ TextOffsets::
 	textpointer RunIntroDeckText                                   ; 0x10fe
 	textpointer RunIntroGoalText                                   ; 0x10ff
 	textpointer RunStartPacksText                                  ; 0x1100
+	textpointer RunMissionAchievedText                             ; 0x1101
+	textpointer RunMissionNotAchievedText                          ; 0x1102

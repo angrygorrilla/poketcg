@@ -3338,6 +3338,11 @@ wRunAugments::
 wRunGoalScore::
 	ds $1
 
+; goal of the battle that just ended, with RUN_MISSION_MET_F set if it was met,
+; until the player is told about it. RUN_GOAL_NONE if there's nothing to tell
+wRunMission::
+	ds $1
+
 wRunDataEnd::
 
 	ds MAX_RUN_DATA_SIZE - (wRunDataEnd - wRunData)

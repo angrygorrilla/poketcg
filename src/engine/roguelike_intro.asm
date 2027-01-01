@@ -1,12 +1,14 @@
-; short animations for a run: one when there's a new battle, and one with the opponent before the duel.
+; short animations for a run: one when there's a new battle, one with the opponent before the duel,
+; and one after the duel with whether its goal was met.
 ; the A, B and START buttons skip them
 
 ; tiles in VRAM. the text uses the ones from $30 to $7f, and the portraits from $a0 to $c3 and $d0 to $f3
-DEF INTRO_TILE_LETTERS EQU $80 ; for a new battle, which has no portraits
+DEF INTRO_TILE_LETTERS EQU $80 ; up to $e3, when there are no portraits
 DEF INTRO_TILE_VS      EQU $80 ; 6 * 4 tiles
 DEF INTRO_TILE_STRIPES EQU $fe
 
 ; background palettes. 6 and 7 are for the portraits
+DEF INTRO_PAL_GREEN  EQU 2
 DEF INTRO_PAL_YELLOW EQU 3
 DEF INTRO_PAL_BLUE   EQU 4
 DEF INTRO_PAL_RED    EQU 5
@@ -23,6 +25,11 @@ DEF INTRO_PAL_RED    EQU 5
 	const INTRO_LETTER_F
 	const INTRO_LETTER_I
 	const INTRO_LETTER_N
+	const INTRO_LETTER_M
+	const INTRO_LETTER_H
+	const INTRO_LETTER_C
+	const INTRO_LETTER_D
+	const INTRO_LETTER_V
 	const INTRO_LETTER_0 ; and then the other digits
 
 DEF INTRO_NUMBER EQU $fd ; number of the battle
@@ -48,13 +55,10 @@ RunNewBattleIntro:
 
 .Animate
 	call RunIntroInit
-	ld hl, RunIntroLettersGfx
-	ld de, v0Tiles1 + (INTRO_TILE_LETTERS - $80) * TILE_SIZE
-	ld bc, RunIntroLettersGfx.End - RunIntroLettersGfx
-	call CopyDataHLtoDE
+	call RunIntroLoadLetters
 	call RunIntroGetPalette
 	lb de, 0, 3
-	lb bc, 20, 6
+	lb bc, 32, 6
 	call RunIntroFillPalette
 	ld e, 3
 	call RunIntroDrawStripes
@@ -92,6 +96,7 @@ RunNewBattleIntro:
 	ld a, SFX_INTRO_ORB_SWOOP
 	call PlaySFX
 	call .GetBanner
+	ld e, 5
 .loop_letters
 	ld a, [hli]
 	cp INTRO_END
@@ -100,7 +105,7 @@ RunNewBattleIntro:
 	jr z, .space
 	cp INTRO_NUMBER
 	jr z, .number
-	call .DrawLetter
+	call RunIntroDrawLetter
 	ret c
 	jr .loop_letters
 .space
@@ -114,13 +119,13 @@ RunNewBattleIntro:
 	sub 10
 	push af
 	ld a, INTRO_LETTER_0 + 1
-	call .DrawLetter
+	call RunIntroDrawLetter
 	pop bc
 	ret c
 	ld a, b
 .last_digit
 	add INTRO_LETTER_0
-	call .DrawLetter
+	call RunIntroDrawLetter
 	ret c
 	jr .loop_letters
 .all_letters
@@ -223,22 +228,6 @@ RunNewBattleIntro:
 	call WriteByteToBGMap0
 	pop bc
 	ret
-
-; draws letter a at column d and waits a little. returns carry if a button was pressed
-.DrawLetter
-	push hl
-	add a
-	add a ; 4 tiles each
-	add INTRO_TILE_LETTERS
-	ld e, 5
-	lb bc, 2, 2
-	lb hl, 1, 2
-	call FillRectangle
-	inc d
-	inc d
-	pop hl
-	ld a, 3
-	jp RunIntroWait
 
 ; output:
 ;	hl = letters to show
@@ -402,7 +391,184 @@ RunOpponentIntro:
 .SlideOffsets
 	db 152, 141, 130, 120, 110, 100, 91, 82, 74, 66, 58, 51, 44, 38, 32, 27, 22, 17, 13, 10, 7, 4, 2, 1, 0
 
-; ---- used by both
+; ---- mission
+
+; after a battle: shows whether its goal was met, from wRunMission
+RunMissionOutro:
+	call .Animate
+	jp RunIntroStopScrolling
+
+.Animate
+	call RunIntroInit
+	call RunIntroLoadLetters
+	ld a, INTRO_PAL_BLUE
+	lb de, 0, 1
+	lb bc, 32, 4
+	call RunIntroFillPalette
+	call .GetPalette
+	lb de, 0, 6
+	lb bc, 32, 5
+	call RunIntroFillPalette
+	ld a, INTRO_PAL_BLUE ; until the result appears
+	lb de, 0, 12
+	lb bc, 32, 1
+	call RunIntroFillPalette
+	ld e, 1
+	call RunIntroDrawStripes
+	ld e, 12
+	call RunIntroDrawStripes
+	farcall FlashWhiteScreen
+
+	ld hl, .Mission
+	lb de, 3, 3
+	call RunIntroDrawWord
+	ret c
+	ld a, 24
+	call RunIntroWait
+	ret c
+	call .GetPalette
+	lb de, 0, 12
+	lb bc, 32, 1
+	call RunIntroFillPalette
+	ld a, [wRunMission]
+	bit RUN_MISSION_MET_F, a
+	jr z, .not_achieved
+
+; achieved
+	ld hl, .Achieved
+	lb de, 2, 7
+	call RunIntroDrawWord
+	ret c
+	ld a, SFX_POKEMON_EVOLUTION
+	call PlaySFX
+	farcall FlashWhiteScreen
+	call .LoadGoalText ; hl = data of the goal
+	call RunGetGoalPoints
+	call RunGetPoints
+	ld_var_hl wTxRam3
+	lb de, 2, 14
+	ldtx hl, RunMissionAchievedText
+	call RunPrint
+; the word shines
+	ld c, 5
+.loop_shine
+	ld a, INTRO_PAL_YELLOW
+	call .ColorAchieved
+	ret c
+	ld a, INTRO_PAL_GREEN
+	call .ColorAchieved
+	ret c
+	dec c
+	jr nz, .loop_shine
+	ret
+
+.not_achieved
+	ld hl, .Not
+	lb de, 7, 6
+	call .Stamp
+	ret c
+	ld hl, .Achieved
+	lb de, 2, 9
+	call .Stamp
+	ret c
+	call .LoadGoalText
+	lb de, 2, 14
+	ldtx hl, RunMissionNotAchievedText
+	call RunPrint
+	ld a, 75
+	jp RunIntroWait
+
+; draws a whole word at once, and shakes the screen. returns carry if a button was pressed
+.Stamp
+	call RunIntroPutWord
+	ld a, SFX_SINGLE_HIT
+	call PlaySFX
+	jp RunIntroShake
+
+; output:
+;	hl = data of the goal
+;	wTxRam2 = its name
+.LoadGoalText
+	ld a, [wRunMission]
+	res RUN_MISSION_MET_F, a
+	call RunGetGoalData
+	push hl
+	call RunLoadGoalText_FromHL
+	pop hl
+	ret
+
+; output:
+;	a = INTRO_PAL_* constant for the result
+.GetPalette
+	ld a, [wRunMission]
+	bit RUN_MISSION_MET_F, a
+	ld a, INTRO_PAL_RED
+	ret z
+	ld a, INTRO_PAL_GREEN
+	ret
+
+; gives palette a to the word, and waits. returns carry if a button was pressed
+.ColorAchieved
+	push bc
+	lb de, 2, 7
+	lb bc, 16, 2
+	call RunIntroFillPalette
+	pop bc
+	ld a, 9
+	jp RunIntroWait
+
+.Mission
+	db INTRO_LETTER_M, INTRO_LETTER_I, INTRO_LETTER_S, INTRO_LETTER_S, INTRO_LETTER_I, INTRO_LETTER_O, INTRO_LETTER_N, INTRO_END
+.Not
+	db INTRO_LETTER_N, INTRO_LETTER_O, INTRO_LETTER_T, INTRO_END
+.Achieved
+	db INTRO_LETTER_A, INTRO_LETTER_C, INTRO_LETTER_H, INTRO_LETTER_I, INTRO_LETTER_E, INTRO_LETTER_V, INTRO_LETTER_E, INTRO_LETTER_D, INTRO_END
+
+; ---- used by several
+
+; the screen must be off
+RunIntroLoadLetters:
+	ld hl, RunIntroLettersGfx
+	ld de, v0Tiles1 + (INTRO_TILE_LETTERS - $80) * TILE_SIZE
+	ld bc, RunIntroLettersGfx.End - RunIntroLettersGfx
+	jp CopyDataHLtoDE
+
+; draws the letters at hl one by one, from d, e. returns carry if a button was pressed
+RunIntroDrawWord:
+	ld a, [hli]
+	cp INTRO_END
+	ret z ; no carry
+	call RunIntroDrawLetter
+	ret c
+	jr RunIntroDrawWord
+
+; draws the letters at hl all at once, from d, e
+RunIntroPutWord:
+	ld a, [hli]
+	cp INTRO_END
+	ret z
+	call RunIntroPutLetter
+	jr RunIntroPutWord
+
+; draws letter a at d, e, moves d after it, and waits a little. returns carry if a button was pressed
+RunIntroDrawLetter:
+	call RunIntroPutLetter
+	ld a, 3
+	jp RunIntroWait
+
+RunIntroPutLetter:
+	push hl
+	add a
+	add a ; 4 tiles each
+	add INTRO_TILE_LETTERS
+	lb bc, 2, 2
+	lb hl, 1, 2
+	call FillRectangle
+	inc d
+	inc d
+	pop hl
+	ret
+
 
 ; the next screen starts without scrolling
 RunIntroStopScrolling:
@@ -450,8 +616,8 @@ RunIntroInit:
 	ld bc, TILE_SIZE
 	call CopyDataHLtoDE
 	ld hl, .Palettes
-	ld de, wBackgroundPalettesCGB + INTRO_PAL_YELLOW palettes
-	ld c, 3
+	ld de, wBackgroundPalettesCGB + INTRO_PAL_GREEN palettes
+	ld c, 4
 .loop_palettes
 	; the first color is the one of the background
 	ld a, [wBackgroundPalettesCGB + 0]
@@ -472,6 +638,10 @@ RunIntroInit:
 	ret
 
 .Palettes
+	rgb 20, 30, 15
+	rgb  3, 19,  8
+	rgb  1,  5,  3
+
 	rgb 31, 29, 16
 	rgb 30, 19,  2
 	rgb  6,  3,  1

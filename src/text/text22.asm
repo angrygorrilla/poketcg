@@ -913,3 +913,13 @@ RunStartPacksText:
 	text "Open <RAMNUM> booster packs, then add"
 	line "the new cards to your deck!"
 	done
+
+RunMissionAchievedText:
+	text "Goal: <RAMTEXT>"
+	line "<RAMNUM> points!"
+	done
+
+RunMissionNotAchievedText:
+	text "Goal: <RAMTEXT>"
+	line "No extra rewards this time."
+	done
