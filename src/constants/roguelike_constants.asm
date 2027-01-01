@@ -10,7 +10,8 @@ DEF NUM_RUN_BATTLES EQU 11
 DEF MAX_RUN_LOSSES  EQU 3
 DEF RUN_FIRST_FATAL_BATTLE EQU 9 ; from this battle on (0 is the first one), a single loss ends the run
 DEF MAX_RUN_DATA_SIZE EQU $60
-DEF NUM_RUN_COINS   EQU 5 ; coins flipped for booster packs after each win
+DEF NUM_RUN_BATTLE_PACKS EQU 3 ; booster packs after each battle, won or lost
+DEF NUM_RUN_COINS   EQU 5 ; coins flipped for more booster packs after each win
 DEF NUM_RUN_LOSS_COINS EQU 3 ; and after each loss
 DEF NUM_RUN_OFFERS  EQU 3 ; staple Trainers to choose from after a boss
 ; chance out of 100 that a booster pack is one of RunSpecialPacks: a whole evolution line,

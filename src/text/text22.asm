@@ -101,20 +101,20 @@ RunBattleContinuesText:
 	done
 
 RunFlipCoinsText:
-	text "Heads: 1 booster pack."
+	text "Heads: 1 more booster pack."
 	done
 
 RunNoPacksText:
-	text "No heads, so no booster packs"
+	text "No heads, so no more packs"
 	line "this time!"
 	done
 
 RunOnePackText:
-	text "You got 1 booster pack!"
+	text "You got 1 more booster pack!"
 	done
 
 RunPacksText:
-	text "You got <RAMNUM> booster packs!"
+	text "You got <RAMNUM> more booster packs!"
 	done
 
 RunVictoryText:

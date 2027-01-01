@@ -986,6 +986,7 @@ RunRecordResult:
 	ld [wRunAnnounceLoss], a
 	ld a, NUM_RUN_LOSS_COINS
 	ld [wRunRewardCoins], a
+	call .AddPacks
 	call RunPickGoal
 	jp .save
 .won
@@ -1014,6 +1015,7 @@ RunRecordResult:
 .rewards
 	ld a, NUM_RUN_COINS
 	ld [wRunRewardCoins], a
+	call .AddPacks
 	; a staple Trainer: choose 1 of 3 after a boss, or a random one
 	call RunGetBattle
 	ld bc, RUN_BATTLE_FLAGS - RUN_BATTLE_SIZE ; the battle that was just won
@@ -1069,6 +1071,14 @@ RunRecordResult:
 	bank1call ClearSavedDuel
 	ret
 
+; booster packs that don't depend on the coins
+.AddPacks
+	ld hl, wRunRewardPacks
+	ld a, [hl]
+	add NUM_RUN_BATTLE_PACKS
+	ld [hl], a
+	ret
+
 ; input:
 ;	c = battle
 ; output:
@@ -1107,9 +1117,7 @@ RunGiveRewards:
 	ld a, [wRunRewardGoal]
 	or a ; RUN_GOAL_NONE
 	call nz, RunAnnounceGoal
-	ld a, [wRunRewardCoins]
-	or a
-	call nz, RunFlipCoins
+.packs
 	xor a
 	ld [wAnotherBoosterPack], a
 .loop_packs
@@ -1149,6 +1157,13 @@ RunGiveRewards:
 	jr .loop_packs
 
 .staples
+; after the packs that are sure, flip coins for more
+	ld a, [wRunRewardCoins]
+	or a
+	jr z, .trainers
+	call RunFlipCoins
+	jr .packs
+.trainers
 	ld a, [wRunRewardTrainers]
 	or a
 	jr z, .choice
