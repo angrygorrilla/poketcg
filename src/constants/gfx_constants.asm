@@ -31,6 +31,7 @@ DEF ICON_TILE_COLORLESS       EQU $fc
 DEF ICON_TILE_DARKNESS        EQU $fc
 DEF ICON_DARKNESS_ATTR        EQU %1000 | 3 ; VRAM bank 1, palette 3
 DEF ICON_TILE_ENERGY          EQU $14 ; only loaded by DrawCardTypeIcons
+DEF ICON_TILE_METAL_DARKNESS  EQU $18 ; only loaded by DrawCardTypeIcons, in VRAM bank 1
 
 ; graphics table constants
 ; (see src/engine/gfx/gfx_table_pointers.asm)

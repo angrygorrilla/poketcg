@@ -1,5 +1,4 @@
-; Card IDs. Lists of cards are shown in this order: Energy, then Pokemon by name
-; (Team Aqua's Corphish is with Corphish, and so on), then Trainers by name.
+; Card IDs. The order that lists of cards are shown in is in data/card_order.asm, made by tools/card_order.py.
 	const_def 1
 	const GRASS_ENERGY                  ; $1
 	const FIRE_ENERGY                   ; $2

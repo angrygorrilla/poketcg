@@ -498,7 +498,7 @@ CreateHandCardList::
 	scf
 	ret
 
-; sort the turn holder's hand cards by ID (highest to lowest ID)
+; sort the turn holder's hand cards, from last to first in the order that cards are shown in
 ; makes use of wDuelTempList
 SortHandCardsByID::
 	call FindLastCardInHand
@@ -574,7 +574,7 @@ ShuffleCards::
 	pop hl
 	ret
 
-; sort a $ff-terminated list of deck index cards by ID (lowest to highest ID).
+; sort a $ff-terminated list of deck index cards, in the order that cards are shown in (see tools/card_order.py).
 ; the list is wDuelTempList.
 SortCardsInDuelTempListByID::
 	ld hl, hTempListPtr_ff99
@@ -583,7 +583,7 @@ SortCardsInDuelTempListByID::
 	ld [hl], HIGH(wDuelTempList)
 	jr SortCardsInListByID_CheckForListTerminator
 
-; sort a $ff-terminated list of deck index cards by ID (lowest to highest ID).
+; sort a $ff-terminated list of deck index cards, in the order that cards are shown in (see tools/card_order.py).
 ; the pointer to the list is given in hTempListPtr_ff99.
 ; sorting by ID rather than deck index means that the order of equal (same ID) cards does not matter,
 ; even if they have a different deck index.
@@ -595,9 +595,9 @@ SortCardsInListByID::
 	ld l, a
 	ld e, l
 	ld d, h
-	; get ID of card with deck index at [de]
+	; get position in the order of the card with deck index at [de]
 	ld a, [de]
-	call GetCardIDFromDeckIndex_bc
+	call .GetPosition
 	ld a, c
 	ldh [hTempCardID_ff9b], a
 	ld a, b
@@ -608,7 +608,7 @@ SortCardsInListByID::
 
 .next_card_in_list
 	ld a, [hl]
-	call GetCardIDFromDeckIndex_bc
+	call .GetPosition
 	ldh a, [hTempCardID_ff9b + 1]
 	cp b
 	jr nz, .go
@@ -646,7 +646,13 @@ SortCardsInListByID::
 	jr nz, SortCardsInListByID_CheckForListTerminator
 	inc hl
 	inc [hl]
-;	fallthrough
+	jr SortCardsInListByID_CheckForListTerminator
+
+; bc = position in the order that cards are shown in, of the card with deck index a
+.GetPosition
+	call GetCardIDFromDeckIndex_bc
+	farcall _GetCardPosition
+	ret
 
 SortCardsInListByID_CheckForListTerminator::
 	ld hl, hTempListPtr_ff99
