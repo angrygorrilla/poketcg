@@ -902,3 +902,17 @@ RunWildStartDescription:
 	text "A random deck of two types."
 	line "It's different every time."
 	done
+
+RunIntroNameText:
+	text "<RAMTEXT>"
+	done
+
+RunIntroDeckText:
+	text "<RAMTEXT>"
+	line "Deck"
+	done
+
+RunIntroGoalText:
+	text "Goal:"
+	line "<RAMTEXT>"
+	done

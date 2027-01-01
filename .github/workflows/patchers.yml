@@ -1,4 +1,4 @@
-# Rebuilds the browser patchers and publishes the site to the gh-pages branch.
+# Rebuilds the browser patchers and the page that plays the game, and publishes the site to the gh-pages branch.
 #
 # No game file is stored anywhere: ORIGINAL is the last commit of the untouched pret
 # disassembly, which builds the original US game byte for byte (checked below).
@@ -66,7 +66,7 @@ jobs:
       - name: Make the patchers
         run: |
           mkdir site
-          cp ../b/master/docs/index.html site/ # it lists every version
+          cp docs/index.html site/ # it lists every version
           touch site/.nojekyll
           base=../b/original/poketcg.gbc
           mk() { python3 tools/make_patcher.py $base ../b/$1/poketcg_quickstart.gbc "site/$2" "$3" "$4" "$(git rev-parse origin/$1)"; }
@@ -75,6 +75,7 @@ jobs:
           mk bigcards TCG_BigCards_Test_Patcher.html    "TCG Hoenn bigger cards (test) patcher" poketcg_bigcards_test.gbc
           mk master   TCG_Main_Patcher.html             "TCG Hoenn patcher (normal)"            poketcg_hoenn_latest.gbc
           mk roguelike TCG_Roguelike_Patcher.html       "TCG Hoenn patcher (roguelike)"         poketcg_hoenn_roguelike.gbc
+          python3 tools/make_player.py $base site/play normal=../b/master/poketcg_quickstart.gbc roguelike=../b/roguelike/poketcg_quickstart.gbc
           cp site/TCG_Main_Patcher.html site/TCG_EraRules_Test_Patcher.html # keeps the old link working
           ls -la site
 
