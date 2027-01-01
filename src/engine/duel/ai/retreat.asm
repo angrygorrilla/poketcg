@@ -268,7 +268,7 @@ AIDecideWhetherToRetreat:
 
 ; subtract from wAIScore if retreat cost is larger than 1
 ; then check if any cards have at least half HP,
-; are final evolutions and can use second attack in the bench
+; are final evolutions and can use an attack after the first in the bench
 ; and adds to wAIScore if the active Pokémon doesn't meet
 ; these conditions
 .check_retreat_cost
@@ -448,17 +448,18 @@ AIDecideBenchPokemonToSwitchTo:
 	ld a, 10
 	call AIEncourage
 
-; calculates damage of both attacks
+; calculates damage of every attack
 ; to raise AI score accordingly
 .check_can_use_atks
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop_attacks
 	ld [wSelectedAttack], a
 	call CheckIfSelectedAttackIsUnusable
 	call nc, .HandleAttackDamageScore
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	call CheckIfSelectedAttackIsUnusable
-	call nc, .HandleAttackDamageScore
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_attacks
 	jr .check_energy_card
 
 ; adds to AI score depending on amount of damage

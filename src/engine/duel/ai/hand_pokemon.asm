@@ -152,15 +152,8 @@ AIDecideEvolution:
 
 ; check if the card can use any attacks
 ; and if any of those attacks can KO
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-	ld [wSelectedAttack], a
-	call CheckIfSelectedAttackIsUnusable
-	jr nc, .can_attack
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	call CheckIfSelectedAttackIsUnusable
-	jr c, .cant_attack_or_ko
-.can_attack
+	call CheckIfAnyAttackIsUsable
+	jr nc, .cant_attack_or_ko
 	ld a, $01
 	ld [wCurCardCanAttack], a
 	call CheckIfAnyAttackKnocksOutDefendingCard
@@ -186,15 +179,8 @@ AIDecideEvolution:
 	push af
 	ld a, [wTempAIPokemonCard]
 	ld [hl], a
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-	ld [wSelectedAttack], a
-	call CheckIfSelectedAttackIsUnusable
-	jr nc, .evolution_can_attack
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	call CheckIfSelectedAttackIsUnusable
-	jr c, .evolution_cant_attack
-.evolution_can_attack
+	call CheckIfAnyAttackIsUsable
+	jr nc, .evolution_cant_attack
 	ld a, 5
 	call AIEncourage
 	jr .check_evolution_ko

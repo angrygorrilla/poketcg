@@ -318,26 +318,23 @@ AIDecide_Potion_Phase10:
 	or a
 	ret
 
-; return carry if either of the attacks are usable
+; return carry if any of the attacks are usable
 ; and have the BOOST_IF_TAKEN_DAMAGE effect.
 .CheckIfHasAttackWithBoostIfTakenDamageFlag:
 	push de
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop_attacks
 	ld [wSelectedAttack], a
 	farcall CheckIfSelectedAttackIsUnusable
-	jr c, .second_attack
+	jr c, .next_attack
 	ld a, ATTACK_FLAG3_ADDRESS | BOOST_IF_TAKEN_DAMAGE_F
 	call CheckLoadedAttackFlag
 	jr c, .true
-.second_attack
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	farcall CheckIfSelectedAttackIsUnusable
-	jr c, .false
-	ld a, ATTACK_FLAG3_ADDRESS | BOOST_IF_TAKEN_DAMAGE_F
-	call CheckLoadedAttackFlag
-	jr c, .true
-.false
+.next_attack
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_attacks
 	pop de
 	or a
 	ret
@@ -491,33 +488,27 @@ AIDecide_StrengthCharm_Phase13:
 	call SwapTurn
 	jr c, .no_carry
 
-; check both attacks and decide which one
+; check every attack and decide which one
 ; can KO with PlusPower boost.
-; if neither can KO, return no carry.
+; if none can KO, return no carry.
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop_attacks
 	ld [wSelectedAttack], a
 	call .CheckAttackWithPluspower
-	jr c, .first_atk_kos_with_pluspower
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	call .CheckAttackWithPluspower
-	jr c, .second_atk_kos_with_pluspower
+	jr c, .atk_kos_with_pluspower
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_attacks
 
 .no_carry
 	or a
 	ret
 
-.first_atk_kos_with_pluspower
+.atk_kos_with_pluspower
 	call .MrMimeDamageCheck
 	jr nc, .no_carry
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-	scf
-	ret
-
-.second_atk_kos_with_pluspower
-	call .MrMimeDamageCheck
-	jr nc, .no_carry
-	ld a, SECOND_ATTACK
+	ld a, [wSelectedAttack]
 	scf
 	ret
 
@@ -877,25 +868,22 @@ AIDecide_PokemonReversal:
 	jr nz, .check_can_damage
 	jr .loop_3
 
-; returns carry if neither attack can deal damage
+; returns carry if no attack can deal damage
 .CheckIfNoAttackDealsDamage
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop_attacks
 	ld [wSelectedAttack], a
 	call .CheckIfAttackDealsNoDamage
-	jr c, .second_attack
-	ret
-.second_attack
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	call .CheckIfAttackDealsNoDamage
-	jr c, .true
-	ret
-.true
+	ret nc
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_attacks
 	scf
 	ret
 
-; returns carry if attack is Pokemon Power
-; or otherwise doesn't deal any damage
+; returns carry if there's no attack in this slot,
+; if it's a Pokemon Power or otherwise doesn't deal any damage
 .CheckIfAttackDealsNoDamage
 	ld a, [wSelectedAttack]
 	ld e, a
@@ -903,6 +891,10 @@ AIDecide_PokemonReversal:
 	call GetTurnDuelistVariable
 	ld d, a
 	call CopyAttackDataAndDamage_FromDeckIndex
+	ld hl, wLoadedAttackName
+	ld a, [hli]
+	or [hl]
+	jr z, .no_damage ; empty slot
 	ld a, [wLoadedAttackCategory]
 
 	; skip if attack is a Power or has 0 damage
@@ -998,9 +990,16 @@ AIDecide_PokemonReversal:
 ; KOs player card in location stored in e
 .CheckIfAnyAttackKnocksOut
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop_ko_attacks
+	push af
 	call .CheckIfAttackKnocksOut
+	pop bc
 	ret c
-	ld a, SECOND_ATTACK
+	ld a, b
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_ko_attacks
+	ret ; nc
 
 ; returns carry if attack KOs player card
 ; in location stored in e
@@ -1231,7 +1230,7 @@ AIDecide_EnergyRemoval2:
 	ret
 
 ; returns carry if this card does not
-; have enough energy for either of its attacks
+; have enough energy for any of its attacks
 .CheckIfNotEnoughEnergyToAttack
 	push de
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
@@ -1240,18 +1239,25 @@ AIDecide_EnergyRemoval2:
 	ldh [hTempPlayAreaLocation_ff9d], a
 	farcall CheckEnergyNeededForAttack
 	jr nc, .enough_energy
-	pop de
 
-	push de
+; first attack doesn't have enough energy (or is just a Pokemon Power)
+; look for a later attack that has enough energy to be used,
+; but no surplus energy
 	ld a, SECOND_ATTACK
+.loop_attacks
 	ld [wSelectedAttack], a
-	ld a, e
-	ldh [hTempPlayAreaLocation_ff9d], a
 	farcall CheckEnergyNeededForAttack
-	jr nc, .check_surplus
-	pop de
+	jr c, .next_attack
+	farcall CheckIfNoSurplusEnergyForAttack
+	jr c, .enough_energy
+.next_attack
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_attacks
 
-; neither attack has enough energy
+; no attack has enough energy, or they all have surplus energy
+	pop de
 	scf
 	ret
 
@@ -1260,64 +1266,30 @@ AIDecide_EnergyRemoval2:
 	or a
 	ret
 
-; first attack doesn't have enough energy (or is just a Pokemon Power)
-; but second attack has enough energy to be used
-; check if there's surplus energy for attack and, if so, return carry
-.check_surplus
-	farcall CheckIfNoSurplusEnergyForAttack
-	pop de
-	ccf
-	ret
-
 ; stores in wce06 the highest damaging attack
 ; for the card in play area location in e
 ; and stores this card's location in wce08
 .FindHighestDamagingAttack
-	push de
 	ld a, e
 	ldh [hTempPlayAreaLocation_ff9d], a
-
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-	farcall EstimateDamage_VersusDefendingCard
-	ld a, [wDamage]
-	or a
-	jr z, .skip_1
-	ld e, a
-	ld a, [wce06]
-	cp e
-	jr nc, .skip_1
-	ld a, e
-	ld [wce06], a ; store this damage value
-	pop de
-	ld a, e
-	ld [wce08], a ; store this location
-	jr .second_attack
-
-.skip_1
-	pop de
-
-.second_attack
+.loop_damage
 	push de
-	ld a, e
-	ldh [hTempPlayAreaLocation_ff9d], a
-
-	ld a, SECOND_ATTACK
 	farcall EstimateDamage_VersusDefendingCard
-	ld a, [wDamage]
-	or a
-	jr z, .skip_2
-	ld e, a
-	ld a, [wce06]
-	cp e
-	jr nc, .skip_2
-	ld a, e
-	ld [wce06], a ; store this damage value
 	pop de
+	ld a, [wDamage]
+	ld hl, wce06
+	cp [hl]
+	jr c, .next_damage
+	jr z, .next_damage
+	ld [hl], a ; store this damage value
 	ld a, e
 	ld [wce08], a ; store this location
-	ret
-.skip_2
-	pop de
+.next_damage
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_damage
 	ret
 
 AIPlay_RareCandy:
