@@ -111,7 +111,8 @@ The first step toward Pokémon-ex, Special Energy, more types and a roguelike mo
   (`EXTRA_ATTACKS_*`, or `0` for none). Cards without extra slots are unchanged.
 - The Attack menu grows taller to fit 3 or 4 attacks. A card's overview page lists them one per row
   without the damage, which shows on each attack's own page.
-- The computer scores every slot when choosing an attack and attaching Energy.
+- The computer looks at every slot when choosing an attack, attaching Energy, retreating, evolving and
+  playing Trainer cards.
 - **Aggron has its third attack back** (Retaliate, Mega Punch, Double Lariat).
 - **Beautifly, Zangoose, Illumise and Volbeat have their Poké-Bodies** as well as both attacks:
   Withering Dust (no Resistance while Beautifly is in play), Poison Resistance (Zangoose can't be
@@ -126,8 +127,8 @@ The first step toward Pokémon-ex, Special Energy, more types and a roguelike mo
 - **Darkness type** (see below).
 - Each attack's Energy cost now takes 5 bytes (one nybble per type), so a Pokémon card is 2 bytes longer.
 
-Still to do for the slots: a few computer decisions still look at the first two attacks only
-(retreating, evolving, Trainer cards).
+Still to do for the slots: when a lower-scored attack would also Knock Out, the computer only considers
+switching to the first attack.
 
 **Darkness type:** Poochyena and Mightyena are Darkness Pokémon with their printed Darkness costs,
 and Duskull and Dusclops are weak to Darkness again. Darkness Energy is always in Evolution packs

@@ -268,7 +268,7 @@ AIDecideWhetherToRetreat:
 
 ; subtract from wAIScore if retreat cost is larger than 1
 ; then check if any cards have at least half HP,
-; are final evolutions and can use an attack after the first in the bench
+; are final evolutions and can use their last attack in the bench
 ; and adds to wAIScore if the active Pokémon doesn't meet
 ; these conditions
 .check_retreat_cost

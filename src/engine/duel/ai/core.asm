@@ -1282,10 +1282,6 @@ CanArenaCardUseNonResidualAttack:
 ;	[wSelectedAttack] = first usable attack, if any
 CheckIfAnyAttackIsUsable:
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
-	; fallthrough
-
-; same, but only looks at attack index a and the ones after it
-CheckIfAnyAttackIsUsable_FromAttack:
 .loop
 	ld [wSelectedAttack], a
 	call CheckIfSelectedAttackIsUnusable
@@ -1296,6 +1292,27 @@ CheckIfAnyAttackIsUsable_FromAttack:
 	cp NUM_ATTACK_SLOTS
 	jr c, .loop
 	ret ; nc
+
+; return carry if the Pokémon can't use its last attack,
+; or if it has no attack after the first
+; input:
+;	[hTempPlayAreaLocation_ff9d] = location of Pokémon card
+CheckIfLastAttackIsUnusable:
+	ld a, NUM_ATTACK_SLOTS - 1
+.loop
+	ld [wSelectedAttack], a
+	call CheckEnergyNeededForAttack
+	jp nc, CheckIfSelectedAttackIsUnusable
+	ld a, b
+	or c
+	scf
+	ret nz ; not enough energy
+	; no attack in this slot
+	ld a, [wSelectedAttack]
+	dec a
+	jr nz, .loop
+	scf
+	ret
 
 ; looks for energy card(s) in hand depending on
 ; what is needed for selected card, for every attack
@@ -1801,7 +1818,7 @@ LookForCardThatIsKnockedOutOnDevolution:
 ; returns carry if the following conditions are met:
 ;	- arena card HP >= half max HP
 ;	- arena card cannot potentially evolve
-;	- arena card can use an attack after the first
+;	- arena card can use its last attack (not counting the first)
 CheckIfArenaCardIsFullyPowered:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -1819,19 +1836,20 @@ CheckIfArenaCardIsFullyPowered:
 
 	ld a, [wLoadedCard1AIInfo]
 	and HAS_EVOLUTION
-	jr z, .check_later_attacks
+	jr z, .check_last_attack
 	ld a, d
 	call CheckCardEvolutionInHandOrDeck
 	jr c, .no_carry
 
-.check_later_attacks
+.check_last_attack
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
-	ld a, SECOND_ATTACK
 	push hl
-	call CheckIfAnyAttackIsUsable_FromAttack
+	call CheckIfLastAttackIsUnusable
 	pop hl
-	ret c
+	jr c, .no_carry
+	scf
+	ret
 .no_carry
 	or a
 	ret
@@ -1841,7 +1859,7 @@ CheckIfArenaCardIsFullyPowered:
 ;	- card HP > half max HP
 ;	- card Unknown2's 4 bit is not set or
 ;	  is set but there's no evolution of card in hand/deck
-;	- card can use an attack after the first
+;	- card can use its last attack (not counting the first)
 ; Outputs the number of Pokémon in bench
 ; that meet these requirements in a
 ; and returns carry if at least one is found
@@ -1887,26 +1905,25 @@ CountNumberOfSetUpBenchPokemon:
 
 	ld a, [wLoadedCard1AIInfo]
 	and HAS_EVOLUTION
-	jr z, .check_later_attacks
+	jr z, .check_last_attack
 	ld a, d
 	push bc
 	call CheckCardEvolutionInHandOrDeck
 	pop bc
 	jr c, .next
 
-.check_later_attacks
+.check_last_attack
 	ld a, c
 	ldh [hTempPlayAreaLocation_ff9d], a
 	; bug, there is an assumption that the card
 	; has a second attack, but it may be the case
-	; that it doesn't, which will return no carry
-	ld a, SECOND_ATTACK
+	; that it doesn't, which will return carry
 	push bc
 	push hl
-	call CheckIfAnyAttackIsUsable_FromAttack
+	call CheckIfLastAttackIsUnusable
 	pop hl
 	pop bc
-	jr nc, .next
+	jr c, .next
 	inc b
 	jr .next
 
