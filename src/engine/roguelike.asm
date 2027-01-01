@@ -434,6 +434,11 @@ RunStart:
 	call FillMemoryWithA
 	call RunPickOpponents
 	call RunPickGoal
+	; the goal about Trainers allows 1 more than the starter deck has
+	call RunCountDeck
+	ld a, [wRunDeckTrainers]
+	inc a
+	ld [wRunMaxTrainers], a
 	ld a, RUN_RARE_CHANCE_BASE
 	ld [wRunRareChance], a
 	ld a, RUN_STATE_LADDER
@@ -495,14 +500,30 @@ RunStart:
 	dw PSYCHIC_ENERGY
 	dw NULL
 
-; picks a random opponent for each battle, all different
+; picks a random opponent for each battle, all different.
+; the first ones are weak to the main type of the starter deck
 RunPickOpponents:
+	call RunGetMainType
 	ld c, 0
 	ld hl, RunBattles
 	ld de, wRunOpponents
 .loop_battles
 	push hl
 	inc hl ; prizes
+	ld a, c
+	cp NUM_RUN_WEAK_OPPONENTS
+	jr nc, .got_pool
+	; hl = entry of the main type in RunWeakOpponents
+	ld a, [wRunMainType]
+	ld l, a
+	add a
+	add l ; * 3
+	add LOW(RunWeakOpponents)
+	ld l, a
+	ld a, HIGH(RunWeakOpponents)
+	adc 0
+	ld h, a
+.got_pool
 	ld a, [hli]
 	ld b, a ; size of the pool
 	ld a, [hli]
@@ -555,6 +576,59 @@ RunPickOpponents:
 .done
 	pop bc
 	pop hl
+	ret
+
+; finds the type that most of the Pokemon in the starter deck have. Colorless doesn't count,
+; since almost nothing is weak to it
+; output:
+;	wRunMainType = TYPE_PKMN_* constant
+RunGetMainType:
+	bank1call LoadPlayerDeck
+	ld hl, wRunTypeCounts
+	ld bc, NUM_TYPES
+	xor a
+	call FillMemoryWithA
+	ld hl, wPlayerDeck
+	ld b, DECK_SIZE
+.loop_cards
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	call GetCardType
+	jr c, .next_card
+	cp NUM_TYPES
+	jr nc, .next_card ; not a Pokemon
+	cp TYPE_PKMN_COLORLESS
+	jr z, .next_card
+	push hl
+	ld hl, wRunTypeCounts
+	add l
+	ld l, a
+	jr nc, .no_carry
+	inc h
+.no_carry
+	inc [hl]
+	pop hl
+.next_card
+	dec b
+	jr nz, .loop_cards
+
+	ld hl, wRunTypeCounts
+	lb bc, 0, 0 ; highest count, type
+.loop_types
+	ld a, [hli]
+	cp b
+	jr c, .next_type
+	jr z, .next_type
+	ld b, a
+	ld a, c
+	ld [wRunMainType], a
+.next_type
+	inc c
+	ld a, c
+	cp NUM_TYPES
+	jr c, .loop_types
 	ret
 
 INCLUDE "data/roguelike_battles.asm"
@@ -847,6 +921,14 @@ RunLoadGoalDescription:
 	call RunGetBattle
 	ld a, [hl] ; Prize cards
 	add RUN_QUICK_WIN_TURNS
+	ld b, a
+	ld a, [wRunGoal]
+	cp RUN_GOAL_FEW_TRAINERS
+	jr nz, .got_number
+	call RunGetMaxTrainers
+	ld b, a
+.got_number
+	ld a, b
 	ld [wTxRam3 + 0], a
 	xor a
 	ld [wTxRam3 + 1], a
@@ -1913,8 +1995,11 @@ RunCheckDeckGoal:
 	cp RUN_MAX_EVOLUTIONS + 1
 	ret
 .few_trainers
+	call RunGetMaxTrainers
+	ld b, a
+	inc b
 	ld a, [wRunDeckTrainers]
-	cp RUN_MAX_TRAINERS + 1
+	cp b
 	ret
 .one_type
 	ld a, [wRunDeckOtherTypes]
@@ -1922,6 +2007,15 @@ RunCheckDeckGoal:
 	ret
 .no
 	or a
+	ret
+
+; output:
+;	a = most Trainer cards that the deck can have for RUN_GOAL_FEW_TRAINERS
+RunGetMaxTrainers:
+	ld a, [wRunMaxTrainers]
+	or a
+	ret nz
+	ld a, RUN_MAX_TRAINERS ; the run started before this was saved
 	ret
 
 ; counts what the deck goals need, in the selected deck

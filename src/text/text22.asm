@@ -162,7 +162,7 @@ RunFewTrainersName:
 	done
 
 RunFewTrainersDescription:
-	text "Have 8 or fewer Trainer cards in"
+	text "Have <RAMNUM> or fewer Trainer cards in"
 	line "your deck."
 	done
 
