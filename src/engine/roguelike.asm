@@ -937,6 +937,8 @@ RunResumeBattle:
 
 ; records the result of the battle that just finished, in wDuelResult
 RunRecordResult:
+	ld a, [wRunGoal]
+	ld [wRunMission], a ; not met, or RUN_GOAL_NONE
 	ld a, [wDuelResult]
 	or a ; DUEL_WIN
 	jr z, .won
@@ -968,6 +970,15 @@ RunRecordResult:
 	jp .save
 .won
 	call RunCheckGoal
+	ld hl, wRunMission
+	ld a, [hl]
+	or a ; RUN_GOAL_NONE
+	jr z, .got_mission
+	ld a, [wRunGoalMet]
+	or a
+	jr z, .got_mission
+	set RUN_MISSION_MET_F, [hl]
+.got_mission
 	call RunOpenShopAfterBoss
 	ld hl, wRunWins
 	inc [hl]
@@ -1067,6 +1078,9 @@ RunGetLostBattleBit:
 ; gives every reward that hasn't been given yet.
 ; each one is crossed off before it's given, so turning the game off can't repeat it
 RunGiveRewards:
+	ld a, [wRunMission]
+	or a
+	call nz, RunAnnounceMission
 	ld a, [wRunAnnounceLoss]
 	or a
 	call nz, RunAnnounceLoss
@@ -1966,6 +1980,12 @@ RunPickGoal:
 	xor a ; FALSE
 	ld [wRunGoalMet], a
 	ret
+
+RunAnnounceMission:
+	call RunMissionOutro
+	xor a ; RUN_GOAL_NONE
+	ld [wRunMission], a
+	jp RunSave
 
 RunAnnounceLoss:
 	call RunClearScreen

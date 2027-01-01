@@ -3338,6 +3338,11 @@ wRunAugments::
 wRunGoalScore::
 	ds $1
 
+; goal of the battle that just ended, with RUN_MISSION_MET_F set if it was met,
+; until the player is told about it. RUN_GOAL_NONE if there's nothing to tell
+wRunMission::
+	ds $1
+
 ; sets to choose from for the next booster pack: positions in RunPacks, plus 1. 0 if not picked yet
 wRunPackOffers::
 	ds NUM_RUN_PACK_OFFERS

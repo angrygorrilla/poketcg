@@ -52,15 +52,21 @@ RunGetScore:
 ; adds the points of the goal that was met
 RunAddGoalScore:
 	call RunGetGoal
-	ld b, RUN_SCORE_GOAL / RUN_SCORE_UNIT
-	bit RUN_GOAL_HARD_F, [hl]
-	jr z, .add
-	ld b, RUN_SCORE_HARD_GOAL / RUN_SCORE_UNIT
-.add
+	call RunGetGoalPoints
 	ld hl, wRunGoalScore
-	ld a, [hl]
-	add b
+	add [hl]
 	ld [hl], a
+	ret
+
+; input:
+;	hl = data of a goal
+; output:
+;	a = its points, in units of RUN_SCORE_UNIT
+RunGetGoalPoints:
+	bit RUN_GOAL_HARD_F, [hl]
+	ld a, RUN_SCORE_GOAL / RUN_SCORE_UNIT
+	ret z
+	ld a, RUN_SCORE_HARD_GOAL / RUN_SCORE_UNIT
 	ret
 
 ; output:
