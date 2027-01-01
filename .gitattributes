@@ -30,3 +30,5 @@
 *.1bpp binary diff=hex
 *.lz binary diff=hex
 *.bgmap binary diff=hex
+
+*.wasm binary
