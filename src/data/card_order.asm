@@ -507,7 +507,10 @@ CardsInOrder:
 	dw WALLYS_TRAINING
 	dw WARP_POINT
 .End ; lists of cards to collect don't have the rest
-	assert_table_length NUM_CARDS
+	dw SHADOW_RAYQUAZA_EX
+	dw SHADOW_RAYQUAZA_EX_2
+	dw SHADOW_RAYQUAZA_EX_3
+	assert_table_length NUM_ALL_CARDS
 
 ; position of each card ID in CardsInOrder
 CardOrderPositions:
@@ -1014,5 +1017,8 @@ CardOrderPositions:
 	dw 499 ; UNDERGROUND_EXPEDITION
 	dw 500 ; WALLYS_TRAINING
 	dw 501 ; WARP_POINT
-	assert_table_length NUM_CARDS
+	dw 502 ; SHADOW_RAYQUAZA_EX
+	dw 503 ; SHADOW_RAYQUAZA_EX_2
+	dw 504 ; SHADOW_RAYQUAZA_EX_3
+	assert_table_length NUM_ALL_CARDS
 .End
