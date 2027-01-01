@@ -506,8 +506,8 @@ CardsInOrder:
 	dw UNDERGROUND_EXPEDITION
 	dw WALLYS_TRAINING
 	dw WARP_POINT
+.End ; lists of cards to collect don't have the rest
 	assert_table_length NUM_CARDS
-.End
 
 ; position of each card ID in CardsInOrder
 CardOrderPositions:
@@ -1015,3 +1015,4 @@ CardOrderPositions:
 	dw 500 ; WALLYS_TRAINING
 	dw 501 ; WARP_POINT
 	assert_table_length NUM_CARDS
+.End

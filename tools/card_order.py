@@ -90,7 +90,14 @@ def load_cards():
     return cards
 
 
+def count_collectible(cards):
+    """the last IDs can be cards that the player can't have, after NUM_CARDS"""
+    constants = read("src/constants/card_constants.asm")
+    return len(re.findall(r"^\tconst \w+", constants[:constants.index("DEF NUM_CARDS ")], re.M))
+
+
 def sort_cards(cards):
+    collectible = count_collectible(cards)
     parent = dict()
     for _, kind, name, pre in cards.values():
         if "PKMN" not in kind:
@@ -109,6 +116,8 @@ def sort_cards(cards):
         first[line] = min(first.get(line, 999), DEX[mon] if mon in parent or mon in parent.values() else line)
     def key(card_id):
         _, kind, name, _ = cards[card_id]
+        if card_id > collectible:
+            return (3, 0, (), card_id)
         if "PKMN" in kind:
             p = path(species(name))
             return (1, first[p[0]], p, card_id)
@@ -128,11 +137,14 @@ def main():
              "; card IDs in the order that lists of cards are shown in: Energy, Pokemon by Pokedex number with each",
              "; evolution line together, and Trainers by name",
              "CardsInOrder:", "\ttable_width 2"]
-    lines += [f"\tdw {cards[i][0]}" for i in order]
-    lines += [f"\tassert_table_length {count}", ".End", "", "; position of each card ID in CardsInOrder", "CardOrderPositions:", "\ttable_width 2"]
+    collectible = count_collectible(cards)
+    lines += [f"\tdw {cards[i][0]}" for i in order[:collectible]]
+    lines += [".End ; lists of cards to collect don't have the rest"]
+    lines += [f"\tdw {cards[i][0]}" for i in order[collectible:]]
+    lines += [f"\tassert_table_length {count}", "", "; position of each card ID in CardsInOrder", "CardOrderPositions:", "\ttable_width 2"]
     position = {card: n for n, card in enumerate(order)}
     lines += [f"\tdw {position[i]:3} ; {cards[i][0]}" for i in sorted(cards)]
-    lines += [f"\tassert_table_length {count}", ""]
+    lines += [f"\tassert_table_length {count}", ".End", ""]
     new = "\n".join(lines)
     if "--check" in sys.argv:
         if not os.path.exists(OUT) or read("src/data/card_order.asm") != new:
