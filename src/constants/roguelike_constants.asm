@@ -105,3 +105,22 @@ DEF RUN_GOAL_HARD EQU 1 << RUN_GOAL_HARD_F
 
 DEF RUN_BATTLE_BOSS  EQU 1 << RUN_BATTLE_BOSS_F
 DEF RUN_BATTLE_FINAL EQU (1 << RUN_BATTLE_FINAL_F) | RUN_BATTLE_BOSS
+
+; points that make the score of a run. they are kept in units of RUN_SCORE_UNIT, to fit in a byte
+DEF RUN_SCORE_UNIT       EQU 50
+DEF RUN_SCORE_WIN        EQU 100
+DEF RUN_SCORE_BOSS       EQU 250
+DEF RUN_SCORE_FINAL_BOSS EQU 500
+DEF RUN_SCORE_GOAL       EQU 50
+DEF RUN_SCORE_HARD_GOAL  EQU 100
+
+; decks to start a run with
+DEF NUM_RUN_STARTERS    EQU 8
+DEF NUM_RUN_EXTRA_CARDS EQU 20 ; that come with each of the decks that have to be unlocked
+DEF NUM_RUN_WILD_TYPES  EQU 6 ; not counting Colorless
+DEF RUN_STARTER_SIZE   EQU 9 ; of an entry in RunStarters
+DEF RUN_WILD_TYPE_SIZE EQU 5 ; of an entry in RunWildTypes
+DEF RUN_WILD_LINE_SIZE EQU 6 ; of an entry in RunWildLines
+DEF RUN_WILD_MIN_POKEMON       EQU 21
+DEF RUN_WILD_MIN_EXTRA_POKEMON EQU 15
+DEF wRunWildUsed EQUS "wDuelTempList" ; TRUE for each of RunWildLines that was picked

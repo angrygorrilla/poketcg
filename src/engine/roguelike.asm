@@ -384,18 +384,8 @@ RunStart:
 	farcall FlashWhiteScreen
 	ldtx hl, RunIntroText
 	call RunMessage
-	call RunClearScreen
-	lb de, 0, 12
-	lb bc, 20, 6
-	call DrawRegularTextBox
-	lb de, 1, 14
-	ldtx hl, RunChooseStarterText
-	call RunPrint
-	ld hl, .StarterMenu
-	call RunMenu
-	cp $ff
-	scf
-	ret z
+	call RunChooseStarter
+	ret c
 	push af
 
 ; no cards at all
@@ -414,7 +404,7 @@ RunStart:
 
 ; the starter deck, its extra cards and basic Energy
 	pop af
-	farcall _AddStarterDeck
+	call RunAddStarter
 	call EnableSRAM
 	ld hl, .BasicEnergy
 .loop_energy
@@ -473,22 +463,16 @@ RunStart:
 	ret z ; no runs yet
 	lb de, 2, 6
 	ldtx hl, RunRecordText
+	call RunPrint
+	; runs from before there were scores don't have one
+	call RunLoadBestScore
+	or a
+	ret z
+	call RunGetPoints
+	ld_var_hl wTxRam3
+	lb de, 2, 8
+	ldtx hl, RunBestScoreText
 	jp RunPrint
-
-.StarterMenu
-	db  0, 0 ; menu coords
-	db 20, 8 ; menu text box dimensions
-
-	db  3, 2 ; text alignment for InitTextPrinting
-	tx RunStartersText
-	db $ff
-
-	db 1, 2 ; cursor x, cursor y
-	db 1 ; y displacement between items
-	db 3 ; number of items
-	db SYM_CURSOR_R ; cursor tile number
-	db SYM_SPACE ; tile behind cursor
-	dw NULL ; function pointer if non-0
 
 .BasicEnergy
 	dw GRASS_ENERGY
@@ -653,6 +637,12 @@ RunDrawHub:
 	call DrawRegularTextBox
 	lb de, 1, 0
 	ldtx hl, RunTitleText
+	call RunPrint
+	call RunGetScore
+	call RunGetPoints
+	ld_var_hl wTxRam3
+	lb de, 11, 0
+	ldtx hl, RunHubScoreText
 	call RunPrint
 
 	ld a, [wRunBattle]
@@ -962,7 +952,7 @@ RunRecordResult:
 	ld a, NUM_RUN_LOSS_COINS
 	ld [wRunRewardCoins], a
 	call RunPickGoal
-	jr .save
+	jp .save
 .won
 	call RunCheckGoal
 	call RunOpenShopAfterBoss
@@ -1009,6 +999,7 @@ RunRecordResult:
 	call RunRaiseRareChance
 	ld a, [wRunGoal]
 	ld [wRunRewardGoal], a
+	call RunAddGoalScore
 	; one of RunSpecialPacks for a boss, or a normal booster pack
 	ld hl, wRunRewardPacks
 	ld a, [wRunRewardOffers] ; TRUE if it was a boss
@@ -2210,6 +2201,7 @@ RunVictory:
 	call RunMessage
 	call WaitForSongToFinish
 	call ResumeSong
+	call RunShowScore
 	ld a, BANK(sRunsWon)
 	call BankswitchSRAM
 	ld hl, sRunsWon
@@ -2227,6 +2219,7 @@ RunOver:
 	ld [wTxRam3 + 1], a
 	ldtx hl, RunOverText
 	call RunMessage
+	call RunShowScore
 ;	fallthrough
 
 ; erases the run, and returns carry

@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $658
+	ds $64c
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3201,6 +3201,20 @@ wRunAttackPointer::
 ; augments of the boss, in the same format as wRunAugments. it isn't saved, since it only depends on the battle
 wRunBossAugments::
 	ds 9 * 2
+
+; copy of sRunBestScore
+wRunBestScore::
+	ds $1
+
+; used to make a starting deck in wPlayerDeck: where the next card goes, and how many there are
+wRunDeckDest::
+	ds $2
+wRunDeckCount::
+	ds $1
+; random order of the types for Wild Start, and then Colorless. see RunWildTypes
+wRunWildTypes::
+	ds NUM_RUN_WILD_TYPES + 1
+	ds $1
 
 ; state of the run. a copy of it is saved in sRunData
 wRunData::
@@ -3307,6 +3321,10 @@ wRunRewardAugment::
 ; see engine/roguelike_augments.asm
 wRunAugments::
 	ds NUM_RUN_AUGMENTS * 2
+
+; points from goals, in units of RUN_SCORE_UNIT. see RunGetScore
+wRunGoalScore::
+	ds $1
 
 ; sets to choose from for the next booster pack: positions in RunPacks, plus 1. 0 if not picked yet
 wRunPackOffers::

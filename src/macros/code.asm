@@ -118,6 +118,14 @@ MACRO? ld_de_var_hl ; variable
 	ld d, [hl]
 ENDM
 
+; loads hl in the 2-byte variable \1
+MACRO? ld_var_hl
+	ld a, l
+	ld [\1 + 0], a
+	ld a, h
+	ld [\1 + 1], a
+ENDM
+
 ; loads de in the 2-byte variable \1
 MACRO? ld_var_de
 	ld a, e
