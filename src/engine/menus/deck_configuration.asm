@@ -943,7 +943,17 @@ DrawCardTypeIcons:
 	ld de, v0Tiles2 + ICON_TILE_ENERGY tiles
 	ld b, 4
 	call CopyFontsOrDuelGraphicsTiles
+	ld a, [wConsole]
+	cp CONSOLE_CGB
+	jr nz, .draw_icons
+	call BankswitchVRAM1
+	ld hl, MetalDarknessIconGraphics
+	ld de, v0Tiles2 + ICON_TILE_METAL_DARKNESS tiles
+	ld b, 4
+	call CopyFontsOrDuelGraphicsTiles
+	call BankswitchVRAM0
 
+.draw_icons
 	ld hl, .CardTypeIcons
 .loop
 	ld a, [hli]
@@ -988,7 +998,7 @@ DrawCardTypeIcons:
 	db ICON_TILE_LIGHTNING,   6, 2
 	db ICON_TILE_FIGHTING,    8, 2
 	db ICON_TILE_PSYCHIC,    10, 2
-	db ICON_TILE_METAL,      12, 2
+	db ICON_TILE_METAL_DARKNESS, 12, 2
 	db ICON_TILE_COLORLESS,  14, 2
 	db ICON_TILE_TRAINER,    16, 2
 	db ICON_TILE_ENERGY,     18, 2
@@ -1051,7 +1061,7 @@ CreateFilteredCardList:
 	ld de, $0
 	ld b, a ; input card type
 .loop_card_ids
-	inc de
+	call GetNextCardInOrder
 	call GetCardType
 	jr c, .store_count
 	ld c, a
@@ -2675,7 +2685,7 @@ PrintCurDeckNumberAndName:
 	call ProcessText
 	ret
 
-; sorts wCurDeckCards by ID
+; sorts wCurDeckCards in the order that cards are shown in
 SortCurDeckCardsByID:
 	ld hl, wCurDeckCards
 	farcall SortCardIDList
@@ -2683,7 +2693,7 @@ SortCurDeckCardsByID:
 
 ; goes through list in wCurDeckCards, and for each card in it
 ; creates list in wUniqueDeckCardList of all unique cards
-; it finds (assuming wCurDeckCards is sorted by ID)
+; it finds (assuming wCurDeckCards is sorted)
 ; also counts the total number of the different cards
 CreateCurDeckUniqueCardList:
 	xor a
@@ -2947,6 +2957,7 @@ GetCardTypeIconPalette:
 	db ICON_TILE_FIGHTING,        3
 	db ICON_TILE_PSYCHIC,         3
 	db ICON_TILE_METAL,           0
+	db ICON_TILE_METAL_DARKNESS,  %1000 ; VRAM bank 1
 	db ICON_TILE_COLORLESS,       0
 	db ICON_TILE_ENERGY,          2
 	db ICON_TILE_BASIC_POKEMON,   2

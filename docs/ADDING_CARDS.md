@@ -4,8 +4,9 @@ Card IDs are two bytes. This hack uses `$001`–`$0fd`, and `$1ff` is the highes
 (the save data has 9 bits for each card of a deck). Always add new cards at the end:
 save data refers to cards by ID.
 
-1. **ID:** add a `const` in `src/constants/card_constants.asm`. Lists of cards are shown in this order: Energy, then Pokémon
-   by name (Team Aqua's Mightyena next to Mightyena), then Trainers by name. See [below](#card-ids-in-code) about saves.
+1. **ID:** add a `const` in `src/constants/card_constants.asm`. Add it at the
+   end, so that saves still work, see [below](#card-ids-in-code). Then run `tools/card_order.py`, which puts it in its place
+   in the lists of cards: Energy, then Pokémon by Pokédex number with each evolution line together, then Trainers.
 2. **Data:** in `src/data/cards.asm`, add a `card_pointer` before the final `NULL` in `CardPointers`
    (same order as the IDs), then the card itself. It can be in any ROM bank. Copying a similar card is easiest.
    Cards that share a `Name` text count together towards the 4-per-deck limit.
@@ -70,9 +71,9 @@ add a `<Name>ExCardGfx` entry at the end of `src/gfx.asm`, and point the card's 
 
 - A card ID goes in `de` (`GetCardIDFromDeckIndex`, `LoadCardDataToBuffer1_FromCardID`, `GetCardName`...).
   Routines that need two take the second one in `bc`.
-- A new card in its place in the list gives the cards after it new numbers. Then also change the last byte of the save
-  signature in `src/home/clear_sram.asm`, so that old saves are erased. To keep old saves working, add the card at the end of
-  the list instead (it's also at the end of the album and the deck builder then).
+- Add new cards at the end of the list, so that the other cards keep their numbers and saves still work. The order that
+  players see doesn't depend on it, see `tools/card_order.py`. If the numbers do change, also change the last byte of the
+  save signature in `src/home/clear_sram.asm`, so that old saves are erased.
 - `$0000` means no card, and ends lists of card IDs. Lists of deck indexes (0–59) still end in `$ff`.
 - Compare with the macros in `src/macros/code.asm`:
 

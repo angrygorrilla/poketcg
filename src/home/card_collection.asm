@@ -29,6 +29,11 @@ AddCardToCollection::
 	farcall _AddCardToCollection
 	ret
 
+; returns in de the ID of the card that is shown after card de in lists, or of the first one if de = 0
+GetNextCardInOrder::
+	farcall _GetNextCardInOrder
+	ret
+
 ; remove a card with id given in de from sCardCollection (decrement its count if non-0)
 RemoveCardFromCollection::
 	farcall _RemoveCardFromCollection
