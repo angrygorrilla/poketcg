@@ -153,7 +153,7 @@ RunFewEvolutionsName:
 	done
 
 RunFewEvolutionsDescription:
-	text "Have 4 or fewer Evolution cards in"
+	text "Have 6 or fewer Evolution cards in"
 	line "your deck."
 	done
 

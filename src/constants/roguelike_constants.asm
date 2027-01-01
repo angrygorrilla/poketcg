@@ -85,7 +85,7 @@ DEF RUN_MENU_PARAMS_SIZE EQU $11 ; same as wStartMenuParams
 	const RUN_GOAL_DRAW_IT_ALL    ; 8
 DEF NUM_RUN_GOALS EQU const_value - 1
 
-DEF RUN_MAX_EVOLUTIONS     EQU 4 ; for RUN_GOAL_FEW_EVOLUTIONS
+DEF RUN_MAX_EVOLUTIONS     EQU 6 ; for RUN_GOAL_FEW_EVOLUTIONS
 DEF RUN_MAX_TRAINERS       EQU 13 ; for RUN_GOAL_FEW_TRAINERS, in runs without wRunMaxTrainers
 DEF RUN_QUICK_WIN_TURNS    EQU 6 ; for RUN_GOAL_QUICK_WIN: this many turns, plus 1 for each Prize card
 DEF NUM_RUN_FIRST_GOALS    EQU RUN_GOAL_QUICK_WIN ; the first battle only has goals up to this one, which a starter deck can meet
