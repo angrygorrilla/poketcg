@@ -1,12 +1,15 @@
 ; Roguelike mode (engine/roguelike.asm)
 
 ; change this when wRunData changes, so that a run saved with the old format is dropped instead of misread
-DEF RUN_DATA_VERSION EQU 5
+DEF RUN_DATA_VERSION EQU 6
+; runs of this version only lack the last part of wRunData
+DEF RUN_DATA_OLD_VERSION EQU 4
+DEF RUN_DATA_OLD_SIZE EQU $3a
 
 DEF NUM_RUN_BATTLES EQU 11
 DEF MAX_RUN_LOSSES  EQU 3
 DEF RUN_FIRST_FATAL_BATTLE EQU 9 ; from this battle on (0 is the first one), a single loss ends the run
-DEF MAX_RUN_DATA_SIZE EQU $40
+DEF MAX_RUN_DATA_SIZE EQU $60
 DEF NUM_RUN_COINS   EQU 5 ; coins flipped for booster packs after each win
 DEF NUM_RUN_LOSS_COINS EQU 3 ; and after each loss
 DEF NUM_RUN_OFFERS  EQU 3 ; staple Trainers to choose from after a boss
@@ -23,11 +26,16 @@ DEF NUM_RUN_SHOP_AUGMENTS EQU 1
 
 ; kinds of augments (engine/roguelike_augments.asm)
 DEF RUN_AUGMENT_TOUGH    EQU 1 ; more HP
+DEF RUN_AUGMENT_PIERCING EQU 2 ; its attacks ignore Resistance
+DEF RUN_AUGMENT_STUNNING EQU 3 ; its attacks may Paralyze
+DEF RUN_AUGMENT_BORROWED EQU 4 ; an attack from another card
 DEF RUN_AUGMENT_SHIELDED EQU 8 ; to 15: Resistance to the type that is that many after FIRE
-DEF NUM_RUN_AUGMENT_KINDS EQU 2
+DEF RUN_AUGMENT_DONOR    EQU 16 ; to 19: not an augment, but the card and slot that RUN_AUGMENT_BORROWED is from
+DEF NUM_RUN_AUGMENT_KINDS  EQU 5
+DEF NUM_RUN_AUGMENT_OFFERS EQU 3
 DEF NUM_RUN_AUGMENT_TYPES EQU 8
 DEF RUN_AUGMENT_HP        EQU 10
-DEF NUM_RUN_AUGMENTS      EQU 8 ; most in a run. there are 3 bosses and 3 shops that give one each
+DEF NUM_RUN_AUGMENTS      EQU 12 ; entries in wRunAugments. 3 bosses and 3 shops give one each, and some need 2 entries
 DEF MAX_RUN_CARD_AUGMENTS EQU 2 ; most on a card
 
 ; wRunShopState constants

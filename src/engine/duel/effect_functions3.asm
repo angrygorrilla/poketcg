@@ -888,6 +888,8 @@ ApplyHighPressureSystem:
 ; Magnetic Storm: return carry if the attacker (the opponent of the turn holder) is
 ; Psychic or Fighting, so that the turn holder's Resistance doesn't matter
 IsResistanceIgnored::
+	farcall RunIsResistancePierced
+	ret c
 	; Vaporeon's Aqua Sonic
 	ld a, [wLoadedAttackEffectCommands + 0]
 	cp LOW(VaporeonAquaSonicEffectCommands)

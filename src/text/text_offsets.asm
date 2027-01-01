@@ -3565,12 +3565,12 @@ TextOffsets::
 	textpointer ChooseCardWithAttackText                           ; 0x0de7
 	textpointer PokemonUnderItText                                 ; 0x0de8
 	textpointer CantUseThatAttackText                              ; 0x0de9
-	textpointer Item5SkyPillarText                               ; 0x0dea
-	textpointer Item6DesertRuinsText                             ; 0x0deb
-	textpointer SkyPillarBoosterText                             ; 0x0dec
-	textpointer DesertRuinsBoosterText                           ; 0x0ded
-	textpointer AddAllCardsText                                  ; 0x0dee
-	textpointer AddedAllCardsText                                ; 0x0def
+	textpointer Item5SkyPillarText                                 ; 0x0dea
+	textpointer Item6DesertRuinsText                               ; 0x0deb
+	textpointer SkyPillarBoosterText                               ; 0x0dec
+	textpointer DesertRuinsBoosterText                             ; 0x0ded
+	textpointer AddAllCardsText                                    ; 0x0dee
+	textpointer AddedAllCardsText                                  ; 0x0def
 	textpointer AquaTranceDescription                              ; 0x0df0
 	textpointer SlowActingPoisonDescription                        ; 0x0df1
 	textpointer OpponentSwitchesDescription                        ; 0x0df2
@@ -4266,28 +4266,53 @@ TextOffsets::
 	textpointer RunLeaveShopText                                   ; 0x10a4
 	textpointer RunLeaveLastShopText                               ; 0x10a5
 	textpointer RunShopBuyPackText                                 ; 0x10a6
-	textpointer RunPackTitleText                                   ; 0x10a7
-	textpointer RunPacksLeftText                                   ; 0x10a8
-	textpointer RunAugmentTitleText                                ; 0x10a9
-	textpointer RunAugmentTypeTitleText                            ; 0x10aa
-	textpointer RunAugmentKindsText                                ; 0x10ab
-	textpointer RunAugmentHelpText                                 ; 0x10ac
-	textpointer RunAugmentTypesText                                ; 0x10ad
-	textpointer RunTypeFireText                                    ; 0x10ae
-	textpointer RunTypeGrassText                                   ; 0x10af
-	textpointer RunTypeLightningText                               ; 0x10b0
-	textpointer RunTypeWaterText                                   ; 0x10b1
-	textpointer RunTypeFightingText                                ; 0x10b2
-	textpointer RunTypePsychicText                                 ; 0x10b3
-	textpointer RunTypeMetalText                                   ; 0x10b4
-	textpointer RunTypeDarknessText                                ; 0x10b5
-	textpointer RunAugmentDeckText                                 ; 0x10b6
-	textpointer RunAugmentChooseCardText                           ; 0x10b7
-	textpointer RunAugmentFullText                                 ; 0x10b8
-	textpointer RunAlreadyResistsText                              ; 0x10b9
-	textpointer RunConfirmToughText                                ; 0x10ba
-	textpointer RunConfirmShieldedText                             ; 0x10bb
-	textpointer RunAugmentDoneText                                 ; 0x10bc
-	textpointer RunShopAugmentText                                 ; 0x10bd
-	textpointer RunShopAugmentDescription                          ; 0x10be
-	textpointer RunShopBuyAugmentText                              ; 0x10bf
+	textpointer RunAugmentTitleText                                ; 0x10a7
+	textpointer RunAugmentTypeTitleText                            ; 0x10a8
+	textpointer RunAugmentHelpText                                 ; 0x10a9
+	textpointer RunAugmentTypesText                                ; 0x10aa
+	textpointer RunTypeFireText                                    ; 0x10ab
+	textpointer RunTypeGrassText                                   ; 0x10ac
+	textpointer RunTypeLightningText                               ; 0x10ad
+	textpointer RunTypeWaterText                                   ; 0x10ae
+	textpointer RunTypeFightingText                                ; 0x10af
+	textpointer RunTypePsychicText                                 ; 0x10b0
+	textpointer RunTypeMetalText                                   ; 0x10b1
+	textpointer RunTypeDarknessText                                ; 0x10b2
+	textpointer RunAugmentDeckText                                 ; 0x10b3
+	textpointer RunAugmentChooseCardText                           ; 0x10b4
+	textpointer RunAugmentFullText                                 ; 0x10b5
+	textpointer RunAlreadyResistsText                              ; 0x10b6
+	textpointer RunAugmentDoneText                                 ; 0x10b7
+	textpointer RunShopAugmentText                                 ; 0x10b8
+	textpointer RunShopAugmentDescription                          ; 0x10b9
+	textpointer RunShopBuyAugmentText                              ; 0x10ba
+	textpointer RunToughName                                       ; 0x10bb
+	textpointer RunToughDescription                                ; 0x10bc
+	textpointer RunShieldedName                                    ; 0x10bd
+	textpointer RunShieldedDescription                             ; 0x10be
+	textpointer RunPiercingName                                    ; 0x10bf
+	textpointer RunPiercingDescription                             ; 0x10c0
+	textpointer RunStunningName                                    ; 0x10c1
+	textpointer RunStunningDescription                             ; 0x10c2
+	textpointer RunBorrowedName                                    ; 0x10c3
+	textpointer RunBorrowedDescription                             ; 0x10c4
+	textpointer RunSkipAugmentText                                 ; 0x10c5
+	textpointer RunAugmentSameText                                 ; 0x10c6
+	textpointer RunAugmentNoRoomText                               ; 0x10c7
+	textpointer RunConfirmAugmentText                              ; 0x10c8
+	textpointer RunToughEffectText                                 ; 0x10c9
+	textpointer RunShieldedEffectText                              ; 0x10ca
+	textpointer RunPiercingEffectText                              ; 0x10cb
+	textpointer RunStunningEffectText                              ; 0x10cc
+	textpointer RunBorrowedEffectText                              ; 0x10cd
+	textpointer RunDonorTypeTitleText                              ; 0x10ce
+	textpointer RunDonorAttackTitleText                            ; 0x10cf
+	textpointer RunDonorTypesText                                  ; 0x10d0
+	textpointer RunNoDonorsText                                    ; 0x10d1
+	textpointer RunChooseDonorText                                 ; 0x10d2
+	textpointer RunDonorListText                                   ; 0x10d3
+	textpointer RunDonorAttackDescription                          ; 0x10d4
+	textpointer RunNoAugmentsText                                  ; 0x10d5
+	textpointer RunAugmentsTitleText                               ; 0x10d6
+	textpointer RunPackTitleText                                   ; 0x10d7
+	textpointer RunPacksLeftText                                   ; 0x10d8

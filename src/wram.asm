@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $690
+	ds $66a
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3188,6 +3188,16 @@ wRunAugmentCard::
 	ds $2
 wRunAugmentKind::
 	ds $1
+; card ID and slot of the attack, for RUN_AUGMENT_BORROWED
+wRunAugmentDonor::
+	ds $2
+wRunAugmentSlot::
+	ds $1
+; TRUE to load cards without their augments
+wRunShowPrintedCards::
+	ds $1
+wRunAttackPointer::
+	ds $2
 
 ; state of the run. a copy of it is saved in sRunData
 wRunData::
@@ -3233,10 +3243,6 @@ wRunRewardTrainers:: ; how many random staple Trainers
 ; staple Trainers to choose 1 from: positions in RunStaples, plus 1. 0 if there's nothing to choose
 wRunRewardOffers::
 	ds NUM_RUN_OFFERS
-
-; sets to choose from for the next booster pack: positions in RunPacks, plus 1. 0 if not picked yet
-wRunPackOffers::
-	ds NUM_RUN_PACK_OFFERS
 
 ; which of RunSpecialPacks were already given in this run, 1 bit each
 wRunSpecialPacksGiven::
@@ -3291,13 +3297,17 @@ wRunLossTakenBack::
 wRunShopAugments::
 	ds $1
 
-; TRUE if there's an augment that hasn't been given yet
+; TRUE if there's an augment that hasn't been given yet, or its offers (see RunPickAugmentOffers)
 wRunRewardAugment::
 	ds $1
 
 ; see engine/roguelike_augments.asm
 wRunAugments::
 	ds NUM_RUN_AUGMENTS * 2
+
+; sets to choose from for the next booster pack: positions in RunPacks, plus 1. 0 if not picked yet
+wRunPackOffers::
+	ds NUM_RUN_PACK_OFFERS
 
 wRunDataEnd::
 
