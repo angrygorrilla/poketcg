@@ -1593,6 +1593,7 @@ PlayAttackAnimation_DealAttackDamage::
 	ldh [hTempPlayAreaLocation_ff9d], a
 	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
 	call TryExecuteEffectCommandFunction
+	farcall RunStunningEffect
 	call ApplyDamageModifiers_DamageToTarget
 	call ApplyTransparencyIfApplicable
 	bank1call UseStrengthCharm

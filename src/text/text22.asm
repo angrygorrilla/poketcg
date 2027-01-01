@@ -56,6 +56,7 @@ RunStartersText:
 RunMenuText:
 	text "Battle"
 	line "Goal and rewards"
+	line "Augments"
 	line "Edit decks"
 	line "Save and quit"
 	line "Give up"
@@ -497,11 +498,6 @@ RunAugmentTypeTitleText:
 	text " New Resistance "
 	done
 
-RunAugmentKindsText:
-	text "Tough: +10 HP"
-	line "Shielded: a new Resistance"
-	done
-
 RunAugmentHelpText:
 	text "Improves a Pokémon in your deck"
 	line "until the run ends. It works on"
@@ -556,8 +552,8 @@ RunAugmentDeckText:
 	done
 
 RunAugmentChooseCardText:
-	text "Choose the card"
-	line "to improve."
+	text "Improve which?"
+	line "START: see it"
 	done
 
 RunAugmentFullText:
@@ -567,16 +563,6 @@ RunAugmentFullText:
 
 RunAlreadyResistsText:
 	text "It already has that Resistance."
-	done
-
-RunConfirmToughText:
-	text "Give <RAMTEXT>"
-	line "+10 HP?"
-	done
-
-RunConfirmShieldedText:
-	text "<RAMTEXT>: resist"
-	line "<RAMTEXT>?"
 	done
 
 RunAugmentDoneText:
@@ -589,11 +575,140 @@ RunShopAugmentText:
 	done
 
 RunShopAugmentDescription:
-	text "+10 HP or a new Resistance for every"
+	text "Choose 1 of 3 improvements for every"
 	line "copy of a Pokémon in your deck."
 	done
 
 RunShopBuyAugmentText:
 	text "Buy an augment?"
 	line "<RAMNUM> coins"
+	done
+
+RunToughName:
+	text "Tough"
+	done
+
+RunToughDescription:
+	text "+10 HP."
+	done
+
+RunShieldedName:
+	text "Shielded"
+	done
+
+RunShieldedDescription:
+	text "It gets Resistance to a type that"
+	line "you choose: 30 less damage."
+	done
+
+RunPiercingName:
+	text "Piercing"
+	done
+
+RunPiercingDescription:
+	text "Its attacks ignore Resistance."
+	done
+
+RunStunningName:
+	text "Stunning"
+	done
+
+RunStunningDescription:
+	text "When its attacks do damage, flip a"
+	line "coin. Heads: Paralyzed!"
+	done
+
+RunBorrowedName:
+	text "Borrowed Move"
+	done
+
+RunBorrowedDescription:
+	text "It gets an attack from another"
+	line "Pokémon you own, at the same cost."
+	done
+
+RunSkipAugmentText:
+	text "Go on without an augment?"
+	done
+
+RunAugmentSameText:
+	text "<RAMTEXT> already"
+	line "has this augment."
+	done
+
+RunAugmentNoRoomText:
+	text "<RAMTEXT> has"
+	line "no room for another attack."
+	done
+
+RunConfirmAugmentText:
+	text "Add this to every copy you own?"
+	done
+
+RunToughEffectText:
+	text "+10 HP"
+	done
+
+RunShieldedEffectText:
+	text "Resists <RAMTEXT>"
+	done
+
+RunPiercingEffectText:
+	text "Ignores Resistance"
+	done
+
+RunStunningEffectText:
+	text "May Paralyze when it does damage"
+	done
+
+RunBorrowedEffectText:
+	text "Attack: <RAMTEXT>"
+	done
+
+RunDonorTypeTitleText:
+	text " Borrow from type "
+	done
+
+RunDonorAttackTitleText:
+	text " Choose an attack "
+	done
+
+RunDonorTypesText:
+	text "Fire"
+	line "Grass"
+	line "Lightning"
+	line "Water"
+	line "Fighting"
+	line "Psychic"
+	line "Metal"
+	line "Darkness"
+	line "Colorless"
+	done
+
+RunNoDonorsText:
+	text "You own no Pokémon of this type"
+	line "with an attack to borrow."
+	done
+
+RunChooseDonorText:
+	text "Whose attack?"
+	line "START: see it"
+	done
+
+RunDonorListText:
+	text "Borrow from"
+	done
+
+RunDonorAttackDescription:
+	text "Damage: <RAMNUM>"
+	line "Energy cost:"
+	done
+
+RunNoAugmentsText:
+	text "No augments yet. Bosses and shops"
+	line "have them."
+	done
+
+RunAugmentsTitleText:
+	text " Augments "
 	done

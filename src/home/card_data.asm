@@ -69,6 +69,13 @@ LoadCardDataToHL_FromCardID::
 	pop hl
 	ret
 
+; copy bc bytes from a:hl to de
+CopyFarDataToDE::
+	call BankpushROM2
+	call CopyDataHLtoDE
+	call BankpopROM
+	ret
+
 ; return in a the type (TYPE_* constant) of the card with id at de
 GetCardType::
 	push hl

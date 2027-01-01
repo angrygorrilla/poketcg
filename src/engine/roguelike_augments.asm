@@ -1,16 +1,21 @@
 ; augments: permanent improvements to a Pokemon card for the rest of the run. each one applies to every
 ; copy of the card that the player has, and never to the opponent's.
-; they're in wRunAugments as 2 bytes each: the low byte of the card ID, and
-; RUN_AUGMENT_* constant * 2 + the high bit of the card ID. the first one that is 0 ends the list
+; they're in wRunAugments as entries of 2 bytes: the low byte of a card ID, and
+; RUN_AUGMENT_* constant * 2 + the high bit of the card ID. the first entry that is 0 ends the list.
+; RUN_AUGMENT_BORROWED is followed by another entry, for the card that the attack is from,
+; with RUN_AUGMENT_DONOR + the slot of the attack
 
 ; changes the data of a card that was just loaded, if it's the player's
 ; input:
 ;	hl = wLoadedCard1 or wLoadedCard2
 RunApplyAugments::
+	ld a, [wRunShowPrintedCards]
+	or a
+	ret nz
 	ld a, [wRunInBattle]
 	or a
 	jr z, .player ; only the player's cards are shown outside of battles
-	; in a duel, cards are always loaded during their owner's turn when their HP or Resistance matters
+	; in a duel, cards are always loaded during their owner's turn when it matters
 	ldh a, [hWhoseTurn]
 	cp PLAYER_TURN
 	ret nz
@@ -37,11 +42,17 @@ RunApplyAugments::
 
 ; a = RUN_AUGMENT_* constant
 .Apply
+	cp RUN_AUGMENT_DONOR
+	ret nc ; this card gave an attack to another one
 	push hl
+	push de
 	push bc
 	cp RUN_AUGMENT_SHIELDED
 	jr nc, .shielded
-; RUN_AUGMENT_TOUGH
+	cp RUN_AUGMENT_BORROWED
+	jr z, .borrowed
+	cp RUN_AUGMENT_TOUGH
+	jr nz, .done ; only matters when it attacks
 	ld bc, wLoadedCard1HP - wLoadedCard1
 	add hl, bc
 	ld a, [hl]
@@ -58,10 +69,124 @@ RunApplyAugments::
 	add hl, bc
 	or [hl]
 	ld [hl], a
+	jr .done
+.borrowed
+	push bc
+	call RunFindEmptyAttackSlot
+	pop bc
+	jr c, .done
+	; hl = the empty slot
+	ld a, [bc]
+	ld e, a
+	inc bc
+	ld a, [bc]
+	srl a ; carry = high bit of the card ID
+	ld c, a
+	ld a, 0
+	adc a
+	ld d, a
+	ld a, c
+	sub RUN_AUGMENT_DONOR
+	call RunCopyPrintedAttack
 .done
 	pop bc
+	pop de
 	pop hl
 	ret
+
+; input:
+;	hl = wLoadedCard1 or wLoadedCard2
+; output:
+;	hl = its first empty attack slot
+;	carry set if there's none
+RunFindEmptyAttackSlot:
+	ld bc, wLoadedCard1Atk1Name - wLoadedCard1
+	add hl, bc
+	ld b, NUM_ATTACK_SLOTS
+.loop_slots
+	ld a, [hli]
+	or [hl]
+	dec hl
+	jr z, .found
+	ld a, l
+	add ATTACK_DATA_LENGTH
+	ld l, a
+	jr nc, .no_carry
+	inc h
+.no_carry
+	dec b
+	jr nz, .loop_slots
+	scf
+	ret
+.found
+	ld bc, wLoadedCard1Atk1 - wLoadedCard1Atk1Name
+	add hl, bc
+	or a
+	ret
+
+; copies an attack from the ROM data of a card
+; input:
+;	de = card ID
+;	a = slot of the attack
+;	hl = where to copy it to
+RunCopyPrintedAttack:
+	push hl
+	ld b, a
+	call GetCardPointer
+	pop de
+	ret c
+	ld c, a ; bank
+	ld a, b
+	sub NUM_ATTACK_SLOTS - NUM_EXTRA_ATTACK_SLOTS
+	jr nc, .extra_slot
+	ld a, b
+	ld b, 0
+	push bc
+	ld bc, CARD_DATA_ATTACK1
+	add hl, bc
+	or a
+	jr z, .got_slot
+	ld bc, ATTACK_DATA_LENGTH
+	add hl, bc
+.got_slot
+	pop bc
+	ld a, c
+	ld bc, ATTACK_DATA_LENGTH
+	jp CopyFarDataToDE
+
+; the attack is in ExtraAttackPointers
+.extra_slot
+	push de
+	push af
+	ld a, c
+	ld bc, CARD_DATA_EXTRA_ATTACKS
+	add hl, bc
+	ld de, wRunAttackPointer
+	ld bc, 1
+	call CopyFarDataToDE
+	ld a, [wRunAttackPointer]
+	ld l, a
+	ld h, 0
+	add hl, hl
+	ld bc, ExtraAttackPointers
+	add hl, bc
+	ld de, wRunAttackPointer
+	ld bc, 2
+	ld a, BANK(ExtraAttackPointers)
+	call CopyFarDataToDE
+	ld hl, wRunAttackPointer
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop af
+	or a
+	ld bc, ATTACK_DATA_LENGTH
+	jr z, .got_extra_slot
+	add hl, bc
+.got_extra_slot
+	pop de
+	ld a, BANK(ExtraAttackPointers)
+	jp CopyFarDataToDE
 
 ; input:
 ;	a = type (FIRE to DARKNESS)
@@ -79,7 +204,7 @@ RunGetTypeWR:
 	pop bc
 	ret
 
-; reads the augment at bc
+; reads the entry of wRunAugments at bc
 ; input:
 ;	de = card ID
 ; output:
@@ -117,25 +242,104 @@ RunReadAugment:
 	pop hl
 	ret
 
-; returns a = how many augments card de has
-RunCountAugments:
-	push hl
+; input:
+;	a = RUN_AUGMENT_* constant
+;	de = card ID
+; output:
+;	carry set if the card has that augment
+;	l = how many augments it has
+RunCheckAugment:
 	push bc
-	ld bc, wRunAugments
+	ld h, a
 	ld l, 0
+	ld bc, wRunAugments
+	xor a
+	push af ; a = 1 once it's found
 .loop
 	call RunReadAugment
 	jr z, .done
 	jr nc, .next
+	cp RUN_AUGMENT_DONOR
+	jr nc, .next
 	inc l
+	cp h
+	jr nz, .next
+	pop af
+	ld a, 1
+	push af
 .next
 	ld a, c
 	cp LOW(wRunAugments + NUM_RUN_AUGMENTS * 2)
 	jr nz, .loop
 .done
-	ld a, l
+	pop af
+	cp 1
+	ccf ; carry if a >= 1
 	pop bc
+	ret
+
+; input:
+;	a = RUN_AUGMENT_* constant
+; output:
+;	carry set if the player's Active Pokemon has it
+; preserves everything else
+RunDoesPlayerActiveHaveAugment:
+	push hl
+	push de
+	push bc
+	ld c, a
+	ldh a, [hWhoseTurn]
+	push af
+	ld a, PLAYER_TURN
+	ldh [hWhoseTurn], a
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	cp $ff
+	jr z, .no ; nc
+	call GetCardIDFromDeckIndex
+	ld a, c
+	call RunCheckAugment
+.no
+	pop bc ; b = whose turn it is
+	ld a, b
+	ldh [hWhoseTurn], a ; doesn't change the carry
+	pop bc
+	pop de
 	pop hl
+	ret
+
+; returns carry if the turn holder is being attacked by a Pokemon with RUN_AUGMENT_PIERCING.
+; preserves everything else
+RunIsResistancePierced::
+	ld a, [wRunActive]
+	or a
+	ret z
+	ldh a, [hWhoseTurn]
+	cp OPPONENT_TURN
+	ld a, RUN_AUGMENT_PIERCING
+	jr z, RunDoesPlayerActiveHaveAugment
+	or a
+	ret
+
+; called before the damage of an attack: flips a coin to Paralyze if the attacker has RUN_AUGMENT_STUNNING
+RunStunningEffect::
+	ld a, [wRunActive]
+	or a
+	ret z
+	ldh a, [hWhoseTurn]
+	cp PLAYER_TURN
+	ret nz
+	ld a, [wLoadedAttackCategory]
+	and RESIDUAL
+	ret nz
+	ld hl, wDamage
+	ld a, [hli]
+	or [hl]
+	ret z ; no damage
+	ld a, RUN_AUGMENT_STUNNING
+	call RunDoesPlayerActiveHaveAugment
+	ret nc
+	farcall Paralysis50PercentEffect
 	ret
 
 ; if there's an augment to give, asks the player for its kind and the card to put it on
@@ -143,48 +347,48 @@ RunGiveAugment:
 	ld a, [wRunRewardAugment]
 	or a
 	ret z
-	; is there room for it?
-	ld a, [wRunAugments + NUM_RUN_AUGMENTS * 2 - 1]
-	or a
-	jp nz, .done
+	cp TRUE
+	call z, RunPickAugmentOffers
 .choose_kind
 	call RunChooseAugment
+	jp c, .skip
 .choose_card
 	call RunChooseAugmentCard
 	jr c, .choose_kind
-	ld de, wLoadedCard1ID
-	ld a, [de]
-	inc de
-	ld c, a
-	ld a, [de]
-	ld d, a
-	ld e, c
-	ld_var_de wRunAugmentCard
-	call RunCountAugments
-	cp MAX_RUN_CARD_AUGMENTS
-	jr c, .has_room
-	ldtx hl, RunAugmentFullText
-	call .CardMessage
-	jr .choose_card
-.has_room
+	ld hl, wLoadedCard1ID
+	ld a, [hli]
+	ld [wRunAugmentCard + 0], a
+	ld a, [hl]
+	ld [wRunAugmentCard + 1], a
+	ld_de_var wRunAugmentCard
 	ld a, [wRunAugmentKind]
-	cp RUN_AUGMENT_TOUGH
-	jr z, .confirm
+	call RunCheckAugment
+	ld a, l
+	ld hl, RunAugmentMessages.Full
+	jp c, .maybe_twice
+.check_full
+	cp MAX_RUN_CARD_AUGMENTS
+	jp nc, .refuse
+	ld a, [wRunAugmentKind]
+	cp RUN_AUGMENT_SHIELDED
+	jr z, .choose_type
+	cp RUN_AUGMENT_BORROWED
+	jr nz, .confirm
+	; is there room for another attack?
+	ld hl, wLoadedCard1
+	call RunFindEmptyAttackSlot
+	ld hl, RunAugmentMessages.NoRoom
+	jp c, .refuse
+.choose_donor
+	call RunChooseBorrowedAttack
+	jr c, .choose_card
+	jr .confirm
+.choose_type
 	call RunChooseAugmentType
 	jr c, .choose_card
 .confirm
-	call RunClearScreen
-	xor a ; DOUBLE_SPACED
-	ld [wLineSeparation], a
-	call .LoadCard
-	ldtx hl, RunConfirmToughText
-	ld a, [wRunAugmentKind]
-	cp RUN_AUGMENT_TOUGH
-	jr z, .got_confirm_text
-	ldtx hl, RunConfirmShieldedText
-.got_confirm_text
-	call YesOrNoMenuWithText_SetCursorToYes
-	jr c, .choose_kind
+	call RunConfirmAugment
+	jp c, .choose_kind
 
 ; add it to the end of the list
 	ld hl, wRunAugments
@@ -196,44 +400,151 @@ RunGiveAugment:
 	dec hl
 	dec hl
 	ld_de_var wRunAugmentCard
-	ld [hl], e
-	inc hl
 	ld a, [wRunAugmentKind]
-	add a
-	or d
-	ld [hl], a
+	ld b, a
+	call .AddEntry
+	ld a, b
+	cp RUN_AUGMENT_BORROWED
+	jr nz, .added
+	ld_de_var wRunAugmentDonor
+	ld a, [wRunAugmentSlot]
+	add RUN_AUGMENT_DONOR
+	call .AddEntry
+.added
 	xor a ; FALSE
 	ld [wRunRewardAugment], a
 	call RunSave
-
+	call RunClearScreen
+	ld_de_var wRunAugmentCard
+	call LoadCardDataToBuffer1_FromCardID
+	ld_var_var wTxRam2, wLoadedCard1Name
+	farcall FlashWhiteScreen
 	ldtx hl, RunAugmentDoneText
-	call .CardMessage
-	call .LoadCard
+	call RunMessage
 	jp RunOpenCardPage
 
-.done
+.skip
 	xor a ; FALSE
 	ld [wRunRewardAugment], a
 	jp RunSave
 
-; shows message hl with the name of the card
-.CardMessage
+; the same augment again is fine if it adds up, which is only the case of these
+.maybe_twice
+	ld b, a
+	ld a, [wRunAugmentKind]
+	cp RUN_AUGMENT_TOUGH
+	jr z, .twice
+	cp RUN_AUGMENT_BORROWED
+	jr z, .twice
+	ld hl, RunAugmentMessages.Same
+.refuse
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	push hl
+	ld_var_var wTxRam2, wLoadedCard1Name
 	call RunClearScreen
-	call .LoadCard
 	farcall FlashWhiteScreen
 	pop hl
-	jp RunMessage
+	call RunMessage
+	jp .choose_card
+.twice
+	ld a, b
+	jp .check_full
 
-.LoadCard
-	ld_de_var wRunAugmentCard
-	call LoadCardDataToBuffer1_FromCardID
-	ld_var_var wTxRam2, wLoadedCard1Name
+; a = RUN_AUGMENT_* constant, de = card ID, hl = where to add it
+.AddEntry
+	ld [hl], e
+	inc hl
+	add a
+	or d
+	ld [hli], a
+	ret
+
+RunAugmentMessages:
+.Full
+	tx RunAugmentFullText
+.Same
+	tx RunAugmentSameText
+.NoRoom
+	tx RunAugmentNoRoomText
+
+; in the order of the bits of wRunRewardAugment
+RunAugmentKinds:
+	table_width 5
+	db RUN_AUGMENT_TOUGH
+	tx RunToughName
+	tx RunToughDescription
+	db RUN_AUGMENT_SHIELDED
+	tx RunShieldedName
+	tx RunShieldedDescription
+	db RUN_AUGMENT_PIERCING
+	tx RunPiercingName
+	tx RunPiercingDescription
+	db RUN_AUGMENT_STUNNING
+	tx RunStunningName
+	tx RunStunningDescription
+	db RUN_AUGMENT_BORROWED
+	tx RunBorrowedName
+	tx RunBorrowedDescription
+	assert_table_length NUM_RUN_AUGMENT_KINDS
+
+; picks the kinds to choose from, and saves them so that turning the game off can't change them.
+; each one is a bit of wRunRewardAugment, which also gets bit 7
+RunPickAugmentOffers:
+	ld b, $80
+	ld c, NUM_RUN_AUGMENT_OFFERS
+.loop_offers
+	ld a, NUM_RUN_AUGMENT_KINDS
+	call Random
+	ld e, a
+	inc e
+	ld a, $80
+.loop_shift
+	rlca
+	dec e
+	jr nz, .loop_shift
+	ld e, a
+	and b
+	jr nz, .loop_offers ; already picked
+	ld a, b
+	or e
+	ld b, a
+	dec c
+	jr nz, .loop_offers
+	ld a, b
+	ld [wRunRewardAugment], a
+	jp RunSave
+
+; returns hl = entry in RunAugmentKinds of offer a. doesn't change bc
+RunGetAugmentOffer:
+	push bc
+	ld b, a
+	ld a, [wRunRewardAugment]
+	ld c, a
+	ld hl, RunAugmentKinds
+.loop_kinds
+	srl c
+	jr nc, .next
+	ld a, b
+	or a
+	jr z, .found
+	dec b
+.next
+	ld a, 5
+	add l
+	ld l, a
+	jr nc, .loop_kinds
+	inc h
+	jr .loop_kinds
+.found
+	pop bc
 	ret
 
 ; asks for the kind of augment
 ; output:
 ;	wRunAugmentKind = RUN_AUGMENT_* constant
+;	carry set if the player doesn't want any
 RunChooseAugment:
 	call RunClearScreen
 	lb de, 0, 0
@@ -242,41 +553,91 @@ RunChooseAugment:
 	lb de, 1, 0
 	ldtx hl, RunAugmentTitleText
 	call RunPrint
-	lb de, 2, 6
+	lb de, 2, 7
 	ldtx hl, RunAugmentHelpText
 	call RunPrint
-	lb de, 2, 2
-	ldtx hl, RunAugmentKindsText
-	ld a, NUM_RUN_AUGMENT_KINDS
+	ld c, 0
+.loop_print
+	push bc
+	ld a, c
+	call RunGetAugmentOffer
+	inc hl
+	ld a, c
+	add 2
+	ld e, a
+	ld d, 2
+	call .PrintFromHL
+	pop bc
+	inc c
+	ld a, c
+	cp NUM_RUN_AUGMENT_OFFERS
+	jr c, .loop_print
+	lb de, 1, 2
+	ld a, NUM_RUN_AUGMENT_OFFERS
+	ld hl, .PrintDescription
 	call RunListMenu
-	jr c, RunChooseAugment ; one has to be chosen
-	inc a
-	cp RUN_AUGMENT_TOUGH
-	jr z, .got_kind
-	ld a, RUN_AUGMENT_SHIELDED
-.got_kind
+	jr c, .skip
+	call RunGetAugmentOffer
+	ld a, [hl]
 	ld [wRunAugmentKind], a
+	or a
 	ret
+.skip
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	ldtx hl, RunSkipAugmentText
+	call YesOrNoMenuWithText
+	jr c, RunChooseAugment
+	scf
+	ret
+
+; describes offer a
+.PrintDescription
+	push af
+	lb de, 0, 12
+	lb bc, 20, 6
+	call DrawRegularTextBox
+	pop af
+	call RunGetAugmentOffer
+	inc hl
+	inc hl
+	inc hl
+	lb de, 1, 14
+.PrintFromHL
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jp RunPrint
+
+; clears the screen and draws a box for a list, with title hl
+RunDrawListBox:
+	push hl
+	call RunClearScreen
+	lb de, 0, 0
+	lb bc, 20, 12
+	call DrawRegularTextBox
+	pop hl
+	lb de, 1, 0
+	jp RunPrint
 
 ; asks for the type of the new Resistance
 ; output:
 ;	wRunAugmentKind = RUN_AUGMENT_SHIELDED + the type
 ;	carry set if B was pressed
 RunChooseAugmentType:
-	call RunClearScreen
-	lb de, 0, 0
-	lb bc, 20, 12
-	call DrawRegularTextBox
-	lb de, 1, 0
 	ldtx hl, RunAugmentTypeTitleText
-	call RunPrint
+	call RunDrawListBox
 	lb de, 2, 2
 	ldtx hl, RunAugmentTypesText
+	call RunPrint
+	lb de, 1, 2
 	ld a, NUM_RUN_AUGMENT_TYPES
+	ld hl, NULL
 	call RunListMenu
 	ret c
 	push af
-	call RunGiveAugment.LoadCard
+	ld_de_var wRunAugmentCard
+	call LoadCardDataToBuffer1_FromCardID
 	pop af
 	push af
 	call RunGetTypeWR
@@ -290,22 +651,82 @@ RunChooseAugmentType:
 	jr RunChooseAugmentType
 .new_resistance
 	pop af
-	push af
-	; for the question
+	add RUN_AUGMENT_SHIELDED
+	ld [wRunAugmentKind], a
+	or a
+	ret
+
+; shows the augment that the player chose, and asks if it's right.
+; returns carry if it isn't
+RunConfirmAugment:
+	ldtx hl, RunAugmentTitleText
+	call RunDrawListBox
+	ld_de_var wRunAugmentCard
+	lb bc, 2, 2
+	call RunPrintCardName
+	ld a, [wRunAugmentKind]
+	lb de, 3, 4
+	call RunPrintAugmentEffect
+	xor a ; DOUBLE_SPACED
+	ld [wLineSeparation], a
+	ldtx hl, RunConfirmAugmentText
+	jp YesOrNoMenuWithText_SetCursorToYes
+
+; prints the name of card de at b, c
+RunPrintCardName:
+	push bc
+	call GetCardName
+	ld l, e
+	ld h, d
+	pop de
+	ld a, d
+	ld d, e
+	ld e, d
+	ld d, a
+	jp RunPrint
+
+; prints what an augment does
+; input:
+;	a = RUN_AUGMENT_* constant
+;	wRunAugmentDonor, wRunAugmentSlot = the attack, for RUN_AUGMENT_BORROWED
+;	d, e = coordinates
+RunPrintAugmentEffect:
+	push de
+	cp RUN_AUGMENT_SHIELDED
+	jr nc, .shielded
+	cp RUN_AUGMENT_BORROWED
+	jr z, .borrowed
+	cp RUN_AUGMENT_TOUGH
+	ldtx hl, RunToughEffectText
+	jr z, .print
+	cp RUN_AUGMENT_PIERCING
+	ldtx hl, RunPiercingEffectText
+	jr z, .print
+	ldtx hl, RunStunningEffectText
+	jr .print
+.shielded
+	sub RUN_AUGMENT_SHIELDED
 	add a
 	ld c, a
 	ld b, 0
 	ld hl, .TypeNames
 	add hl, bc
 	ld a, [hli]
-	ld [wTxRam2_b + 0], a
+	ld [wTxRam2 + 0], a
 	ld a, [hl]
-	ld [wTxRam2_b + 1], a
-	pop af
-	add RUN_AUGMENT_SHIELDED
-	ld [wRunAugmentKind], a
-	or a
-	ret
+	ld [wTxRam2 + 1], a
+	ldtx hl, RunShieldedEffectText
+	jr .print
+.borrowed
+	ld_de_var wRunAugmentDonor
+	ld a, [wRunAugmentSlot]
+	ld hl, wLoadedAttack
+	call RunCopyPrintedAttack
+	ld_var_var wTxRam2, wLoadedAttackName
+	ldtx hl, RunBorrowedEffectText
+.print
+	pop de
+	jp RunPrint
 
 ; in the order of RunAugmentTypesText
 .TypeNames
@@ -320,18 +741,19 @@ RunChooseAugmentType:
 	tx RunTypeDarknessText
 	assert_table_length NUM_RUN_AUGMENT_TYPES
 
-; prints list hl of a items at d, e, one per line, and waits for a choice
+; waits for a choice in a list with one item per line
+; input:
+;	a = number of items
+;	d, e = coordinates of the cursor
+;	hl = function that describes item a, called each time that the cursor moves, or NULL
 ; output:
 ;	a = chosen item
 ;	carry set if B was pressed
 RunListMenu:
+	push hl
 	push af
-	push de
-	call RunPrint
-	pop de
 	ld hl, wStartMenuParams
 	ld a, d
-	dec a
 	ld [hli], a ; cursor x
 	ld a, e
 	ld [hli], a ; cursor y
@@ -348,12 +770,27 @@ RunListMenu:
 	ld [hl], a
 	ld hl, wStartMenuParams
 	call InitializeMenuParameters
+	pop hl
+	xor a
+	call .Describe
+	push hl
 	farcall FlashWhiteScreen
+	pop hl
 .wait_input
+	push hl
 	call DoFrameIfLCDEnabled
 	call UpdateRNGSources
+	ld a, [wCurMenuItem]
+	push af
 	call HandleMenuInput
-	jr nc, .wait_input
+	pop bc ; b = item before the input
+	pop hl
+	jr c, .pressed
+	ld a, [wCurMenuItem]
+	cp b
+	call nz, .Describe
+	jr .wait_input
+.pressed
 	ldh a, [hCurMenuItem]
 	cp $ff
 	scf
@@ -361,43 +798,34 @@ RunListMenu:
 	or a
 	ret
 
+.Describe
+	push af
+	ld a, h
+	or l
+	jr z, .no_description
+	pop af
+	push hl
+	call .CallHL
+	pop hl
+	ret
+.no_description
+	pop af
+	ret
+.CallHL
+	jp hl
+
 ; asks for a Pokemon in the selected deck
 ; output:
 ;	wLoadedCard1 = the card
 ;	carry set if B was pressed
 RunChooseAugmentCard:
-	ld a, PLAYER_TURN
-	ldh [hWhoseTurn], a
-	; the list screen checks where the cards are, like when opening a booster pack
-	ld h, a
-	ld l, 0
-	xor a
-.loop_clear
-	ld [hli], a
-	ld a, l
-	cp DECK_SIZE
-	ld a, 0
-	jr c, .loop_clear
-	call .MakeList
-	lb de, $38, $9f
-	call SetupText
-	bank1call InitAndDrawCardListScreenLayout
-	ldtx hl, RunAugmentChooseCardText
-	ldtx de, RunAugmentDeckText
-	bank1call SetCardListHeaderText
-	bank1call DisplayCardList
-	ret c
-	call LoadCardDataToBuffer1_FromDeckIndex
-	or a
-	ret
-
-; puts each different Pokemon of the deck in wDuelTempList once
-.MakeList
 	bank1call LoadPlayerDeck
 	ld hl, wDuelTempList
 	ld [hl], $ff
 	ld c, 0
 .loop_deck
+	ld a, PLAYER_TURN
+	ldh [hWhoseTurn], a
 	ld a, c
 	call GetCardIDFromDeckIndex
 	ld a, d
@@ -434,4 +862,408 @@ RunChooseAugmentCard:
 	ld a, c
 	cp DECK_SIZE
 	jr c, .loop_deck
+	ldtx hl, RunAugmentChooseCardText
+	ldtx de, RunAugmentDeckText
+;	fallthrough
+
+; asks for one of the cards in wDuelTempList, which are deck indices of wPlayerDeck
+; input:
+;	hl, de = instructions, title
+; output:
+;	wLoadedCard1 = the card
+;	carry set if B was pressed
+RunChooseFromList:
+	push hl
+	push de
+	ld a, PLAYER_TURN
+	ldh [hWhoseTurn], a
+	; the list screen checks where the cards are, like when opening a booster pack
+	ld h, a
+	ld l, 0
+	xor a
+.loop_clear
+	ld [hli], a
+	ld a, l
+	cp DECK_SIZE
+	ld a, 0
+	jr c, .loop_clear
+	lb de, $38, $9f
+	call SetupText
+	bank1call InitAndDrawCardListScreenLayout
+	pop de
+	pop hl
+	bank1call SetCardListHeaderText
+	bank1call DisplayCardList
+	ret c
+	call LoadCardDataToBuffer1_FromDeckIndex
+	or a
+	ret
+
+; asks for an attack of another Pokemon that the player owns
+; output:
+;	wRunAugmentDonor, wRunAugmentSlot = the attack
+;	carry set if B was pressed
+RunChooseBorrowedAttack:
+	ldtx hl, RunDonorTypeTitleText
+	call RunDrawListBox
+	lb de, 2, 2
+	ldtx hl, RunDonorTypesText
+	call RunPrint
+	lb de, 1, 2
+	ld a, NUM_TYPES
+	ld hl, NULL
+	call RunListMenu
+	ret c
+	; show the cards without their own augments, since only printed attacks can be borrowed
+	ld hl, wRunShowPrintedCards
+	ld [hl], TRUE
+	call .ChooseDonor
+	ld a, FALSE
+	ld [wRunShowPrintedCards], a
+	jr c, RunChooseBorrowedAttack
+	or a
+	ret
+
+; a = type
+.ChooseDonor
+	call RunListDonors
+	ld a, [wDuelTempList]
+	cp $ff
+	jr nz, .choose_card
+	call RunCoverMenu
+	ldtx hl, RunNoDonorsText
+	call RunMessage
+	scf
+	ret
+.choose_card
+	ldtx hl, RunChooseDonorText
+	ldtx de, RunDonorListText
+	call RunChooseFromList
+	ret c
+	ld hl, wLoadedCard1ID
+	ld a, [hli]
+	ld [wRunAugmentDonor + 0], a
+	ld a, [hl]
+	ld [wRunAugmentDonor + 1], a
+	call RunChooseDonorAttack
+	jr c, .choose_card
+	ret
+
+; asks for one of the attacks of wLoadedCard1
+RunChooseDonorAttack:
+	ldtx hl, RunDonorAttackTitleText
+	call RunDrawListBox
+	lb bc, 0, 0 ; slot, number of attacks
+.loop_slots
+	push bc
+	ld a, b
+	call RunCanBorrowAttack
+	pop bc
+	jr nc, .next_slot
+	push bc
+	; hl = name of the attack
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, c
+	add 2
+	ld e, a
+	ld d, 2
+	call RunPrint
+	pop bc
+	inc c
+.next_slot
+	inc b
+	ld a, b
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_slots
+	ld a, c
+	lb de, 1, 2
+	ld hl, .PrintDescription
+	call RunListMenu
+	ret c
+	call .GetSlot
+	ld a, b
+	ld [wRunAugmentSlot], a
+	or a
+	ret
+
+; returns b = slot of item a, and hl = name of the attack
+.GetSlot
+	ld c, a
+	ld b, 0
+.loop_find
+	push bc
+	ld a, b
+	call RunCanBorrowAttack
+	pop bc
+	jr nc, .next_find
+	ld a, c
+	or a
+	ret z
+	dec c
+.next_find
+	inc b
+	jr .loop_find
+
+; shows the damage and the Energy cost of item a
+.PrintDescription
+	push af
+	lb de, 0, 12
+	lb bc, 20, 6
+	call DrawRegularTextBox
+	pop af
+	call .GetSlot
+	ld bc, wLoadedCard1Atk1Damage - wLoadedCard1Atk1Name
+	add hl, bc
+	ld a, [hl]
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	ld bc, wLoadedCard1Atk1EnergyCost - wLoadedCard1Atk1Damage
+	add hl, bc
+	push hl
+	lb de, 1, 14
+	ldtx hl, RunDonorAttackDescription
+	call RunPrint
+	pop hl
+; print its Energy cost: each byte has the amounts of 2 types
+	lb bc, 9, 15
+	lb de, SYM_FIRE, ENERGY_COST_LENGTH
+.loop_cost
+	ld a, [hl]
+	swap a
+	call .PrintEnergy
+	ld a, [hli]
+	call .PrintEnergy
+	dec e
+	jr nz, .loop_cost
+	ret
+
+; prints the symbol d as many times as the low nybble of a, at b, c, and goes to the next symbol
+.PrintEnergy
+	and $0f
+	jr z, .next_symbol
+	push af
+	ld a, d
+	call WriteByteToBGMap0
+	inc b
+	pop af
+	dec a
+	jr .PrintEnergy
+.next_symbol
+	inc d
+	ret
+
+; input:
+;	a = attack slot of wLoadedCard1
+; output:
+;	hl = its name
+;	carry set if it can be borrowed
+RunCanBorrowAttack:
+	call GetLoadedCard1AttackSlot
+	ld bc, wLoadedCard1Atk1Name - wLoadedCard1Atk1
+	add hl, bc
+	ld a, [hli]
+	or [hl]
+	dec hl
+	ret z ; nc
+	push hl
+	ld bc, wLoadedCard1Atk1Category - wLoadedCard1Atk1Name
+	add hl, bc
+	ld a, [hl]
+	cp POKEMON_POWER
+	jr z, .no
+	ld bc, wLoadedCard1Atk1EffectCommands - wLoadedCard1Atk1Category
+	add hl, bc
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	; not if it only makes sense on its own card
+	ld hl, .CantBorrow
+.loop_commands
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	or e
+	jr z, .yes
+	ld a, e
+	cp c
+	jr nz, .loop_commands
+	ld a, d
+	cp b
+	jr nz, .loop_commands
+.no
+	pop hl
+	or a
+	ret
+.yes
+	pop hl
+	scf
+	ret
+
+.CantBorrow
+	dw DittoCopyEffectCommands
+	dw KingdraExGeneticMemoryEffectCommands
+	dw PelipperStockpileEffectCommands
+	dw PelipperSpitUpEffectCommands
+	dw NULL
+
+; makes a list of the Pokemon of type a that the player owns and that have an attack to borrow,
+; except for the one that gets it. the cards are in wPlayerDeck and their indices in wDuelTempList
+RunListDonors:
+	ld b, a
+	ld c, 0 ; number of cards
+	ld de, 1
+.loop_cards
+	call GetCardType
+	jr c, .next_card
+	cp b
+	jr nz, .next_card
+	ld hl, wRunAugmentCard
+	ld a, [hli]
+	cp e
+	jr nz, .not_same
+	ld a, [hl]
+	cp d
+	jr z, .next_card
+.not_same
+	push de
+	push bc
+	call GetCardCountInCollectionAndDecks
+	pop bc
+	pop de
+	or a
+	jr z, .next_card
+	push de
+	push bc
+	call LoadCardDataToBuffer1_FromCardID
+	ld a, NUM_ATTACK_SLOTS
+.loop_slots
+	dec a
+	push af
+	call RunCanBorrowAttack
+	pop hl
+	ld a, h
+	jr c, .got_attack
+	or a
+	jr nz, .loop_slots
+.got_attack
+	pop bc
+	pop de
+	jr nc, .next_card
+	ld l, c
+	ld h, 0
+	add hl, hl
+	push de
+	ld de, wPlayerDeck
+	add hl, de
+	pop de
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	inc c
+	ld a, c
+	cp DECK_SIZE
+	jr nc, .full
+.next_card
+	inc de
+	ld a, d
+	cp HIGH(NUM_CARDS + 1)
+	jr nz, .loop_cards
+	ld a, e
+	cp LOW(NUM_CARDS + 1)
+	jr nz, .loop_cards
+.full
+	ld hl, wDuelTempList
+	xor a
+.loop_indices
+	cp c
+	jr z, .done
+	ld [hli], a
+	inc a
+	jr .loop_indices
+.done
+	ld [hl], $ff
+	ret
+
+; shows every augment of the run
+RunShowAugments:
+	ld a, [wRunAugments + 1]
+	or a
+	jr nz, .show
+	call RunCoverMenu
+	ldtx hl, RunNoAugmentsText
+	call RunMessage
+	or a
+	ret
+.show
+	call RunClearScreen
+	lb de, 0, 0
+	lb bc, 20, 18
+	call DrawRegularTextBox
+	lb de, 1, 0
+	ldtx hl, RunAugmentsTitleText
+	call RunPrint
+	ld hl, wRunAugments
+	ld e, 2 ; y
+.loop
+	; de = card ID, a = RUN_AUGMENT_* constant
+	push de
+	call .ReadEntry
+	pop bc
+	jr z, .done
+	ld [wRunAugmentKind], a
+	ld b, 2
+	push bc
+	push hl
+	call RunPrintCardName
+	pop hl
+	ld a, [wRunAugmentKind]
+	cp RUN_AUGMENT_BORROWED
+	jr nz, .print_effect
+	call .ReadEntry
+	sub RUN_AUGMENT_DONOR
+	ld [wRunAugmentSlot], a
+	ld_var_de wRunAugmentDonor
+.print_effect
+	pop de
+	push hl
+	push de
+	ld d, 3
+	inc e
+	ld a, [wRunAugmentKind]
+	call RunPrintAugmentEffect
+	pop de
+	pop hl
+	inc e
+	inc e
+	ld a, l
+	cp LOW(wRunAugments + NUM_RUN_AUGMENTS * 2)
+	jr nz, .loop
+.done
+	farcall FlashWhiteScreen
+.wait_input
+	call DoFrameIfLCDEnabled
+	call UpdateRNGSources
+	ldh a, [hKeysPressed]
+	and PAD_A | PAD_B
+	jr z, .wait_input
+	or a
+	ret
+
+; returns de = card ID, a = RUN_AUGMENT_* constant, and z set if the list ended
+.ReadEntry
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	srl a
+	push af
+	ld a, d
+	and 1
+	ld d, a
+	pop af
+	or a
 	ret

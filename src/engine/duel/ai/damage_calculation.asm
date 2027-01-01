@@ -396,6 +396,8 @@ CalculateDamage_FromDefendingPokemon:
 .unchanged_res
 	and b
 	jr z, .not_resistant
+	farcall RunIsResistancePierced
+	jr c, .not_resistant
 	ld hl, -30
 	add hl, de
 	ld e, l

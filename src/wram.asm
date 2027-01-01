@@ -3137,7 +3137,7 @@ wCardReceived:: ; d697
 wd698:: ; d698
 	ds $4
 
-	ds $690
+	ds $66a
 
 ; Roguelike mode (engine/roguelike.asm)
 
@@ -3188,6 +3188,16 @@ wRunAugmentCard::
 	ds $2
 wRunAugmentKind::
 	ds $1
+; card ID and slot of the attack, for RUN_AUGMENT_BORROWED
+wRunAugmentDonor::
+	ds $2
+wRunAugmentSlot::
+	ds $1
+; TRUE to load cards without their augments
+wRunShowPrintedCards::
+	ds $1
+wRunAttackPointer::
+	ds $2
 
 ; state of the run. a copy of it is saved in sRunData
 wRunData::
@@ -3287,7 +3297,7 @@ wRunLossTakenBack::
 wRunShopAugments::
 	ds $1
 
-; TRUE if there's an augment that hasn't been given yet
+; TRUE if there's an augment that hasn't been given yet, or its offers (see RunPickAugmentOffers)
 wRunRewardAugment::
 	ds $1
 

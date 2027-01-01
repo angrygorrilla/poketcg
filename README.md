@@ -67,8 +67,13 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
 
 - **Augments:** beating a boss (except the last) gives one, and the shop sells them. Each one improves a Pokémon in your
   deck until the run ends, on every copy of that card that you own, and a card can have 2. The opponent's copies don't change.
+  You choose from 3 random kinds, and the run's menu lists the ones you have.
   - Tough: +10 HP.
   - Shielded: Resistance (-30) to a type that you choose.
+  - Piercing: its attacks ignore Resistance.
+  - Stunning: when its attacks do damage, flip a coin. If heads, the Defending Pokémon is Paralyzed.
+  - Borrowed Move: an attack of another Pokémon that you own, at the same Energy cost. Not Poké-Powers, Poké-Bodies, Copy,
+    Genetic Memory, or attacks that only power up or need another attack of their own card.
 - **Losing:** you go on to the next opponent with a new goal. You flip 3 coins for packs instead of 5, and get no staple Trainer or goal
   reward. The last two battles (a boss and the final boss) take all your remaining losses at once.
 - **Next opponent:** the run's screen and the deck selection screen both show their name and deck.

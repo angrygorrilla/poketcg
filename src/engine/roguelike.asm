@@ -198,8 +198,13 @@ RunOpen:
 	cp RUN_DATA_VERSION
 	jr z, .version_ok
 	ld [hl], RUN_DATA_VERSION
+	cp RUN_DATA_OLD_VERSION
+	ld hl, sRunData + RUN_DATA_OLD_SIZE
+	ld bc, MAX_RUN_DATA_SIZE - RUN_DATA_OLD_SIZE
+	jr z, .clear
 	ld hl, sRunData
 	ld bc, MAX_RUN_DATA_SIZE
+.clear
 	xor a ; RUN_STATE_NONE
 	call FillMemoryWithA
 .version_ok
@@ -577,16 +582,16 @@ RunHub:
 	ret
 
 .MenuParams
-	db  0, 11 ; menu coords
-	db 20, 7 ; menu text box dimensions
+	db  0, 10 ; menu coords
+	db 20, 8 ; menu text box dimensions
 
-	db  2, 12 ; text alignment for InitTextPrinting
+	db  2, 11 ; text alignment for InitTextPrinting
 	tx RunMenuText
 	db $ff
 
-	db 1, 12 ; cursor x, cursor y
+	db 1, 11 ; cursor x, cursor y
 	db 1 ; y displacement between items
-	db 5 ; number of items
+	db 6 ; number of items
 	db SYM_CURSOR_R ; cursor tile number
 	db SYM_SPACE ; tile behind cursor
 	dw NULL ; function pointer if non-0
@@ -595,6 +600,7 @@ RunHub:
 .MenuFunctions
 	dw RunBattle
 	dw RunShowGoal
+	dw RunShowAugments
 	dw RunEditDecks
 	dw .Quit
 	dw .GiveUp
@@ -623,11 +629,11 @@ RunHub:
 	or a
 	ret
 
-; erases the top border of the menu, which is above the text boxes of messages
+; erases the top of the menu, which is above the text boxes of messages
 RunCoverMenu:
 	xor a ; SYM_SPACE
-	lb de, 0, 11
-	lb bc, 20, 1
+	lb de, 0, 10
+	lb bc, 20, 2
 	lb hl, 0, 0
 	jp FillRectangle
 
@@ -635,7 +641,7 @@ RunCoverMenu:
 RunDrawHub:
 	call RunClearScreen
 	lb de, 0, 0
-	lb bc, 20, 11
+	lb bc, 20, 10
 	call DrawRegularTextBox
 	lb de, 1, 0
 	ldtx hl, RunTitleText
@@ -658,17 +664,17 @@ RunDrawHub:
 	jr z, .got_text
 	ldtx hl, RunFinalBossText
 .got_text
-	lb de, 2, 2
+	lb de, 2, 1
 	call RunPrint
 	; there are no more shops after the last one
 	ld a, [wRunBattle]
 	cp NUM_RUN_BATTLES - 1
 	jr nc, .no_coins
-	lb de, 14, 2
+	lb de, 14, 1
 	call RunPrintCoins
 .no_coins
 
-	lb de, 3, 3
+	lb de, 3, 2
 	ldtx hl, RunLadderText
 	call RunPrint
 	ld c, 0
@@ -699,11 +705,11 @@ RunDrawHub:
 	call WriteByteToBGMap0
 
 	call RunLoadOpponentText
-	lb de, 2, 5
+	lb de, 2, 4
 	ldtx hl, RunOpponentText
 	call RunPrint
 	ld_var_var wTxRam2, wTxRam2_b
-	lb de, 2, 6
+	lb de, 2, 5
 	ldtx hl, RunOpponentDeckText
 	call RunPrint
 
@@ -711,7 +717,7 @@ RunDrawHub:
 	ld [wTxRam3 + 0], a
 	xor a
 	ld [wTxRam3 + 1], a
-	lb de, 2, 7
+	lb de, 2, 6
 	ldtx hl, RunLossesText
 	ld a, [wRunBattle]
 	cp RUN_FIRST_FATAL_BATTLE
@@ -721,7 +727,7 @@ RunDrawHub:
 	call RunPrint
 
 	call RunLoadGoalText
-	lb de, 2, 8
+	lb de, 2, 7
 	ldtx hl, RunGoalText
 	call RunPrint
 	; for goals about the deck, tell whether it meets them
@@ -735,7 +741,7 @@ RunDrawHub:
 	jr c, .got_deck_text
 	ldtx hl, RunDeckMissesGoalText
 .got_deck_text
-	lb de, 2, 9
+	lb de, 2, 8
 	jp RunPrint
 
 ; input:
@@ -757,7 +763,7 @@ RunDrawHub:
 	jr c, .got_x
 	inc b
 .got_x
-	ld c, 4
+	ld c, 3
 	ret
 
 ; explains the current goal and its reward
