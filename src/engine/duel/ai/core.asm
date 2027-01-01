@@ -1275,8 +1275,47 @@ CanArenaCardUseNonResidualAttack:
 	scf
 	ret
 
+; return carry if the Pokémon can use any of its attacks
+; input:
+;	[hTempPlayAreaLocation_ff9d] = location of Pokémon card
+; output:
+;	[wSelectedAttack] = first usable attack, if any
+CheckIfAnyAttackIsUsable:
+	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop
+	ld [wSelectedAttack], a
+	call CheckIfSelectedAttackIsUnusable
+	ccf
+	ret c
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop
+	ret ; nc
+
+; return carry if the Pokémon can't use its last attack,
+; or if it has no attack after the first
+; input:
+;	[hTempPlayAreaLocation_ff9d] = location of Pokémon card
+CheckIfLastAttackIsUnusable:
+	ld a, NUM_ATTACK_SLOTS - 1
+.loop
+	ld [wSelectedAttack], a
+	call CheckEnergyNeededForAttack
+	jp nc, CheckIfSelectedAttackIsUnusable
+	ld a, b
+	or c
+	scf
+	ret nz ; not enough energy
+	; no attack in this slot
+	ld a, [wSelectedAttack]
+	dec a
+	jr nz, .loop
+	scf
+	ret
+
 ; looks for energy card(s) in hand depending on
-; what is needed for selected card, for both attacks
+; what is needed for selected card, for every attack
 ;	- if one basic energy is required, look for that energy;
 ;	- if one colorless is required, create a list at wDuelTempList
 ;	  of all energy cards;
@@ -1284,33 +1323,28 @@ CanArenaCardUseNonResidualAttack:
 ; return carry if successful in finding card
 ; input:
 ;	[hTempPlayAreaLocation_ff9d] = location of Pokémon card
+; output:
+;	[wSelectedAttack] = attack that needs the energy
 LookForEnergyNeededInHand:
 	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+.loop_attacks
 	ld [wSelectedAttack], a
 	call CheckEnergyNeededForAttack
+	jr nc, .next_attack ; has enough energy (bc isn't the energy needed then)
 	ld a, b
 	add c
 	cp 1
 	jr z, .one_energy
 	cp 2
-	jr nz, .second_attack
+	jr nz, .next_attack
 	ld a, c
 	cp 2
 	jr z, .two_colorless
-
-.second_attack
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
-	call CheckEnergyNeededForAttack
-	ld a, b
-	add c
-	cp 1
-	jr z, .one_energy
-	cp 2
-	jr nz, .no_carry
-	ld a, c
-	cp 2
-	jr z, .two_colorless
+.next_attack
+	ld a, [wSelectedAttack]
+	inc a
+	cp NUM_ATTACK_SLOTS
+	jr c, .loop_attacks
 .no_carry
 	or a
 	ret
@@ -1784,7 +1818,7 @@ LookForCardThatIsKnockedOutOnDevolution:
 ; returns carry if the following conditions are met:
 ;	- arena card HP >= half max HP
 ;	- arena card cannot potentially evolve
-;	- arena card can use second attack
+;	- arena card can use its last attack (not counting the first)
 CheckIfArenaCardIsFullyPowered:
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -1802,18 +1836,16 @@ CheckIfArenaCardIsFullyPowered:
 
 	ld a, [wLoadedCard1AIInfo]
 	and HAS_EVOLUTION
-	jr z, .check_second_attack
+	jr z, .check_last_attack
 	ld a, d
 	call CheckCardEvolutionInHandOrDeck
 	jr c, .no_carry
 
-.check_second_attack
+.check_last_attack
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
 	push hl
-	call CheckIfSelectedAttackIsUnusable
+	call CheckIfLastAttackIsUnusable
 	pop hl
 	jr c, .no_carry
 	scf
@@ -1827,7 +1859,7 @@ CheckIfArenaCardIsFullyPowered:
 ;	- card HP > half max HP
 ;	- card Unknown2's 4 bit is not set or
 ;	  is set but there's no evolution of card in hand/deck
-;	- card can use second attack
+;	- card can use its last attack (not counting the first)
 ; Outputs the number of Pokémon in bench
 ; that meet these requirements in a
 ; and returns carry if at least one is found
@@ -1873,24 +1905,22 @@ CountNumberOfSetUpBenchPokemon:
 
 	ld a, [wLoadedCard1AIInfo]
 	and HAS_EVOLUTION
-	jr z, .check_second_attack
+	jr z, .check_last_attack
 	ld a, d
 	push bc
 	call CheckCardEvolutionInHandOrDeck
 	pop bc
 	jr c, .next
 
-.check_second_attack
+.check_last_attack
 	ld a, c
 	ldh [hTempPlayAreaLocation_ff9d], a
 	; bug, there is an assumption that the card
 	; has a second attack, but it may be the case
 	; that it doesn't, which will return carry
-	ld a, SECOND_ATTACK
-	ld [wSelectedAttack], a
 	push bc
 	push hl
-	call CheckIfSelectedAttackIsUnusable
+	call CheckIfLastAttackIsUnusable
 	pop hl
 	pop bc
 	jr c, .next

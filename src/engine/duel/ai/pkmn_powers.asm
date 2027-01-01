@@ -3,7 +3,7 @@
 ;	- AI_ENERGY_TRANS_RETREAT: transfers enough Grass Energy cards to
 ;	Arena Pokemon for it to be able to pay the Retreat Cost;
 ;	- AI_ENERGY_TRANS_ATTACK: transfers enough Grass Energy cards to
-;	Arena Pokemon for it to be able to use its second attack;
+;	Arena Pokemon for it to be able to use its last attack;
 ;	- AI_ENERGY_TRANS_TO_BENCH: transfers all Grass Energy cards from
 ;	Arena Pokemon to Bench in case Arena card will be KO'd.
 HandleAIEnergyTrans:
@@ -140,9 +140,10 @@ HandleAIEnergyTrans:
 	bank1call AIMakeDecision
 	ret
 
-; checks if the Arena card needs energy for its second attack,
-; and if it does, return carry if transferring Grass energy from Bench
-; would be enough to use it. Outputs number of energy cards needed in a.
+; checks if the Arena card needs energy for an attack after the first,
+; starting from the last one, and if it does, return carry if transferring
+; Grass energy from Bench would be enough to use it.
+; Outputs number of energy cards needed in a.
 .CheckEnoughGrassEnergyCardsForAttack
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
@@ -150,7 +151,8 @@ HandleAIEnergyTrans:
 
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
-	ld a, SECOND_ATTACK
+	ld a, NUM_ATTACK_SLOTS - 1
+.loop_attacks
 	ld [wSelectedAttack], a
 	farcall CheckEnergyNeededForAttack
 	jr nc, .attack_false ; return if no energy needed
@@ -164,12 +166,16 @@ HandleAIEnergyTrans:
 ; and it's grass energy.
 	ld a, b
 	or a
-	jr z, .attack_false
+	jr z, .next_attack ; no attack here
 	cp16 GRASS_ENERGY
-	jr nz, .attack_false
+	jr nz, .next_attack
 	ld c, b
 	jr .count_if_enough
 
+.next_attack
+	ld a, [wSelectedAttack]
+	dec a
+	jr nz, .loop_attacks ; stop before the first attack
 .attack_false
 	or a
 	ret
@@ -181,7 +187,7 @@ HandleAIEnergyTrans:
 	call .CountGrassEnergyInBench
 	pop bc
 	cp c
-	jr c, .attack_false
+	jr c, .next_attack
 	ld a, c
 	scf
 	ret
