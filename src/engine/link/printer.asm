@@ -797,7 +797,7 @@ _PrintCardList:
 	jr c, .printer_error_pop_de
 .next_card
 	pop de
-	inc de
+	call GetNextCardInOrder
 	jr .loop_cards
 
 .printer_error_pop_de

@@ -319,9 +319,9 @@ The first step of finishing the Ruby & Sapphire era swap: duels follow the 2003 
 - **HP bars for up to 250 HP:** a Pokémon with more than 120 HP gets a bar with half-width counters, and its current HP as a
   number next to it during duels. Low Pressure System gives no bonus to a Pokémon with more than 240 HP, and attacks that
   Knock Out both sides or the Defending Pokémon (Judgement, Mass Destruction) work on 250 HP too.
-- **Cards in order of name:** in the album, the deck builder and your hand, Energy comes first, then Pokémon by name, then
-  Trainers by name. All the versions of a Pokémon are together: Team Aqua's Mightyena is next to Mightyena, and Dark Celebi is
-  under C.
+- **Cards in Pokédex order:** in the album, the deck builder and your hand, Energy comes first, then Pokémon by National
+  Pokédex number, then Trainers by name. Each evolution line is together, even when its numbers are far apart (Pichu,
+  Pikachu, Raichu), and so are all the versions of a Pokémon: Team Aqua's Mightyena is next to Mightyena.
 - **Clearer card text:** Supporters start with "SUPPORTER" and Stadiums with "STADIUM", and Technical Machines say what their attack
   does.
 - **Wave 4 (part 1):** 45 more Pokémon with ordinary attacks, from EX Dragon, EX Team Magma vs Team Aqua and EX Hidden

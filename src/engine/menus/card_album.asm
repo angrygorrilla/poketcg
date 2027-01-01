@@ -15,7 +15,7 @@ CreateCardSetList:
 	ld de, 0
 	ld b, a
 .loop_all_cards
-	inc de
+	call GetNextCardInOrder
 	call LoadCardDataToBuffer1_FromCardID
 	jr c, .done_pkmn_cards
 	ld a, [wLoadedCard1Set]
