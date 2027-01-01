@@ -1,11 +1,12 @@
 ; augments: permanent improvements to a Pokemon card for the rest of the run. each one applies to every
-; copy of the card that the player has, and never to the opponent's.
+; copy of the card that the player has, and never to the opponent's. bosses have their own (see RunMakeBossAugments).
 ; they're in wRunAugments as entries of 2 bytes: the low byte of a card ID, and
 ; RUN_AUGMENT_* constant * 2 + the high bit of the card ID. the first entry that is 0 ends the list.
 ; RUN_AUGMENT_BORROWED is followed by another entry, for the card that the attack is from,
 ; with RUN_AUGMENT_DONOR + the slot of the attack
 
-; changes the data of a card that was just loaded, if it's the player's
+; changes the data of a card that was just loaded, if its owner has an augment for it.
+; the opponent only has some in boss battles, in wRunBossAugments
 ; input:
 ;	hl = wLoadedCard1 or wLoadedCard2
 RunApplyAugments::
@@ -14,15 +15,14 @@ RunApplyAugments::
 	ret nz
 	ld a, [wRunInBattle]
 	or a
-	jr z, .player ; only the player's cards are shown outside of battles
+	ld a, PLAYER_TURN
+	jr z, .got_owner ; only the player's cards are shown outside of battles
 	; in a duel, cards are always loaded during their owner's turn when it matters
 	ldh a, [hWhoseTurn]
-	cp PLAYER_TURN
-	ret nz
-.player
-	ld a, [wRunAugments + 1]
-	or a
+.got_owner
+	call RunGetAugmentList
 	ret z ; there are none
+	push bc
 	push hl
 	ld de, wLoadedCard1ID - wLoadedCard1
 	add hl, de
@@ -30,15 +30,12 @@ RunApplyAugments::
 	ld d, [hl]
 	ld e, a
 	pop hl
-	ld bc, wRunAugments
+	pop bc
 .loop_augments
 	call RunReadAugment
 	ret z
 	call c, .Apply
-	ld a, c
-	cp LOW(wRunAugments + NUM_RUN_AUGMENTS * 2)
-	jr nz, .loop_augments
-	ret
+	jr .loop_augments
 
 ; a = RUN_AUGMENT_* constant
 .Apply
@@ -204,7 +201,23 @@ RunGetTypeWR:
 	pop bc
 	ret
 
-; reads the entry of wRunAugments at bc
+; input:
+;	a = PLAYER_TURN or OPPONENT_TURN
+; output:
+;	bc = their list of augments
+;	z set if it's empty
+RunGetAugmentList:
+	cp PLAYER_TURN
+	ld bc, wRunAugments
+	ld a, [wRunAugments + 1]
+	jr z, .got_list
+	ld bc, wRunBossAugments
+	ld a, [wRunBossAugments + 1]
+.got_list
+	or a
+	ret
+
+; reads the entry of a list of augments at bc
 ; input:
 ;	de = card ID
 ; output:
@@ -213,6 +226,14 @@ RunGetTypeWR:
 ;	z set if the list ended
 ;	carry set if it's for the card
 RunReadAugment:
+	; wRunAugments may be full, without a 0 at the end
+	ld a, c
+	cp LOW(wRunAugments + NUM_RUN_AUGMENTS * 2)
+	jr nz, .not_full
+	ld a, b
+	cp HIGH(wRunAugments + NUM_RUN_AUGMENTS * 2)
+	ret z ; nc
+.not_full
 	push hl
 	ld a, [bc]
 	inc bc
@@ -244,15 +265,18 @@ RunReadAugment:
 
 ; input:
 ;	a = RUN_AUGMENT_* constant
-;	de = card ID
+;	de = card ID of the player
 ; output:
 ;	carry set if the card has that augment
 ;	l = how many augments it has
 RunCheckAugment:
-	push bc
+	ld bc, wRunAugments
+;	fallthrough
+
+; same, for the list of augments at bc
+RunCheckAugmentInList:
 	ld h, a
 	ld l, 0
-	ld bc, wRunAugments
 	xor a
 	push af ; a = 1 once it's found
 .loop
@@ -268,40 +292,48 @@ RunCheckAugment:
 	ld a, 1
 	push af
 .next
-	ld a, c
-	cp LOW(wRunAugments + NUM_RUN_AUGMENTS * 2)
-	jr nz, .loop
+	jr .loop
 .done
 	pop af
 	cp 1
 	ccf ; carry if a >= 1
-	pop bc
 	ret
 
 ; input:
 ;	a = RUN_AUGMENT_* constant
+;	b = PLAYER_TURN or OPPONENT_TURN
 ; output:
-;	carry set if the player's Active Pokemon has it
+;	carry set if their Active Pokemon has it
 ; preserves everything else
-RunDoesPlayerActiveHaveAugment:
+RunDoesActiveHaveAugment:
 	push hl
 	push de
 	push bc
-	ld c, a
+	ld e, a
 	ldh a, [hWhoseTurn]
-	push af
-	ld a, PLAYER_TURN
+	ld d, a
+	push de
+	ld a, b
 	ldh [hWhoseTurn], a
+	push bc
+	call RunGetAugmentList
+	ld l, c
+	ld h, b
+	pop bc
+	jr z, .done ; nc
+	push hl
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
+	pop bc
 	cp $ff
-	jr z, .no ; nc
+	jr z, .done ; nc
+	ld l, e
 	call GetCardIDFromDeckIndex
-	ld a, c
-	call RunCheckAugment
-.no
-	pop bc ; b = whose turn it is
-	ld a, b
+	ld a, l
+	call RunCheckAugmentInList
+.done
+	pop de
+	ld a, d
 	ldh [hWhoseTurn], a ; doesn't change the carry
 	pop bc
 	pop de
@@ -314,11 +346,13 @@ RunIsResistancePierced::
 	ld a, [wRunActive]
 	or a
 	ret z
+	push bc
 	ldh a, [hWhoseTurn]
-	cp OPPONENT_TURN
+	xor PLAYER_TURN ^ OPPONENT_TURN
+	ld b, a
 	ld a, RUN_AUGMENT_PIERCING
-	jr z, RunDoesPlayerActiveHaveAugment
-	or a
+	call RunDoesActiveHaveAugment
+	pop bc
 	ret
 
 ; called before the damage of an attack: flips a coin to Paralyze if the attacker has RUN_AUGMENT_STUNNING
@@ -326,9 +360,6 @@ RunStunningEffect::
 	ld a, [wRunActive]
 	or a
 	ret z
-	ldh a, [hWhoseTurn]
-	cp PLAYER_TURN
-	ret nz
 	ld a, [wLoadedAttackCategory]
 	and RESIDUAL
 	ret nz
@@ -336,8 +367,10 @@ RunStunningEffect::
 	ld a, [hli]
 	or [hl]
 	ret z ; no damage
+	ldh a, [hWhoseTurn]
+	ld b, a
 	ld a, RUN_AUGMENT_STUNNING
-	call RunDoesPlayerActiveHaveAugment
+	call RunDoesActiveHaveAugment
 	ret nc
 	farcall Paralysis50PercentEffect
 	ret
@@ -1188,11 +1221,217 @@ RunListDonors:
 	ld [hl], $ff
 	ret
 
+; makes the list of augments of the opponent, which is empty if they aren't a boss that has some
+RunMakeBossAugments:
+	xor a
+	ld [wRunBossAugments + 1], a
+	ld a, [wRunBattle]
+	ld b, a
+	ld hl, RunBossAugments
+.loop_battles
+	ld a, [hli]
+	cp $ff
+	ret z ; not a boss with augments
+	cp b
+	jr z, .found_battle
+	inc hl
+	inc hl
+	jr .loop_battles
+.found_battle
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+	; find their deck in RunBossCards
+	ld a, [wRunBattle]
+	ld c, a
+	ld b, 0
+	ld hl, wRunOpponents
+	add hl, bc
+	ld b, [hl]
+	ld hl, RunBossCards
+.loop_decks
+	ld a, [hli]
+	cp $ff
+	jr z, .no_deck
+	cp b
+	jr z, .found_deck
+	ld a, l
+	add RUN_BOSS_CARDS_SIZE - 1
+	ld l, a
+	jr nc, .loop_decks
+	inc h
+	jr .loop_decks
+.no_deck
+	pop hl
+	ret
+
+.found_deck
+	pop de
+	ld bc, wRunBossAugments
+; hl = cards, de = augments, bc = where to put them
+.loop_augments
+	ld a, [de]
+	inc de
+	cp $ff
+	jr z, .done
+	push hl
+	; a = 0 or 1: which card
+	add a
+	add l
+	ld l, a
+	jr nc, .got_card
+	inc h
+.got_card
+	ld a, [hli]
+	ld [bc], a
+	inc bc
+	ld a, [hl] ; high byte of the card ID
+	pop hl
+	push af
+	ld a, [de]
+	inc de
+	cp RUN_AUGMENT_SHIELDED
+	jr nz, .got_kind
+	push hl
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	add [hl] ; the type
+	pop hl
+.got_kind
+	add a
+	ld [bc], a
+	pop af
+	push hl
+	ld l, c
+	ld h, b
+	or [hl]
+	ld [hl], a
+	pop hl
+	inc bc
+	jr .loop_augments
+.done
+	xor a
+	ld [bc], a
+	inc bc
+	ld [bc], a
+	ret
+
+INCLUDE "data/roguelike_bosses.asm"
+
+; shows the augments of the boss of the current battle
+; output:
+;	z set if there are none
+RunShowBossAugments:
+	ld a, [wRunBossAugments + 1]
+	or a
+	ret z
+	ldtx hl, RunBossAugmentsTitleText
+	call RunDrawListBox
+	lb de, 2, 2
+	ldtx hl, RunBossAugmentsText
+	call RunPrint
+	ld hl, wRunBossAugments
+	ld e, 4 ; y
+	lb bc, 0, 0 ; the card of the previous entry
+.loop
+	push de
+	push bc
+	call RunShowAugments.ReadEntry
+	pop bc
+	jr nz, .not_done
+	pop de
+	or 1 ; nz
+	ret
+.not_done
+	ld [wRunAugmentKind], a
+	ld a, d
+	cp b
+	jr nz, .new_card
+	ld a, e
+	cp c
+	jr z, .same_card
+.new_card
+	ld b, d
+	ld c, e
+	pop de
+	push bc
+	push hl
+	push de
+	ld a, e
+	ld d, b
+	ld e, c
+	ld b, 2
+	ld c, a
+	call RunPrintCardName
+	pop de
+	inc e
+	pop hl
+	pop bc
+	jr .print_effect
+.same_card
+	pop de
+.print_effect
+	push bc
+	ld a, [wRunAugmentKind]
+	cp RUN_AUGMENT_TOUGH
+	jr z, .tough
+	push hl
+	push de
+	ld d, 3
+	call RunPrintAugmentEffect
+	pop de
+	pop hl
+	jr .next
+; all of these are together: add them up
+.tough
+	ld c, RUN_AUGMENT_HP
+	dec hl
+	ld a, [hli]
+	ld b, a ; this kind, and the high bit of the card ID
+.loop_tough
+	inc hl
+	ld a, [hl]
+	dec hl
+	cp b
+	jr nz, .print_tough
+	inc hl
+	inc hl
+	ld a, c
+	add RUN_AUGMENT_HP
+	ld c, a
+	jr .loop_tough
+.print_tough
+	push hl
+	push de
+	ld a, c
+	ld [wTxRam3 + 0], a
+	xor a
+	ld [wTxRam3 + 1], a
+	ld d, 3
+	ldtx hl, RunBossHPEffectText
+	call RunPrint
+	pop de
+	pop hl
+.next
+	inc e
+	pop bc
+	jr .loop
+
 ; shows every augment of the run
 RunShowAugments:
+	call RunShowBossAugments
+	jr z, .no_boss
+	farcall FlashWhiteScreen
+	call .WaitInput
+.no_boss
 	ld a, [wRunAugments + 1]
 	or a
 	jr nz, .show
+	call RunDrawHub
+	farcall FlashWhiteScreen
 	call RunCoverMenu
 	ldtx hl, RunNoAugmentsText
 	call RunMessage
@@ -1244,12 +1483,12 @@ RunShowAugments:
 	jr nz, .loop
 .done
 	farcall FlashWhiteScreen
-.wait_input
+.WaitInput
 	call DoFrameIfLCDEnabled
 	call UpdateRNGSources
 	ldh a, [hKeysPressed]
 	and PAD_A | PAD_B
-	jr z, .wait_input
+	jr z, .WaitInput
 	or a
 	ret
 

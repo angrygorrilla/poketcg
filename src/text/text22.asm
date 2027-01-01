@@ -720,3 +720,19 @@ RunNoAugmentsText:
 RunAugmentsTitleText:
 	text " Augments "
 	done
+
+RunBossAugmentsTitleText:
+	text " Boss "
+	done
+
+RunBossAugmentsText:
+	text "This boss has better Pokémon:"
+	done
+
+RunBossHPEffectText:
+	text "+<RAMNUM> HP"
+	done
+
+RunStartBossText:
+	text "Start the battle?"
+	done

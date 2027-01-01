@@ -75,6 +75,11 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
   - Stunning: when its attacks do damage, flip a coin. If heads, the Defending Pokémon is Paralyzed.
   - Borrowed Move: an attack of another Pokémon that you own, at the same Energy cost. Not Poké-Powers, Poké-Bodies, Copy,
     Genetic Memory, or attacks that only power up or need another attack of their own card.
+- **Bosses:** the ones before the final boss have augments too. The run shows them before the battle, and you can still go
+  back to change your deck.
+  - Battle 4: one of their best Pokémon has +10 HP.
+  - Battle 8: one has +20 HP, and Resistance to a type that it's weak to.
+  - Battle 10: two have +30 HP. One is also Piercing and the other Stunning.
 - **Losing:** you go on to the next opponent with a new goal. You flip 3 coins for packs instead of 5, and get no staple Trainer or goal
   reward. The last two battles (a boss and the final boss) take all your remaining losses at once.
 - **Next opponent:** the run's screen and the deck selection screen both show their name and deck.
@@ -82,7 +87,8 @@ A loss moves you on to the next battle, but the third one ends the run, and so d
   game is turned off in the middle of a run or a battle. Saves from before the HP bars are erased, as in `master`.
 - For the One Type goal, a Pokémon with two types counts as the one its icon shows.
 - The code is in `src/engine/roguelike.asm`, the shop in
-  `src/engine/roguelike_shop.asm`, and the augments in `src/engine/roguelike_augments.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
+  `src/engine/roguelike_shop.asm`, and the augments in `src/engine/roguelike_augments.asm`. The bosses' are in
+  `src/data/roguelike_bosses.asm`. To change the opponents or Prizes, edit `src/data/roguelike_battles.asm`. For
   the goals, edit `src/data/roguelike_goals.asm`, and for the special packs `src/data/roguelike_packs.asm`.
 
 ## Bigger cards (this branch, work in progress)

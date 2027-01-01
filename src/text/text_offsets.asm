@@ -4314,5 +4314,9 @@ TextOffsets::
 	textpointer RunDonorAttackDescription                          ; 0x10d4
 	textpointer RunNoAugmentsText                                  ; 0x10d5
 	textpointer RunAugmentsTitleText                               ; 0x10d6
-	textpointer RunPackTitleText                                   ; 0x10d7
-	textpointer RunPacksLeftText                                   ; 0x10d8
+	textpointer RunBossAugmentsTitleText                           ; 0x10d7
+	textpointer RunBossAugmentsText                                ; 0x10d8
+	textpointer RunBossHPEffectText                                ; 0x10d9
+	textpointer RunStartBossText                                   ; 0x10da
+	textpointer RunPackTitleText                                   ; 0x10db
+	textpointer RunPacksLeftText                                   ; 0x10dc
