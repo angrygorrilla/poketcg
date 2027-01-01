@@ -551,51 +551,71 @@ HandleSpecialAIAttacks:
 	ld a, $85
 	ret
 
-; called when second attack is determined by AI to have
-; more AI score than the first attack, so that it checks
-; whether the first attack is a better alternative.
-CheckWhetherToSwitchToFirstAttack:
-; this checks whether the first attack is also viable
-; (has more than minimum score to be used)
-	ld a, [wFirstAttackAIScore]
-	cp $50
-	jr c, .keep_second_attack
-
-; first attack has more than minimum score to be used,
-; check if it can KO, in case it can't
-; then the AI keeps second attack as selection.
+; called when an attack after the first is determined by AI
+; to have the best AI score, so that it checks whether
+; an earlier attack is a better alternative.
+; output:
+;	[wSelectedAttack] = first attack that can also KO, or [wAIBestAttack]
+CheckWhetherToSwitchToEarlierAttack:
 	xor a ; PLAY_AREA_ARENA
 	ldh [hTempPlayAreaLocation_ff9d], a
 	; a = FIRST_ATTACK_OR_PKMN_POWER
+.loop_attacks
+	ld [wSelectedAttack], a
+; this checks whether this attack is also viable
+; (has more than minimum score to be used)
+	ld c, a
+	ld b, $00
+	ld hl, wAttackAIScores
+	add hl, bc
+	ld a, [hl]
+	cp $50
+	jr c, .next_attack
+
+; this attack has more than minimum score to be used,
+; check if it can KO, in case none can
+; then the AI keeps the best attack as selection.
+	ld a, c
 	call EstimateDamage_VersusDefendingCard
 	ld a, DUELVARS_ARENA_CARD_HP
 	call GetNonTurnDuelistVariable
 	ld hl, wDamage
 	sub [hl] ; HP - damage
 	jr z, .check_flag
-	jr nc, .keep_second_attack ; cannot KO
+	jr c, .check_flag
+.next_attack
+	ld hl, wAIBestAttack
+	ld a, [wSelectedAttack]
+	inc a
+	cp [hl]
+	jr c, .loop_attacks
+	jr .keep_best_attack
 
-; first attack can ko, check flags from second attack
+; an earlier attack can ko, check flags from the best attack
 ; in case its effect is to heal user or nullify/weaken damage
-; next turn, keep second attack as the option.
+; next turn, keep the best attack as the option.
 .check_flag
 	ld a, DUELVARS_ARENA_CARD
 	call GetTurnDuelistVariable
 	ld d, a
 	ld a, [wAIBestAttack]
 	ld e, a
-	call CopyAttackDataAndDamage_FromDeckIndex
+	ld a, [wSelectedAttack]
+	push af
+	call CopyAttackDataAndDamage_FromDeckIndex ; overwrites wSelectedAttack
+	pop af
+	ld c, a
 	ld a, ATTACK_FLAG2_ADDRESS | HEAL_USER_F
 	call CheckLoadedAttackFlag
-	jr c, .keep_second_attack
+	jr c, .keep_best_attack
 	ld a, ATTACK_FLAG2_ADDRESS | NULLIFY_OR_WEAKEN_ATTACK_F
 	call CheckLoadedAttackFlag
-	jr c, .keep_second_attack
-; switch to first attack
-	xor a ; FIRST_ATTACK_OR_PKMN_POWER
+	jr c, .keep_best_attack
+; switch to the earlier attack
+	ld a, c
 	ld [wSelectedAttack], a
 	ret
-.keep_second_attack
+.keep_best_attack
 	ld a, [wAIBestAttack]
 	ld [wSelectedAttack], a
 	ret

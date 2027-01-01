@@ -75,8 +75,13 @@ AIProcessAttacks:
 	push af
 	call GetAIScoreOfAttack
 	pop bc
+	ld c, b
+	ld b, $00
+	ld hl, wAttackAIScores
+	add hl, bc
+	ld b, c
 	ld a, [wAIScore]
-	ld [wFirstAttackAIScore], a ; ends up with the first attack's score
+	ld [hl], a
 	ld a, [wAIBestAttackScore]
 	ld c, a
 	ld a, [wAIScore]
@@ -98,8 +103,7 @@ AIProcessAttacks:
 ; c holds the attack index chosen by AI,
 ; and a holds its AI score.
 ; first check if chosen attack has at least minimum score.
-; then check if first attack is better than second attack
-; in case the second one was chosen.
+; then check if an earlier attack is better than the chosen one.
 	cp $50 ; minimum score to use attack
 	jr c, .dont_attack
 	; enough score, proceed
@@ -108,7 +112,7 @@ AIProcessAttacks:
 	ld [wSelectedAttack], a
 	or a
 	jr z, .attack_chosen
-	call CheckWhetherToSwitchToFirstAttack
+	call CheckWhetherToSwitchToEarlierAttack
 
 .attack_chosen
 ; check whether to execute the attack chosen

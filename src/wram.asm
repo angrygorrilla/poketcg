@@ -1279,22 +1279,17 @@ wTempCardType:: ; cdba
 wAIScore:: ; cdbe
 	ds $1
 
-UNION
-
 ; used for AI decisions that involve
 ; each card in the Play Area.
 wPlayAreaAIScore:: ; cdbf
 	ds MAX_PLAY_AREA_POKEMON
 
-NEXTU
+; stores the score determined by AI for each attack but the last.
+; scoring an attack can overwrite wPlayAreaAIScore, so these are apart from it
+wAttackAIScores:: ; cdc5
+	ds NUM_ATTACK_SLOTS - 1
 
-; stores the score determined by AI for first attack
-wFirstAttackAIScore:: ; cdbf
-	ds $1
-
-ENDU
-
-	ds $a
+	ds $a - (NUM_ATTACK_SLOTS - 1)
 
 ; information about the defending Pokémon and
 ; the prize card count on both sides for AI:
