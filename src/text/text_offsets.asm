@@ -4358,5 +4358,13 @@ TextOffsets::
 	textpointer RunStartPacksText                                  ; 0x1100
 	textpointer RunMissionAchievedText                             ; 0x1101
 	textpointer RunMissionNotAchievedText                          ; 0x1102
-	textpointer RunPackTitleText                                   ; 0x1103
-	textpointer RunPacksLeftText                                   ; 0x1104
+	textpointer RunAugmentNoRetreatCostText                        ; 0x1103
+	textpointer RunAugmentNoDamageText                             ; 0x1104
+	textpointer RunNimbleName                                      ; 0x1105
+	textpointer RunNimbleDescription                               ; 0x1106
+	textpointer RunPoweredName                                     ; 0x1107
+	textpointer RunPoweredDescription                              ; 0x1108
+	textpointer RunNimbleEffectText                                ; 0x1109
+	textpointer RunPoweredEffectText                               ; 0x110a
+	textpointer RunPackTitleText                                   ; 0x110b
+	textpointer RunPacksLeftText                                   ; 0x110c

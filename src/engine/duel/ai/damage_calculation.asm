@@ -45,6 +45,7 @@ EstimateDamage_VersusDefendingCard:
 	ld [wAIMaxDamage], a
 
 .calculation
+	farcall RunEstimateAttackBonus
 ; if temp. location is active, damage calculation can be done directly...
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a
@@ -267,6 +268,7 @@ EstimateDamage_FromDefendingPokemon:
 	ld [wAIMaxDamage], a
 
 .calculation
+	farcall RunEstimateAttackBonus
 ; if temp. location is active, damage calculation can be done directly...
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	or a

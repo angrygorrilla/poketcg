@@ -1496,6 +1496,7 @@ CopyAttackDataAndDamage::
 	inc de
 	dec c
 	jr nz, .copy_loop
+	farcall RunLoadAttackBonus
 	ld a, [wLoadedAttackDamage]
 	ld hl, wDamage
 	ld [hli], a
@@ -1599,7 +1600,7 @@ PlayAttackAnimation_DealAttackDamage::
 	ldh [hTempPlayAreaLocation_ff9d], a
 	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
 	call TryExecuteEffectCommandFunction
-	farcall RunStunningEffect
+	farcall RunAttackAugments
 	call ApplyDamageModifiers_DamageToTarget
 	call ApplyTransparencyIfApplicable
 	bank1call UseStrengthCharm
