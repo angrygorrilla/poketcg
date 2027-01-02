@@ -32,3 +32,8 @@
 *.bgmap binary diff=hex
 
 *.wasm binary
+
+# Windows scripts, and the score maker's data
+*.bat text eol=crlf
+*.npz binary
+*.sf2 binary

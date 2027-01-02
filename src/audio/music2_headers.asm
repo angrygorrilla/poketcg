@@ -22,7 +22,7 @@ SongBanks2:
 	db BANK(Music_Imakuni)
 	db BANK(Music_HallOfHonor)
 	db BANK(Music_Credits)
-	db BANK(Music_Unused13)
+	db BANK(Music_TcgStyleDemo) ; was Unused13
 	db BANK(Music_Unused14)
 	db BANK(Music_MatchStart1)
 	db BANK(Music_MatchStart2)
