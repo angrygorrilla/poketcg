@@ -659,9 +659,66 @@ TvReporter_SetUp:
 	ld c, 1
 	ret
 
+; the player sees the cards that they draw before choosing, although they're still in the deck until TvReporter_DrawDiscardEffect
 TvReporter_PlayerSelection:
+	ld a, 3
+	bank1call DisplayDrawNCardsScreen
+	ld c, 3
+	call GetCardsAtTopOfDeck
+.loop_show
+	push hl
+	push bc
+	ld a, [hl]
+	ldh [hTempCardIndex_ff98], a
+	bank1call DisplayPlayerDrawCardScreen
+	pop bc
+	pop hl
+	inc l
+	dec c
+	jr nz, .loop_show
 	call TvReporter_SetUp
+	call .MoveDrawnCardsToTop
 	jp ChooseCards
+
+; the cards from the deck are the last ones of wDuelTempList: put them first, where they can be seen.
+; preserves bc
+.MoveDrawnCardsToTop
+	push bc
+	ld c, 3
+	call GetCardsAtTopOfDeck ; c = how many there are
+.loop_cards
+	; take the last card of the list, and move the others down
+	ld hl, wDuelTempList
+	ld b, 0
+.find_last
+	ld a, [hli]
+	cp $ff
+	jr z, .found_last
+	inc b
+	jr .find_last
+.found_last
+	dec hl
+	dec hl
+	ld a, [hl] ; last card
+	ld d, h
+	ld e, l
+	dec b
+	jr z, .moved
+	push af
+.loop_move
+	dec hl
+	ld a, [hl]
+	ld [de], a
+	dec de
+	dec b
+	jr nz, .loop_move
+	pop af
+.moved
+	ld [de], a
+	dec c
+	jr nz, .loop_cards
+	pop bc
+	ret
 
 TvReporter_AISelection:
 	call TvReporter_SetUp
@@ -673,7 +730,13 @@ TvReporter_AISelection:
 
 TvReporter_DrawDiscardEffect:
 	ld c, 3
+	call IsPlayerTurn2
+	jr c, .already_shown
 	farcall DrawCardsFromDeck
+	jr .discard
+.already_shown
+	farcall DrawCardsFromDeck_NoAnimation
+.discard
 	ldh a, [hTempList]
 	cp $ff
 	ret z
