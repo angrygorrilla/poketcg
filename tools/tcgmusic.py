@@ -735,6 +735,18 @@ def trim_loop(states, pan, loop, total):
     return loop, loop + per
 
 
+def write_channel(c, items, loops, label, tab):
+    """one channel's items -> (text, size in bytes)"""
+    end = [('EndMainLoop', 1)] if loops else [('music_end', 1)]
+    raw = {s: emit(items, s, tab.drums) + end for s in range(1, 33)}
+    tries = sorted(raw, key=lambda s: sum(b for _, b in raw[s]))[:3]
+    name = f'Music_{label}_Ch{c + 1}'
+    main, subs, n = min((squeeze(raw[s], name) for s in tries), key=lambda r: r[2])
+    blocks = [f'{name}::\n'] + [f'{k}:\n' for k, _ in subs]
+    bodies = [main] + [b for _, b in subs]
+    return '\n'.join(h + ''.join(f'\t{x}\n' for x in b) for h, b in zip(blocks, bodies)), n
+
+
 def compile_song(tab, writes, total, loop, label, custom=False):
     warn = Counter()
     states, pan, sweep, soft = chip_states(writes, total)
@@ -755,16 +767,10 @@ def compile_song(tab, writes, total, loop, label, custom=False):
         if loop is None:
             while items and items[-1][0] == 'rest':
                 items.pop()
-        end = [('EndMainLoop', 1)] if loop is not None else [('music_end', 1)]
-        raw = {s: emit(items, s, tab.drums) + end for s in range(1, 33)}
-        tries = sorted(raw, key=lambda s: sum(b for _, b in raw[s]))[:3]
-        name = f'Music_{label}_Ch{c + 1}'
-        main, subs, n = min((squeeze(raw[s], name) for s in tries), key=lambda r: r[2])
+        part, n = write_channel(c, items, loop is not None, label, tab)
         size += n
         used.append(c)
-        fmt = lambda l: '\t' + re.sub(r'^(note \S+, |rest |bass |snare\d )', lambda m: m[0], l)
-        text.append(f'{name}::\n' + '\n'.join(map(fmt, main)) + '\n')
-        text += [f'{n}:\n' + '\n'.join(map(fmt, b)) + '\n' for n, b in subs]
+        text.append(part)
     if not used:
         raise Problem('The song is empty.')
     return dict(text='\n'.join(text), size=size, channels=used, warn=warn, loop=loop, total=total)

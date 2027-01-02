@@ -32,4 +32,5 @@ New waves and drums go in `music3_waves.asm` and `music3_drums.asm`, which the t
 ## Scores
 
 `tools/music/Make scores.bat` makes MuseScore scores of the game's songs or your own, with chord names.
+`tools/music/Score to game.bat` goes the other way: it turns a score into a song for the game, and a Furnace file.
 See [Music tools](../tools/music/README.md).
