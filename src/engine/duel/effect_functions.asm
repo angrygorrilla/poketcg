@@ -2556,12 +2556,15 @@ Potion_HealEffect:
 DrawCardsFromDeck:
 	ld a, c
 	bank1call DisplayDrawNCardsScreen
-.draw_loop
+;	fallthrough
+
+; same, when the animation was already shown
+DrawCardsFromDeck_NoAnimation:
 	call DrawCardFromDeck
 	jr c, .done
 	call AddCardToHand
 	dec c
-	jr nz, .draw_loop
+	jr nz, DrawCardsFromDeck_NoAnimation
 .done
 	ret
 
