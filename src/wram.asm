@@ -3354,6 +3354,10 @@ wRunMission::
 wRunMaxTrainers::
 	ds $1
 
+; sets to choose from for the next booster pack: positions in RunPacks, plus 1. 0 if not picked yet
+wRunPackOffers::
+	ds NUM_RUN_PACK_OFFERS
+
 wRunDataEnd::
 
 	ds MAX_RUN_DATA_SIZE - (wRunDataEnd - wRunData)

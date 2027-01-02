@@ -4366,3 +4366,5 @@ TextOffsets::
 	textpointer RunPoweredDescription                              ; 0x1108
 	textpointer RunNimbleEffectText                                ; 0x1109
 	textpointer RunPoweredEffectText                               ; 0x110a
+	textpointer RunPackTitleText                                   ; 0x110b
+	textpointer RunPacksLeftText                                   ; 0x110c

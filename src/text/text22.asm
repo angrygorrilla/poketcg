@@ -299,6 +299,49 @@ RunLaprasPackName:
 	text "3 Lapras ex"
 	done
 
+RunColosseumDescription:
+	text "Trainers, Colorless and Lightning"
+	line "8 ex, such as Blaziken ex"
+	done
+
+RunEvolutionDescription:
+	text "Grass, Water and Colorless"
+	line "5 ex, such as Typhlosion ex"
+	done
+
+RunMysteryDescription:
+	text "Grass, Water, Lightning, Colorless"
+	line "5 ex, such as Mewtwo ex"
+	done
+
+RunLaboratoryDescription:
+	text "Water, Metal, Psychic and Trainers"
+	line "5 ex, such as Entei ex"
+	done
+
+RunSkyPillarDescription:
+	text "Colorless and Grass"
+	line "4 ex, such as Dragonite ex"
+	done
+
+RunDesertRuinsDescription:
+	text "Fighting, Trainers and Grass"
+	line "6 ex, such as Regirock ex"
+	done
+
+RunMagmaAquaDescription:
+	text "Water, Darkness and Fire"
+	line "3 ex, such as Kyogre ex"
+	done
+
+RunPackTitleText:
+	text " Choose a booster pack "
+	done
+
+RunPacksLeftText:
+	text "Packs left to open: <RAMNUM>"
+	done
+
 RunOpponentDeckText:
 	text " <RAMTEXT> Deck"
 	done
@@ -343,41 +386,6 @@ RunBossGoalMetText:
 RunBossHardGoalMetText:
 	text "Goal met: <RAMTEXT>!"
 	line "Special pack, Trainer and 2 coins!"
-	done
-
-RunColosseumDescription:
-	text "Trainers, Colorless and Lightning"
-	line "8 ex, such as Blaziken ex"
-	done
-
-RunEvolutionDescription:
-	text "Grass, Water and Colorless"
-	line "5 ex, such as Typhlosion ex"
-	done
-
-RunMysteryDescription:
-	text "Grass, Water, Lightning, Colorless"
-	line "5 ex, such as Mewtwo ex"
-	done
-
-RunLaboratoryDescription:
-	text "Water, Metal, Psychic and Trainers"
-	line "5 ex, such as Entei ex"
-	done
-
-RunSkyPillarDescription:
-	text "Colorless and Grass"
-	line "4 ex, such as Dragonite ex"
-	done
-
-RunDesertRuinsDescription:
-	text "Fighting, Trainers and Grass"
-	line "6 ex, such as Regirock ex"
-	done
-
-RunMagmaAquaDescription:
-	text "Water, Darkness and Fire"
-	line "3 ex, such as Kyogre ex"
 	done
 
 RunCoinsText:
